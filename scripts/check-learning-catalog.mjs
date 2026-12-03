@@ -21,7 +21,7 @@ function extractLearningCatalog() {
   return Function(`"use strict"; return (${source});`)();
 }
 
-const validLevels = new Set(['A0', 'A0+', 'A1', 'A1+']);
+const validLevels = new Set(['A0', 'A0+', 'A1', 'A1+', 'A2', 'A2+', 'B1']);
 const validSourceNotes = new Set([
   'written-original',
   'teacher-authored',

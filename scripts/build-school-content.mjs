@@ -23,8 +23,21 @@ try {
   if (error.code !== 'ENOENT') throw error;
   await writeFile(new URL(audioFilename, mediaDirectory), audioBytes, { flag: 'wx' });
 }
+const VGS_VOCAB_CATEGORY_LEVELS = {
+  'teknologi-medier': 'A2',
+  'helse-livsstil': 'A2',
+  'utdanning-arbeid': 'A2',
+  'klima-miljø': 'B1',
+  'samfunn-politikk': 'B1',
+  'kultur-identitet': 'B1',
+  'argumentasjon': 'B1',
+};
 const stableVocabularyIds = new Map(review.entries.map((item) => [`${item.norsk}\0${item.spansk}`, item.id]));
-const vocabulary = extracted.glossary.map((item) => ({ ...item, id: stableVocabularyIds.get(`${item.no}\0${item.es}`) }));
+const vocabulary = extracted.glossary.map((item) => ({
+  ...item,
+  level: VGS_VOCAB_CATEGORY_LEVELS[item.category] || 'A1',
+  id: stableVocabularyIds.get(`${item.no}\0${item.es}`),
+}));
 if (vocabulary.some((item) => !item.id)) throw new Error('A live glossary item is missing its stable canonical review id');
 const catalog = {
   vocabulary,

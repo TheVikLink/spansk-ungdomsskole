@@ -52,7 +52,7 @@ for (const [button, tense] of [
 
     const settings = page.locator('#verbSettings');
     const exercise = page.locator('#verbExerciseArea');
-    const verbs = await page.evaluate(() => Object.values(verbDatabase).map(v => v.infinitive));
+    const verbs = await page.evaluate(() => getVisibleVerbEntries().map(([, v]) => v.infinitive));
     expect(verbs.length).toBeGreaterThan(0);
     expect(await settings.locator('.verb-infinitive').allTextContents()).toEqual(verbs);
     const history = [];

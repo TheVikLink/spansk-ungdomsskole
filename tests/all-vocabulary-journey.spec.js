@@ -4,7 +4,12 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).href;
-const entries = JSON.parse(readFileSync('data/vocabulary-canonical-review.json', 'utf8')).entries;
+const VGS_VOCAB_CATEGORIES = new Set([
+  'teknologi-medier', 'helse-livsstil', 'utdanning-arbeid',
+  'klima-miljø', 'samfunn-politikk', 'kultur-identitet', 'argumentasjon',
+]);
+const entries = JSON.parse(readFileSync('data/vocabulary-canonical-review.json', 'utf8')).entries
+  .filter(entry => !VGS_VOCAB_CATEGORIES.has(entry.kategori));
 
 async function practiseSession(page, memory) {
   const area = page.locator('#flashcardArea');
