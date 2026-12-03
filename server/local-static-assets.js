@@ -39,6 +39,9 @@ export function attachLocalStaticAssets(app) {
     cookieSecure: false,
     enforcePaywall: process.env.UNDERVISNING_PAYWALL === 'true',
   }));
+  app.get(['/for-laerere', '/for-laerere/'], (_req, res) => res.redirect(301, '/laerer/'));
+  app.use('/eksamen', express.static(path.join(projectRoot, 'eksamen'), { fallthrough: false }));
+  app.use('/laerer', express.static(path.join(projectRoot, 'laerer'), { fallthrough: false }));
   app.use('/undervisning', express.static(path.join(projectRoot, 'undervisning'), { fallthrough: false }));
   app.use('/dist', express.static(path.join(projectRoot, 'dist'), { fallthrough: false, immutable: false, maxAge: 0 }));
   app.use('/audio', express.static(path.join(projectRoot, 'audio'), { fallthrough: false, immutable: true, maxAge: '1d' }));

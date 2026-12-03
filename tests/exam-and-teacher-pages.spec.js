@@ -1,0 +1,151 @@
+import { test, expect } from '@playwright/test';
+import express from 'express';
+import { createServer } from 'node:http';
+import { attachLocalStaticAssets } from '../server/local-static-assets.js';
+
+const STATIC_MODULE_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
+
+async function startTestServer() {
+  const app = express();
+  app.use(['/eksamen', '/laerer'], (_req, res, next) => {
+    res.setHeader('Content-Security-Policy', STATIC_MODULE_CSP);
+    next();
+  });
+  attachLocalStaticAssets(app);
+  const server = createServer(app);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const addr = server.address();
+  return {
+    url: `http://127.0.0.1:${addr.port}`,
+    close: () => new Promise((resolve, reject) => {
+      server.closeAllConnections?.();
+      server.close((err) => (err ? reject(err) : resolve()));
+    }),
+  };
+}
+
+for (const viewport of [
+  { width: 1280, height: 800 },
+  { width: 390, height: 844 },
+]) {
+  test(`Eksamensverkstedet, lærersiden, QR-kapittel, ?demo=laerer og trinnfilter fungerer uten CSP-feil ved ${viewport.width}px`, async ({ page }) => {
+    const server = await startTestServer();
+    const errors = [];
+    const consoleErrors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+
+    try {
+      await page.setViewportSize(viewport);
+
+      // 1. Eksamensverkstedet: 10. trinn
+      await page.goto(`${server.url}/eksamen/`);
+      await expect(page.getByRole('heading', { name: 'Eksamensverksted i spansk' })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+
+      // Verify outline builder with accents, phrase bank, persistence, print mirror, two-step clear, and random draw
+      const firstTextarea = page.locator('textarea[data-draft-field="intro"]');
+      await firstTextarea.focus();
+      await page.getByRole('button', { name: 'Sett inn ñ' }).click();
+      await page.locator('.phrase-chip').first().click();
+      await expect(firstTextarea).not.toHaveValue('');
+      const mirrorValue = await page.locator('.print-mirror[data-mirror-field="intro"]').textContent();
+      expect(mirrorValue).toContain('ñ');
+
+      await page.reload();
+      await expect(page.locator('textarea[data-draft-field="intro"]')).not.toHaveValue('');
+      await page.getByRole('button', { name: 'Tøm notater' }).click();
+      await page.getByRole('button', { name: 'Bekreft tømming' }).click();
+      await expect(page.locator('textarea[data-draft-field="intro"]')).toHaveValue('');
+
+      await page.getByRole('button', { name: /Trekk tilfeldig eksamensoppgave/ }).click();
+
+      // Timer & examiner trainer & grade compass (verify local DOM update preserves focus)
+      await page.getByRole('button', { name: 'Start timer' }).click();
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await page.getByRole('button', { name: 'Vis norsk hjelp' }).click();
+      await expect(page.locator('.examiner-box')).toContainText('Norsk betydning:');
+      await page.getByRole('button', { name: 'Vis tipssvar på spansk' }).click();
+      await expect(page.locator('.examiner-box')).toContainText('Eksempelsvar:');
+      const nextSensorBtn = page.getByRole('button', { name: 'Neste sensorspørsmål' });
+      await nextSensorBtn.click();
+      await expect(page.locator('.examiner-box')).toContainText('Sensorspørsmål 2 av');
+
+      await expect(page.locator('.compass-card')).toHaveCount(3);
+
+      // 2. VGS Spansk I & II
+      await page.getByRole('button', { name: 'VGS Spansk I', exact: true }).click();
+      const firstVgsBtn = page.locator('#section-sprak .quiz-question').first().locator('.quiz-option-btn').first();
+      await firstVgsBtn.click();
+      await expect(firstVgsBtn).toBeFocused();
+      await expect(page.locator('#section-sprak .quiz-feedback').first()).toBeVisible();
+
+      const vgsWriting = page.locator('#vgsWritingTextarea');
+      await expect(page.locator('label[for="vgsWritingTextarea"]')).toBeVisible();
+      await vgsWriting.fill('Hola Lucía me llamo Nora y vivo en Bergen');
+      await expect(page.locator('#vgsWordCounterBar')).toContainText('Antall ord: 9');
+      await expect(page.locator('#vgsWritingPrintMirror')).toContainText('Hola Lucía me llamo Nora');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+
+      await page.getByRole('button', { name: /VGS Spansk II/ }).click();
+      await expect(page.getByRole('heading', { name: /VGS Spansk II og viderekommende/ })).toBeVisible();
+      await expect(page.locator('#section-lytting')).toContainText('Spania (es-ES)');
+
+      // 3. Utvidede tider (gerundium og preteritum)
+      await page.getByRole('button', { name: 'Utvidede tider', exact: true }).click();
+      const firstTenseOpt = page.locator('.quiz-question').first().locator('.quiz-option-btn').first();
+      await firstTenseOpt.click();
+      await expect(firstTenseOpt).toBeFocused();
+      await expect(page.locator('.quiz-feedback').first()).toBeVisible();
+      await page.getByRole('button', { name: /Preteritum \(indefinido\)/ }).click();
+      await page.locator('.quiz-question .quiz-option-btn').first().click();
+      await expect(page.locator('.quiz-feedback').first()).toBeVisible();
+
+      // 4. Lærersiden (/laerer/)
+      await page.goto(`${server.url}/laerer/`);
+      await expect(page.getByRole('heading', { name: /Eksamensverksted og ferdige spansktimer/ })).toBeVisible();
+      await expect(page.locator('#compassProofTitle')).toBeVisible();
+      await expect(page.locator('#adminTitle')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+
+      // Test Kapittelgloser -> QR & sharable link flow on /laerer/
+      await page.getByRole('button', { name: 'Fyll inn eksempel' }).click();
+      await expect(page.locator('#chapterQrSvgWrap svg')).toBeVisible();
+      const sharedUrl = await page.locator('#chapterQrLinkInput').inputValue();
+      expect(sharedUrl).toContain('#kapittel=');
+
+      // Click grade filter link -> /undervisning/index.html?trinn=8
+      await page.getByRole('link', { name: 'Se timer for 8. trinn' }).click();
+      await expect(page).toHaveURL(/\/undervisning\/index\.html\?trinn=8$/);
+      await expect(page.locator('[data-grade-filter="8"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#catalogCount')).toContainText('Viser 16 av 46 undervisningstimer');
+
+      // 5. 1-klikks lærerforhåndsvisning (?demo=laerer) with return banner
+      await page.goto(`${server.url}/?demo=laerer`);
+      await expect(page.locator('#mainApp')).toBeVisible();
+      await expect(page.locator('#teacherDemoBanner')).toBeVisible();
+      await expect(page.locator('#teacherDemoBanner').getByRole('link', { name: 'Tilbake til lærersiden' })).toHaveAttribute('href', 'laerer/index.html');
+      await expect(page.locator('#userName')).toHaveText('Lærer (forhåndsvisning)');
+      await expect(page.locator('#navExam')).toHaveAttribute('href', 'eksamen/index.html');
+
+      // Verify Verb page links to Utvidede tider
+      await page.locator('#navVerbs').click();
+      await expect(page.getByRole('link', { name: 'Åpne Utvidede tider' })).toHaveAttribute('href', 'eksamen/index.html?spor=tider');
+
+      // 6. Open shared #kapittel= URL from /laerer/ and verify zero-upload practice session
+      await page.evaluate(() => localStorage.clear());
+      await page.goto(sharedUrl);
+      await expect(page.locator('#cultureWelcomeContext')).toContainText('Kapittel 4: Fritid og venner');
+      await page.locator('#welcomeScreen').getByRole('button', { name: /Start/ }).click();
+      await expect(page.locator('#vocabStudy')).toBeVisible();
+      await expect(page.locator('#cultureVocabularyContext')).toContainText('Kapittel 4: Fritid og venner');
+
+      expect(errors).toEqual([]);
+      expect(consoleErrors).toEqual([]);
+    } finally {
+      await server.close();
+    }
+  });
+}

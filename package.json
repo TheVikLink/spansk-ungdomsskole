@@ -91,7 +91,9 @@
     "check:pronunciation": "node scripts/sync-pronunciation.mjs --check",
     "sync:word-audio": "node scripts/sync-word-audio.mjs",
     "check:word-audio": "node scripts/sync-word-audio.mjs --check",
-    "export:word-audio-batches": "node scripts/export-word-audio-batches.mjs"
+    "export:word-audio-batches": "node scripts/export-word-audio-batches.mjs",
+    "export:exam-audio-batches": "node scripts/export-exam-audio-batches.mjs",
+    "process:exam-audio": "node scripts/process-exam-audio.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.8",

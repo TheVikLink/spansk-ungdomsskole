@@ -76,7 +76,8 @@ test('opt-in build adds early network policy and changes only the output cache i
   try {
     await Promise.all([
       put('index.html', html), put('sw.js', worker), put('dist/tailwind.css', ''), put('manifest.webmanifest', '{}'),
-      put('undervisning/index.html', ''), put('audio/test.mp3', ''), put('server/public/school.js', ''), put('server/public/school.css', ''),
+      put('undervisning/index.html', ''), put('eksamen/index.html', ''), put('laerer/index.html', ''),
+      put('audio/test.mp3', ''), put('server/public/school.js', ''), put('server/public/school.css', ''),
       put('server/content-media/test.mp3', ''), put('src/visitor-analytics.js', source),
       put('src/visitor-analytics-privacy.html', '<h1>Personvern</h1>'),
     ]);

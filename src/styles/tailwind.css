@@ -12,7 +12,7 @@
     @apply my-4 flex flex-wrap items-center gap-3;
   }
   .recognition-tokens { @apply my-4 flex flex-wrap gap-2; }
-  .recognition-built { @apply my-4 min-h-20 rounded-xl border-2 border-indigo-200 bg-indigo-50 p-3; }
+  .recognition-built { @apply my-4 min-h-20 rounded-xl border-2 border-[#b8c2b6] bg-[#edf4f1] p-3; }
   .recognition-built button { @apply my-1; }
   .recognition-theme fieldset { @apply min-w-0; }
   .recognition-family-menu { @apply my-3 min-h-11 w-full min-w-0 max-w-full rounded-lg border border-gray-300 bg-white p-2 text-base; }
@@ -26,7 +26,7 @@
     @apply min-w-0 break-words rounded-lg border border-gray-200 p-4;
   }
   .recognition-prompt {
-    @apply my-6 break-words text-center text-3xl font-bold text-indigo-900;
+    @apply my-6 break-words text-center text-3xl font-bold text-[#173a32];
   }
   .recognition-theme h2 { @apply text-2xl font-bold; }
   .recognition-theme h3, .recognition-launcher h3 { @apply text-lg font-bold; }
@@ -36,17 +36,17 @@
   .recognition-theme label[for="recognitionLearningInput"],
   .recognition-theme label[for="recognitionAnswerInput"] { @apply mb-3 block; }
   .recognition-theme button:focus-visible, .recognition-theme summary:focus-visible {
-    @apply outline-2 outline-offset-4 outline-indigo-600;
+    @apply outline-2 outline-offset-4 outline-[#9b401f];
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border-2 border-transparent px-5 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border-2 border-transparent px-5 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9b401f] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-primary {
-    @apply bg-indigo-600 text-white shadow-sm hover:bg-indigo-700;
+    @apply bg-[#173a32] text-white shadow-sm hover:bg-[#0f2b25];
   }
 
   .btn-secondary {
@@ -54,7 +54,7 @@
   }
 
   .btn-outline {
-    @apply border-gray-300 bg-white text-gray-700 hover:border-indigo-500 hover:text-indigo-700;
+    @apply border-gray-300 bg-white text-gray-800 hover:border-[#9b401f] hover:text-[#7d3217];
   }
 
   .btn-success {
@@ -82,7 +82,7 @@
   }
 
   .login-input, .add-word-input, .add-word-select, .conjugation-input, .chatbot-input {
-    @apply min-h-11 rounded-lg border-2 border-gray-200 bg-white px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200;
+    @apply min-h-11 rounded-lg border-2 border-gray-200 bg-white px-4 py-3 outline-none transition focus:border-[#173a32] focus:ring-2 focus:ring-[#9b401f]/30;
   }
 
   .progress-bar, .session-progress-bar, .grammar-topic-progress, .brainmap-category-progress {
@@ -99,9 +99,12 @@
 }
 
 :root {
-    --primary: #4f46e5;
-    --primary-dark: #4338ca;
-    --primary-soft: #eef2ff;
+    --primary: #173a32;
+    --primary-dark: #0f2b25;
+    --primary-soft: #edf4f1;
+    --accent-terracotta: #9b401f;
+    --accent-terracotta-dark: #7d3217;
+    --surface-warm: #f5f2e8;
     --accent-blue: #0ea5e9;
     --accent-green: #16a34a;
     --accent-amber: #d97706;
@@ -122,8 +125,8 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: #f8fafc;
-    color: var(--gray-900);
+    background: #fffdf7;
+    color: var(--primary);
     min-height: 100vh;
     padding: 16px;
 }
@@ -157,7 +160,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 .flashcard:focus-visible {
-    outline: 3px solid rgba(99, 102, 241, 0.35);
+    outline: 3px solid var(--accent-terracotta);
     outline-offset: 3px;
 }
 
@@ -168,13 +171,13 @@ textarea:focus-visible,
 
 /* Login Screen */
 .login-screen {
-    max-width: 440px;
-    margin: 24px auto;
+    max-width: 540px;
+    margin: 16px auto;
     background: white;
-    padding: 28px;
-    border: 1px solid var(--gray-200);
+    padding: 22px;
+    border: 1px solid #b8c2b6;
     border-radius: 14px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 1px 3px rgba(23, 58, 50, 0.06);
     text-align: center;
 }
 
@@ -208,7 +211,7 @@ textarea:focus-visible,
 }
 
 .login-input:focus-visible {
-    outline: 3px solid rgba(99, 102, 241, 0.5);
+    outline: 3px solid var(--accent-terracotta);
     outline-offset: 3px;
     border-color: var(--primary);
 }
@@ -303,10 +306,102 @@ textarea:focus-visible,
 }
 
 .login-teacher-link {
-    padding: 12px 14px;
-    border: 1px solid #c7d2fe;
+    padding: 10px 12px;
+    border: 1px solid #b8c2b6;
     border-radius: 10px;
+    background: var(--surface-warm);
+}
+
+.teacher-demo-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border: 1.5px solid var(--accent-terracotta);
+    border-radius: 12px;
+    background: var(--surface-warm);
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.teacher-demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.chapter-qr-inline-box {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid #b8c2b6;
+    border-radius: 12px;
+    background: var(--surface-warm);
+}
+
+.chapter-qr-inline-svg {
+    max-width: 190px;
+    margin: 10px auto;
+}
+
+.chapter-qr-inline-svg svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #b8c2b6;
+    border-radius: 6px;
+}
+
+.vgs-verb-shortcut-card {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1.5px solid #b8c2b6;
+    border-radius: 12px;
+    background: var(--surface-warm);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.welcome-quick-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 12px;
+    text-align: left;
+}
+
+.welcome-quick-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.welcome-quick-card:hover {
+    border-color: var(--primary);
     background: var(--primary-soft);
+}
+
+.welcome-quick-card strong {
+    font-size: 14px;
+    color: var(--primary-dark);
+}
+
+.welcome-quick-card span {
+    font-size: 13px;
+    color: var(--gray-600);
 }
 
 .login-hint.text-xs {
@@ -947,12 +1042,13 @@ textarea:focus-visible,
 
 .nav-brand {
     font-size: 19px;
-    font-weight: 700;
-    color: var(--primary-dark);
+    font-weight: 800;
+    color: var(--primary);
     display: flex;
     align-items: center;
     gap: 8px;
     order: 1;
+    white-space: nowrap;
 }
 
 .user-info {
@@ -1002,8 +1098,8 @@ textarea:focus-visible,
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
-        padding: 10px 12px;
-        gap: 8px;
+        padding: 8px 10px;
+        gap: 6px;
     }
 
     body.in-practice-session .nav-bar,
@@ -1021,6 +1117,7 @@ textarea:focus-visible,
         justify-content: flex-start;
         grid-column: 1;
         order: initial;
+        white-space: nowrap;
     }
 
     .user-info {
@@ -1037,11 +1134,12 @@ textarea:focus-visible,
         order: initial;
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
     }
 
     #navLessons {
-        grid-column: 1 / -1;
+        grid-column: span 2;
     }
 
     .nav-more {
@@ -1058,7 +1156,7 @@ textarea:focus-visible,
         background: var(--gray-100);
         color: var(--gray-700);
         cursor: pointer;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
     }
 
@@ -1072,14 +1170,17 @@ textarea:focus-visible,
     .nav-more-links {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        margin-top: 8px;
+        gap: 6px;
+        margin-top: 6px;
     }
 
     .nav-link {
         min-height: 44px;
-        padding: 10px 12px;
+        padding: 6px 8px;
         min-width: 0;
+        font-size: 13px;
+        text-align: center;
+        justify-content: center;
         white-space: normal;
         overflow-wrap: anywhere;
     }
@@ -2576,6 +2677,33 @@ select {
     transition: width 0.3s ease;
 }
 
+progress.session-progress-bar {
+    display: block;
+    width: 100%;
+    appearance: none;
+    border: 0 solid;
+    height: 6px;
+    background: var(--gray-200);
+    border-radius: 999px;
+    overflow: clip;
+}
+
+progress.session-progress-bar::-webkit-progress-bar {
+    background: transparent;
+}
+
+progress.session-progress-bar::-webkit-progress-value {
+    background: var(--primary);
+    border-radius: 999px;
+    transition: inline-size 0.3s ease;
+}
+
+progress.session-progress-bar::-moz-progress-bar {
+    background: var(--primary);
+    border-radius: 999px;
+    transition: inline-size 0.3s ease;
+}
+
 .session-stats {
     font-size: 13px;
     color: var(--gray-500);
@@ -3901,17 +4029,30 @@ select {
 }
 
 .sentence-puzzle-progress-track {
+    display: block;
+    width: 100%;
+    appearance: none;
+    border: 0 solid;
     height: 10px;
     border-radius: 999px;
     background: var(--gray-200);
-    overflow: hidden;
+    overflow: clip;
 }
 
-.sentence-puzzle-progress-fill {
-    height: 100%;
+.sentence-puzzle-progress-track::-webkit-progress-bar {
+    background: transparent;
+}
+
+.sentence-puzzle-progress-track::-webkit-progress-value {
     border-radius: 999px;
     background: var(--primary);
-    transition: width 0.25s ease;
+    transition: inline-size 0.25s ease;
+}
+
+.sentence-puzzle-progress-track::-moz-progress-bar {
+    border-radius: 999px;
+    background: var(--primary);
+    transition: inline-size 0.25s ease;
 }
 
 .sentence-puzzle-topbar {
@@ -4334,8 +4475,8 @@ select {
     }
 
     .nav-brand {
-        width: 100%;
-        justify-content: center;
+        width: auto;
+        justify-content: flex-start;
     }
 
     .nav-links {

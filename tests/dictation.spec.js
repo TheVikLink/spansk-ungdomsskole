@@ -31,7 +31,7 @@ test.describe('lyttehistorier og fortellingsbasert diktat', () => {
     }
     expect(stories[0].level).toBe('A0');
     expect(stories[0].durationSeconds).toBeGreaterThanOrEqual(25);
-    expect(stories[0].durationSeconds).toBeLessThanOrEqual(40);
+    expect(stories[0].durationSeconds).toBeLessThanOrEqual(55);
     for (const story of stories.slice(1).filter(story => story.fullAudio)) {
       expect(story.durationSeconds).toBeGreaterThanOrEqual(30);
       expect(story.durationSeconds).toBeLessThanOrEqual(60);

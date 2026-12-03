@@ -161,6 +161,7 @@ test('Vercel public build stages only the explicit public assets and keeps priva
   try {
     await Promise.all([
       put('index.html', '<h1>Local app</h1>'), put('manifest.webmanifest', '{}'), put('sw.js', 'self.test = true;'),
+      put('eksamen/index.html', 'Eksamensverkstedet'), put('laerer/index.html', 'For lærere'),
       put('undervisning/index.html', 'Katalog'), put('dist/tailwind.css', 'body {}'), put('audio/listening/test.wav', 'audio'),
       put('audio/.DS_Store', 'desktop metadata'),
       put('server/public/school.js', 'school client'), put('server/public/school.css', 'school styles'),
@@ -179,7 +180,7 @@ test('Vercel public build stages only the explicit public assets and keeps priva
     const staged = (await files(output)).sort();
     assert.deepEqual(staged, [
       'audio/listening/test.wav', 'audio/school-content/abc.wav', 'dist/tailwind.css',
-      'googleda8e06f12dba466d.html', 'index.html', 'manifest.webmanifest', 'school.css', 'school.js', 'sw.js', 'undervisning/index.html',
+      'eksamen/index.html', 'googleda8e06f12dba466d.html', 'index.html', 'laerer/index.html', 'manifest.webmanifest', 'school.css', 'school.js', 'sw.js', 'undervisning/index.html',
     ]);
     assert.equal(await readFile(path.join(output, 'index.html'), 'utf8'), '<h1>Local app</h1>');
   } finally {
@@ -319,12 +320,23 @@ test('Vercel Express adapter serves Norwegian Feide school info page on GET /sch
     assert.equal(lessonInfoRes.status, 200);
     const lessonInfoHtml = await lessonInfoRes.text();
     assert.match(lessonInfoHtml, /Du valgte «Hvor mange billetter\?» som digital Feide-lekse\./u);
-    assert.match(lessonInfoHtml, /eks\. mva\./u);
+    assert.match(lessonInfoHtml, /4 995 kr/u);
+    assert.equal(lessonInfoHtml.includes('eks. mva.'), false, 'school info HTML must not contain eks. mva.');
+
+    // Public exam workshop and teacher landing pages load without initializing the school runtime
+    for (const staticPage of ['/eksamen/', '/laerer/']) {
+      const staticRes = await fetch(`${origin}${staticPage}`);
+      assert.equal(staticRes.status, 200, `expected 200 on ${staticPage}`);
+      assert.equal(staticRes.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+      assert.match(staticRes.headers.get('content-security-policy') || '', /script-src 'self'/u);
+      await staticRes.text();
+    }
 
     // Friendly redirects for common short paths
     for (const [shortPath, target] of [
       ['/skole', '/school'],
       ['/school.html', '/school'],
+      ['/for-laerere', '/laerer/'],
       ['/besoksstatistikk', '/besoksstatistikk.html'],
       ['/personvern', '/privacy'],
       ['/personvern.html', '/privacy'],

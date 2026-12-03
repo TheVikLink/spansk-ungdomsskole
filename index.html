@@ -21,8 +21,9 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="72b8879635c25db3">
+    <meta name="app-build" content="d0db5c7df84a7d9e">
     <link href="./dist/tailwind.css" rel="stylesheet">
+    <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -124,67 +125,86 @@
     <a href="#mainContent" class="skip-link">Hopp til hovedinnhold</a>
     <!-- Welcome Screen -->
     <div id="welcomeScreen" class="login-screen">
-        <div class="login-logo">🇪🇸</div>
         <h1 class="login-title">Spansk på 1-2-3</h1>
-        <p class="login-subtitle">Øv på spansk - din fremgang lagres på denne enheten</p>
+        <p class="login-subtitle">Gratis spanskøving uten innlogging. Fremgangen lagres lokalt på enheten din.</p>
 
         <section id="cultureWelcomeContext" aria-label="Valgt kulturopplegg" hidden></section>
 
         <div id="welcomeForm">
             <label for="studentNameInput" class="sr-only">Fornavn eller elevkode</label>
             <input type="text" id="studentNameInput" class="login-input" placeholder="Navn eller elevkode" maxlength="50">
-            <button class="login-btn login-btn-primary" onclick="startApp()">🚀 Start</button>
-
-            <p class="login-hint">
-                💡 Bruk et kallenavn eller lærerens elevkode. Dette lagres bare i nettleseren og står i den lokale oppsummeringen. Koden er ikke en konto.
-            </p>
-
-            <div class="login-divider">Har du brukt appen før?</div>
-
-            <button class="login-btn login-btn-secondary" onclick="importProgressFile()">📂 Importer fremgang fra fil</button>
-            <details class="login-hint mt-2">
-                <summary>Om sikkerhetskopi og bytte av enhet</summary>
-                <p class="mt-1">
-                    Støtter både ny og gammel versjon av appen. Hvis nettleserdata slettes, kan fremgangen bare hentes tilbake fra en sikkerhetskopi. Elevkoden gjenoppretter ikke data. Velg «Importer fremgang fra fil» på denne eller en ny enhet.
-                </p>
-            </details>
-            <p class="login-hint login-teacher-link mt-3">
-                <a href="undervisning/index.html">Er du spansklærer? Se Undervisningspakken med 46 ferdige timer (4 gratis prøvetimer)</a>
-            </p>
+            <button class="login-btn login-btn-primary" onclick="startApp()">Start øving</button>
+            <p class="login-hint mt-2">Navn er valgfritt. Det lagres bare i nettleseren og står i den lokale oppsummeringen.</p>
             <p class="login-hint mt-2">
-                <a href="/school">Skolepakke med Feide</a> &nbsp;|&nbsp; <a href="/about">Om oss</a> &nbsp;|&nbsp; <a href="/contact">Kontakt</a> &nbsp;|&nbsp; <a href="/privacy">Personvern</a> &nbsp;|&nbsp; <a href="/besoksstatistikk.html">Besøksstatistikk</a>
+                <a href="laerer/index.html">Spansklærer? Se lærerside, QR-gloser, Eksamensverksted og 46 timer</a>
             </p>
+
+            <section id="welcomeMadrigalPreview" class="welcome-madrigal-card" aria-labelledby="welcomeMadrigalTitle"></section>
+
+            <div class="mt-4">
+                <div class="login-divider">Har du brukt appen før?</div>
+                <button class="login-btn login-btn-secondary" onclick="importProgressFile()">Importer fremgang fra fil</button>
+                <details class="login-hint mt-2">
+                    <summary>Om sikkerhetskopi og bytte av enhet</summary>
+                    <p class="mt-1">
+                        Støtter både ny og gammel versjon av appen. Hvis nettleserdata slettes, kan fremgangen bare hentes tilbake fra en sikkerhetskopi. Elevkoden gjenoppretter ikke data. Velg «Importer fremgang fra fil» på denne eller en ny enhet.
+                    </p>
+                </details>
+                <div class="welcome-quick-links" aria-label="Snarveier for lærere og eksamen">
+                    <a class="welcome-quick-card" href="eksamen/index.html">
+                        <strong>Eksamensverkstedet</strong>
+                        <span>10. trinn muntlig, VGS I og VGS II</span>
+                    </a>
+                    <a class="welcome-quick-card" href="laerer/index.html">
+                        <strong>For spansklærere</strong>
+                        <span>Oversikt etter klassetrinn, QR-gloser og 1-klikks demo</span>
+                    </a>
+                    <a class="welcome-quick-card" href="undervisning/index.html">
+                        <strong>46 undervisningstimer</strong>
+                        <span>45-min opplegg med lyd og A/B-kort</span>
+                    </a>
+                </div>
+                <p class="login-hint mt-2">
+                    <a href="/school">Skolepakke med Feide</a> &nbsp;|&nbsp; <a href="/about">Om oss</a> &nbsp;|&nbsp; <a href="/contact">Kontakt</a> &nbsp;|&nbsp; <a href="/privacy">Personvern</a> &nbsp;|&nbsp; <a href="/besoksstatistikk.html">Besøksstatistikk</a>
+                </p>
+            </div>
         </div>
-        <section id="welcomeMadrigalPreview" class="welcome-madrigal-card" aria-labelledby="welcomeMadrigalTitle"></section>
     </div>
 
     <div class="container hidden" id="mainApp">
         <div id="offlineStatusBanner" class="offline-status-banner hidden" role="status" aria-live="polite"></div>
+        <div id="teacherDemoBanner" class="teacher-demo-banner hidden" role="status">
+            <span><strong>Forhåndsvisning for lærere:</strong> Du ser elevappen uten konto.</span>
+            <span class="teacher-demo-actions">
+                <a class="btn btn-sm btn-outline" href="laerer/index.html">Tilbake til lærersiden</a>
+                <a class="btn btn-sm btn-outline" href="undervisning/index.html">46 undervisningstimer</a>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="dismissTeacherDemoBanner()">Skjul</button>
+            </span>
+        </div>
         <!-- Navigation Bar -->
         <nav class="nav-bar">
-            <div class="nav-brand">
-                🇪🇸 Spansk på 1-2-3
-            </div>
+            <div class="nav-brand">Spansk på 1-2-3</div>
             <div class="nav-links">
-                <button class="nav-link" onclick="showPage('home')" id="navHome">🏠 Start</button>
-                <button class="nav-link active" onclick="showPage('vocab')" id="navVocab" aria-current="page">📚 Gloser</button>
-                <button class="nav-link" onclick="showPage('brainmap')" id="navBrainmap">🧠 Kunnskapskart</button>
-                <button class="nav-link" onclick="showPage('verbs')" id="navVerbs">🏃 Verb</button>
-                <a class="nav-link" id="navLessons" href="undervisning/index.html"><span aria-hidden="true">📘</span> Undervisningstimer</a>
+                <button class="nav-link" onclick="showPage('home')" id="navHome">Start</button>
+                <button class="nav-link active" onclick="showPage('vocab')" id="navVocab" aria-current="page">Gloser</button>
+                <button class="nav-link" onclick="showPage('brainmap')" id="navBrainmap">Kunnskapskart</button>
+                <button class="nav-link" onclick="showPage('verbs')" id="navVerbs">Verb</button>
+                <button class="nav-link" onclick="showPage('grammar')" id="navGrammar">Grammatikk</button>
+                <a class="nav-link" id="navExam" href="eksamen/index.html">Eksamen</a>
+                <a class="nav-link" id="navLessons" href="undervisning/index.html">Undervisningstimer</a>
                 <details class="nav-more" open>
-                    <summary>☰ Flere områder <span class="nav-more-hint">Spill og lytteøvelser</span></summary>
+                    <summary>Flere områder <span class="nav-more-hint">Spill og lytteøvelser</span></summary>
                     <div class="nav-more-links">
-                        <button class="nav-link" onclick="showPage('grammar')" id="navGrammar">📖 Grammatikk</button>
-                        <button class="nav-link" onclick="showPage('games')" id="navGames">🎮 Spill</button>
-                        <button class="nav-link" onclick="showPage('dictation')" id="navDictation">🎧 Lytteøvelser</button>
+                        <button class="nav-link" onclick="showPage('games')" id="navGames">Spill</button>
+                        <button class="nav-link" onclick="showPage('dictation')" id="navDictation">Lytteøvelser</button>
                         <button class="nav-link" onclick="showPage('pronunciation')" id="navPronunciation"><span aria-hidden="true">🔊</span> Uttale</button>
-                        <button class="nav-link homework-nav" onclick="showPage('homework')" id="navHomework">📝 Lekse</button>
+                        <button class="nav-link homework-nav" onclick="showPage('homework')" id="navHomework">Lekse</button>
                     </div>
                 </details>
             </div>
             <div class="user-info" id="userInfo">
                 <span class="user-name" id="userName"></span>
-                <button class="logout-btn" onclick="showSettings()" title="Innstillinger" aria-label="Innstillinger">⚙️</button>
+                <button class="logout-btn" onclick="showSettings()" title="Innstillinger" aria-label="Innstillinger">Innstillinger</button>
             </div>
         </nav>
 
@@ -382,9 +402,7 @@
                     <button class="btn btn-outline btn-sm" onclick="endVocabSessionEarly()">✕ Avslutt</button>
                     <button class="btn btn-outline btn-sm" onclick="undoLastVocabAction()" id="undoVocabBtn" title="Angre (Ctrl+Z)">↩️ Angre</button>
                     <div class="session-progress">
-                        <div class="session-progress-bar" role="progressbar" aria-label="Fremgang i gloseøkt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                            <div class="session-progress-fill" id="sessionProgressFill"></div>
-                        </div>
+                        <progress class="session-progress-bar" id="sessionProgress" value="0" max="100" aria-label="Fremgang i gloseøkt"></progress>
                         <div class="session-stats" id="sessionStats">0 / 0 kort</div>
                     </div>
                     <div class="card-counter" id="cardCounter">1 / 10</div>
@@ -397,9 +415,7 @@
                 <div class="study-header">
                     <button class="btn btn-outline btn-sm" onclick="endMixedQuizEarly()">✕ Avslutt</button>
                     <div class="session-progress">
-                        <div class="session-progress-bar" role="progressbar" aria-label="Fremgang i dagens quiz" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
-                            <div class="session-progress-fill" id="mixedQuizProgressFill"></div>
-                        </div>
+                        <progress class="session-progress-bar" id="mixedQuizProgress" value="0" max="10" aria-label="Fremgang i dagens quiz"></progress>
                         <div class="session-stats" id="mixedQuizStats">0 / 10</div>
                     </div>
                     <div class="card-counter" id="mixedQuizCounter">1 / 10</div>
@@ -487,6 +503,13 @@
                         <button class="btn btn-sm btn-outline" onclick="deselectAllVerbs()">Fjern alle</button>
                     </div>
                     <div id="verbSelector" class="verb-selector"></div>
+                    <section class="vgs-verb-shortcut-card" aria-labelledby="vgsVerbShortcutTitle">
+                        <div>
+                            <h3 id="vgsVerbShortcutTitle" class="font-bold">Øver du til VGS eller vil trene på preteritum og imperfektum?</h3>
+                            <p class="text-sm text-gray-700">I Eksamensverkstedet finner du Hurtigtrener for gerundium, preteritum (indefinido) og imperfektum.</p>
+                        </div>
+                        <a class="btn btn-outline btn-sm" href="eksamen/index.html?spor=tider">Åpne Utvidede tider</a>
+                    </section>
                 </div>
             </div>
 
@@ -1043,9 +1066,7 @@
                             <span id="spProgressText">1 av 1</span>
                             <span id="spProgressPercent">0%</span>
                         </div>
-                        <div class="sentence-puzzle-progress-track" role="progressbar" aria-label="Fullførte setninger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                            <div id="spProgressFill" class="sentence-puzzle-progress-fill" style="width: 0%"></div>
-                        </div>
+                        <progress id="spProgress" class="sentence-puzzle-progress-track" value="0" max="100" aria-label="Fullførte setninger"></progress>
                     </div>
 
                     <div class="sentence-puzzle-topbar">
@@ -3836,7 +3857,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             'barcelona-bici':['Nora er en uke i Barcelona.','Hver morgen sykler hun.','Hun sykler nær havet.','Luften er frisk og ren.','En dag finner hun en rolig park.','Hun setter seg under et tre.','Hun lytter til fuglene.','Om ettermiddagen sykler hun tilbake til hotellet.']
         };
         const LISTENING_STORIES = [{
-            id:'leo-sevilla', title:'En lørdag i Sevilla', level:'A1', region:'Spania', place:'Sevilla', theme:'Hverdagsliv og fritid', durationSeconds:68.14,
+            id:'leo-sevilla', title:'En lørdag i Sevilla', level:'A1', region:'Spania', place:'Sevilla', theme:'Hverdagsliv og fritid', durationSeconds:62.84,
             intro:'Leo forteller om en hel lørdag i Sevilla.', audioDir:'lyttehistorier', audioExt:'mp3', fullAudio:'Leo-Sevilla.mp3',
             transcript:'Hola, soy Leo y vivo en Sevilla. Hoy es sábado y hace buen tiempo. Por la mañana, desayuno pan, fruta y yogur con mi madre. Después, preparo mi mochila y voy en bicicleta al parque. En el parque hay muchos árboles, flores y un pequeño lago. Veo a mi amiga Marta cerca de una fuente. Ella tiene una pelota amarilla. Jugamos al fútbol durante un rato y hablamos de la escuela. Luego, nos sentamos en un banco y bebemos agua. Antes de volver a casa, compramos un helado de chocolate y caminamos despacio por la plaza. Al mediodía, mi padre prepara arroz y ensalada para toda la familia. Comemos juntos en la cocina y contamos cosas divertidas. Por la tarde, leo un cómic, escucho música y ordeno mi habitación. También riego las plantas del balcón y preparo la ropa para el lunes. Estoy cansado, pero contento. Me gusta mucho el sábado.',
             translation:'Hei, jeg heter Leo og bor i Sevilla. I dag er det lørdag og fint vær. Om morgenen spiser jeg brød, frukt og yoghurt med moren min. Etterpå pakker jeg sekken og sykler til parken. I parken er det mange trær, blomster og en liten innsjø. Jeg ser venninnen min Marta ved en fontene. Hun har en gul ball. Vi spiller fotball en stund og snakker om skolen. Så setter vi oss på en benk og drikker vann. Før vi går hjem, kjøper vi en sjokoladeis og går sakte gjennom torget. Ved lunsjtider lager faren min ris og salat til hele familien. Vi spiser sammen på kjøkkenet og forteller morsomme ting. Om ettermiddagen leser jeg en tegneserie, hører på musikk og rydder rommet mitt. Jeg vanner også plantene på balkongen og legger frem klær til mandag. Jeg er trøtt, men glad. Jeg liker lørdagen veldig godt.',
@@ -3855,7 +3876,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 ], correctOptionId:'ice', explanation:'Før Leo kommer hjem, kjøper han og Marta en sjokoladeis.'}
             ]
         }, {
-            id:'carmen-madrid-a0', title:'Carmen finner veien', level:'A0', region:'Spania', place:'Madrid', theme:'By og skole', durationSeconds:35.6,
+            id:'carmen-madrid-a0', title:'Carmen finner veien', level:'A0', region:'Spania', place:'Madrid', theme:'By og skole', durationSeconds:46.42,
             intro:'Carmen spør om veien til et museum i Madrid.', fullAudio:'Hola soy Carmen.mp3',
             transcript:'Hola, soy Carmen. Estoy en Madrid con mi clase. Después de comer, queremos ir al museo. Mi amiga Julia tiene un mapa, pero no encuentra la calle. Preguntamos a un señor: «¿Dónde está el museo?». Él señala una calle pequeña y dice: «Está cerca del parque». Caminamos cinco minutos y vemos la entrada. El museo es grande y tiene una puerta azul. La profesora dice que tenemos veinte minutos para mirar una exposición de fotos. Estoy un poco cansada, pero muy contenta.',
             translation:'Hei, jeg heter Carmen. Jeg er i Madrid med klassen min. Etter at vi har spist, vil vi gå til museet. Venninnen min Julia har et kart, men finner ikke gaten. Vi spør en mann: «Hvor er museet?». Han peker på en liten gate og sier: «Det er nær parken». Vi går i fem minutter og ser inngangen. Museet er stort og har en blå dør. Læreren sier at vi har tjue minutter til å se på en fotoutstilling. Jeg er litt trøtt, men veldig glad.',
@@ -3865,7 +3886,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 {id:'carmen-exhibition',prompt:'Hva skal klassen se på museet?',options:[{id:'photos',text:'En fotoutstilling.'},{id:'animals',text:'En utstilling om dyr.'},{id:'football',text:'En fotballkamp.'},{id:'food',text:'En matutstilling.'}],correctOptionId:'photos',explanation:'Læreren gir dem tid til å se una exposición de fotos.'}
             ]
         }, {
-            id:'mateo-puebla-a0', title:'Mateo og den gule bussen', level:'A0', region:'Mexico', place:'Puebla', theme:'By og transport', durationSeconds:38.85,
+            id:'mateo-puebla-a0', title:'Mateo og den gule bussen', level:'A0', region:'Mexico', place:'Puebla', theme:'By og transport', durationSeconds:47.52,
             intro:'Mateo forteller om en tur til sentrum i Puebla.', fullAudio:'Me llamo Mateo y viv.mp3',
             transcript:'Me llamo Mateo y vivo en Puebla. Esta mañana voy al centro con mi primo Nico. Queremos comprar un regalo para nuestra abuela. En la parada hay mucha gente y un autobús amarillo llega muy rápido. Nico mira el número y dice: «No es nuestro autobús». Esperamos unos minutos más. Mientras esperamos, una señora vende zumo de naranja. Compramos un vaso para compartir. Por fin llega el autobús número doce. Nos sentamos junto a la ventana y vemos una plaza con flores. Nico recuerda que el regalo tiene que ser pequeño porque volvemos a casa a pie.',
             translation:'Jeg heter Mateo og bor i Puebla. I morges skal jeg til sentrum med fetteren min Nico. Vi vil kjøpe en gave til bestemoren vår. På holdeplassen er det mange mennesker, og en gul buss kommer veldig fort. Nico ser på nummeret og sier: «Det er ikke vår buss». Vi venter noen minutter til. Mens vi venter, selger en dame appelsinjuice. Vi kjøper ett glass som vi deler. Endelig kommer buss nummer tolv. Vi setter oss ved vinduet og ser et torg med blomster. Nico husker at gaven må være liten fordi vi går hjem.',
@@ -3875,7 +3896,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 {id:'mateo-bus',prompt:'Hvilken buss tar de?',options:[{id:'twelve',text:'Buss nummer tolv.'},{id:'yellow',text:'Den første gule bussen.'},{id:'five',text:'Buss nummer fem.'},{id:'none',text:'De tar ingen buss.'}],correctOptionId:'twelve',explanation:'Etter å ha ventet kommer autobús número doce.'}
             ]
         }, {
-            id:'ines-valparaiso-a1', title:'En uventet ettermiddag i Valparaíso', level:'A1', region:'Sør-Amerika', place:'Valparaíso', theme:'Byliv og kunst', durationSeconds:30.9,
+            id:'ines-valparaiso-a1', title:'En uventet ettermiddag i Valparaíso', level:'A1', region:'Sør-Amerika', place:'Valparaíso', theme:'Byliv og kunst', durationSeconds:44.41,
             intro:'Inés møter en gatekunstner på vei hjem i Valparaíso.', fullAudio:'Hola soy Inés.mp3',
             transcript:"Hola, soy Inés y vivo en Valparaíso, en Chile. En mi ciudad hay casas de muchos colores. Hoy estoy en la biblioteca. Leo un libro sobre animales. Después, quiero ir al puerto, pero el ascensor está cerrado. Por eso voy a pie. En una calle veo a un artista. Pinta un gato azul con una bicicleta en una pared. Una chica mira el dibujo y habla conmigo. Se llama Ana. A las cinco bebemos agua en una pequeña cafetería. Después vuelvo a casa en autobús. Estoy contenta porque tengo una nueva amiga.",
             translation:"Hei, jeg heter Inés og bor i Valparaíso i Chile. I byen min er det hus i mange farger. I dag er jeg på biblioteket. Jeg leser en bok om dyr. Etterpå vil jeg gå til havnen, men heisen er stengt. Derfor går jeg til fots. I en gate ser jeg en kunstner. Han maler en blå katt med en sykkel på en vegg. En jente ser på tegningen og snakker med meg. Hun heter Ana. Klokken fem drikker vi vann på en liten kafé. Etterpå tar jeg bussen hjem. Jeg er glad fordi jeg har en ny venninne.",
@@ -3954,7 +3975,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 }
             ]
         }, {
-            id:'diego-cartagena-a1', title:'Diego hjelper på stranden', level:'A1', region:'Sør-Amerika', place:'Cartagena', theme:'Strand og miljø', durationSeconds:32.124,
+            id:'diego-cartagena-a1', title:'Diego hjelper på stranden', level:'A1', region:'Sør-Amerika', place:'Cartagena', theme:'Strand og miljø', durationSeconds:46.47,
             intro:'Diego forteller om en søndag i Cartagena.', fullAudio:'Diego de Cartagena.mp3',
             transcript:"Hola, me llamo Diego y vivo en Cartagena, en Colombia. Hoy es domingo y voy a la playa con mi hermana. Nuestra escuela organiza una limpieza de la playa. Mi hermana lleva dos bolsas y unos guantes. En la playa hay muchas personas. Nosotros recogemos botellas de plástico. Otros chicos recogen papel. Un profesor dice: «El plástico es peligroso para las tortugas. No es comida». Trabajamos una hora. Después, la playa está limpia. La escuela nos da fruta y agua. Al final, vuelvo a casa con mi hermana. Estoy cansado, pero contento. Me gusta ayudar a los animales.",
             translation:"Hei, jeg heter Diego og bor i Cartagena i Colombia. I dag er det søndag, og jeg går til stranden med søsteren min. Skolen vår arrangerer strandrydding. Søsteren min har med to poser og hansker. På stranden er det mange mennesker. Vi plukker opp plastflasker. Andre ungdommer plukker opp papir. En lærer sier: «Plast er farlig for skilpadder. Det er ikke mat». Vi arbeider i en time. Etterpå er stranden ren. Skolen gir oss frukt og vann. Til slutt går jeg hjem med søsteren min. Jeg er trøtt, men glad. Jeg liker å hjelpe dyrene.",
@@ -4206,7 +4227,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         function submitListeningStoryAnswer(){ const state=listeningState, question=state?.story?.questions[state.questionIndex]; if(!question||!state.selectedOptionId||state.submitted)return; state.submitted=true; state.answers[state.questionIndex]=state.selectedOptionId; const correct=state.selectedOptionId===question.correctOptionId, answer=question.options.find(option=>option.id===question.correctOptionId); const feedback=document.getElementById('listeningStoryFeedback'); feedback.innerHTML=`<strong>${correct?'Riktig':'Ikke helt'}</strong><p>Riktig svar: ${escapeHtml(answer.text)}</p><p>${escapeHtml(question.explanation)}</p>`; feedback.classList.remove('hidden'); document.querySelectorAll('input[name="listeningStoryAnswer"]').forEach(input=>input.disabled=true); const button=document.getElementById('listeningStoryCheckBtn'); button.textContent=state.questionIndex===state.story.questions.length-1?'Se resultatet':'Neste spørsmål'; button.onclick=nextListeningStoryQuestion; button.removeAttribute('disabled'); }
         function nextListeningStoryQuestion(){ if(!listeningState?.submitted)return; document.querySelector('#listeningExercise audio')?.pause(); if(listeningState.questionIndex<listeningState.story.questions.length-1){ listeningState.questionIndex++; listeningState.selectedOptionId=''; renderListeningStoryQuestion(); } else renderListeningStoryCompletion(); }
         function renderListeningStoryCompletion(){ const state=listeningState, correct=state.answers.filter((answer,index)=>answer===state.story.questions[index].correctOptionId).length; homeFeedStarted.set(`listening:${state.story.id}`, Date.now()); if (activeHomeFeedCard && activeHomeFeedCard.session === practiceSessions.listening) checkpointPracticeSession('listening', state.answers.length, correct, null, true, false, state.story.questions.length); document.getElementById('listeningExercise').innerHTML=`<div class="completion-screen mx-auto max-w-5xl px-4 py-8 sm:px-8"><div class="study-header"><button class="btn btn-outline btn-sm" onclick="endListeningStory()">✕ Tilbake</button></div><h2>Lytteforståelsen er ferdig!</h2><p id="listeningStoryResult" aria-live="polite">Du fikk ${correct} av ${state.story.questions.length} riktige.</p>${renderHomeFeedResult('listening')}<details id="listeningStoryTextSupport"><summary>Vis tekststøtte og oversettelse</summary><div class="completion-reading"><section><h3>Spansk tekst</h3><p>${escapeHtml(state.story.transcript)}</p></section><section><h3>Norsk oversettelse</h3><p>${escapeHtml(state.story.translation)}</p></section></div></details></div>`; }
-        function endListeningStory(){ if (activeHomeFeedCard?.area === 'listening') activeHomeFeedCard = null; document.querySelector('#listeningExercise audio')?.pause(); listeningState=null; if(activeSessionType==='listening') activeSessionType=null; document.getElementById('listeningExercise').innerHTML=''; document.getElementById('listeningExercise').classList.add('hidden'); document.getElementById('listeningOverview').classList.remove('hidden'); document.getElementById('dictationOverview').classList.remove('hidden'); renderListeningOverview(); }
+        function endListeningStory(){ if (activeHomeFeedCard?.area === 'listening') activeHomeFeedCard = null; document.querySelector('#listeningExercise audio')?.pause(); listeningState=null; if(activeSessionType==='listening') activeSessionType=null; document.getElementById('listeningExercise').replaceChildren(); document.getElementById('listeningExercise').classList.add('hidden'); document.getElementById('listeningOverview').classList.remove('hidden'); document.getElementById('dictationOverview').classList.remove('hidden'); renderListeningOverview(); }
         function dictationAudioErrorMarkup() {
             return '<p id="dictationAudioError" class="hidden" role="alert">Lyden er ikke tilgjengelig. Koble til internett og prøv igjen, eller velg en historie du har lastet ned. <button class="btn btn-outline btn-sm" onclick="retryDictationAudio()">Prøv lyden igjen</button></p>';
         }
@@ -4415,7 +4436,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             document.querySelector('#dictationExercise audio')?.pause();
             dictationState = null;
             if (activeSessionType === 'dictation') activeSessionType = null;
-            document.getElementById('dictationExercise').innerHTML = '';
+            document.getElementById('dictationExercise').replaceChildren();
             document.getElementById('dictationExercise').classList.add('hidden');
             document.getElementById('listeningExercise')?.classList.add('hidden');
             document.getElementById('dictationOverview').classList.remove('hidden');
@@ -17808,7 +17829,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (welcomeMadrigalState.finished) {
                 container.innerHTML = `
                     <div class="welcome-madrigal-head">
-                        <h2 id="welcomeMadrigalTitle">✨ Du kan allerede spansk!</h2>
+                        <h2 id="welcomeMadrigalTitle">Du kan allerede spansk!</h2>
                         <span class="welcome-madrigal-step">Ferdig</span>
                     </div>
                     <p class="welcome-madrigal-result">Du klarte <strong>${welcomeMadrigalState.score} av ${WELCOME_MADRIGAL_ITEMS.length}</strong> ord uten å ha åpnet appen ennå.</p>
@@ -17825,7 +17846,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const welcomeAudioMatch = welcomeMadrigalState.answered ? getApprovedWordAudio(item.spanish) : null;
             container.innerHTML = `
                 <div class="welcome-madrigal-head">
-                    <h2 id="welcomeMadrigalTitle">✨ Du kan allerede spansk!</h2>
+                    <h2 id="welcomeMadrigalTitle">Du kan allerede spansk!</h2>
                     <span class="welcome-madrigal-step">Ord ${welcomeMadrigalState.index + 1} av ${WELCOME_MADRIGAL_ITEMS.length}</span>
                 </div>
                 <p class="welcome-madrigal-subtitle">Gjett hva dette spanske ordet betyr på norsk:</p>
@@ -18078,6 +18099,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
             document.getElementById('userName').textContent = studentName;
 
+            const demoBanner = document.getElementById('teacherDemoBanner');
+            if (demoBanner) {
+                const isTeacherDemo = new URLSearchParams(location.search).get('demo') === 'laerer';
+                demoBanner.classList.toggle('hidden', !isTeacherDemo);
+            }
+
             init();
             loadPracticeHistory();
             renderDiagnosisPanel();
@@ -18085,6 +18112,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             showPage(initialHashPage || 'home', initialHashPage ? { fromHash: true } : { skipHashUpdate: true });
             handleCultureVocabularyRoute();
             Pronunciation.route();
+        }
+
+        function dismissTeacherDemoBanner() {
+            const demoBanner = document.getElementById('teacherDemoBanner');
+            if (demoBanner) demoBanner.classList.add('hidden');
         }
 
         function showSettings() {
@@ -18702,7 +18734,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 if (strength < 4) return 2;
                 return 3;
             };
-            const sortedByRank = [...exercises].sort((a, b) => {
+            const sortedByRank = exercises.toSorted((a, b) => {
                 const rankDifference = rank(a) - rank(b);
                 if (rankDifference) return rankDifference;
                 const aCell = progress?.skillProgress?.[a.skillId] || {};
@@ -19041,7 +19073,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function getPracticeStarTier(score) {
             if (typeof score !== 'number' || !Number.isFinite(score) || score < 0 || score > 100) return null;
-            return [...PRACTICE_STAR_TIERS].reverse().find(tier => score >= tier.minimum) || null;
+            return PRACTICE_STAR_TIERS.findLast(tier => score >= tier.minimum) || null;
         }
 
         function getMasteryBadges(progress = loadLearningProgress()) {
@@ -19467,7 +19499,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 panel.removeAttribute('data-accepted-answer');
                 if (!diagnosisWasSkipped) {
                     panel.classList.add('hidden');
-                    panel.innerHTML = '';
+                    panel.replaceChildren();
                     return;
                 }
                 panel.classList.remove('hidden');
@@ -19736,7 +19768,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 if (strength < 4) return 3;
                 return 4;
             };
-            const selected = [...eligible].sort((a, b) => {
+            const selected = eligible.toSorted((a, b) => {
                 const rankDifference = rank(a) - rank(b);
                 if (rankDifference) return rankDifference;
                 const strengthDifference = (Number(a.strength) || 0) - (Number(b.strength) || 0);
@@ -20764,7 +20796,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             }
 
             // Show last 10 entries, newest first
-            const recent = [...practiceHistory].reverse().slice(0, 10);
+            const recent = practiceHistory.toReversed().slice(0, 10);
 
             historyEl.innerHTML = recent.map(entry => {
                 const date = new Date(entry.date);
@@ -26134,11 +26166,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const answered = mixedQuizState?.answered || 0;
             const correct = mixedQuizState?.correct || 0;
             const finished = Boolean(mixedQuizState?.finalResult);
-            const percent = total ? (answered / total) * 100 : 0;
-            const fill = document.getElementById('mixedQuizProgressFill');
-            const bar = fill?.parentElement;
-            if (fill) fill.style.width = `${percent}%`;
-            if (bar) bar.setAttribute('aria-valuenow', String(answered));
+            const progressEl = document.getElementById('mixedQuizProgress');
+            if (progressEl) {
+                progressEl.max = total || 1;
+                progressEl.value = answered;
+            }
             const stats = document.getElementById('mixedQuizStats');
             const counter = document.getElementById('mixedQuizCounter');
             if (stats) stats.textContent = `${answered} / ${total}`;
@@ -26381,9 +26413,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 answeredCount: mixedQuizState.answered,
                 correctCount: mixedQuizState.correct,
                 accuracy,
-                results: JSON.parse(JSON.stringify(mixedQuizState.results || [])),
-                quizStats: JSON.parse(JSON.stringify(quizStats)),
-                newlyMastered: JSON.parse(JSON.stringify(badgeResult.newlyEarned || []))
+                results: structuredClone(mixedQuizState.results || []),
+                quizStats: structuredClone(quizStats),
+                newlyMastered: structuredClone(badgeResult.newlyEarned || [])
             };
             activeSessionType = null;
             document.querySelector('#mixedQuizStudy .study-header button')?.classList.add('hidden');
@@ -27273,6 +27305,20 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function renderCultureWelcomeContext() {
             const context = document.getElementById('cultureWelcomeContext');
+            if (location.hash.startsWith('#kapittel=') && window.SpanskQrSvg) {
+                const kapittel = window.SpanskQrSvg.decodeChapterPayload(location.hash.slice('#kapittel='.length));
+                context.replaceChildren();
+                context.hidden = !kapittel;
+                if (kapittel) {
+                    const title = document.createElement('p');
+                    title.className = 'culture-welcome-title';
+                    title.textContent = `Du skal øve på de ${kapittel.words.length} kapittelglosene fra «${kapittel.title}».`;
+                    const explanation = document.createElement('p');
+                    explanation.textContent = 'Klikk «Start øving» under for å begynne med én gang, uten konto.';
+                    context.append(title, explanation);
+                    return;
+                }
+            }
             const match = /^#gloser\/([a-z0-9-]+)$/.exec(location.hash);
             const set = match && Object.hasOwn(cultureVocabularySets, match[1]) ? cultureVocabularySets[match[1]] : null;
             const lessonBack = !set && location.hash.startsWith('#time/') ? getLessonBackLinkFromQuery(null) : null;
@@ -27393,7 +27439,52 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return true;
         }
 
+        function startSharedChapterVocabulary(token) {
+            const payload = window.SpanskQrSvg?.decodeChapterPayload(token);
+            if (!payload || !Array.isArray(payload.words) || payload.words.length === 0) {
+                showToast('Kapittel-lenken er ugyldig.', 'info');
+                return false;
+            }
+            const pool = [];
+            let added = 0;
+            for (const word of payload.words) {
+                let card = cards.find(c => c.isCustom && c.category === payload.title && c.es === word.es && c.no === word.no);
+                if (!card) {
+                    card = normalizeCard({
+                        id: getNextAvailableCardId(),
+                        no: word.no,
+                        es: word.es,
+                        category: payload.title,
+                        isCustom: true,
+                    }, 0);
+                    cards.push(card);
+                    added += 1;
+                }
+                pool.push(card);
+            }
+            if (added > 0) {
+                saveData();
+                updateCategoryDropdown();
+                populateCategories();
+                updateStats();
+            }
+            if (showPage('vocab') === false) return false;
+            startVocabSession('custom-kapittel', pool, { newLimit: pool.length, reviewLimit: pool.length * 2 });
+            const context = document.getElementById('cultureVocabularyContext');
+            if (context) {
+                context.hidden = false;
+                const heading = document.createElement('h3');
+                heading.className = 'font-semibold';
+                heading.textContent = `Kapitteløkt: ${payload.title}`;
+                const sub = document.createElement('p');
+                sub.textContent = `${pool.length} gloser fra lærerens delte økt (lagres bare lokalt).`;
+                context.replaceChildren(heading, sub);
+            }
+            return true;
+        }
+
         function handleCultureVocabularyRoute() {
+            if (location.hash.startsWith('#kapittel=')) return startSharedChapterVocabulary(location.hash.slice('#kapittel='.length));
             if (location.hash.startsWith('#time/')) return startLessonVocabulary(location.hash.slice(1));
             const match = /^#gloser\/([a-z0-9-]+)$/.exec(location.hash);
             if (match) {
@@ -28069,7 +28160,7 @@ Vil du øve på ${pronoun} likevel?`
                     <span class="card-category">${getCategoryEmoji(card.category)} ${capitalizeFirst(card.category)}</span>
                 </div>
             `;
-            document.getElementById('buttonArea').innerHTML = '';
+            document.getElementById('buttonArea').replaceChildren();
             updateUndoButtonState();
             if (!document.querySelector('.settings-modal')) {
                 document.querySelector('#flashcardArea .flashcard')?.focus({ preventScroll: true });
@@ -28268,9 +28359,12 @@ Vil du øve på ${pronoun} likevel?`
         }
 
         function updateVocabProgress() {
-            const progress = (currentIndex / sessionCards.length) * 100;
-            document.getElementById('sessionProgressFill').style.width = progress + '%';
-            document.querySelector('#vocabStudy .session-progress-bar')?.setAttribute('aria-valuenow', String(Math.round(progress)));
+            const progress = sessionCards.length ? (currentIndex / sessionCards.length) * 100 : 0;
+            const progressEl = document.getElementById('sessionProgress');
+            if (progressEl) {
+                progressEl.max = 100;
+                progressEl.value = Math.round(progress);
+            }
             const limitText = sessionTimeLimitMinutes > 0 ? ` • maks ${sessionTimeLimitMinutes} min` : '';
             document.getElementById('sessionStats').textContent = `${sessionStats.reviewed} repetert • ${sessionStats.correct} riktig${limitText}`;
             document.getElementById('cardCounter').textContent = `${currentIndex + 1} / ${sessionCards.length}`;
@@ -29029,7 +29123,7 @@ Vil du øve på ${pronoun} likevel?`
                     hasFeedVerbRecallCoverage(goal[0], cell(goal).verbRecall.forms);
                 return Number(Boolean(waiting(a))) - Number(Boolean(waiting(b)));
             });
-            const maintenance = [...available].sort((a, b) =>
+            const maintenance = available.toSorted((a, b) =>
                 (Number(cell(a).strength) || 0) - (Number(cell(b).strength) || 0) ||
                 String(cell(a).lastSeenAt || '').localeCompare(cell(b).lastSeenAt || ''));
             const [skillId, tense, title] = due[0] || learning[0] || maintenance[0];
@@ -29866,9 +29960,56 @@ Vil du øve på ${pronoun} likevel?`
                 </div>
                 <div class="button-group mt-4">
                     <button class="btn btn-primary" onclick="importChapterTextPreviewRows()">Importer rader</button>
+                    <button class="btn btn-outline" type="button" onclick="generateChapterShareQr()">Lag delbar QR-lenke</button>
                     <button class="btn btn-secondary" onclick="previewChapterTextImport()">Les teksten på nytt</button>
                 </div>
+                <div id="chapterImportQrResult" class="chapter-qr-inline-box hidden"></div>
             `;
+        }
+
+        function generateChapterShareQr() {
+            const box = document.getElementById('chapterImportQrResult');
+            const qrLib = window.SpanskQrSvg;
+            if (!box || !qrLib) return;
+            const rows = getChapterImportRowsFromPreview()
+                .map(r => ({ es: (r.spansk || '').trim(), no: (r.norsk || '').trim() }))
+                .filter(r => r.es && r.no);
+            if (rows.length === 0) {
+                showToast('Ingen gyldige glosepar å dele.', 'info');
+                return;
+            }
+            const title = (document.getElementById('chapterImportCategory')?.value || '').trim() || 'Kapittelgloser';
+            const token = qrLib.encodeChapterPayload({ title, words: rows });
+            const url = `${location.origin}${location.pathname}#kapittel=${token}`;
+            const heading = document.createElement('h3');
+            heading.className = 'font-semibold';
+            heading.textContent = `Delbar økt: ${title} (${rows.length} ord)`;
+            const linkField = document.createElement('input');
+            linkField.type = 'text';
+            linkField.readOnly = true;
+            linkField.className = 'add-word-input w-full mt-2';
+            linkField.value = url;
+            const svgWrap = document.createElement('div');
+            svgWrap.className = 'chapter-qr-inline-svg';
+            const svg = qrLib.createQrSvgElement(url, `QR-kode for ${title}`);
+            if (svg) {
+                svgWrap.append(svg);
+            } else {
+                const msg = document.createElement('p');
+                msg.className = 'setting-hint';
+                msg.textContent = 'Lenken er klar, men listen er for lang til QR-kode (maks ca. 6–8 glosepar for QR). Del lenken direkte.';
+                svgWrap.append(msg);
+            }
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn btn-sm btn-secondary mt-2';
+            copyBtn.textContent = 'Kopier elevlenke';
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard?.writeText(url).catch(() => {});
+                showToast('Elevlenke kopiert!', 'success');
+            });
+            box.replaceChildren(heading, svgWrap, linkField, copyBtn);
+            box.classList.remove('hidden');
         }
 
         function previewChapterTextImport() {
@@ -31066,7 +31207,7 @@ Vil du øve på ${pronoun} likevel?`
             document.getElementById('grammarSettings').classList.add('hidden');
             document.getElementById('grammarExercise').classList.remove('hidden');
             document.querySelector('#grammarExercise .study-header button')?.classList.remove('hidden');
-            document.getElementById('grammarTheoryArea').innerHTML = '';
+            document.getElementById('grammarTheoryArea').replaceChildren();
 
             // Prioritize exercises that are due, weak, or new for their micro-skill.
             const transferSentences = new Set((lesson && !options.typed && Array.isArray(lesson.transferExercises) ? lesson.transferExercises : [])
@@ -31346,7 +31487,7 @@ Vil du øve på ${pronoun} likevel?`
                 answers: answeredItems
             };
             resultSnapshot.newStars = answeredCount > 0 ? awardMasteryBadges().newlyEarned : [];
-            if (grammarSession) grammarSession.result = JSON.parse(JSON.stringify(resultSnapshot));
+            if (grammarSession) grammarSession.result = structuredClone(resultSnapshot);
             activeSessionType = null;
             const accuracy = resultSnapshot.accuracy || 0;
             const displayTotal = resultSnapshot.answeredCount;
@@ -31495,7 +31636,7 @@ Vil du øve på ${pronoun} likevel?`
             spSelectedWords = [];
             document.getElementById('spSentenceTarget').textContent = spCurrentPuzzle.no;
             document.getElementById('spScore').textContent = spSolved;
-            document.getElementById('spBuiltSentence').innerHTML = '';
+            document.getElementById('spBuiltSentence').replaceChildren();
             document.getElementById('spFeedback').textContent = '';
             document.getElementById('spFeedback').className = 'sentence-puzzle-feedback';
             setSentencePuzzleActionState(false);
@@ -31522,8 +31663,11 @@ Vil du øve på ${pronoun} likevel?`
             const percent = Math.round((spSolved / total) * 100);
             document.getElementById('spProgressText').textContent = `${current} av ${total}`;
             document.getElementById('spProgressPercent').textContent = `${percent}%`;
-            document.getElementById('spProgressFill').style.width = `${percent}%`;
-            document.querySelector('.sentence-puzzle-progress-track')?.setAttribute('aria-valuenow', String(percent));
+            const progressEl = document.getElementById('spProgress');
+            if (progressEl) {
+                progressEl.max = 100;
+                progressEl.value = percent;
+            }
         }
 
         function setSentencePuzzleActionState(isSolved) {
@@ -31665,7 +31809,7 @@ Vil du øve på ${pronoun} likevel?`
                 tile.disabled = false;
                 tile.classList.remove('used');
             });
-            document.getElementById('spBuiltSentence').innerHTML = '';
+            document.getElementById('spBuiltSentence').replaceChildren();
             document.getElementById('spFeedback').textContent = '';
             document.getElementById('spFeedback').className = 'sentence-puzzle-feedback';
             setSentencePuzzleActionState(false);
@@ -31680,7 +31824,8 @@ Vil du øve på ${pronoun} likevel?`
             const accuracy = spAttempts > 0 ? Math.round((spSolved / spAttempts) * 100) : 0;
             document.getElementById('spProgressText').textContent = `${spQuestionPool.length} av ${spQuestionPool.length}`;
             document.getElementById('spProgressPercent').textContent = '100%';
-            document.getElementById('spProgressFill').style.width = '100%';
+            const progressEl = document.getElementById('spProgress');
+            if (progressEl) progressEl.value = 100;
             document.getElementById('sentencePuzzleGame').classList.add('hidden');
             document.getElementById('sentencePuzzleComplete').classList.remove('hidden');
             document.getElementById('spFinalScore').textContent = spSolved;
@@ -31704,7 +31849,7 @@ Vil du øve på ${pronoun} likevel?`
 
         function renderLingoLinksThemeChoices() {
             const root = document.getElementById('lingoLinksThemes');
-            root.innerHTML = '';
+            root.replaceChildren();
             if (document.getElementById('lingoLinksPool').value !== 'themes') return;
             const categories = [...new Set(cards.map(card => card.category))].filter(category => cards.filter(card => card.category === category).length >= 4).sort((a,b) => a.localeCompare(b, 'nb'));
             categories.forEach(category => {
@@ -32019,7 +32164,7 @@ Vil du øve på ${pronoun} likevel?`
 
         function renderGameVerbSelector() {
             const grid = document.getElementById('gameVerbGrid');
-            grid.innerHTML = '';
+            grid.replaceChildren();
 
             Object.entries(verbDatabase).forEach(([key, verb]) => {
                 const isSelected = viSelectedVerbs.has(key);
@@ -33008,7 +33153,7 @@ Vil du øve på ${pronoun} likevel?`
                     renderCultureWelcomeContext();
                     return;
                 }
-                if (/^#(?:gloser|time)\//i.test(location.hash)) {
+                if (/^#(?:gloser\/|time\/|kapittel=)/i.test(location.hash)) {
                     handleCultureVocabularyRoute();
                     return;
                 }
@@ -33024,10 +33169,15 @@ Vil du øve på ${pronoun} likevel?`
                 }
             });
 
+            const isTeacherDemo = new URLSearchParams(location.search).get('demo') === 'laerer';
             if (savedName) {
                 // User has been here before - auto-login
                 studentName = savedName;
                 document.getElementById('studentNameInput').value = savedName;
+                showMainApp();
+            } else if (isTeacherDemo) {
+                studentName = 'Lærer (forhåndsvisning)';
+                document.getElementById('studentNameInput').value = studentName;
                 showMainApp();
             } else {
                 renderCultureWelcomeContext();

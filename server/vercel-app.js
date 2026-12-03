@@ -15,6 +15,7 @@ import { createUndervisningRouter } from './undervisning-access.js';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const PUBLIC_HTML_CSP = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'";
+const STATIC_MODULE_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 const SCHOOL_INFO_CSP = "default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 const FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#dc2626"/><text x="96" y="122" text-anchor="middle" font-size="96">🇪🇸</text></svg>';
 const FAVICON_LINK = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 192 192\'%3E%3Crect width=\'192\' height=\'192\' rx=\'36\' fill=\'%23dc2626\'/%3E%3Ctext x=\'96\' y=\'122\' text-anchor=\'middle\' font-size=\'96\'%3E%F0%9F%87%AA%F0%9F%87%B8%3C/text%3E%3C/svg%3E">';
@@ -103,13 +104,19 @@ function renderSchoolInfoHtml(query) {
 </head>
 <body>
   <main>
-    <nav>
-      <a href="/">Til øvingsappen</a>
-      <a href="/undervisning/">Undervisningstimer</a>
-    </nav>
+    <div class="brand-topbar">
+      <a class="brand-wordmark" href="/">Spansk på 1-2-3</a>
+      <nav class="top-nav" aria-label="Hovednavigasjon">
+        <a href="/">Øvingsapp</a>
+        <a href="/laerer/">For lærere</a>
+        <a href="/eksamen/">Eksamensverkstedet</a>
+        <a href="/undervisning/">Undervisningstimer</a>
+        <a href="/school" aria-current="page">Skolepakke med Feide</a>
+      </nav>
+    </div>
     <header>
       <h1>Skolepakke med Feide</h1>
-      <p>Digital leksetildeling, læreroversikt og 46 ferdige 45-minutters undervisningstimer for ungdomsskolen og spansk nivå I i videregående.</p>
+      <p>Digital leksetildeling, læreroversikt og 46 ferdige 45-minutters undervisningstimer (8.–10. trinn og VGS Spansk I).</p>
     </header>${selectedBanner}
     <section class="package-hero" aria-labelledby="schoolPackageTitle">
       <h2 id="schoolPackageTitle">Aktivering for skoler og kommuner</h2>
@@ -120,7 +127,7 @@ function renderSchoolInfoHtml(query) {
         <li>Læreroversikt over ordforråd, grammatikk, verb og lytting</li>
         <li>Minimal datainnsamling: skrivesvar rettes i minnet og lagres aldri</li>
       </ul>
-      <p><strong>Pris: 4 995 kr eks. mva. første år</strong> (introduksjonspris for inntil 6 klasser, deretter 7 900 kr eks. mva. per år). Kommune- eller fylkespakke: <strong>19 900 kr eks. mva. per år</strong> for inntil 5 skoler. Vil dere starte i dag uten Feide og uten elevdata? Se <a href="/undervisning/">Undervisningspakken (3 490 kr eks. mva. per skole per år)</a>.</p>
+      <p><strong>Pris: 4 995 kr første år</strong> (introduksjonspris per skole, deretter 7 900 kr per år; ingen mva. tilkommer da Oversikt AS ikke er mva-registrert). Kommune- eller fylkespakke: <strong>19 900 kr per år</strong> for inntil 5 skoler. Vil dere starte i dag uten Feide og uten elevdata? Se <a href="/undervisning/">Undervisningspakken (3 490 kr per skole per år)</a>.</p>
       <div class="package-actions">
         <a class="btn-primary" href="${mailtoHref}">Bestill 15-minutters demo eller DBA-pakke</a>
         <a class="btn-secondary" href="/undervisning/">Prøv 4 gratis undervisningstimer</a>
@@ -155,6 +162,8 @@ const NOT_FOUND_HTML = `<!doctype html>
   <main>
     <nav>
       <a href="/">Til øvingsappen</a>
+      <a href="/laerer/">For lærere</a>
+      <a href="/eksamen/">Eksamensverkstedet</a>
       <a href="/undervisning/">Undervisningstimer</a>
       <a href="/school">Skolepakke med Feide</a>
     </nav>
@@ -166,6 +175,8 @@ const NOT_FOUND_HTML = `<!doctype html>
       <p>Gå videre til en av hovedsidene:</p>
       <div class="package-actions">
         <a class="btn-primary" href="/">Åpne øvingsappen</a>
+        <a class="btn-secondary" href="/eksamen/">Eksamensverkstedet</a>
+        <a class="btn-secondary" href="/laerer/">For lærere</a>
         <a class="btn-secondary" href="/undervisning/">Se undervisningstimer</a>
         <a class="btn-secondary" href="/school">Skolepakke med Feide</a>
       </div>
@@ -253,6 +264,11 @@ export function createLazyFunctionApp(loadRuntime) {
     return res.redirect(301, '/school');
   });
 
+  app.get(['/for-laerere', '/for-laerere/'], (_req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.redirect(301, '/laerer/');
+  });
+
   app.get(['/besoksstatistikk', '/besoksstatistikk/'], (_req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=3600');
     return res.redirect(301, '/besoksstatistikk.html');
@@ -290,6 +306,19 @@ export function createLazyFunctionApp(loadRuntime) {
 
   app.use('/audio', express.static(path.join(projectRoot, 'audio'), { fallthrough: true, immutable: true, maxAge: '1d' }));
   app.use('/audio', (_req, res) => res.status(404).end());
+
+  const mountPublicStaticSection = (mountPath, folderName) => {
+    app.use(mountPath, (_req, res, next) => {
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Referrer-Policy', 'same-origin');
+      res.setHeader('Content-Security-Policy', STATIC_MODULE_CSP);
+      next();
+    }, express.static(path.join(projectRoot, folderName), { fallthrough: true }));
+    app.use(mountPath, (_req, res) => res.status(404).end());
+  };
+  mountPublicStaticSection('/eksamen', 'eksamen');
+  mountPublicStaticSection('/laerer', 'laerer');
 
   app.use(createUndervisningRouter({
     projectRoot,

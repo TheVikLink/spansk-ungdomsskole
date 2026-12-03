@@ -19,6 +19,6 @@ export function extractDiagnosisCatalog(html) {
     if (!Array.isArray(catalog)) throw new Error('catalog must be an array');
     return catalog;
   } catch (error) {
-    throw new Error(`Diagnosis catalog is not valid JSON: ${error.message}`);
+    throw new Error(`Diagnosis catalog is not valid JSON: ${error.message}`, { cause: error });
   }
 }

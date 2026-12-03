@@ -1,5 +1,7 @@
 const searchInput = document.getElementById('lessonSearchInput');
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
+const gradeFilterButtons = [...document.querySelectorAll('[data-grade-filter]')];
+const topicFilterButtons = [...document.querySelectorAll('[data-topic-filter]')];
 const resultCount = document.getElementById('catalogCount');
 const catalogEmpty = document.getElementById('catalogEmpty');
 const catalogResetBtn = document.getElementById('catalogResetBtn');
@@ -9,6 +11,26 @@ const licensePanel = document.getElementById('licensePanel');
 const lockedNotice = document.getElementById('lockedNotice');
 
 let activeFilter = 'all';
+let activeGradeFilter = resolveInitialGradeFilter();
+let activeTopicFilter = 'all';
+
+function resolveInitialGradeFilter() {
+  const trinn = new URLSearchParams(window.location.search).get('trinn');
+  if (trinn === '8' || trinn === '9' || trinn === '10-vgs1') return trinn;
+  return 'all';
+}
+
+function syncGradeFilterButtons() {
+  for (const candidate of gradeFilterButtons) {
+    candidate.setAttribute('aria-pressed', candidate.dataset.gradeFilter === activeGradeFilter ? 'true' : 'false');
+  }
+}
+
+function syncTopicFilterButtons() {
+  for (const candidate of topicFilterButtons) {
+    candidate.setAttribute('aria-pressed', candidate.dataset.topicFilter === activeTopicFilter ? 'true' : 'false');
+  }
+}
 
 function searchableTextForItem(item) {
   const topic = item.querySelector('small')?.textContent || '';
@@ -25,13 +47,17 @@ function applyCatalogFilter() {
   for (const item of catalogItems) {
     const isFree = item.dataset.free === 'true';
     const group = item.dataset.group;
+    const grade = item.dataset.grade || '';
+    const topicGroup = item.dataset.topicGroup || '';
     const matchesFilter = activeFilter === 'all'
       || (activeFilter === 'free' && isFree)
       || (activeFilter === 'theme' && group === 'theme')
       || (activeFilter === 'culture' && group === 'culture');
+    const matchesGrade = activeGradeFilter === 'all' || grade === activeGradeFilter;
+    const matchesTopic = activeTopicFilter === 'all' || topicGroup === activeTopicFilter;
     const text = searchableTextForItem(item);
     const matchesQuery = !query || text.includes(query);
-    const visible = matchesFilter && matchesQuery;
+    const visible = matchesFilter && matchesGrade && matchesTopic && matchesQuery;
     item.hidden = !visible;
     if (visible) {
       visibleTotal += 1;
@@ -76,6 +102,22 @@ for (const btn of filterButtons) {
   });
 }
 
+for (const btn of gradeFilterButtons) {
+  btn.addEventListener('click', () => {
+    activeGradeFilter = btn.dataset.gradeFilter || 'all';
+    syncGradeFilterButtons();
+    applyCatalogFilter();
+  });
+}
+
+for (const btn of topicFilterButtons) {
+  btn.addEventListener('click', () => {
+    activeTopicFilter = btn.dataset.topicFilter || 'all';
+    syncTopicFilterButtons();
+    applyCatalogFilter();
+  });
+}
+
 if (searchInput) {
   searchInput.addEventListener('input', applyCatalogFilter);
 }
@@ -84,13 +126,20 @@ if (catalogResetBtn) {
   catalogResetBtn.addEventListener('click', () => {
     if (searchInput) searchInput.value = '';
     activeFilter = 'all';
+    activeGradeFilter = 'all';
+    activeTopicFilter = 'all';
     for (const candidate of filterButtons) {
       candidate.setAttribute('aria-pressed', candidate.dataset.filter === 'all' ? 'true' : 'false');
     }
+    syncGradeFilterButtons();
+    syncTopicFilterButtons();
     applyCatalogFilter();
     searchInput?.focus();
   });
 }
+
+syncGradeFilterButtons();
+syncTopicFilterButtons();
 
 function updateCardBadges(active) {
   for (const item of catalogItems) {

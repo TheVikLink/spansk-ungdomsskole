@@ -155,6 +155,110 @@ function formatTopicLabel(topic) {
   return topic ? topic[0].toLocaleUpperCase('nb') + topic.slice(1) : topic;
 }
 
+const GRADE_LABELS = {
+  '8': '8. trinn',
+  '9': '9. trinn',
+  '10-vgs1': '10. trinn og VGS I',
+};
+
+const LESSON_GRADE_BY_ID = {
+  'wordkeys-recognizable': '8',
+  'hilsener': '8',
+  'tall': '8',
+  'farger': '8',
+  'ukedager': '8',
+  'familie': '8',
+  'skole': '8',
+  'dyr': '8',
+  'mat-og-drikke': '8',
+  'klokka': '8',
+  'hobbyer': '8',
+  'kropp': '8',
+  'klaer': '8',
+  'fag': '8',
+  'bursdag': '8',
+  'egenskaper': '8',
+  'familie-setninger': '9',
+  'gustar': '9',
+  'hjem': '9',
+  'mobler': '9',
+  'rutiner': '9',
+  'husarbeid': '9',
+  'kapittel-8-tareas-de-casa': '9',
+  'utseende': '9',
+  'personlighet': '9',
+  'vaer': '9',
+  'land': '9',
+  'personer': '9',
+  'verb': '9',
+  'hoytider': '9',
+  'jul-spania-chile': '9',
+  'fremtid': '10-vgs1',
+  'bindeord': '10-vgs1',
+  'tid': '10-vgs1',
+  'tidsuttrykk': '10-vgs1',
+  'reise': '10-vgs1',
+  'yrker': '10-vgs1',
+  'teknologi': '10-vgs1',
+  'kultur': '10-vgs1',
+  'ord-og-uttrykk': '10-vgs1',
+  'un-dia-en-colombia': '10-vgs1',
+  'un-dia-en-espana': '10-vgs1',
+  'un-dia-en-guinea-ecuatorial': '10-vgs1',
+  'un-dia-en-honduras': '10-vgs1',
+  'un-dia-en-mexico': '10-vgs1',
+  'un-dia-en-peru': '10-vgs1',
+};
+
+const LESSON_TOPIC_GROUP_BY_ID = {
+  'wordkeys-recognizable': 'hverdag',
+  'hilsener': 'hverdag',
+  'tall': 'hverdag',
+  'farger': 'hverdag',
+  'ukedager': 'hverdag',
+  'skole': 'hverdag',
+  'klokka': 'hverdag',
+  'fag': 'hverdag',
+  'rutiner': 'hverdag',
+  'husarbeid': 'hverdag',
+  'kapittel-8-tareas-de-casa': 'hverdag',
+  'tid': 'hverdag',
+  'tidsuttrykk': 'hverdag',
+  'bindeord': 'hverdag',
+  'ord-og-uttrykk': 'hverdag',
+  'verb': 'hverdag',
+  'familie': 'familie',
+  'familie-setninger': 'familie',
+  'bursdag': 'familie',
+  'egenskaper': 'familie',
+  'hjem': 'familie',
+  'mobler': 'familie',
+  'utseende': 'familie',
+  'personlighet': 'familie',
+  'personer': 'familie',
+  'yrker': 'familie',
+  'dyr': 'mat-fritid',
+  'mat-og-drikke': 'mat-fritid',
+  'hobbyer': 'mat-fritid',
+  'kropp': 'mat-fritid',
+  'klaer': 'mat-fritid',
+  'gustar': 'mat-fritid',
+  'vaer': 'mat-fritid',
+  'fremtid': 'mat-fritid',
+  'teknologi': 'mat-fritid',
+  'hoytider': 'reise-kultur',
+  'jul-spania-chile': 'reise-kultur',
+  'land': 'reise-kultur',
+  'reise': 'reise-kultur',
+  'kultur': 'reise-kultur',
+  'un-dia-en-colombia': 'reise-kultur',
+  'un-dia-en-espana': 'reise-kultur',
+  'un-dia-en-guinea-ecuatorial': 'reise-kultur',
+  'un-dia-en-honduras': 'reise-kultur',
+  'un-dia-en-mexico': 'reise-kultur',
+  'un-dia-en-peru': 'reise-kultur',
+};
+
 const freeLessons = [];
 const paidThemes = [];
 const paidCulture = [];
@@ -285,42 +389,50 @@ ${list(lesson.questions.map(([, answer]) => answer))}
   const topic = formatTopicLabel(lesson.category || packs.get(lesson.pack)?.title || recognition.title);
   const group = lesson.pack ? 'culture' : 'theme';
   const level = (id === 'wordkeys-recognizable' || id === 'hilsener' || id === 'tall') ? 'A0–A1' : 'A1';
+  const grade = LESSON_GRADE_BY_ID[id];
+  if (!grade || !GRADE_LABELS[grade]) {
+    throw Error('Mangler klassetrinn-mapping i LESSON_GRADE_BY_ID for: ' + id);
+  }
+  const topicGroup = LESSON_TOPIC_GROUP_BY_ID[id] || 'hverdag';
   const entry = {
     id,
     title,
     topic,
     group,
+    topicGroup,
     free,
     goal: lesson.goal,
     vocabPreview: vocabulary.slice(0, 4).join(', '),
     vocabCount: vocabulary.length,
     level,
+    grade,
   };
   if (free) freeLessons.push(entry);
   else if (lesson.pack) paidCulture.push(entry);
   else paidThemes.push(entry);
 }
 
-const renderCatalogSection = (heading, entries) => {
+const renderCatalogSection = (heading, entries, listClass = 'catalog') => {
   entries.sort((a, b) => a.topic.localeCompare(b.topic, 'nb'));
-  const links = entries.map(({ id, title, topic, group: groupKind, free, goal, vocabPreview, vocabCount, level }) => {
+  const links = entries.map(({ id, title, topic, group: groupKind, topicGroup, free, goal, vocabPreview, vocabCount, level, grade }) => {
     const badgeClass = free ? 'lesson-badge badge-free' : 'lesson-badge badge-paid';
     const badgeLabel = free ? 'Gratis prøve' : 'Undervisningspakken';
-    return `<li data-lesson-id="${id}" data-group="${groupKind}" data-free="${free ? 'true' : 'false'}" data-goal="${escape(goal)}" data-vocab-preview="${escape(vocabPreview)}" data-vocab-count="${vocabCount}" data-level="${escape(level)}"><a href="${id}/index.html"><span class="card-top"><small>${escape(topic)}</small><span class="${badgeClass}">${badgeLabel}</span></span><strong>${title}</strong><span class="card-goal-snippet">${escape(goal)}</span><span class="card-meta">45 min, ${escape(level)} (${vocabCount} gloser)</span></a></li>`;
+    const gradeLabel = GRADE_LABELS[grade];
+    return `<li data-lesson-id="${id}" data-group="${groupKind}" data-topic-group="${topicGroup}" data-grade="${grade}" data-free="${free ? 'true' : 'false'}" data-goal="${escape(goal)}" data-vocab-preview="${escape(vocabPreview)}" data-vocab-count="${vocabCount}" data-level="${escape(level)}"><a href="${id}/index.html"><span class="card-top"><small>${escape(topic)}</small><span class="${badgeClass}">${badgeLabel}</span></span><strong>${title}</strong><span class="card-goal-snippet">${escape(goal)}</span><span class="card-meta">45 min, ${escape(gradeLabel)}, ${escape(level)} (${vocabCount} gloser)</span></a></li>`;
   }).join('\n');
-  return `<section class="catalog-section"><h2>${heading}</h2><ul class="catalog">${links}</ul></section>`;
+  return `<section class="catalog-section"><h2>${heading}</h2><ul class="${listClass}">${links}</ul></section>`;
 };
 
 const sections = [
-  renderCatalogSection('Gratis prøvetimer', freeLessons),
+  renderCatalogSection('Gratis prøvetimer', freeLessons, 'catalog catalog-featured-2x2'),
   renderCatalogSection('Glosetemaer', paidThemes),
   renderCatalogSection('Kultur og hverdagsliv', paidCulture),
 ];
 
 const orderSubject = encodeURIComponent('Bestilling eller demo: Undervisningspakken i Spansk på 1-2-3');
-const orderBody = encodeURIComponent('Hei Ole Henrik,\n\nSkolen vår vil gjerne bestille eller se en kort demo av Undervisningspakken (3 490 kr eks. mva. per skole per år).\n\nSkolenavn:\nKontaktperson:\nAntall spanskgrupper:');
-save('index.html', document('Undervisningstimer i spansk', 'time.css', `<nav><a href="../index.html">Til øvingsappen</a><a href="../school">Skolepakke med Feide</a></nav>
-<header class="portal-header"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg med gloseøkt, skriving, lytteøvelse, utskrivbart elevark og A4-samtalekort med informasjonskløft. For ungdomsskolen og spansk I på VGS.</p></header>
+const orderBody = encodeURIComponent('Hei Ole Henrik,\n\nSkolen vår vil gjerne bestille eller se en kort demo av Undervisningspakken (3 490 kr per skole per år).\n\nSkolenavn:\nKontaktperson:\nAntall spanskgrupper:');
+save('index.html', document('Undervisningstimer i spansk', 'time.css', `<div class="brand-topbar"><a class="brand-wordmark" href="../index.html">Spansk på 1-2-3</a><nav class="top-nav" aria-label="Hovednavigasjon"><a href="../index.html">Øvingsapp</a><a href="../laerer/index.html">For lærere</a><a href="../eksamen/index.html">Eksamensverkstedet</a><a href="index.html" aria-current="page">Undervisningstimer</a><a href="../school">Skolepakke med Feide</a></nav></div>
+<header class="portal-header"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg med gloseøkt, skriving, lytteøvelse, utskrivbart elevark og A4-samtalekort med informasjonskløft. Dekker 8., 9. og 10. trinn samt VGS Spansk I (A0–A1).</p></header>
 <section class="package-hero" aria-labelledby="packageTitle">
 <h2 id="packageTitle">Undervisningspakken – klar til bruk uten elevkontoer</h2>
 <ul class="package-highlights">
@@ -329,9 +441,10 @@ save('index.html', document('Undervisningstimer i spansk', 'time.css', `<nav><a 
 <li>46 utskrivbare elevark og A4-samtalekort (PDF)</li>
 <li>Null elevdata i skyen og rask aktivering</li>
 </ul>
-<p class="package-price"><strong>Pris: 3 490 kr eks. mva. per skole per år</strong> (inntil 6 klasser). Trenger skolen Feide-lekser? Se <a href="../school">Skolepakke med Feide (4 995 kr eks. mva. første år)</a>.</p>
+<p class="package-price"><strong>Pris: 3 490 kr per skole per år</strong> (ingen mva. tilkommer). Trenger skolen Feide-lekser? Se <a href="../school">Skolepakke med Feide (4 995 kr første år, deretter 7 900 kr per år)</a>. Skal klassen øve til eksamen på ungdomsskolen eller VGS I/II? Åpne <a href="../eksamen/index.html">Eksamensverkstedet</a>.</p>
 <div class="package-actions">
 <a class="btn-primary" href="wordkeys-recognizable/index.html">Prøv gratis time nå</a>
+<a class="btn-secondary" href="../eksamen/index.html">Åpne Eksamensverkstedet</a>
 <a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Bestill skolekode til din skole</a>
 </div>
 </section>
@@ -346,10 +459,23 @@ save('index.html', document('Undervisningstimer i spansk', 'time.css', `<nav><a 
 <button type="button" class="filter-btn" data-filter="theme" aria-pressed="false">Glosetemaer (${themes.length})</button>
 <button type="button" class="filter-btn" data-filter="culture" aria-pressed="false">Kultur og hverdagsliv (${culture.length})</button>
 </div>
+<div class="filter-row filter-row-spaced" role="group" aria-label="Filtrer etter klassetrinn">
+<button type="button" class="filter-btn" data-grade-filter="all" aria-pressed="true">Alle trinn</button>
+<button type="button" class="filter-btn" data-grade-filter="8" aria-pressed="false">8. trinn</button>
+<button type="button" class="filter-btn" data-grade-filter="9" aria-pressed="false">9. trinn</button>
+<button type="button" class="filter-btn" data-grade-filter="10-vgs1" aria-pressed="false">10. trinn / VGS I</button>
+</div>
+<div class="filter-row filter-row-spaced" role="group" aria-label="Filtrer etter læreboktema">
+<button type="button" class="filter-btn" data-topic-filter="all" aria-pressed="true">Alle temaer</button>
+<button type="button" class="filter-btn" data-topic-filter="hverdag" aria-pressed="false">Hverdag og rutiner</button>
+<button type="button" class="filter-btn" data-topic-filter="familie" aria-pressed="false">Familie og venner</button>
+<button type="button" class="filter-btn" data-topic-filter="mat-fritid" aria-pressed="false">Mat og fritid</button>
+<button type="button" class="filter-btn" data-topic-filter="reise-kultur" aria-pressed="false">Reise og kultur</button>
+</div>
 <p id="catalogCount" class="catalog-count" aria-live="polite"></p>
 <div id="catalogEmpty" class="catalog-empty" role="status" hidden><p>Ingen undervisningstimer matchet søket.</p><button type="button" class="btn-secondary" id="catalogResetBtn">Nullstill søk og filter</button></div>
 </section>
 ${sections.join('\n')}
-<footer class="portal-footer"><a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a> | <a href="/besoksstatistikk.html">Besøksstatistikk</a></footer>
+<footer class="portal-footer"><a href="/laerer/">For lærere</a> | <a href="/eksamen/">Eksamensverkstedet</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a> | <a href="/besoksstatistikk.html">Besøksstatistikk</a></footer>
 <script src="analytics.js" defer></script>
 <script src="pakke.js" defer></script>`));

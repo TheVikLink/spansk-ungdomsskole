@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#dc2626">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E%F0%9F%87%AA%F0%9F%87%B8%3C/text%3E%3C/svg%3E">
+  <title>Eksamensverkstedet | Spansk på 1-2-3</title>
+  <meta name="description" content="Eksamensverksted for spansk i 10. trinn (muntlig), VGS Spansk I og VGS Spansk II. Øv på oppgaver, sensorspørsmål, karakterforskjeller, skriving og utvidede verbformer uten innlogging.">
+  <link rel="stylesheet" href="eksamen.css">
+</head>
+<body>
+  <main>
+    <div class="brand-topbar no-print">
+      <a class="brand-wordmark" href="../index.html">Spansk på 1-2-3</a>
+      <nav class="top-nav" aria-label="Hovednavigasjon">
+        <a href="../index.html">Øvingsapp</a>
+        <a href="../laerer/index.html">For lærere</a>
+        <a href="index.html" aria-current="page">Eksamensverkstedet</a>
+        <a href="../undervisning/index.html">Undervisningstimer</a>
+        <a href="../school">Skolepakke med Feide</a>
+      </nav>
+    </div>
+
+    <header class="page-header">
+      <p class="eyebrow">Eksamensverkstedet for norsk skole</p>
+      <h1>Eksamensverksted i spansk</h1>
+      <p class="lead">Bygg stikkord, øv på uforberedte sensorspørsmål, se konkrete svar fra karakter 3 til 6, og tren på skriftlig Del 1 og Del 2. Alle notater lagres bare lokalt i din nettleser og sendes aldri til skyen.</p>
+    </header>
+
+    <div class="track-tabs no-print" role="group" aria-label="Velg eksamensspor">
+      <button type="button" class="track-tab" data-track="10-trinn" aria-pressed="true">10. trinn (muntlig)</button>
+      <button type="button" class="track-tab" data-track="vgs-1" aria-pressed="false">VGS Spansk I</button>
+      <button type="button" class="track-tab" data-track="vgs-2" aria-pressed="false">VGS Spansk II og viderekommende</button>
+      <button type="button" class="track-tab" data-track="tider" aria-pressed="false">Utvidede tider</button>
+    </div>
+
+    <div id="workshopRoot">
+      <p>Laster eksamensoppgaver...</p>
+    </div>
+
+    <footer class="portal-footer no-print">
+      <a href="../laerer/index.html">Lærerside</a> |
+      <a href="../undervisning/index.html">46 undervisningstimer</a> |
+      <a href="/about">Om oss</a> |
+      <a href="/contact">Kontakt</a> |
+      <a href="/privacy">Personvern</a>
+    </footer>
+  </main>
+
+  <script src="exam-data.js" defer></script>
+  <script src="eksamen.js" defer></script>
+</body>
+</html>

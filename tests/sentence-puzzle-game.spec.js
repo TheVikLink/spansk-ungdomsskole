@@ -24,7 +24,8 @@ test.describe('sentence puzzle game', () => {
     await expect(page.getByText('Din spanske setning', { exact: true })).toHaveCount(0);
     await expect(page.locator('#spProgressText')).toContainText(/1 av \d+/);
     await expect(page.locator('#spProgressPercent')).toHaveText('0%');
-    await expect(page.locator('#spProgressFill')).toHaveAttribute('style', /width: 0%/);
+    await expect(page.getByRole('progressbar', { name: 'Fullførte setninger' })).toHaveAttribute('value', '0');
+    await expect(page.locator('#spProgress')).toHaveAttribute('max', '100');
     await expect(page.locator('#spSentenceTarget')).not.toBeEmpty();
 
     const result = await page.evaluate(() => {
@@ -42,7 +43,7 @@ test.describe('sentence puzzle game', () => {
         nextDisabled: document.getElementById('spNextButton').disabled,
         nextClass: document.getElementById('spNextButton').className,
         progressPercent: document.getElementById('spProgressPercent').textContent,
-        progressWidth: document.getElementById('spProgressFill').style.width
+        progressValue: document.getElementById('spProgress').value
       };
     });
 
@@ -54,7 +55,7 @@ test.describe('sentence puzzle game', () => {
     expect(result.nextDisabled).toBe(false);
     expect(result.nextClass).toContain('btn-primary');
     expect(result.progressPercent).not.toBe('0%');
-    expect(result.progressWidth).not.toBe('0%');
+    expect(result.progressValue).toBeGreaterThan(0);
 
     await page.getByRole('button', { name: /Neste setning/ }).click();
     await expect(page.locator('#spBuiltSentence')).toBeEmpty();
@@ -85,7 +86,7 @@ test.describe('sentence puzzle game', () => {
       const first = {
         text: document.getElementById('spProgressText').textContent,
         percent: document.getElementById('spProgressPercent').textContent,
-        width: document.getElementById('spProgressFill').style.width
+        value: document.getElementById('spProgress').value
       };
 
       spRoundIndex = 5;
@@ -94,22 +95,22 @@ test.describe('sentence puzzle game', () => {
       const lastBeforeAnswer = {
         text: document.getElementById('spProgressText').textContent,
         percent: document.getElementById('spProgressPercent').textContent,
-        width: document.getElementById('spProgressFill').style.width
+        value: document.getElementById('spProgress').value
       };
 
       document.querySelector('[data-sp-word="Seis."]').click();
       checkSentencePuzzle();
       const lastAfterAnswer = {
         percent: document.getElementById('spProgressPercent').textContent,
-        width: document.getElementById('spProgressFill').style.width
+        value: document.getElementById('spProgress').value
       };
 
       return { first, lastBeforeAnswer, lastAfterAnswer };
     });
 
-    expect(progress.first).toEqual({ text: '1 av 6', percent: '0%', width: '0%' });
-    expect(progress.lastBeforeAnswer).toEqual({ text: '6 av 6', percent: '83%', width: '83%' });
-    expect(progress.lastAfterAnswer).toEqual({ percent: '100%', width: '100%' });
+    expect(progress.first).toEqual({ text: '1 av 6', percent: '0%', value: 0 });
+    expect(progress.lastBeforeAnswer).toEqual({ text: '6 av 6', percent: '83%', value: 83 });
+    expect(progress.lastAfterAnswer).toEqual({ percent: '100%', value: 100 });
   });
 
   test('reorders placed word tiles before checking the sentence', async ({ page }) => {

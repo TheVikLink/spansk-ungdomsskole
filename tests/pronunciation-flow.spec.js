@@ -97,7 +97,7 @@ test('old import preserves pronunciation; invalid fields and quota cannot replac
 test('topic links support homework and classroom lookup never changes progress', async ({ page }) => {
   await page.goto(server.url + '#uttale/r-og-rr');
   await page.getByLabel('Fornavn eller elevkode', { exact: true }).fill('Test');
-  await page.getByRole('button', { name: '🚀 Start', exact: true }).click();
+  await page.locator('#welcomeScreen').getByRole('button', { name: /Start/ }).click();
   await expect(page.locator('.pron-next')).toContainText('r og rr');
   await page.getByRole('button', { name: 'Finn en lyd' }).click();
   await page.getByLabel('Søk etter en lyd eller et ord').fill('queso');

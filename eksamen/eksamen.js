@@ -1,0 +1,1533 @@
+(function () {
+  'use strict';
+
+  const DATA = window.EXAM_WORKSHOP_DATA;
+  const STORAGE_KEY = 'spansk123_exam_drafts_v1';
+  const root = document.getElementById('workshopRoot');
+  const trackTabs = [...document.querySelectorAll('.track-tab[data-track]')];
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i += 1) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function next() {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function getShuffledOptions(seedKey, options, correctIndex) {
+    const list = Array.isArray(options) ? options : [];
+    const indices = list.map((_, idx) => idx);
+    const rand = mulberry32(hashSeed(String(seedKey || 'seed')));
+    for (let i = indices.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rand() * (i + 1));
+      const tmp = indices[i];
+      indices[i] = indices[j];
+      indices[j] = tmp;
+    }
+    return {
+      options: indices.map((origIdx) => list[origIdx]),
+      correctIndex: indices.indexOf(correctIndex),
+      originalIndices: indices,
+    };
+  }
+
+  window.EXAM_WORKSHOP_SHUFFLE = getShuffledOptions;
+
+  if (!DATA || !root) return;
+
+  let activeTrack = resolveInitialTrack();
+  let selectedTaskId = DATA.tracks['10-trinn'].tasks[0].id;
+  let selectedVgsSetByTrack = {
+    'vgs-1': DATA.tracks['vgs-1'].sets[0].id,
+    'vgs-2': DATA.tracks['vgs-2'].sets[0].id,
+  };
+  let selectedTenseCategoryId = DATA.tenseTrainer.categories[0].id;
+  let activeTextarea = null;
+
+  let timerState = {
+    presetSeconds: 180,
+    remainingSeconds: 180,
+    running: false,
+    intervalId: null,
+  };
+
+  let examinerState = {
+    questionIndex: 0,
+    showHelp: false,
+    showTip: false,
+    showQuestionEs: false,
+  };
+
+  let quizAnswers = {};
+  let tenseAnswers = {};
+
+  // Persistent module-scope audio player (never recreated on quiz/button state changes)
+  const examAudio = typeof Audio === 'function' ? new Audio() : null;
+  if (examAudio) {
+    examAudio.preload = 'metadata';
+    examAudio.preservesPitch = true;
+  }
+
+  let audioPlayback = {
+    activeSrc: null,
+    playing: false,
+    rate: 1,
+    errorText: '',
+    listeners: new Set(),
+    playCounts: {},
+    examModeBySrc: {},
+  };
+
+  function notifyAudioListeners() {
+    for (const fn of audioPlayback.listeners) {
+      try {
+        fn();
+      } catch {
+        // Ignore detached UI listeners.
+      }
+    }
+  }
+
+  function stopExamAudio() {
+    if (examAudio) {
+      try {
+        examAudio.pause();
+        examAudio.currentTime = 0;
+      } catch {
+        // Ignore media reset errors in headless environments.
+      }
+    }
+    audioPlayback.playing = false;
+    audioPlayback.errorText = '';
+    notifyAudioListeners();
+  }
+
+  if (examAudio) {
+    examAudio.addEventListener('ended', () => {
+      audioPlayback.playing = false;
+      notifyAudioListeners();
+    });
+    examAudio.addEventListener('pause', () => {
+      if (audioPlayback.playing) {
+        audioPlayback.playing = false;
+        notifyAudioListeners();
+      }
+    });
+    examAudio.addEventListener('play', () => {
+      audioPlayback.playing = true;
+      audioPlayback.errorText = '';
+      notifyAudioListeners();
+    });
+    examAudio.addEventListener('error', () => {
+      audioPlayback.playing = false;
+      audioPlayback.errorText = 'Kunne ikke spille av lydfilen. Prøv igjen eller bruk teksten hvis den er tilgjengelig.';
+      notifyAudioListeners();
+    });
+  }
+
+  function togglePlayExamAudio(src, { allowExamMode = false } = {}) {
+    if (!examAudio || !src) return;
+    const examMode = Boolean(allowExamMode && audioPlayback.examModeBySrc[src]);
+    const usedPlays = audioPlayback.playCounts[src] || 0;
+
+    if (audioPlayback.activeSrc === src && !examAudio.paused) {
+      examAudio.pause();
+      return;
+    }
+
+    const isFreshPlay = audioPlayback.activeSrc !== src || examAudio.currentTime === 0 || examAudio.ended;
+    if (examMode && isFreshPlay && usedPlays >= 2) {
+      audioPlayback.errorText = 'Eksamensmodus: Du har brukt begge avspillingene (2 av 2).';
+      notifyAudioListeners();
+      return;
+    }
+
+    if (audioPlayback.activeSrc !== src) {
+      examAudio.src = src;
+      audioPlayback.activeSrc = src;
+    }
+    examAudio.playbackRate = audioPlayback.rate;
+    examAudio.preservesPitch = true;
+    audioPlayback.errorText = '';
+
+    if (isFreshPlay) {
+      audioPlayback.playCounts[src] = usedPlays + 1;
+    }
+
+    const p = examAudio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        audioPlayback.playing = false;
+        audioPlayback.errorText = 'Kunne ikke starte lydavspilling. Sjekk lydinnstillingene eller prøv igjen.';
+        notifyAudioListeners();
+      });
+    }
+    notifyAudioListeners();
+  }
+
+  function setExamAudioRate(rate) {
+    audioPlayback.rate = rate;
+    if (examAudio) {
+      examAudio.playbackRate = rate;
+      examAudio.preservesPitch = true;
+    }
+    notifyAudioListeners();
+  }
+
+  function rewindExamAudio(seconds) {
+    if (!examAudio || !audioPlayback.activeSrc) return;
+    try {
+      examAudio.currentTime = Math.max(0, (examAudio.currentTime || 0) - seconds);
+    } catch {
+      // Ignore seek errors when media metadata is not loaded.
+    }
+  }
+
+  function resolveInitialTrack() {
+    const params = new URLSearchParams(window.location.search);
+    const spor = params.get('spor');
+    if (spor === '10-trinn' || spor === 'vgs-1' || spor === 'vgs-2' || spor === 'tider') {
+      return spor;
+    }
+    return '10-trinn';
+  }
+
+  function loadDrafts() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveDraftValue(key, value) {
+    try {
+      const all = loadDrafts();
+      if (value === '' || value === false) {
+        delete all[key];
+      } else {
+        all[key] = value;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    } catch {
+      // Ignore storage quota errors in restricted environments.
+    }
+  }
+
+  function clearDraftPrefix(prefix) {
+    try {
+      const all = loadDrafts();
+      for (const key of Object.keys(all)) {
+        if (key.startsWith(prefix)) delete all[key];
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  function el(tag, props, ...children) {
+    const node = document.createElement(tag);
+    if (props) {
+      for (const [key, val] of Object.entries(props)) {
+        if (val === undefined || val === null) continue;
+        if (key === 'className') node.className = val;
+        else if (key === 'textContent') node.textContent = val;
+        else if (key === 'dataset' && typeof val === 'object') {
+          for (const [dk, dv] of Object.entries(val)) node.dataset[dk] = dv;
+        } else if (key.startsWith('on') && typeof val === 'function') {
+          node.addEventListener(key.slice(2).toLowerCase(), val);
+        } else {
+          node.setAttribute(key, String(val));
+        }
+      }
+    }
+    for (const child of children.flat()) {
+      if (child === undefined || child === null || child === false) continue;
+      node.append(typeof child === 'string' ? document.createTextNode(child) : child);
+    }
+    return node;
+  }
+
+  function insertTextAtCursor(textarea, text) {
+    if (!textarea) return;
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? start;
+    const before = textarea.value.slice(0, start);
+    const after = textarea.value.slice(end);
+    const spacer = before.length > 0 && !/[\s\n]$/.test(before) && text.length > 2 ? ' ' : '';
+    const inserted = spacer + text;
+    textarea.value = before + inserted + after;
+    const caret = start + inserted.length;
+    textarea.focus();
+    textarea.setSelectionRange(caret, caret);
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function createAccentBar(defaultTextareaGetter) {
+    const bar = el('div', { className: 'accent-bar no-print', role: 'group', 'aria-label': 'Spanske spesialtegn' });
+    for (const ch of DATA.accentChars) {
+      bar.append(
+        el('button', {
+          type: 'button',
+          className: 'accent-btn',
+          textContent: ch,
+          'aria-label': `Sett inn ${ch}`,
+          onClick: () => {
+            const target = activeTextarea && document.body.contains(activeTextarea)
+              ? activeTextarea
+              : defaultTextareaGetter();
+            insertTextAtCursor(target, ch);
+          },
+        }),
+      );
+    }
+    return bar;
+  }
+
+  function createConfirmClearControl(labelText, onConfirm) {
+    const holder = el('span', { className: 'toolbar-row mb-0' });
+
+    const renderInitial = (focusButton) => {
+      const btn = el('button', {
+        type: 'button',
+        className: 'btn-secondary',
+        textContent: labelText,
+        onClick: () => renderPending(),
+      });
+      holder.replaceChildren(btn);
+      if (focusButton) btn.focus();
+    };
+
+    const renderPending = () => {
+      const confirmBtn = el('button', {
+        type: 'button',
+        className: 'btn-accent',
+        dataset: { confirmClear: 'pending' },
+        textContent: 'Bekreft tømming',
+        onClick: () => {
+          onConfirm();
+          renderInitial(true);
+        },
+      });
+      const cancelBtn = el('button', {
+        type: 'button',
+        className: 'btn-secondary',
+        textContent: 'Avbryt',
+        onClick: () => renderInitial(true),
+      });
+      holder.replaceChildren(confirmBtn, cancelBtn);
+      confirmBtn.focus();
+    };
+
+    renderInitial(false);
+    return holder;
+  }
+
+  function renderSectionJumpNav(links) {
+    return el(
+      'nav',
+      { className: 'section-jump-nav no-print', 'aria-label': 'Hopp til del i oppgaven' },
+      links.map((item) =>
+        el('a', {
+          className: 'section-jump-link',
+          href: `#${item.id}`,
+          textContent: item.label,
+        }),
+      ),
+    );
+  }
+
+  function renderExamAudioPlayer({ src, variantLabel = '', allowExamMode = false, idleHint = '' }) {
+    if (!src) {
+      return el('p', {
+        className: 'status-note',
+        textContent:
+          idleHint ||
+          'Lydopptak kommer. Les høyt selv eller la lærer eller læringspartner lese teksten i mellomtiden.',
+      });
+    }
+
+    const box = el('div', { className: 'audio-player-box' });
+    const playBtn = el('button', {
+      type: 'button',
+      className: 'btn-primary',
+      onClick: () => togglePlayExamAudio(src, { allowExamMode }),
+    });
+    const rate1Btn = el('button', {
+      type: 'button',
+      className: 'btn-secondary audio-rate-btn',
+      textContent: '1x',
+      onClick: () => setExamAudioRate(1),
+    });
+    const rateSlowBtn = el('button', {
+      type: 'button',
+      className: 'btn-secondary audio-rate-btn',
+      textContent: '0,75x',
+      onClick: () => setExamAudioRate(0.75),
+    });
+    const rewindBtn = el('button', {
+      type: 'button',
+      className: 'btn-secondary',
+      textContent: '-5 sek',
+      onClick: () => rewindExamAudio(5),
+    });
+
+    const playCounterBadge = allowExamMode ? el('span', { className: 'variant-pill' }) : null;
+    const examCheckbox = allowExamMode
+      ? el('input', {
+          type: 'checkbox',
+          checked: audioPlayback.examModeBySrc[src] ? 'true' : null,
+          onChange: (e) => {
+            audioPlayback.examModeBySrc[src] = e.target.checked;
+            audioPlayback.errorText = '';
+            sync();
+          },
+        })
+      : null;
+    if (examCheckbox) {
+      examCheckbox.checked = Boolean(audioPlayback.examModeBySrc[src]);
+    }
+
+    const statusLine = el('p', { className: 'audio-status-line', role: 'status', 'aria-live': 'polite' });
+
+    const sync = () => {
+      const isThisPlaying = audioPlayback.activeSrc === src && audioPlayback.playing;
+      const examMode = Boolean(allowExamMode && audioPlayback.examModeBySrc[src]);
+      const usedPlays = audioPlayback.playCounts[src] || 0;
+
+      playBtn.textContent = isThisPlaying ? 'Pause lyd' : 'Spill av lyd';
+      rate1Btn.setAttribute('aria-pressed', audioPlayback.rate === 1 ? 'true' : 'false');
+      rateSlowBtn.setAttribute('aria-pressed', audioPlayback.rate === 0.75 ? 'true' : 'false');
+
+      if (allowExamMode) {
+        rewindBtn.classList.toggle('hidden', examMode);
+        playCounterBadge.textContent = examMode
+          ? `Avspilling ${Math.min(usedPlays, 2)} av 2`
+          : `Avspillinger: ${usedPlays}`;
+      }
+
+      if (audioPlayback.errorText && audioPlayback.activeSrc === src) {
+        statusLine.className = 'audio-status-line is-error';
+        statusLine.textContent = audioPlayback.errorText;
+      } else if (isThisPlaying) {
+        statusLine.className = 'audio-status-line';
+        statusLine.textContent = `Spiller av (${audioPlayback.rate === 0.75 ? '0,75x' : '1x'} hastighet).`;
+      } else {
+        statusLine.className = 'audio-status-line';
+        statusLine.textContent = allowExamMode
+          ? 'Lytt gjennom opptaket før du sjekker transkripsjonen.'
+          : 'Lytt først og svar høyt før du sjekker spørsmålet på spansk.';
+      }
+    };
+
+    audioPlayback.listeners.add(sync);
+
+    if (variantLabel || allowExamMode) {
+      box.append(
+        el(
+          'div',
+          { className: 'audio-player-head' },
+          variantLabel ? el('span', { className: 'variant-pill', textContent: variantLabel }) : null,
+          playCounterBadge,
+          allowExamMode
+            ? el('label', { className: 'exam-mode-toggle' }, examCheckbox, el('span', { textContent: 'Eksamensmodus (maks 2 avspillinger)' }))
+            : null,
+        ),
+      );
+    }
+
+    box.append(
+      el('div', { className: 'audio-controls-row' }, playBtn, rate1Btn, rateSlowBtn, rewindBtn),
+      statusLine,
+    );
+
+    sync();
+    return box;
+  }
+
+  function formatTimer(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  function stopTimer() {
+    if (timerState.intervalId) {
+      clearInterval(timerState.intervalId);
+      timerState.intervalId = null;
+    }
+    timerState.running = false;
+  }
+
+  function updateTrackTabs() {
+    for (const tab of trackTabs) {
+      tab.setAttribute('aria-pressed', tab.dataset.track === activeTrack ? 'true' : 'false');
+    }
+  }
+
+  function switchTrack(nextTrack) {
+    if (nextTrack === activeTrack) return;
+    stopTimer();
+    stopExamAudio();
+    activeTrack = nextTrack;
+    examinerState = { questionIndex: 0, showHelp: false, showTip: false, showQuestionEs: false };
+    updateTrackTabs();
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('spor', nextTrack);
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // Ignore history errors on file:// if restricted.
+    }
+    render();
+  }
+
+  function renderExaminerTrainer(questions, titleText, sectionId = 'section-sensor') {
+    const sectionEl = el('section', {
+      className: 'card examiner-section no-print',
+      id: sectionId,
+      'aria-labelledby': 'examinerTitle',
+    });
+    sectionEl.append(
+      el('h2', { id: 'examinerTitle', textContent: titleText || 'Sensorsamtale: Øv på uforberedte spørsmål' }),
+      el('p', {
+        className: 'lead',
+        textContent: 'Svar høyt på spansk før du sjekker norsk oversettelse eller eksempelsvar.',
+      }),
+    );
+
+    const box = el('div', { className: 'examiner-box' });
+    sectionEl.append(box);
+
+    function updateExaminerBox(focusAction) {
+      const safeIdx = Math.min(examinerState.questionIndex, questions.length - 1);
+      const current = questions[safeIdx];
+      const hasAudio = Boolean(current.audioSrc);
+      const showEsText = !hasAudio || examinerState.showQuestionEs;
+
+      const badge = el('span', {
+        className: 'badge',
+        textContent: `Sensorspørsmål ${safeIdx + 1} av ${questions.length}`,
+      });
+
+      const esQuestionEl = el('p', {
+        className: `examiner-question-es ${showEsText ? '' : 'hidden'}`.trim(),
+        lang: 'es',
+        textContent: current.es,
+      });
+
+      const audioBlock = renderExamAudioPlayer({
+        src: current.audioSrc,
+        allowExamMode: false,
+        idleHint:
+          'Lydopptak kommer. Les spørsmålet høyt selv eller la lærer eller læringspartner stille det som en ekte sensorsamtale.',
+      });
+
+      const helpBox = el('p', {
+        className: `quiz-feedback ok ${examinerState.showHelp ? '' : 'hidden'}`.trim(),
+        role: 'status',
+        'aria-live': 'polite',
+        textContent: `Norsk betydning: ${current.no}`,
+      });
+
+      const tipBox = el('p', {
+        className: `quiz-feedback ok ${examinerState.showTip ? '' : 'hidden'}`.trim(),
+        lang: 'es',
+        role: 'status',
+        'aria-live': 'polite',
+        textContent: `Eksempelsvar: ${current.tipEs}`,
+      });
+
+      const toggleEsBtn = hasAudio
+        ? el('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            textContent: examinerState.showQuestionEs ? 'Skjul spørsmålet på spansk' : 'Vis spørsmålet på spansk',
+            onClick: () => {
+              examinerState.showQuestionEs = !examinerState.showQuestionEs;
+              esQuestionEl.classList.toggle('hidden', !examinerState.showQuestionEs);
+              toggleEsBtn.textContent = examinerState.showQuestionEs
+                ? 'Skjul spørsmålet på spansk'
+                : 'Vis spørsmålet på spansk';
+            },
+          })
+        : null;
+
+      const helpBtn = el('button', {
+        type: 'button',
+        className: 'btn-secondary',
+        textContent: examinerState.showHelp ? 'Skjul norsk hjelp' : 'Vis norsk hjelp',
+        onClick: () => {
+          examinerState.showHelp = !examinerState.showHelp;
+          helpBox.classList.toggle('hidden', !examinerState.showHelp);
+          helpBtn.textContent = examinerState.showHelp ? 'Skjul norsk hjelp' : 'Vis norsk hjelp';
+        },
+      });
+
+      const tipBtn = el('button', {
+        type: 'button',
+        className: 'btn-secondary',
+        textContent: examinerState.showTip ? 'Skjul eksempelsvar' : 'Vis tipssvar på spansk',
+        onClick: () => {
+          examinerState.showTip = !examinerState.showTip;
+          tipBox.classList.toggle('hidden', !examinerState.showTip);
+          tipBtn.textContent = examinerState.showTip ? 'Skjul eksempelsvar' : 'Vis tipssvar på spansk';
+        },
+      });
+
+      const prevBtn = el('button', {
+        type: 'button',
+        className: 'btn-secondary',
+        textContent: 'Forrige spørsmål',
+        disabled: safeIdx === 0 ? 'true' : null,
+        onClick: () => {
+          if (safeIdx > 0) {
+            stopExamAudio();
+            examinerState = {
+              questionIndex: safeIdx - 1,
+              showHelp: false,
+              showTip: false,
+              showQuestionEs: false,
+            };
+            updateExaminerBox(safeIdx - 1 > 0 ? 'prev' : 'next');
+          }
+        },
+      });
+
+      const nextBtn = el('button', {
+        type: 'button',
+        className: 'btn-primary',
+        textContent: safeIdx === questions.length - 1 ? 'Start spørsmål på nytt' : 'Neste sensorspørsmål',
+        onClick: () => {
+          stopExamAudio();
+          const nextIdx = safeIdx === questions.length - 1 ? 0 : safeIdx + 1;
+          examinerState = {
+            questionIndex: nextIdx,
+            showHelp: false,
+            showTip: false,
+            showQuestionEs: false,
+          };
+          updateExaminerBox('next');
+        },
+      });
+
+      box.replaceChildren(
+        badge,
+        esQuestionEl,
+        audioBlock,
+        helpBox,
+        tipBox,
+        el('div', { className: 'toolbar-row mt-md mb-0' }, toggleEsBtn, helpBtn, tipBtn, prevBtn, nextBtn),
+      );
+
+      if (focusAction === 'prev' && !prevBtn.disabled) prevBtn.focus();
+      else if (focusAction === 'next') nextBtn.focus();
+    }
+
+    updateExaminerBox(null);
+    return sectionEl;
+  }
+
+  function renderGradeCompass(compass) {
+    if (!compass) return null;
+    return el(
+      'section',
+      { className: 'card compass-section no-print', id: 'section-kompass', 'aria-labelledby': 'compassTitle' },
+      el('h2', { id: 'compassTitle', textContent: 'Karakterkompass: Slik løfter du svaret (3 vs. 4 vs. 5–6)' }),
+      el('p', {
+        className: 'lead',
+        textContent: `Sammenlign tre svar på samme spørsmål: «${compass.questionEs}»`,
+      }),
+      el(
+        'div',
+        { className: 'compass-grid' },
+        compass.levels.map((lvl, index) =>
+          el(
+            'article',
+            { className: `compass-card ${index === 2 ? 'grade-high' : ''}` },
+            el('h4', { textContent: lvl.grade }),
+            el('small', { textContent: lvl.label }),
+            el('p', { className: 'compass-spanish', lang: 'es', textContent: lvl.spanish }),
+            el('p', { className: 'status-note', textContent: lvl.norwegianWhy }),
+            el(
+              'ul',
+              { className: 'compass-highlights' },
+              lvl.highlights.map((h) => el('li', { textContent: h })),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  function renderTenTrinnTrack() {
+    const track = DATA.tracks['10-trinn'];
+    const tasks = track.tasks;
+    const task = tasks.find((t) => t.id === selectedTaskId) || tasks[0];
+    const drafts = loadDrafts();
+    const prefix = `10trinn:${task.id}:`;
+
+    const outlineFields = [
+      { key: 'intro', label: '1. Innledning og nåtid (presens)', placeholder: 'Stikkord på spansk: Hvem du er, hverdag og hovedpoeng...' },
+      { key: 'pastFuture', label: '2. Erfaring (presens perfektum) og planer (ir a + infinitiv)', placeholder: 'F.eks. Esta semana he... / El sábado voy a...' },
+      { key: 'culture', label: '3. Kulturpoeng og sammenligning med Spania eller Latin-Amerika', placeholder: 'F.eks. En cambio, en España...' },
+      { key: 'closing', label: '4. Avslutning og nøkkelord til samtale', placeholder: 'En conclusión... / Viktige ord jeg vil huske...' },
+    ];
+
+    const textareaRefs = [];
+    const mirrorRefs = [];
+
+    const timerDisplayEl = el('span', {
+      className: 'timer-display',
+      id: 'examTimerDisplay',
+      textContent: formatTimer(timerState.remainingSeconds),
+    });
+
+    const timerStatusEl = el('span', {
+      className: 'status-note mb-0',
+      role: 'status',
+      'aria-live': 'polite',
+      textContent: '',
+    });
+
+    const timerStartBtn = el('button', {
+      type: 'button',
+      className: 'btn-primary',
+      textContent: timerState.running ? 'Pause' : 'Start timer',
+      onClick: () => {
+        if (timerState.running) {
+          stopTimer();
+          timerStartBtn.textContent = 'Start timer';
+          timerStatusEl.textContent = 'Timer satt på pause.';
+          return;
+        }
+        timerState.running = true;
+        timerStartBtn.textContent = 'Pause';
+        timerStatusEl.textContent = '';
+        timerState.intervalId = setInterval(() => {
+          if (timerState.remainingSeconds > 0) {
+            timerState.remainingSeconds -= 1;
+            const live = document.getElementById('examTimerDisplay');
+            if (live) live.textContent = formatTimer(timerState.remainingSeconds);
+          } else {
+            stopTimer();
+            timerStartBtn.textContent = 'Start timer';
+            timerStatusEl.textContent = 'Tiden er ute.';
+          }
+        }, 1000);
+      },
+    });
+
+    const container = el('div');
+
+    container.append(
+      renderSectionJumpNav([
+        { id: 'section-oppgave', label: 'Oppgave' },
+        { id: 'section-stikkord', label: 'Stikkordark' },
+        { id: 'section-sensor', label: 'Sensor' },
+        { id: 'section-kompass', label: 'Kompass' },
+      ]),
+      el(
+        'section',
+        { className: 'rule-banner no-print' },
+        el('strong', { textContent: track.tensesRuleTitle }),
+        el('span', { textContent: track.tensesRuleBody }),
+      ),
+      el(
+        'section',
+        { className: 'card no-print' },
+        el('div', { className: 'toolbar-row' },
+          el('div', null,
+            el('span', { className: 'badge', textContent: track.badge }),
+            el('h2', { className: 'mt-xs', textContent: track.title }),
+          ),
+          el('button', {
+            type: 'button',
+            className: 'btn-accent',
+            textContent: 'Trekk tilfeldig eksamensoppgave',
+            onClick: () => {
+              stopExamAudio();
+              const others = tasks.filter((t) => t.id !== task.id);
+              const pick = others[Math.floor(Math.random() * others.length)] || tasks[0];
+              selectedTaskId = pick.id;
+              examinerState = { questionIndex: 0, showHelp: false, showTip: false, showQuestionEs: false };
+              render();
+            },
+          }),
+        ),
+        el('p', { className: 'lead', textContent: track.subtitle }),
+        el(
+          'div',
+          { className: 'topic-selector-grid', role: 'group', 'aria-label': 'Velg eksamenstema for 10. trinn' },
+          tasks.map((t) =>
+            el(
+              'button',
+              {
+                type: 'button',
+                className: 'topic-card-btn',
+                'aria-pressed': t.id === task.id ? 'true' : 'false',
+                onClick: () => {
+                  stopExamAudio();
+                  selectedTaskId = t.id;
+                  examinerState = { questionIndex: 0, showHelp: false, showTip: false, showQuestionEs: false };
+                  render();
+                },
+              },
+              el('small', { textContent: t.themeBadge }),
+              el('strong', { textContent: t.title }),
+              el('span', { lang: 'es', textContent: t.spanishTitle }),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    const taskCard = el(
+      'section',
+      { className: 'card', id: 'section-oppgave' },
+      el('p', { className: 'print-only eyebrow mb-0', textContent: 'Spansk på 1-2-3 — Eksamensark 10. trinn muntlig (LK20)' }),
+      el('span', { className: 'badge badge-ok', textContent: task.themeBadge }),
+      el('h2', { className: 'mt-xs', textContent: task.title }),
+      el('p', { lang: 'es', className: 'status-note', textContent: task.spanishTitle }),
+      el('p', { className: 'font-semibold', textContent: task.prompt }),
+      el('h3', { textContent: 'Dette bør du ha med i presentasjonen' }),
+      el('ul', null, task.bulletPoints.map((b) => el('li', { textContent: b }))),
+      el('p', { className: 'status-note', textContent: task.allowedTensesNote }),
+      el(
+        'details',
+        { className: 'no-print' },
+        el('summary', { textContent: 'Tips til 48-timers forberedelse' }),
+        el('ul', null, task.prepGuide.map((g) => el('li', { textContent: g }))),
+      ),
+    );
+    container.append(taskCard);
+
+    const outlineCard = el('section', { className: 'card-white', id: 'section-stikkord' });
+    outlineCard.append(
+      el('h3', { textContent: 'Stikkord og disposisjonsbygger' }),
+      el('p', {
+        className: 'status-note no-print',
+        textContent:
+          'Klikk i et felt og bruk aksentknappene eller frasebanken ved siden av. Notatene lagres automatisk lokalt i denne nettleseren.',
+      }),
+      createAccentBar(() => textareaRefs[0]),
+    );
+
+    for (const f of outlineFields) {
+      const storageId = `${prefix}${f.key}`;
+      const mirror = el('div', {
+        className: 'print-mirror',
+        'aria-hidden': 'true',
+        dataset: { mirrorField: f.key },
+      });
+      const ta = el('textarea', {
+        rows: '3',
+        lang: 'es',
+        placeholder: f.placeholder,
+        'data-draft-field': f.key,
+        onFocus: (e) => {
+          activeTextarea = e.target;
+        },
+        onInput: (e) => {
+          saveDraftValue(storageId, e.target.value);
+          mirror.textContent = e.target.value.trim() ? e.target.value : '—';
+        },
+      });
+      const initialVal = typeof drafts[storageId] === 'string' ? drafts[storageId] : '';
+      ta.value = initialVal;
+      mirror.textContent = initialVal.trim() ? initialVal : '—';
+      textareaRefs.push(ta);
+      mirrorRefs.push(mirror);
+      outlineCard.append(el('label', { className: 'field-label' }, f.label, ta, mirror));
+    }
+
+    outlineCard.append(
+      el(
+        'div',
+        { className: 'print-only print-lk20-box' },
+        el('strong', { textContent: 'Huskeliste til muntlig vurdering (LK20):' }),
+        el(
+          'ul',
+          { className: 'mb-0 mt-xs' },
+          task.checklist.map((item) => el('li', { textContent: item })),
+        ),
+      ),
+      el(
+        'div',
+        { className: 'toolbar-row no-print mb-0' },
+        el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: 'Skriv ut stikkordark',
+          onClick: () => window.print(),
+        }),
+        createConfirmClearControl('Tøm notater', () => {
+          clearDraftPrefix(prefix);
+          textareaRefs.forEach((ta, i) => {
+            ta.value = '';
+            mirrorRefs[i].textContent = '—';
+          });
+        }),
+      ),
+    );
+
+    const phraseCard = el('section', { className: 'card-white phrase-bank-card no-print' });
+    phraseCard.append(
+      el('h3', { textContent: 'Klikkbar frase- og bindeordsbank' }),
+      el('p', {
+        className: 'status-note',
+        textContent: 'Klikk på en setningsstarter for å sette den inn i feltet du skriver i.',
+      }),
+    );
+    for (const grp of task.phraseBank) {
+      phraseCard.append(
+        el(
+          'div',
+          { className: 'phrase-group' },
+          el('p', { className: 'phrase-group-title', textContent: grp.group }),
+          el(
+            'div',
+            { className: 'phrase-chips' },
+            grp.phrases.map((phrase) =>
+              el('button', {
+                type: 'button',
+                className: 'phrase-chip',
+                lang: 'es',
+                textContent: phrase,
+                onClick: () => {
+                  const target = activeTextarea && document.body.contains(activeTextarea)
+                    ? activeTextarea
+                    : textareaRefs[0];
+                  insertTextAtCursor(target, phrase);
+                },
+              }),
+            ),
+          ),
+        ),
+      );
+    }
+
+    const timerAndChecklist = el('section', { className: 'card-white no-print' });
+    timerAndChecklist.append(
+      el('h3', { textContent: 'Øv på tid og sjekk kvaliteten' }),
+      el(
+        'div',
+        { className: 'timer-box' },
+        el('div', null, el('div', { className: 'status-note', textContent: 'Presentasjonstimer' }), timerDisplayEl, timerStatusEl),
+        el(
+          'div',
+          { className: 'toolbar-row mb-0' },
+          el('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            textContent: '3 min',
+            onClick: () => {
+              stopTimer();
+              timerState.presetSeconds = 180;
+              timerState.remainingSeconds = 180;
+              timerDisplayEl.textContent = formatTimer(180);
+              timerStartBtn.textContent = 'Start timer';
+              timerStatusEl.textContent = 'Satt til 3 minutter.';
+            },
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            textContent: '5 min',
+            onClick: () => {
+              stopTimer();
+              timerState.presetSeconds = 300;
+              timerState.remainingSeconds = 300;
+              timerDisplayEl.textContent = formatTimer(300);
+              timerStartBtn.textContent = 'Start timer';
+              timerStatusEl.textContent = 'Satt til 5 minutter.';
+            },
+          }),
+          timerStartBtn,
+          el('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            textContent: 'Nullstill',
+            onClick: () => {
+              stopTimer();
+              timerState.remainingSeconds = timerState.presetSeconds;
+              timerDisplayEl.textContent = formatTimer(timerState.remainingSeconds);
+              timerStartBtn.textContent = 'Start timer';
+              timerStatusEl.textContent = 'Nullstilt.';
+            },
+          }),
+        ),
+      ),
+      el('h4', { className: 'my-xs', textContent: 'Egenvurdering før eksamen' }),
+      el(
+        'ul',
+        { className: 'checklist' },
+        task.checklist.map((item, idx) => {
+          const checkKey = `${prefix}check:${idx}`;
+          const cb = el('input', {
+            type: 'checkbox',
+            onChange: (e) => saveDraftValue(checkKey, e.target.checked),
+          });
+          cb.checked = drafts[checkKey] === true;
+          return el('li', null, el('label', null, cb, el('span', { textContent: item })));
+        }),
+      ),
+    );
+
+    const rightCol = el('div', null, phraseCard, timerAndChecklist);
+    container.append(el('div', { className: 'split-grid' }, outlineCard, rightCol));
+    container.append(renderExaminerTrainer(task.examinerQuestions, 'Sensorsamtale: Øv på uforberedte oppfølgingsspørsmål', 'section-sensor'));
+    container.append(renderGradeCompass(task.gradeCompass));
+
+    return container;
+  }
+
+  function renderQuizSection(sectionKeyPrefix, sectionData, { sectionId = '', extraClass = '' } = {}) {
+    const questions = sectionData.questions || [];
+    const sectionEl = el('section', {
+      className: `card ${extraClass}`.trim(),
+      id: sectionId || null,
+    });
+
+    sectionEl.append(
+      el('h3', { textContent: sectionData.title }),
+      el('p', { className: 'status-note', textContent: sectionData.instruction }),
+    );
+
+    if (sectionData.transcriptEs) {
+      let showTranscript = false;
+      const transcriptArticle = el(
+        'article',
+        { className: 'reading-passage hidden' },
+        el('strong', { textContent: 'Transkripsjon (spansk)' }),
+        el('p', { lang: 'es', className: 'mb-0 mt-xs', textContent: sectionData.transcriptEs }),
+      );
+      const toggleTranscriptBtn = el('button', {
+        type: 'button',
+        className: 'btn-secondary mt-xs mb-sm',
+        textContent: 'Vis transkripsjon (etter lytting)',
+        onClick: () => {
+          showTranscript = !showTranscript;
+          transcriptArticle.classList.toggle('hidden', !showTranscript);
+          toggleTranscriptBtn.textContent = showTranscript
+            ? 'Skjul transkripsjon'
+            : 'Vis transkripsjon (etter lytting)';
+        },
+      });
+      sectionEl.append(
+        renderExamAudioPlayer({
+          src: sectionData.audioSrc,
+          variantLabel: sectionData.variantLabel || '',
+          allowExamMode: true,
+          idleHint: `Lydopptak (${sectionData.variantLabel || 'spansk'}) klargjøres. Du kan øve med transkripsjonen under i mellomtiden.`,
+        }),
+        toggleTranscriptBtn,
+        transcriptArticle,
+      );
+    } else if (sectionData.text) {
+      sectionEl.append(
+        el(
+          'article',
+          { className: 'reading-passage' },
+          sectionData.textTitle ? el('h4', { lang: 'es', className: 'mt-0', textContent: sectionData.textTitle }) : null,
+          el('p', { lang: 'es', className: 'mb-0', textContent: sectionData.text }),
+        ),
+      );
+    }
+
+    const scoreEl = el('p', {
+      className: 'status-note font-bold hidden',
+      role: 'status',
+      'aria-live': 'polite',
+    });
+
+    const shuffledQuestions = questions.map((q, qIdx) => {
+      const answerKey = `${sectionKeyPrefix}:${qIdx}`;
+      return {
+        q,
+        qIdx,
+        answerKey,
+        shuffled: getShuffledOptions(answerKey, q.options, q.correctIndex),
+      };
+    });
+
+    const updateScore = () => {
+      let answeredCount = 0;
+      let correctCount = 0;
+      for (const item of shuffledQuestions) {
+        const chosen = quizAnswers[item.answerKey];
+        if (typeof chosen === 'number') {
+          answeredCount += 1;
+          if (chosen === item.shuffled.correctIndex) correctCount += 1;
+        }
+      }
+      if (answeredCount > 0) {
+        scoreEl.classList.remove('hidden');
+        scoreEl.textContent = `Resultat så langt: ${correctCount} av ${questions.length} riktige (${answeredCount} besvart).`;
+      } else {
+        scoreEl.classList.add('hidden');
+        scoreEl.textContent = '';
+      }
+    };
+
+    shuffledQuestions.forEach(({ q, qIdx, answerKey, shuffled }) => {
+      const qBox = el('div', { className: 'quiz-question' });
+      qBox.append(el('strong', { textContent: `${qIdx + 1}. ${q.prompt}` }));
+
+      const optsEl = el('div', { className: 'quiz-options' });
+      const feedbackEl = el('div', { className: 'quiz-feedback hidden', role: 'status', 'aria-live': 'polite' });
+      const optionButtons = [];
+
+      const paintQuestion = () => {
+        const chosen = quizAnswers[answerKey];
+        const hasChosen = typeof chosen === 'number';
+        optionButtons.forEach((btn, oIdx) => {
+          btn.className = 'quiz-option-btn';
+          if (hasChosen && chosen === oIdx) {
+            btn.classList.add(oIdx === shuffled.correctIndex ? 'selected-correct' : 'selected-wrong');
+          }
+        });
+        if (hasChosen) {
+          const isRight = chosen === shuffled.correctIndex;
+          feedbackEl.className = `quiz-feedback ${isRight ? 'ok' : 'wrong'}`;
+          feedbackEl.textContent = `${isRight ? 'Riktig!' : `Ikke helt. Riktig svar: ${shuffled.options[shuffled.correctIndex]}.`} ${q.explanation}`;
+        } else {
+          feedbackEl.className = 'quiz-feedback hidden';
+          feedbackEl.textContent = '';
+        }
+      };
+
+      shuffled.options.forEach((optText, oIdx) => {
+        const btn = el('button', {
+          type: 'button',
+          className: 'quiz-option-btn',
+          textContent: optText,
+          onClick: () => {
+            quizAnswers[answerKey] = oIdx;
+            paintQuestion();
+            updateScore();
+            btn.focus();
+          },
+        });
+        optionButtons.push(btn);
+        optsEl.append(btn);
+      });
+
+      paintQuestion();
+      qBox.append(optsEl, feedbackEl);
+      sectionEl.append(qBox);
+    });
+
+    updateScore();
+    sectionEl.append(scoreEl);
+    return sectionEl;
+  }
+
+  function countWords(text) {
+    const trimmed = String(text || '').trim();
+    if (!trimmed) return 0;
+    return trimmed.split(/\s+/u).length;
+  }
+
+  function renderVgsTrack(trackId) {
+    const track = DATA.tracks[trackId];
+    const sets = track.sets;
+    const activeId = selectedVgsSetByTrack[trackId] || sets[0].id;
+    const activeSet = sets.find((s) => s.id === activeId) || sets[0];
+    const drafts = loadDrafts();
+    const draftKey = `${trackId}:${activeSet.id}:writing`;
+
+    const container = el('div');
+
+    const jumpLinks = [];
+    if (activeSet.listeningTask) jumpLinks.push({ id: 'section-lytting', label: 'Del 1A: Lytting' });
+    jumpLinks.push(
+      { id: 'section-lesing', label: 'Del 1A: Lesing' },
+      { id: 'section-sprak', label: 'Del 1B: Språk' },
+      { id: 'section-skriving', label: 'Del 2: Skriving' },
+    );
+    if (activeSet.oralTask) jumpLinks.push({ id: 'section-muntlig', label: 'Muntlig' });
+
+    container.append(
+      renderSectionJumpNav(jumpLinks),
+      el(
+        'section',
+        { className: 'rule-banner no-print' },
+        el('strong', { textContent: track.tensesRuleTitle }),
+        el('span', { textContent: track.tensesRuleBody }),
+        el(
+          'div',
+          { className: 'vgs-tense-cta' },
+          el('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            textContent: 'Åpne Hurtigtrener for preteritum og imperfektum',
+            onClick: () => switchTrack('tider'),
+          }),
+        ),
+      ),
+      el(
+        'section',
+        { className: 'card no-print' },
+        el('span', { className: 'badge', textContent: track.badge }),
+        el('h2', { className: 'mt-xs', textContent: track.title }),
+        el('p', { className: 'lead', textContent: track.subtitle }),
+        el(
+          'div',
+          { className: 'topic-selector-grid', role: 'group', 'aria-label': `Velg eksamenssett for ${track.label}` },
+          sets.map((s) =>
+            el(
+              'button',
+              {
+                type: 'button',
+                className: 'topic-card-btn',
+                'aria-pressed': s.id === activeSet.id ? 'true' : 'false',
+                onClick: () => {
+                  stopExamAudio();
+                  selectedVgsSetByTrack[trackId] = s.id;
+                  examinerState = { questionIndex: 0, showHelp: false, showTip: false, showQuestionEs: false };
+                  render();
+                },
+              },
+              el('small', { textContent: s.themeBadge }),
+              el('strong', { textContent: s.title }),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    if (activeSet.listeningTask) {
+      container.append(
+        renderQuizSection(`${trackId}:${activeSet.id}:listen`, activeSet.listeningTask, {
+          sectionId: 'section-lytting',
+          extraClass: 'no-print',
+        }),
+      );
+    }
+
+    container.append(
+      renderQuizSection(`${trackId}:${activeSet.id}:read`, activeSet.readingTask, {
+        sectionId: 'section-lesing',
+        extraClass: 'no-print',
+      }),
+    );
+    container.append(
+      renderQuizSection(`${trackId}:${activeSet.id}:lang`, activeSet.languageTask, {
+        sectionId: 'section-sprak',
+        extraClass: 'no-print',
+      }),
+    );
+
+    const wt = activeSet.writingTask;
+    const writingMirror = el('div', {
+      className: 'print-mirror',
+      id: 'vgsWritingPrintMirror',
+      'aria-hidden': 'true',
+    });
+    const writingTextarea = el('textarea', {
+      rows: '10',
+      lang: 'es',
+      id: 'vgsWritingTextarea',
+      placeholder: 'Skriv teksten din på spansk her. Bruk aksentknappene og frasebanken under...',
+      onFocus: (e) => {
+        activeTextarea = e.target;
+      },
+    });
+    const initialWriting = typeof drafts[draftKey] === 'string' ? drafts[draftKey] : '';
+    writingTextarea.value = initialWriting;
+    writingMirror.textContent = initialWriting.trim() ? initialWriting : '—';
+
+    const wordCounterBar = el('div', { className: 'word-counter-bar', id: 'vgsWordCounterBar' });
+    const updateWordCounter = () => {
+      const words = countWords(writingTextarea.value);
+      const meetsMin = words >= wt.targetMin;
+      wordCounterBar.className = `word-counter-bar ${meetsMin ? 'in-range' : ''}`;
+      wordCounterBar.textContent = meetsMin
+        ? `Antall ord: ${words} (god lengde, veiledende mål: ${wt.targetMin} til ${wt.targetMax} ord)`
+        : `Antall ord: ${words} (mål: ${wt.targetMin} til ${wt.targetMax} ord)`;
+    };
+    updateWordCounter();
+
+    writingTextarea.addEventListener('input', () => {
+      saveDraftValue(draftKey, writingTextarea.value);
+      writingMirror.textContent = writingTextarea.value.trim() ? writingTextarea.value : '—';
+      updateWordCounter();
+    });
+
+    const writingFieldLabel = el(
+      'label',
+      { className: 'field-label', for: 'vgsWritingTextarea' },
+      'Din tekst på spansk',
+      writingTextarea,
+      writingMirror,
+    );
+
+    const writingCard = el('section', { className: 'card', id: 'section-skriving' });
+    writingCard.append(
+      el('p', { className: 'print-only eyebrow mb-0', textContent: `Spansk på 1-2-3 — ${track.label}: ${activeSet.title}` }),
+      el('h3', { textContent: wt.title }),
+      el('p', { className: 'font-semibold', textContent: wt.prompt }),
+      el('h4', { className: 'my-sm no-print', textContent: 'Foreslått disposisjon' }),
+      el('ul', { className: 'no-print' }, wt.outline.map((o) => el('li', { textContent: o }))),
+      createAccentBar(() => writingTextarea),
+      el(
+        'div',
+        { className: 'phrase-chips no-print mb-sm' },
+        wt.phraseBank.map((p) =>
+          el('button', {
+            type: 'button',
+            className: 'phrase-chip',
+            lang: 'es',
+            textContent: p,
+            onClick: () => insertTextAtCursor(writingTextarea, p),
+          }),
+        ),
+      ),
+      wordCounterBar,
+      writingFieldLabel,
+      el(
+        'div',
+        { className: 'toolbar-row no-print mt-sm mb-sm' },
+        createConfirmClearControl('Tøm skrivefelt', () => {
+          saveDraftValue(draftKey, '');
+          writingTextarea.value = '';
+          writingMirror.textContent = '—';
+          updateWordCounter();
+        }),
+        el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: 'Skriv ut tekst og oppgave',
+          onClick: () => window.print(),
+        }),
+      ),
+      el('h4', { className: 'my-md no-print', textContent: 'Sjekkliste før innlevering' }),
+      el('ul', { className: 'no-print' }, wt.checklist.map((c) => el('li', { textContent: c }))),
+      el(
+        'details',
+        { className: 'no-print mt-md' },
+        el('summary', { textContent: 'Sammenlign mønstertekster (Karakter 3 vs. 5–6)' }),
+        el(
+          'div',
+          { className: 'models-stack' },
+          wt.models.map((m) =>
+            el(
+              'article',
+              { className: 'card-white mb-0' },
+              el('strong', { textContent: m.grade }),
+              el('p', { lang: 'es', className: 'compass-spanish mt-xs', textContent: m.text }),
+              Array.isArray(m.grammarHighlights) && m.grammarHighlights.length > 0
+                ? el(
+                    'div',
+                    { className: 'grammar-highlights' },
+                    m.grammarHighlights.map((gh) =>
+                      el('span', { className: 'grammar-chip', textContent: `${gh.category}: ${gh.examples}` }),
+                    ),
+                  )
+                : null,
+              el('p', { className: 'status-note', textContent: m.comment }),
+            ),
+          ),
+        ),
+      ),
+    );
+    container.append(writingCard);
+
+    if (activeSet.oralTask) {
+      container.append(
+        renderExaminerTrainer(
+          activeSet.oralTask.questions,
+          `Muntlig del: ${activeSet.oralTask.prompt}`,
+          'section-muntlig',
+        ),
+      );
+    }
+
+    return container;
+  }
+
+  function renderTenseTrainerTrack() {
+    const trainer = DATA.tenseTrainer;
+    const category = trainer.categories.find((c) => c.id === selectedTenseCategoryId) || trainer.categories[0];
+
+    const container = el('div');
+    container.append(
+      el(
+        'section',
+        { className: 'card no-print' },
+        el('span', { className: 'badge', textContent: 'Tidsformer etter nivå' }),
+        el('h2', { className: 'mt-xs', textContent: trainer.title }),
+        el('p', { className: 'lead', textContent: trainer.subtitle }),
+        el(
+          'div',
+          { className: 'topic-selector-grid', role: 'group', 'aria-label': 'Velg verbkategori' },
+          trainer.categories.map((c) =>
+            el(
+              'button',
+              {
+                type: 'button',
+                className: 'topic-card-btn',
+                'aria-pressed': c.id === category.id ? 'true' : 'false',
+                onClick: () => {
+                  selectedTenseCategoryId = c.id;
+                  render();
+                },
+              },
+              el('small', { textContent: c.gradeBadge }),
+              el('strong', { textContent: c.title }),
+              el('span', { textContent: `${c.items.length} oppgaver` }),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    const ruleCard = el(
+      'section',
+      { className: 'rule-banner' },
+      el('strong', { textContent: `${category.title} (${category.gradeBadge})` }),
+      el('p', { className: 'my-xs', textContent: category.summary }),
+      el('p', { className: 'rule-subtext', textContent: category.rule }),
+    );
+    container.append(ruleCard);
+
+    const listCard = el('section', { className: 'card' });
+    listCard.append(el('h3', { textContent: `Øvingsoppgaver: ${category.title}` }));
+
+    const shuffledItems = category.items.map((item, idx) => {
+      const key = `${category.id}:${idx}`;
+      return {
+        item,
+        idx,
+        key,
+        shuffled: getShuffledOptions(key, item.options, item.correctIndex),
+      };
+    });
+
+    const scoreStrong = el('strong', { role: 'status', 'aria-live': 'polite' });
+    const resetBtn = el('button', {
+      type: 'button',
+      className: 'btn-secondary',
+      textContent: 'Nullstill svar i denne kategorien',
+    });
+    const scoreRow = el('div', { className: 'toolbar-row mb-0 hidden' }, scoreStrong, resetBtn);
+
+    const itemRepainters = [];
+
+    const updateCategoryScore = () => {
+      let answered = 0;
+      let correct = 0;
+      for (const entry of shuffledItems) {
+        const chosen = tenseAnswers[entry.key];
+        if (typeof chosen === 'number') {
+          answered += 1;
+          if (chosen === entry.shuffled.correctIndex) correct += 1;
+        }
+      }
+      if (answered > 0) {
+        scoreRow.classList.remove('hidden');
+        scoreStrong.textContent = `Resultat i ${category.title}: ${correct} av ${category.items.length} riktige (${answered} besvart).`;
+      } else {
+        scoreRow.classList.add('hidden');
+        scoreStrong.textContent = '';
+      }
+    };
+
+    resetBtn.addEventListener('click', () => {
+      shuffledItems.forEach((entry) => delete tenseAnswers[entry.key]);
+      itemRepainters.forEach((fn) => fn());
+      updateCategoryScore();
+    });
+
+    shuffledItems.forEach(({ item, idx, key, shuffled }) => {
+      const qBox = el('div', { className: 'quiz-question' });
+      qBox.append(el('strong', { lang: 'es', textContent: `${idx + 1}. ${item.prompt}` }));
+
+      const opts = el('div', { className: 'quiz-options' });
+      const feedbackEl = el('div', { className: 'quiz-feedback hidden', role: 'status', 'aria-live': 'polite' });
+      const optionButtons = [];
+
+      const paintItem = () => {
+        const chosen = tenseAnswers[key];
+        const hasChosen = typeof chosen === 'number';
+        optionButtons.forEach((btn, oIdx) => {
+          btn.className = 'quiz-option-btn';
+          if (hasChosen && chosen === oIdx) {
+            btn.classList.add(oIdx === shuffled.correctIndex ? 'selected-correct' : 'selected-wrong');
+          }
+        });
+        if (hasChosen) {
+          const isRight = chosen === shuffled.correctIndex;
+          feedbackEl.className = `quiz-feedback ${isRight ? 'ok' : 'wrong'}`;
+          feedbackEl.textContent = `${isRight ? 'Riktig!' : `Ikke helt. Riktig form: ${shuffled.options[shuffled.correctIndex]}.`} ${item.explanation}`;
+        } else {
+          feedbackEl.className = 'quiz-feedback hidden';
+          feedbackEl.textContent = '';
+        }
+      };
+
+      itemRepainters.push(paintItem);
+
+      shuffled.options.forEach((optText, oIdx) => {
+        const btn = el('button', {
+          type: 'button',
+          className: 'quiz-option-btn',
+          lang: 'es',
+          textContent: optText,
+          onClick: () => {
+            tenseAnswers[key] = oIdx;
+            paintItem();
+            updateCategoryScore();
+            btn.focus();
+          },
+        });
+        optionButtons.push(btn);
+        opts.append(btn);
+      });
+
+      paintItem();
+      qBox.append(opts, feedbackEl);
+      listCard.append(qBox);
+    });
+
+    updateCategoryScore();
+    listCard.append(scoreRow);
+    container.append(listCard);
+    return container;
+  }
+
+  function render() {
+    updateTrackTabs();
+    activeTextarea = null;
+    audioPlayback.listeners.clear();
+    if (activeTrack === '10-trinn') {
+      root.replaceChildren(renderTenTrinnTrack());
+    } else if (activeTrack === 'vgs-1' || activeTrack === 'vgs-2') {
+      root.replaceChildren(renderVgsTrack(activeTrack));
+    } else {
+      root.replaceChildren(renderTenseTrainerTrack());
+    }
+  }
+
+  for (const tab of trackTabs) {
+    tab.addEventListener('click', () => switchTrack(tab.dataset.track));
+  }
+
+  render();
+})();

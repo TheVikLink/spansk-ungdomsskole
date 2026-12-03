@@ -21,7 +21,10 @@ async function startUndervisningServer() {
   const address = server.address();
   return {
     url: `http://127.0.0.1:${address.port}`,
-    close: () => new Promise((resolve, reject) => server.close((err) => err ? reject(err) : resolve())),
+    close: () => new Promise((resolve, reject) => {
+      server.closeAllConnections?.();
+      server.close((err) => (err ? reject(err) : resolve()));
+    }),
   };
 }
 

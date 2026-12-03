@@ -20,10 +20,36 @@
 body {
   margin: 0 auto;
   padding: 1.2rem;
-  max-width: 56rem;
+  max-width: 62rem;
   background: var(--paper);
   color: var(--ink);
   font: 1.05rem/1.55 system-ui, -apple-system, sans-serif;
+}
+
+.brand-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand-wordmark:hover {
+  color: var(--accent-dark);
 }
 
 nav {
@@ -33,11 +59,36 @@ nav {
   margin-bottom: 1.5rem;
 }
 
+nav.top-nav {
+  gap: 0.35rem 0.9rem;
+  margin-bottom: 0;
+}
+
 nav a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   padding: 0.35rem 0.25rem;
+}
+
+nav.top-nav a {
+  min-height: 2.5rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.45rem;
+  color: #005c48;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav.top-nav a:hover {
+  background: var(--surface);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+nav.top-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: #ffffff;
 }
 
 .teacher-back-link {
@@ -374,6 +425,10 @@ input:focus-visible {
   align-items: center;
 }
 
+.filter-row-spaced {
+  margin-top: 0.4rem;
+}
+
 .filter-btn {
   font: inherit;
   font-size: 0.92rem;
@@ -464,6 +519,12 @@ audio {
   gap: 0.75rem;
   list-style: none;
   padding: 0;
+}
+
+@media (min-width: 640px) {
+  .catalog.catalog-featured-2x2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .catalog a {

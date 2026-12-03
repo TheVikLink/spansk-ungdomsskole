@@ -19,7 +19,7 @@ for (const name of ['dictationAudioUrl', 'listeningAudioUrl', 'getDictationAudio
   vm.runInContext(end < 0 ? tail : tail.slice(0, end), runtime);
 }
 
-test('every listening, dictation, and approved word audio URL matches an exact tracked filename on case-sensitive systems', () => {
+test('every listening, dictation, approved word, and active exam audio URL matches an exact tracked filename on case-sensitive systems', () => {
   // macOS file lookup can hide both case and Unicode differences. Compare with
   // Git's exact paths, which are the filenames checked out by Linux CI/Pages.
   const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', 'audio/'], { encoding: 'utf8' }).split('\0').filter(Boolean));
@@ -37,5 +37,33 @@ test('every listening, dictation, and approved word audio URL matches an exact t
   for (const entry of approvedWordAudio.entries || []) {
     if (!tracked.has(entry.path)) missing.push(entry.path);
   }
-  assert.deepEqual(missing, [], 'App audio URLs must match Git filenames exactly, including Unicode composition');
+
+  const examContext = { window: {} };
+  vm.runInNewContext(readFileSync('eksamen/exam-data.js', 'utf8'), examContext);
+  const examData = examContext.EXAM_WORKSHOP_DATA;
+  for (const task of examData?.tracks?.['10-trinn']?.tasks || []) {
+    for (const q of task.examinerQuestions || []) {
+      if (q.audioSrc) {
+        const cleanPath = q.audioSrc.replace(/^\.\.\//, '');
+        if (!tracked.has(cleanPath)) missing.push(cleanPath);
+      }
+    }
+  }
+  for (const vgsId of ['vgs-1', 'vgs-2']) {
+    for (const set of examData?.tracks?.[vgsId]?.sets || []) {
+      const lt = set.listeningTask;
+      if (lt?.audioSrc) {
+        const cleanPath = lt.audioSrc.replace(/^\.\.\//, '');
+        if (!tracked.has(cleanPath)) missing.push(cleanPath);
+      }
+      for (const q of set.oralTask?.questions || []) {
+        if (q.audioSrc) {
+          const cleanPath = q.audioSrc.replace(/^\.\.\//, '');
+          if (!tracked.has(cleanPath)) missing.push(cleanPath);
+        }
+      }
+    }
+  }
+
+  assert.deepEqual(missing, [], 'App and exam audio URLs must match Git filenames exactly, including Unicode composition');
 });

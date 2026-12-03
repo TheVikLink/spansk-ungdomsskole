@@ -231,6 +231,8 @@ test('buildVercelPublic stages only top-level portal assets and free sample less
   try {
     await Promise.all([
       put('index.html', '<h1>App</h1>'),
+      put('eksamen/index.html', 'eksamen'),
+      put('laerer/index.html', 'laerer'),
       put('manifest.webmanifest', '{}'),
       put('sw.js', 'self.test = true;'),
       put('dist/tailwind.css', 'body{}'),

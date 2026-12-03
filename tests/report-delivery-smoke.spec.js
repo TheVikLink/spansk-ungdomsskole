@@ -21,7 +21,7 @@ test('real download and file import in a clean profile preserve activity and ver
   try {
     await recovered.goto(server.url);
     expect(await recovered.evaluate(()=>localStorage.getItem('spansk123_studentName'))).toBeNull();
-    const choosing=recovered.waitForEvent('filechooser');await recovered.getByRole('button',{name:'📂 Importer fremgang fra fil',exact:true}).click();
+    const choosing=recovered.waitForEvent('filechooser');await recovered.getByRole('button',{name:'Importer fremgang fra fil',exact:true}).click();
     await (await choosing).setFiles(file);
     await expect(recovered.locator('#mainApp')).toBeVisible();
     expect(await recovered.evaluate(()=>practiceHistory)).toEqual(expected.history);
