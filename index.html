@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="95f1d59f3c58e808">
+    <meta name="app-build" content="0ba6fb34278b657b">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -131,39 +131,65 @@
         <section id="cultureWelcomeContext" aria-label="Valgt kulturopplegg" hidden></section>
 
         <div id="welcomeForm">
+            <div id="welcomeTrackPicker" class="welcome-track-picker" role="group" aria-labelledby="welcomeTrackLabel">
+                <p id="welcomeTrackLabel" class="welcome-track-label">Hvor starter du?</p>
+                <div class="welcome-track-grid">
+                    <button type="button" class="welcome-track-card is-selected" data-welcome-track="a0" aria-pressed="true" onclick="selectWelcomeTrack('a0')">
+                        <strong>8. trinn eller helt ny</strong>
+                        <span>Nivå A0, grunnleggende</span>
+                    </button>
+                    <button type="button" class="welcome-track-card" data-welcome-track="a1" aria-pressed="false" onclick="selectWelcomeTrack('a1')">
+                        <strong>9.–10. trinn</strong>
+                        <span>Nivå A1, ungdomsskole</span>
+                    </button>
+                    <button type="button" class="welcome-track-card" data-welcome-track="a2" aria-pressed="false" onclick="selectWelcomeTrack('a2')">
+                        <strong>VGS Spansk I</strong>
+                        <span>Nivå A2, videregående</span>
+                    </button>
+                    <button type="button" class="welcome-track-card" data-welcome-track="b1" aria-pressed="false" onclick="selectWelcomeTrack('b1')">
+                        <strong>VGS Spansk II</strong>
+                        <span>Nivå B1, videregående</span>
+                    </button>
+                </div>
+            </div>
+
             <label for="studentNameInput" class="sr-only">Fornavn eller elevkode</label>
             <input type="text" id="studentNameInput" class="login-input" placeholder="Navn eller elevkode" maxlength="50">
-            <button class="login-btn login-btn-primary" onclick="startApp()">Start øving</button>
+            <button type="button" class="login-btn login-btn-primary" onclick="startApp()">Start øving</button>
+            <button type="button" id="welcomeDiagnosisBtn" class="login-btn login-btn-outline" onclick="startAppWithDiagnosis()">Ta 3-minutters nivåsjekk</button>
             <p class="login-hint mt-2">Navn er valgfritt. Det lagres bare i nettleseren og står i den lokale oppsummeringen.</p>
-            <p class="login-hint mt-2">
-                <a href="laerer/index.html">Spansklærer? Se lærerside, QR-gloser, Eksamensverksted og 46 timer</a>
-            </p>
 
             <section id="welcomeMadrigalPreview" class="welcome-madrigal-card" aria-labelledby="welcomeMadrigalTitle"></section>
 
-            <div class="mt-4">
+            <div id="welcomeSecondarySection" class="welcome-secondary-section mt-4">
                 <div class="login-divider">Har du brukt appen før?</div>
-                <button class="login-btn login-btn-secondary" onclick="importProgressFile()">Importer fremgang fra fil</button>
+                <button type="button" class="login-btn login-btn-secondary" onclick="importProgressFile()">Importer fremgang fra fil</button>
                 <details class="login-hint mt-2">
                     <summary>Om sikkerhetskopi og bytte av enhet</summary>
                     <p class="mt-1">
                         Støtter både ny og gammel versjon av appen. Hvis nettleserdata slettes, kan fremgangen bare hentes tilbake fra en sikkerhetskopi. Elevkoden gjenoppretter ikke data. Velg «Importer fremgang fra fil» på denne eller en ny enhet.
                     </p>
                 </details>
-                <div class="welcome-quick-links" aria-label="Snarveier for lærere og eksamen">
-                    <a class="welcome-quick-card" href="eksamen/index.html">
-                        <strong>Eksamensverkstedet</strong>
-                        <span>10. trinn muntlig, VGS I og VGS II</span>
-                    </a>
-                    <a class="welcome-quick-card" href="laerer/index.html">
-                        <strong>For spansklærere</strong>
-                        <span>Oversikt etter klassetrinn, QR-gloser og 1-klikks demo</span>
-                    </a>
-                    <a class="welcome-quick-card" href="undervisning/index.html">
-                        <strong>46 undervisningstimer</strong>
-                        <span>45-min opplegg med lyd og A/B-kort</span>
-                    </a>
-                </div>
+                <details class="login-hint mt-3">
+                    <summary>For lærere, eksamen og undervisningstimer</summary>
+                    <div class="welcome-quick-links" aria-label="Snarveier for lærere og eksamen">
+                        <a class="welcome-quick-card" href="eksamen/index.html">
+                            <strong>Eksamensverkstedet</strong>
+                            <span>10. trinn muntlig, VGS I og VGS II</span>
+                        </a>
+                        <a class="welcome-quick-card" href="laerer/index.html">
+                            <strong>For spansklærere</strong>
+                            <span>Oversikt etter klassetrinn, QR-gloser og 1-klikks demo</span>
+                        </a>
+                        <a class="welcome-quick-card" href="undervisning/index.html">
+                            <strong>46 undervisningstimer</strong>
+                            <span>45-min opplegg med lyd og A/B-kort</span>
+                        </a>
+                    </div>
+                </details>
+                <p class="login-hint mt-2">
+                    <a href="laerer/index.html">Spansklærer? Gå til lærersiden</a>
+                </p>
                 <p class="login-hint mt-2">
                     <a href="/school">Skolepakke med Feide</a> &nbsp;|&nbsp; <a href="/about">Om oss</a> &nbsp;|&nbsp; <a href="/contact">Kontakt</a> &nbsp;|&nbsp; <a href="/privacy">Personvern</a> &nbsp;|&nbsp; <a href="/besoksstatistikk.html">Besøksstatistikk</a>
                 </p>
@@ -210,6 +236,7 @@
         </nav>
 
         <main id="mainContent" tabindex="-1">
+        <section id="diagnosisPanel" class="panel hidden" aria-live="polite"></section>
         <div id="homePage" class="panel hidden">
             <div id="homePrimaryContent"></div>
         </div>
@@ -1266,6 +1293,8 @@
     "targetType": "word",
     "targetId": "core.hola",
     "direction": "esToNo",
+    "cefrLevel": "A0",
+    "stage": "a0_confirm",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -1320,6 +1349,8 @@
     "targetType": "word",
     "targetId": "core.gracias",
     "direction": "noToEs",
+    "cefrLevel": "A0",
+    "stage": "a0_confirm",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -1369,6 +1400,8 @@
     "targetType": "word",
     "targetId": "core.madre",
     "direction": "esToNo",
+    "cefrLevel": "A0",
+    "stage": "a0_supplement",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -1428,6 +1461,8 @@
     "targetType": "word",
     "targetId": "core.cinco",
     "direction": "noToEs",
+    "cefrLevel": "A0",
+    "stage": "a0_supplement",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -1477,6 +1512,8 @@
     "targetType": "skill",
     "targetId": "a0.identity.me_llamo",
     "direction": null,
+    "cefrLevel": "A0",
+    "stage": "a0_confirm",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -1539,6 +1576,8 @@
     "targetType": "skill",
     "targetId": "a0.identity.soy_de",
     "direction": null,
+    "cefrLevel": "A0",
+    "stage": "a0_supplement",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -1601,6 +1640,8 @@
     "targetType": "skill",
     "targetId": "a0.articles.indefinite_singular",
     "direction": null,
+    "cefrLevel": "A0",
+    "stage": "a0_confirm",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -1676,6 +1717,8 @@
     "targetType": "skill",
     "targetId": "a0.articles.definite_singular",
     "direction": null,
+    "cefrLevel": "A0",
+    "stage": "a0_supplement",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -1751,6 +1794,8 @@
     "targetType": "skill",
     "targetId": "a1.verbs.regular_ar.present",
     "direction": null,
+    "cefrLevel": "A1",
+    "stage": "a1_entry",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -1808,6 +1853,8 @@
     "targetType": "skill",
     "targetId": "a1.verbs.regular_er.present",
     "direction": null,
+    "cefrLevel": "A1",
+    "stage": "a1_entry",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -1865,6 +1912,8 @@
     "targetType": "skill",
     "targetId": "a1.gustar.basic",
     "direction": null,
+    "cefrLevel": "A1",
+    "stage": "a1_entry",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -1940,6 +1989,8 @@
     "targetType": "skill",
     "targetId": "a1.ser_estar.identity_or_location",
     "direction": null,
+    "cefrLevel": "A1",
+    "stage": "a1_entry",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -2012,6 +2063,588 @@
       ],
       "reviewedAt": "2026-08-11",
       "notes": "Lokasjon er eksplisitt; itemet tester ikke permanent/midlertidig-regelen.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.a2.verbs.indefinido.hablar",
+    "contentVersion": 1,
+    "instructionNb": "Skriv riktig preteritumsform (indefinido) av hablar.",
+    "prompt": "Ayer yo ___ con María. (hablar)",
+    "promptNo": "I går snakket jeg med María.",
+    "targetType": "skill",
+    "targetId": "a2.verbs.indefinido",
+    "direction": null,
+    "cefrLevel": "A2",
+    "stage": "a2_frontier",
+    "responseMode": "typed",
+    "acceptedAnswers": [
+      {
+        "answerId": "hable",
+        "value": "hablé",
+        "canonicalMeaningId": "indefinido_hablar_yo"
+      }
+    ],
+    "primaryConstruct": "verb_indefinido",
+    "secondaryConstructs": [
+      "productive_control"
+    ],
+    "informativeBands": [
+      "A2"
+    ],
+    "productiveAnchor": true,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": true
+    },
+    "variantRules": [
+      {
+        "ruleId": "hable_without_accent",
+        "values": [
+          "hable"
+        ],
+        "classification": "accent_or_case_variant",
+        "evidenceWeight": 0.9,
+        "reasonCode": "missing_diacritic"
+      }
+    ],
+    "nearMissRules": [
+      {
+        "ruleId": "hablo_present",
+        "values": [
+          "hablo"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "present_for_past"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Tidsmarkør ayer og eksplisitt pronomen yo avgrenser til hablé.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.a2.verbs.imperfecto.jugar",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig imperfektumform for en vane i fortid.",
+    "prompt": "De pequeño, siempre ___ al fútbol los sábados. (jugar)",
+    "promptNo": "Som liten spilte jeg alltid fotball på lørdager.",
+    "targetType": "skill",
+    "targetId": "a2.verbs.imperfecto",
+    "direction": null,
+    "cefrLevel": "A2",
+    "stage": "a2_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "jugaba",
+        "value": "jugaba",
+        "canonicalMeaningId": "imperfecto_jugar_yo"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "jugaba",
+        "label": "jugaba"
+      },
+      {
+        "optionId": "jugue",
+        "label": "jugué"
+      },
+      {
+        "optionId": "juego",
+        "label": "juego"
+      },
+      {
+        "optionId": "jugare",
+        "label": "jugaré"
+      }
+    ],
+    "primaryConstruct": "verb_imperfecto",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "A2"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "jugue_indefinido",
+        "values": [
+          "jugué"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "indefinido_for_imperfecto"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Vane i fortid med de pequeño og siempre krever imperfektum jugaba.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.a2.prepositions.por_para.choice",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig preposisjon for mottaker.",
+    "prompt": "Este regalo es ___ mi hermana.",
+    "promptNo": "Denne gaven er til søsteren min.",
+    "targetType": "skill",
+    "targetId": "a2.prepositions.por_para",
+    "direction": null,
+    "cefrLevel": "A2",
+    "stage": "a2_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "para",
+        "value": "para",
+        "canonicalMeaningId": "para_recipient"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "para",
+        "label": "para"
+      },
+      {
+        "optionId": "por",
+        "label": "por"
+      },
+      {
+        "optionId": "de",
+        "label": "de"
+      },
+      {
+        "optionId": "en",
+        "label": "en"
+      }
+    ],
+    "primaryConstruct": "por_para_recipient",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "A2"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "por_confusion",
+        "values": [
+          "por"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "por_para_confusion"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Eksplisitt norsk betydning («til») og mottaker gjør para entydig.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.a2.pronouns.direct_indirect.choice",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig direkte objektspronomen som erstatter «el libro».",
+    "prompt": "¿Tienes el libro? Sí, ___ tengo en la mochila.",
+    "promptNo": "Har du boka? Ja, jeg har den i sekken.",
+    "targetType": "skill",
+    "targetId": "a2.pronouns.direct_indirect",
+    "direction": null,
+    "cefrLevel": "A2",
+    "stage": "a2_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "lo",
+        "value": "lo",
+        "canonicalMeaningId": "direct_object_masculine_singular"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "lo",
+        "label": "lo"
+      },
+      {
+        "optionId": "la",
+        "label": "la"
+      },
+      {
+        "optionId": "le",
+        "label": "le"
+      },
+      {
+        "optionId": "los",
+        "label": "los"
+      }
+    ],
+    "primaryConstruct": "direct_object_pronoun",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "A2"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "le_confusion",
+        "values": [
+          "le"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "indirect_for_direct"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Inanimate maskulin entall el libro tar alltid direkte objekt lo.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.b1.verbs.subjuntivo.tener",
+    "contentVersion": 1,
+    "instructionNb": "Skriv presens konjunktiv (subjuntivo) av tener.",
+    "prompt": "Espero que tú ___ un buen viaje. (tener)",
+    "promptNo": "Jeg håper at du får en god reise.",
+    "targetType": "skill",
+    "targetId": "b1.verbs.subjuntivo",
+    "direction": null,
+    "cefrLevel": "B1",
+    "stage": "b1_frontier",
+    "responseMode": "typed",
+    "acceptedAnswers": [
+      {
+        "answerId": "tengas",
+        "value": "tengas",
+        "canonicalMeaningId": "subjuntivo_tener_tu"
+      }
+    ],
+    "primaryConstruct": "verb_subjuntivo",
+    "secondaryConstructs": [
+      "productive_control"
+    ],
+    "informativeBands": [
+      "B1"
+    ],
+    "productiveAnchor": true,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "tienes_indicative",
+        "values": [
+          "tienes"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "indicative_for_subjunctive"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Subjektskifte med espero que tú utløser entydig tengas.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.b1.verbs.condicional.viajar",
+    "contentVersion": 1,
+    "instructionNb": "Skriv kondisjonalis (yo) av viajar.",
+    "prompt": "Con más tiempo, yo ___ por América Latina. (viajar)",
+    "promptNo": "Med mer tid ville jeg reist rundt i Latin-Amerika.",
+    "targetType": "skill",
+    "targetId": "b1.verbs.condicional",
+    "direction": null,
+    "cefrLevel": "B1",
+    "stage": "b1_frontier",
+    "responseMode": "typed",
+    "acceptedAnswers": [
+      {
+        "answerId": "viajaria",
+        "value": "viajaría",
+        "canonicalMeaningId": "condicional_viajar_yo"
+      }
+    ],
+    "primaryConstruct": "verb_condicional",
+    "secondaryConstructs": [
+      "productive_control"
+    ],
+    "informativeBands": [
+      "B1"
+    ],
+    "productiveAnchor": true,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": true
+    },
+    "variantRules": [
+      {
+        "ruleId": "viajaria_without_accent",
+        "values": [
+          "viajaria"
+        ],
+        "classification": "accent_or_case_variant",
+        "evidenceWeight": 0.9,
+        "reasonCode": "missing_diacritic"
+      }
+    ],
+    "nearMissRules": [
+      {
+        "ruleId": "viajare_future",
+        "values": [
+          "viajaré"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "future_for_conditional"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Eksplisitt yo og norsk «ville reist» gjør viajaría entydig.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.b1.clauses.si_conditions.choice",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig verbform i en hypotetisk si-setning.",
+    "prompt": "Si ___ más tiempo, aprendería otro idioma.",
+    "promptNo": "Hvis jeg hadde mer tid, ville jeg lært et annet språk.",
+    "targetType": "skill",
+    "targetId": "b1.clauses.si_conditions",
+    "direction": null,
+    "cefrLevel": "B1",
+    "stage": "b1_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "tuviera",
+        "value": "tuviera",
+        "canonicalMeaningId": "si_imperfect_subjunctive_tener"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "tuviera",
+        "label": "tuviera"
+      },
+      {
+        "optionId": "tengo",
+        "label": "tengo"
+      },
+      {
+        "optionId": "tendre",
+        "label": "tendré"
+      },
+      {
+        "optionId": "tenia",
+        "label": "tenía"
+      }
+    ],
+    "primaryConstruct": "si_hypothetical",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "B1"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "tenia_indicative",
+        "values": [
+          "tenía"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "indicative_in_hypothetical_si"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Kondisjonalis aprendería krever pretérito imperfecto de subjuntivo; bare tuviera passer av alternativene.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.b1.text.connectors.choice",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig tekstbinder for motsetning («selv om»).",
+    "prompt": "Salimos a caminar ___ hacía frío.",
+    "promptNo": "Vi gikk ut for å gå tur selv om det var kaldt.",
+    "targetType": "skill",
+    "targetId": "b1.text.connectors",
+    "direction": null,
+    "cefrLevel": "B1",
+    "stage": "b1_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "aunque",
+        "value": "aunque",
+        "canonicalMeaningId": "connector_aunque"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "aunque",
+        "label": "aunque"
+      },
+      {
+        "optionId": "porque",
+        "label": "porque"
+      },
+      {
+        "optionId": "por_eso",
+        "label": "por eso"
+      },
+      {
+        "optionId": "sin_embargo",
+        "label": "sin embargo"
+      }
+    ],
+    "primaryConstruct": "text_connector_concession",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "B1"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "sin_embargo_syntax",
+        "values": [
+          "sin embargo"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "wrong_clause_connector"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Eksplisitt norsk leddsetningsbetydning («selv om») skiller aunque fra adverbet sin embargo.",
       "checkedForAlternativeCorrectAnswers": true,
       "checkedForRegionalVariation": true
     },
@@ -3874,7 +4507,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         let quizStatsWriteBlocked = false;
         let diagnosisWriteBlocked = false;
         let diagnosisFeedback = null;
-        let brainmapFilterState = { level: 'all', category: 'all' };
+        let brainmapFilterState = { level: 'active', category: 'all' };
         const DICTATION_KEY = 'spansk123_dictation_v1';
         const DICTATION_STORIES = [
             { id:'madrid-plaza', title:'En morgen i Madrid', level:'A0', region:'Spania', place:'Madrid', theme:'Byliv', intro:'Ana går til torget en solrik morgen.', hints:['la plaza = torget'], audioDir:'Ana vive en Madrid', audioExt:'wav', fullAudio:'Ana vive en Madrid full.m4a', segments:[['Ana vive en Madrid.','Ana vive en Madrid 1'],['Por la mañana, sale de casa.','Ana vive en Madrid 2'],['Camina hasta la plaza.','Ana vive en Madrid 3'],['Hay muchas personas.','Ana vive en Madrid 4'],['Ana compra pan.','Ana vive en Madrid 5'],['Después, ve un perro pequeño.','Ana vive en Madrid 6'],['El perro tiene una pelota roja.','Ana vive en Madrid 7'],['Ana vuelve a casa contenta.','Ana vive en Madrid 8']] },
@@ -22838,6 +23471,17 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         }
 
         const PRACTICE_LEVEL_KEY = 'spansk123_practiceLevel';
+        const STARTER_BAND_KEY = 'spansk123_starterBand';
+        const TEACHER_FOCUS_KEY = 'spansk123_teacherFocus_v1';
+        const LEVEL_UPGRADE_DISMISSED_KEY = 'spansk123_dismissedLevelUpgrade';
+        const TEACHER_FOCUS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+        const HOME_STARTER_VOCAB_IDS = [
+            'vocab-0064', 'vocab-0065', 'vocab-0066', 'vocab-0412', 'vocab-0417',
+            'vocab-0421', 'vocab-0434', 'vocab-0435', 'vocab-0436', 'vocab-0437',
+            'vocab-0307', 'vocab-0438', 'vocab-0439', 'vocab-0440',
+            'vocab-0068', 'vocab-0069', 'vocab-0418', 'vocab-0419', 'vocab-0422', 'vocab-0425'
+        ];
+        const HOME_STARTER_VOCAB_ID_SET = new Set(HOME_STARTER_VOCAB_IDS);
         const PRACTICE_LEVELS = {
             ungdomsskole: {
                 id: 'ungdomsskole',
@@ -22893,6 +23537,45 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return 1;
         }
 
+        function getFineCefrRank(cefr) {
+            const raw = String(cefr || 'A1').trim().toUpperCase();
+            if (raw.startsWith('B1')) return 3;
+            if (raw.startsWith('A2')) return 2;
+            if (raw.startsWith('A0')) return 0;
+            return 1;
+        }
+
+        function normalizeStarterBand(value) {
+            const raw = String(value || '').trim().toUpperCase();
+            if (raw === 'A0' || raw === 'A1' || raw === 'A2' || raw === 'B1') return raw;
+            return null;
+        }
+
+        function getDefaultStarterBandForLevel(level = getPracticeLevel()) {
+            if (level === 'vgs2') return 'B1';
+            if (level === 'vgs1') return 'A2';
+            return 'A0';
+        }
+
+        function getStarterBand(level = getPracticeLevel()) {
+            if (level === 'vgs2') return 'B1';
+            if (level === 'vgs1') return 'A2';
+            try {
+                const stored = normalizeStarterBand(localStorage.getItem(STARTER_BAND_KEY));
+                return stored === 'A1' ? 'A1' : 'A0';
+            } catch {
+                return 'A0';
+            }
+        }
+
+        function setStarterBand(band, { persist = true } = {}) {
+            const normalized = normalizeStarterBand(band) || 'A0';
+            if (persist) {
+                try { localStorage.setItem(STARTER_BAND_KEY, normalized); } catch {}
+            }
+            return normalized;
+        }
+
         function isCefrAllowedForLevel(cefr, level = getPracticeLevel()) {
             return getCefrRank(cefr) <= getPracticeLevelMeta(level).rank;
         }
@@ -22931,9 +23614,18 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return isVocabCategoryAllowedForLevel(card.category, level);
         }
 
-        function setPracticeLevel(level, { persist = true, refresh = true } = {}) {
+        function setPracticeLevel(level, { persist = true, refresh = true, starterBand = null } = {}) {
             const previousLevel = getPracticeLevel();
             const normalized = normalizePracticeLevel(level) || 'ungdomsskole';
+            const requestedStarterBand = normalizeStarterBand(starterBand);
+            let resolvedStarterBand = getDefaultStarterBandForLevel(normalized);
+            if (normalized === 'ungdomsskole') {
+                if (requestedStarterBand === 'A0' || requestedStarterBand === 'A1') {
+                    resolvedStarterBand = requestedStarterBand;
+                } else if (previousLevel === 'ungdomsskole') {
+                    resolvedStarterBand = getStarterBand('ungdomsskole');
+                }
+            }
             if (typeof cards !== 'undefined' && Array.isArray(cards) && cards.length && typeof selectedCategories !== 'undefined') {
                 const prevAllowed = new Set(cards.filter(c => !c.cultureSetId && isCardAllowedForLevel(c, previousLevel)).map(c => c.category));
                 const nextAllowed = new Set(cards.filter(c => !c.cultureSetId && isCardAllowedForLevel(c, normalized)).map(c => c.category));
@@ -22949,9 +23641,126 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             }
             if (persist) {
                 try { localStorage.setItem(PRACTICE_LEVEL_KEY, normalized); } catch {}
+                setStarterBand(resolvedStarterBand, { persist: true });
+                if (previousLevel !== normalized) {
+                    try { localStorage.removeItem(LEVEL_UPGRADE_DISMISSED_KEY); } catch {}
+                }
+            }
+            if (previousLevel !== normalized && typeof brainmapFilterState === 'object' && brainmapFilterState) {
+                brainmapFilterState = { level: 'active', category: 'all' };
+            }
+            if (typeof syncWelcomeTrackSelection === 'function') {
+                syncWelcomeTrackSelection();
             }
             if (refresh) refreshPracticeLevelViews();
             return normalized;
+        }
+
+        function resolveRequiredLevelForTeacherFocus(focus) {
+            if (focus?.level) return normalizePracticeLevel(focus.level);
+            let requiredRank = 1;
+            if (focus?.grammarTopicId && typeof grammarTopics === 'object' && grammarTopics[focus.grammarTopicId]) {
+                requiredRank = Math.max(requiredRank, getCefrRank(grammarTopics[focus.grammarTopicId].level || 'A1'));
+            }
+            if (focus?.verbTense) {
+                const tenseRanks = {
+                    indefinido: 2,
+                    imperfecto: 2,
+                    futuroSimple: 3,
+                    condicional: 3,
+                    imperativoAfirmativo: 3,
+                    imperativoNegativo: 3,
+                    subjuntivo: 3,
+                    pluscuamperfecto: 3
+                };
+                requiredRank = Math.max(requiredRank, tenseRanks[focus.verbTense] || 1);
+            }
+            if (focus?.listeningStoryId && Array.isArray(LISTENING_STORIES)) {
+                const story = LISTENING_STORIES.find(item => item.id === focus.listeningStoryId);
+                if (story) requiredRank = Math.max(requiredRank, getCefrRank(story.level || 'A1'));
+            }
+            if (requiredRank >= 3) return 'vgs2';
+            if (requiredRank === 2) return 'vgs1';
+            return null;
+        }
+
+        function normalizeTeacherFocus(raw, nowMs = Date.now()) {
+            if (!raw || typeof raw !== 'object') return null;
+            const expiresAt = raw.expiresAt && Number.isFinite(Date.parse(raw.expiresAt))
+                ? Date.parse(raw.expiresAt)
+                : (nowMs + TEACHER_FOCUS_TTL_MS);
+            if (expiresAt <= nowMs) return null;
+            const level = normalizePracticeLevel(raw.level);
+            const rawGrammar = typeof raw.grammarTopicId === 'string' ? raw.grammarTopicId.trim() : '';
+            const grammarTopicId = rawGrammar && rawGrammar !== 'patterns'
+                && (typeof grammarTopics !== 'object' || Object.prototype.hasOwnProperty.call(grammarTopics, rawGrammar))
+                ? rawGrammar
+                : null;
+            const rawVerb = typeof raw.verbTense === 'string' ? raw.verbTense.trim() : '';
+            const verbTense = rawVerb
+                && (typeof VERB_TENSE_LABELS !== 'object' || Object.prototype.hasOwnProperty.call(VERB_TENSE_LABELS, rawVerb))
+                ? rawVerb
+                : null;
+            const rawStory = typeof raw.listeningStoryId === 'string' ? raw.listeningStoryId.trim() : '';
+            const listeningStoryId = rawStory
+                && (!Array.isArray(LISTENING_STORIES) || LISTENING_STORIES.some(story => story.id === rawStory))
+                ? rawStory
+                : null;
+            const wordCategory = typeof raw.wordCategory === 'string' && raw.wordCategory.trim()
+                ? raw.wordCategory.trim().slice(0, 60)
+                : null;
+            const wordCount = Math.max(0, Math.round(Number(raw.wordCount) || 0));
+            if (!level && !grammarTopicId && !verbTense && !listeningStoryId && !(wordCategory && wordCount > 0)) {
+                return null;
+            }
+            const title = typeof raw.title === 'string' && raw.title.trim()
+                ? raw.title.trim().slice(0, 60)
+                : 'Ukas fokus fra læreren';
+            const setAt = raw.setAt && Number.isFinite(Date.parse(raw.setAt)) ? String(raw.setAt) : new Date(nowMs).toISOString();
+            return {
+                title,
+                level,
+                grammarTopicId,
+                verbTense,
+                listeningStoryId,
+                wordCategory,
+                wordCount,
+                setAt,
+                expiresAt: new Date(expiresAt).toISOString()
+            };
+        }
+
+        function loadTeacherFocus(nowMs = Date.now()) {
+            try {
+                const rawText = localStorage.getItem(TEACHER_FOCUS_KEY);
+                if (!rawText) return null;
+                const parsed = JSON.parse(rawText);
+                const normalized = normalizeTeacherFocus(parsed, nowMs);
+                if (!normalized) {
+                    localStorage.removeItem(TEACHER_FOCUS_KEY);
+                    return null;
+                }
+                return normalized;
+            } catch {
+                return null;
+            }
+        }
+
+        function saveTeacherFocus(focus, nowMs = Date.now()) {
+            const normalized = normalizeTeacherFocus({
+                ...focus,
+                setAt: focus?.setAt || new Date(nowMs).toISOString(),
+                expiresAt: focus?.expiresAt || new Date(nowMs + TEACHER_FOCUS_TTL_MS).toISOString()
+            }, nowMs);
+            if (!normalized) return null;
+            try {
+                localStorage.setItem(TEACHER_FOCUS_KEY, JSON.stringify(normalized));
+            } catch {}
+            return normalized;
+        }
+
+        function clearTeacherFocus() {
+            try { localStorage.removeItem(TEACHER_FOCUS_KEY); } catch {}
         }
 
         function applyPracticeLevelFromUrl(search = location.search) {
@@ -22959,7 +23768,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const param = params.get('niva') ?? params.get('nivå');
             const normalized = normalizePracticeLevel(param);
             if (normalized) {
-                setPracticeLevel(normalized, { persist: true, refresh: false });
+                const rawParam = String(param || '').trim().toLowerCase();
+                const starterBand = rawParam === 'a1'
+                    ? 'A1'
+                    : getDefaultStarterBandForLevel(normalized);
+                setPracticeLevel(normalized, { persist: true, refresh: false, starterBand });
             }
             return normalized;
         }
@@ -22975,8 +23788,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             document.querySelectorAll('[data-practice-level-status]').forEach(el => {
                 el.innerHTML = `Viser innhold for <strong>${escapeHtml(meta.label)}</strong>. <button type="button" class="btn-link-inline" onclick="showSettings('level')">Endre nivå</button>`;
             });
-            if (typeof brainmapFilterState === 'object' && brainmapFilterState.level && brainmapFilterState.level !== 'all' && !isCefrAllowedForLevel(brainmapFilterState.level, level)) {
-                brainmapFilterState.level = 'all';
+            if (typeof brainmapFilterState === 'object' && brainmapFilterState.level) {
+                const validBrainmapLevels = new Set(['active', 'all', 'A0-A1', 'A0', 'A1', 'A2', 'B1']);
+                if (!validBrainmapLevels.has(brainmapFilterState.level)) {
+                    brainmapFilterState.level = 'active';
+                }
             }
             const isVgsLevel = level === 'vgs1' || level === 'vgs2';
             const navExam = document.getElementById('navExam');
@@ -23170,6 +23986,38 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         // APP START FUNCTIONS
         // ============================================
 
+        const WELCOME_TRACKS = {
+            a0: { level: 'ungdomsskole', starterBand: 'A0' },
+            a1: { level: 'ungdomsskole', starterBand: 'A1' },
+            a2: { level: 'vgs1', starterBand: 'A2' },
+            b1: { level: 'vgs2', starterBand: 'B1' }
+        };
+
+        function getActiveWelcomeTrackId() {
+            const level = getPracticeLevel();
+            if (level === 'vgs2') return 'b1';
+            if (level === 'vgs1') return 'a2';
+            return getStarterBand('ungdomsskole') === 'A1' ? 'a1' : 'a0';
+        }
+
+        function syncWelcomeTrackSelection() {
+            const picker = document.getElementById('welcomeTrackPicker');
+            if (!picker) return;
+            const activeTrack = getActiveWelcomeTrackId();
+            picker.querySelectorAll('[data-welcome-track]').forEach(btn => {
+                const selected = btn.dataset.welcomeTrack === activeTrack;
+                btn.classList.toggle('is-selected', selected);
+                btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            });
+        }
+
+        function selectWelcomeTrack(trackId) {
+            const track = WELCOME_TRACKS[trackId];
+            if (!track) return;
+            setPracticeLevel(track.level, { persist: true, refresh: false, starterBand: track.starterBand });
+            syncWelcomeTrackSelection();
+        }
+
         function startApp() {
             const nameInput = document.getElementById('studentNameInput');
             const name = nameInput.value.trim() || 'Elev';
@@ -23177,7 +24025,15 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             studentName = name;
             localStorage.setItem('spansk123_studentName', name);
 
+            const track = WELCOME_TRACKS[getActiveWelcomeTrackId()] || WELCOME_TRACKS.a0;
+            setPracticeLevel(track.level, { persist: true, refresh: false, starterBand: track.starterBand });
+
             showMainApp();
+        }
+
+        function startAppWithDiagnosis() {
+            startApp();
+            startDiagnosisFromUi();
         }
 
         function showMainApp() {
@@ -23363,6 +24219,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 LAST_EXPORT_KEY,
                 'spansk123_oldImportDone',
                 PRACTICE_LEVEL_KEY,
+                STARTER_BAND_KEY,
+                TEACHER_FOCUS_KEY,
+                LEVEL_UPGRADE_DISMISSED_KEY,
                 CORRECT_ANSWER_AUDIO_KEY,
                 LEARNING_PROGRESS_KEY,
                 DIAGNOSIS_KEY,
@@ -23626,13 +24485,37 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             Object.entries(data.skillProgress && typeof data.skillProgress === 'object' ? data.skillProgress : {}).forEach(([skillId, cell]) => {
                 skillProgress[skillId] = normalizeProgressCell(cell);
             });
+            const normalizePlacementBaseline = raw => {
+                if (!raw || typeof raw !== 'object') return null;
+                const validBands = new Set(['A0', 'A0+', 'A1-start', 'A1', 'A2', 'B1']);
+                const band = typeof raw.band === 'string' && validBands.has(raw.band) ? raw.band : null;
+                if (!band) return null;
+                const normalizedLevel = (typeof normalizePracticeLevel === 'function' ? normalizePracticeLevel(raw.practiceLevel) : null) || 'ungdomsskole';
+                const normalizedBand = (typeof normalizeStarterBand === 'function' ? normalizeStarterBand(raw.starterBand) : null)
+                    || (typeof getDefaultStarterBandForLevel === 'function' ? getDefaultStarterBandForLevel(normalizedLevel) : 'A0');
+                const clampInt = (value, min, max, fallback) => {
+                    const parsed = Number(value);
+                    if (!Number.isFinite(parsed)) return fallback;
+                    return Math.max(min, Math.min(max, Math.round(parsed)));
+                };
+                return {
+                    band,
+                    practiceLevel: normalizedLevel,
+                    starterBand: normalizedBand,
+                    assumedMasteredThroughRank: clampInt(raw.assumedMasteredThroughRank, 0, 2, 0),
+                    assumedMasteredThroughFineRank: clampInt(raw.assumedMasteredThroughFineRank, -1, 2, -1),
+                    completedAt: normalizeProgressDate(raw.completedAt)
+                };
+            };
+            const placementBaseline = normalizePlacementBaseline(data.placementBaseline);
 
             return {
                 schemaVersion: LEARNING_PROGRESS_SCHEMA_VERSION,
                 createdAt: data.createdAt || nowIso,
                 updatedAt: data.updatedAt || data.createdAt || nowIso,
                 wordProgress,
-                skillProgress
+                skillProgress,
+                ...(placementBaseline ? { placementBaseline } : {})
             };
         }
 
@@ -23976,6 +24859,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 evidenceCount: Math.max(0, Number(source.evidenceCount) || 0),
                 productiveAnchorCount: Math.max(0, Number(source.productiveAnchorCount) || 0),
                 insufficientEvidence: Boolean(source.insufficientEvidence),
+                stageHistory: Array.isArray(source.stageHistory) ? source.stageHistory.map(String) : [],
                 observationsVersion: Number(source.observationsVersion) || 1,
                 itemVersions: source.itemVersions && typeof source.itemVersions === 'object' ? source.itemVersions : {},
                 sessionId: typeof source.sessionId === 'string' ? source.sessionId : null,
@@ -24283,14 +25167,21 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return `<details id="mixedQuizStreakSummary" class="quiz-streak ${days ? 'quiz-streak-active' : ''}"><summary><span class="quiz-streak-icon">${walker}</span> <strong>${days} dag${days === 1 ? '' : 'er'} på rad</strong> <span class="quiz-today-count">${todayCount} quiz i dag</span></summary><p>Minst én fullført quiz hver dag holder rekken i gang. Flere quizer samme dag teller fortsatt som én dag.</p></details>`;
         }
 
+        function getDiagnosisStageQuestionIds(stage) {
+            return diagnosisQuestionCatalog.filter(question => question.stage === stage).map(question => question.id);
+        }
+
         function startDiagnosis(nowIso = new Date().toISOString()) {
             diagnosisFeedback = null;
+            const entryIds = getDiagnosisStageQuestionIds('a1_entry');
+            const initialQuestionIds = entryIds.length ? entryIds : diagnosisQuestionCatalog.map(question => question.id);
             return saveDiagnosisState({
                 schemaVersion: DIAGNOSIS_SCHEMA_VERSION,
                 status: 'in_progress',
                 startedAt: nowIso,
                 completedAt: null,
-                questionIds: diagnosisQuestionCatalog.map(question => question.id),
+                questionIds: initialQuestionIds,
+                stageHistory: entryIds.length ? ['a1_entry'] : [],
                 answers: [],
                 resultBand: null,
                 recommendedSkillIds: [],
@@ -24405,7 +25296,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 verb_futuroSimple: 'Futuro simple dannes vanligvis ved å legge endingen rett på infinitiv.',
                 verb_condicional: 'Kondisjonalis bruker infinitiv pluss endingene -ía, -ías, -ía, -íamos, -íais, -ían.',
                 verb_subjuntivo: 'Presens konjunktiv (subjuntivo) brukes etter uttrykk for ønske, tvil, følelse eller nødvendighet.',
-                verb_pluscuamperfecto: 'Pluskvamperfektum dannes med imperfektum av haber (había …) og perfektum partisipp.'
+                verb_pluscuamperfecto: 'Pluskvamperfektum dannes med imperfektum av haber (había …) og perfektum partisipp.',
+                por_para_recipient: '«Para» brukes om mottaker og mål, mens «por» ofte viser årsak eller bytte.',
+                direct_object_pronoun: 'Direkte objekt for hankjønn entall («el libro») erstattes av «lo», ikke «le».',
+                si_hypothetical: 'Etter «si» i en hypotetisk betingelsessetning brukes preteritum konjunktiv (tuviera) sammen med kondisjonalis.',
+                text_connector_concession: '«Aunque» innleder en leddsetning med betydningen «selv om».'
             };
             return explanations[item.primaryConstruct] || (item.itemType === 'vocabulary'
                 ? 'Øv på denne glosen igjen — se Kunnskapskart for å se hvilke ord du trenger mer på.'
@@ -24531,6 +25426,31 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 answeredAt: nowIso
             });
             state.processedResponseIds.push(responseId);
+
+            const stageHistory = Array.isArray(state.stageHistory) ? state.stageHistory : [];
+            const activeStage = stageHistory[stageHistory.length - 1];
+            const isStageComplete = stage => {
+                const ids = getDiagnosisStageQuestionIds(stage);
+                return ids.length > 0 && ids.every(id => state.answers.some(entry => entry.questionId === id));
+            };
+            const countStagePassed = stage => {
+                const ids = new Set(getDiagnosisStageQuestionIds(stage));
+                return state.answers.filter(entry => ids.has(entry.questionId) && ['correct', 'accent_or_case_variant'].includes(entry.resultKind)).length;
+            };
+            const appendStage = stage => {
+                const nextIds = getDiagnosisStageQuestionIds(stage).filter(id => !state.questionIds.includes(id));
+                if (!nextIds.length) return;
+                state.questionIds.push(...nextIds);
+                state.stageHistory = [...stageHistory, stage];
+            };
+            if (activeStage === 'a1_entry' && isStageComplete('a1_entry')) {
+                appendStage(countStagePassed('a1_entry') < 2 ? 'a0_confirm' : 'a2_frontier');
+            } else if (activeStage === 'a2_frontier' && isStageComplete('a2_frontier')) {
+                if (countStagePassed('a2_frontier') >= 2) {
+                    appendStage('b1_frontier');
+                }
+            }
+
             return saveDiagnosisState(state);
         }
 
@@ -24541,7 +25461,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return 'A1';
         }
 
-        function calculateDiagnosisRouting(answers = [], observationsCount = answers.length) {
+        function calculateDiagnosisRouting(answers = [], observationsCount = answers.length, askedCount = answers.length) {
             const weights = {
                 correct: 1,
                 accent_or_case_variant: 0.9,
@@ -24554,9 +25474,29 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const productiveAnchorCount = answers.filter(answer =>
                 Boolean(answer.productiveAnchor) && ['correct', 'accent_or_case_variant'].includes(answer.resultKind)
             ).length;
-            if (answeredItems < 8) {
+            const stageByQuestionId = new Map(diagnosisQuestionCatalog.map(question => [question.id, question.stage]));
+            const stageStats = stage => {
+                const taken = answers.filter(answer => stageByQuestionId.get(answer.questionId) === stage);
+                const passed = taken.filter(answer => ['correct', 'accent_or_case_variant'].includes(answer.resultKind)).length;
+                return { taken: taken.length, passed };
+            };
+            const a0 = stageStats('a0_confirm');
+            const a1 = stageStats('a1_entry');
+            const a2 = stageStats('a2_frontier');
+            const b1 = stageStats('b1_frontier');
+
+            const hasPassedBranch = (b1.taken > 0 && b1.passed >= 2)
+                || (a2.taken > 0 && a2.passed >= 2)
+                || (a1.taken > 0 && a1.passed >= 2);
+            const effectiveAsked = Math.max(Number(askedCount) || 0, answers.length);
+            const minAnswered = Math.min(8, Math.max(6, Math.ceil(effectiveAsked * 0.75)));
+            if (answeredItems < minAnswered && !hasPassedBranch) {
                 return {
                     resultBand: 'A0+',
+                    practiceLevel: 'ungdomsskole',
+                    starterBand: 'A0',
+                    assumedMasteredThroughRank: 0,
+                    assumedMasteredThroughFineRank: -1,
                     confidence: 'low',
                     evidenceCount: answeredItems,
                     productiveAnchorCount,
@@ -24564,12 +25504,41 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     insufficientEvidence: true
                 };
             }
+
             let resultBand = 'A0';
-            if (evidenceScore >= 8.5 && productiveAnchorCount >= 2) resultBand = 'A1';
-            else if (evidenceScore >= 5.5 && productiveAnchorCount >= 1) resultBand = 'A1-start';
-            else if (evidenceScore >= 2.5) resultBand = 'A0+';
+            let practiceLevel = 'ungdomsskole';
+            let starterBand = 'A0';
+            let assumedMasteredThroughRank = 0;
+            let assumedMasteredThroughFineRank = -1;
+
+            if (b1.taken > 0 && b1.passed >= 2) {
+                resultBand = 'B1';
+                practiceLevel = 'vgs2';
+                starterBand = 'B1';
+                assumedMasteredThroughRank = 2;
+                assumedMasteredThroughFineRank = 2;
+            } else if (a2.taken > 0 && a2.passed >= 2) {
+                resultBand = 'A2';
+                practiceLevel = 'vgs1';
+                starterBand = 'A2';
+                assumedMasteredThroughRank = 1;
+                assumedMasteredThroughFineRank = 1;
+            } else if (a1.taken > 0 && a1.passed >= 2) {
+                resultBand = 'A1';
+                practiceLevel = 'ungdomsskole';
+                starterBand = 'A1';
+                assumedMasteredThroughRank = 0;
+                assumedMasteredThroughFineRank = 0;
+            } else if (a0.passed >= 2 || evidenceScore >= 2.5) {
+                resultBand = 'A0+';
+            }
+
             return {
                 resultBand,
+                practiceLevel,
+                starterBand,
+                assumedMasteredThroughRank,
+                assumedMasteredThroughFineRank,
                 confidence: observationsCount >= 20 ? 'medium' : 'low',
                 evidenceCount: answeredItems,
                 productiveAnchorCount,
@@ -24583,7 +25552,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const routing = calculateDiagnosisRouting(state.answers.map(answer => ({
                 ...answer,
                 productiveAnchor: answer.productiveAnchor ?? diagnosisQuestionCatalog.find(question => question.id === answer.questionId)?.productiveAnchor
-            })), state.answers.length);
+            })), state.answers.length, state.questionIds.length);
             const recommended = state.answers
                 .filter(answer => !answer.correct && answer.targetType === 'skill')
                 .map(answer => answer.targetId)
@@ -24597,7 +25566,22 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             state.productiveAnchorCount = routing.productiveAnchorCount;
             state.confidence = routing.confidence;
             state.insufficientEvidence = routing.insufficientEvidence;
-            return saveDiagnosisState(state);
+            const saved = saveDiagnosisState(state);
+
+            if (typeof setPracticeLevel === 'function') {
+                setPracticeLevel(routing.practiceLevel, { persist: true, refresh: false, starterBand: routing.starterBand });
+            }
+            const progress = loadLearningProgress(nowIso);
+            progress.placementBaseline = {
+                band: routing.resultBand,
+                practiceLevel: routing.practiceLevel,
+                starterBand: routing.starterBand,
+                assumedMasteredThroughRank: routing.assumedMasteredThroughRank,
+                assumedMasteredThroughFineRank: routing.assumedMasteredThroughFineRank,
+                completedAt: nowIso
+            };
+            saveLearningProgress(progress);
+            return saved;
         }
 
         function getNextDiagnosisQuestion(state = loadDiagnosisState()) {
@@ -24611,133 +25595,123 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (!panel) return;
             const state = loadDiagnosisState();
 
-            if (state.status === 'complete') {
-                activeSessionType = null;
-                document.getElementById('homePage')?.classList.remove('hidden');
-                const diagnosisWasSkipped = state.answers.length === 0 && state.resultBand === 'A0';
+            if (state.status !== 'in_progress') {
+                if (activeSessionType === 'diagnosis') activeSessionType = null;
                 panel.removeAttribute('data-response-mode');
                 panel.removeAttribute('data-accepted-answer');
-                if (!diagnosisWasSkipped) {
-                    panel.classList.add('hidden');
-                    panel.replaceChildren();
-                    return;
+                panel.classList.add('hidden');
+                panel.replaceChildren();
+                if (!currentActivePage || currentActivePage === 'home') {
+                    document.getElementById('homePage')?.classList.remove('hidden');
                 }
-                panel.classList.remove('hidden');
-                panel.innerHTML = `
-                    <div class="page-header">
-                        <h2>Nivåtest hoppet over</h2>
-                        <p>Tidligere fremgang er importert. Du starter på A0 og kan ta nivåtesten senere fra denne siden.</p>
-                    </div>
-                    <div class="homework-summary">
-                        <strong id="diagnosisResultBand">${state.resultBand || 'A0'}</strong>
-                        <p>Dette er et foreløpig øvingsforslag fra noen få oppgaver, ikke en vurdering av hele spansknivået ditt.</p>
-                        <p>Anbefalt å øve videre på: Dagens quiz velger neste steg.</p>
-                        <button class="btn btn-secondary mt-3" onclick="startDiagnosisFromUi()">Ta nivåtest nå</button>
-                    </div>
-                `;
                 return;
             }
 
-            if (state.status === 'in_progress') {
-                activeSessionType = 'diagnosis';
-                document.getElementById('homePage')?.classList.add('hidden');
-                const totalCount = state.questionIds.length || 12;
-                const answeredCount = state.answers.length;
-                const currentQuestionNumber = Math.min(answeredCount + (diagnosisFeedback ? 0 : 1), totalCount);
-                const progressPct = totalCount > 0 ? (currentQuestionNumber / totalCount) * 100 : 0;
-                const studyHeader = `
-                    <div class="study-header diagnosis-study-header">
-                        <button type="button" class="btn btn-outline btn-sm" id="diagnosisCancelBtn" onclick="cancelDiagnosis()">✕ Avslutt</button>
-                        <div class="session-progress">
-                            <div class="session-progress-bar">
-                                <div class="session-progress-fill" style="width: ${progressPct}%"></div>
-                            </div>
-                            <div class="session-stats">Spørsmål ${currentQuestionNumber} av ${totalCount}</div>
+            activeSessionType = 'diagnosis';
+            document.getElementById('homePage')?.classList.add('hidden');
+            const totalCount = state.questionIds.length || 4;
+            const answeredCount = state.answers.length;
+            const currentQuestionNumber = Math.min(answeredCount + (diagnosisFeedback ? 0 : 1), totalCount);
+            const progressPct = totalCount > 0 ? (currentQuestionNumber / totalCount) * 100 : 0;
+            const stageLabels = {
+                a1_entry: 'Del 1: Kjerne på A1',
+                a0_confirm: 'Del 2: Grunnlag på A0',
+                a0_supplement: 'Grunnlag på A0',
+                a2_frontier: 'Del 2: VGS Spansk I (A2)',
+                b1_frontier: 'Del 3: VGS Spansk II (B1)'
+            };
+            const studyHeader = `
+                <div class="study-header diagnosis-study-header">
+                    <button type="button" class="btn btn-outline btn-sm" id="diagnosisCancelBtn" onclick="cancelDiagnosis()">✕ Avslutt</button>
+                    <div class="session-progress">
+                        <div class="session-progress-bar">
+                            <div class="session-progress-fill" style="width: ${progressPct}%"></div>
                         </div>
-                        <div class="card-counter">${currentQuestionNumber} / ${totalCount}</div>
+                        <div class="session-stats">Spørsmål ${currentQuestionNumber} av ${totalCount}</div>
                     </div>
-                `;
+                    <div class="card-counter">${currentQuestionNumber} / ${totalCount}</div>
+                </div>
+            `;
 
-                if (diagnosisFeedback) {
-                    const feedbackQuestion = diagnosisQuestionCatalog.find(question => question.id === diagnosisFeedback.questionId);
-                    if (feedbackQuestion) {
-                        panel.classList.remove('hidden');
-                        panel.removeAttribute('data-response-mode');
-                        panel.removeAttribute('data-accepted-answer');
-                        const isLastQuestion = state.answers.length >= state.questionIds.length;
-                        panel.innerHTML = `
-                            ${studyHeader}
-                            <div class="page-header">
-                                <h2>Finn nivået mitt</h2>
-                                <p>Spørsmål ${state.answers.length} av ${state.questionIds.length}.</p>
-                            </div>
-                            <div class="homework-summary diagnosis-feedback ${diagnosisFeedback.correct ? 'correct' : 'incorrect'}" data-diagnosis-feedback>
-                                ${renderDiagnosisPrompt(feedbackQuestion)}
-                                <p class="font-semibold">${diagnosisFeedback.correct ? '✓ Riktig' : `✗ Riktig svar var: ${escapeHtml(diagnosisFeedback.canonicalAnswer)}`}</p>
-                                <button type="button" class="btn btn-primary mt-4" onclick="advanceDiagnosisFeedback()">${isLastQuestion ? 'Gå til Start' : 'Neste'}</button>
-                            </div>
-                        `;
-                        panel.querySelector('button[onclick="advanceDiagnosisFeedback()"]')?.focus();
-                        return;
-                    }
-                    diagnosisFeedback = null;
-                }
-                const question = getNextDiagnosisQuestion(state);
-                if (!question) {
-                    completeDiagnosisResult();
-                    activeSessionType = null;
-                    document.getElementById('homePage')?.classList.remove('hidden');
-                    renderDiagnosisPanel();
-                    renderHomePage();
-                    document.getElementById('homeStartMixedQuizBtn')?.focus();
-                    return;
-                }
-                panel.classList.remove('hidden');
-                panel.dataset.responseMode = question.responseMode;
-                panel.dataset.acceptedAnswer = getDiagnosisAnswerValue(question.acceptedAnswers[0]);
-                const diagnosisOptions = getDiagnosisOptions(question);
-                const expectsSpanish = question.direction !== 'es-no' && question.direction !== 'esToNo';
-                const answerControls = question.responseMode === 'typed'
-                    ? `
-                        <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" ${expectsSpanish ? 'aria-describedby="diagnosisAnswerAccentHint"' : ''} onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitDiagnosisTypedAnswer(); }">
-                        ${expectsSpanish ? renderAccentHint('diagnosisAnswerAccentHint', '', { targetId: 'diagnosisAnswerInput' }) : ''}
-                        <button class="btn btn-primary" onclick="submitDiagnosisTypedAnswer()">Svar</button>
-                    `
-                    : `
-                        <div class="button-group">
-                            ${diagnosisOptions.map(option => `
-                                <button class="btn btn-outline" data-option-id="${escapeHtml(option.optionId)}" onclick="submitDiagnosisChoiceAnswer('${escapeHtml(option.label)}')">${escapeHtml(option.label)}</button>
-                            `).join('')}
+            if (diagnosisFeedback) {
+                const feedbackQuestion = diagnosisQuestionCatalog.find(question => question.id === diagnosisFeedback.questionId);
+                if (feedbackQuestion) {
+                    panel.classList.remove('hidden');
+                    panel.removeAttribute('data-response-mode');
+                    panel.removeAttribute('data-accepted-answer');
+                    const isLastQuestion = state.answers.length >= state.questionIds.length;
+                    const stageLabel = stageLabels[feedbackQuestion.stage] || 'Nivåsjekk';
+                    const feedbackText = diagnosisFeedback.correct
+                        ? '✓ Riktig'
+                        : diagnosisFeedback.skipped
+                            ? `Ikke besvart. Riktig svar var: ${escapeHtml(diagnosisFeedback.canonicalAnswer)}`
+                            : `✗ Riktig svar var: ${escapeHtml(diagnosisFeedback.canonicalAnswer)}`;
+                    panel.innerHTML = `
+                        ${studyHeader}
+                        <div class="page-header">
+                            <h2>Finn nivået mitt</h2>
+                            <p>${escapeHtml(stageLabel)}, spørsmål ${state.answers.length} av ${state.questionIds.length}.</p>
+                        </div>
+                        <div class="homework-summary diagnosis-feedback ${diagnosisFeedback.correct ? 'correct' : 'incorrect'}" data-diagnosis-feedback>
+                            ${renderDiagnosisPrompt(feedbackQuestion)}
+                            <p class="font-semibold">${feedbackText}</p>
+                            <button type="button" class="btn btn-primary mt-4" onclick="advanceDiagnosisFeedback()">${isLastQuestion ? 'Se resultat og start øving' : 'Neste'}</button>
                         </div>
                     `;
-                panel.innerHTML = `
-                    ${studyHeader}
-                    <div class="page-header">
-                        <h2>Finn nivået mitt</h2>
-                        <p>Spørsmål ${currentQuestionNumber} av ${state.questionIds.length}.</p>
-                    </div>
-                    <div class="homework-summary">
-                        ${renderDiagnosisPrompt(question)}
-                        ${answerControls}
-                    </div>
-                `;
-                const diagnosisInput = document.getElementById('diagnosisAnswerInput');
-                if (diagnosisInput) setupAccentInput(diagnosisInput);
-                document.getElementById('diagnosisAnswerInput')?.focus();
+                    panel.querySelector('button[onclick="advanceDiagnosisFeedback()"]')?.focus();
+                    return;
+                }
+                diagnosisFeedback = null;
+            }
+            const question = getNextDiagnosisQuestion(state);
+            if (!question) {
+                completeDiagnosisResult();
+                activeSessionType = null;
+                document.getElementById('homePage')?.classList.remove('hidden');
+                if (typeof refreshPracticeLevelViews === 'function') refreshPracticeLevelViews();
+                renderDiagnosisPanel();
+                renderHomePage();
+                document.getElementById('homeStartMixedQuizBtn')?.focus();
                 return;
             }
-
-            document.getElementById('homePage')?.classList.remove('hidden');
             panel.classList.remove('hidden');
-            panel.removeAttribute('data-response-mode');
-            panel.removeAttribute('data-accepted-answer');
+            panel.dataset.responseMode = question.responseMode;
+            panel.dataset.acceptedAnswer = getDiagnosisAnswerValue(question.acceptedAnswers[0]);
+            const diagnosisOptions = getDiagnosisOptions(question);
+            const expectsSpanish = question.direction !== 'es-no' && question.direction !== 'esToNo';
+            const stageLabel = stageLabels[question.stage] || 'Nivåsjekk';
+            const skipButton = `<button type="button" class="btn btn-outline btn-sm" id="diagnosisSkipBtn" onclick="submitDiagnosisAnswer('')">Vet ikke / hopp over</button>`;
+            const answerControls = question.responseMode === 'typed'
+                ? `
+                    <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" ${expectsSpanish ? 'aria-describedby="diagnosisAnswerAccentHint"' : ''} onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitDiagnosisTypedAnswer(); }">
+                    ${expectsSpanish ? renderAccentHint('diagnosisAnswerAccentHint', '', { targetId: 'diagnosisAnswerInput' }) : ''}
+                    <div class="button-group mt-3">
+                        <button type="button" class="btn btn-primary" onclick="submitDiagnosisTypedAnswer()">Svar</button>
+                        ${skipButton}
+                    </div>
+                `
+                : `
+                    <div class="button-group">
+                        ${diagnosisOptions.map(option => `
+                            <button type="button" class="btn btn-outline" data-option-id="${escapeHtml(option.optionId)}" onclick="submitDiagnosisChoiceAnswer('${escapeHtml(option.label)}')">${escapeHtml(option.label)}</button>
+                        `).join('')}
+                    </div>
+                    <div class="mt-3">${skipButton}</div>
+                `;
             panel.innerHTML = `
+                ${studyHeader}
                 <div class="page-header">
                     <h2>Finn nivået mitt</h2>
-                    <p>Svar på 12 korte spørsmål. Du kan bruke kallenavn eller elevkode. Svarene lagres bare på denne enheten og følger med hvis du eksporterer fremgangen.</p>
+                    <p>${escapeHtml(stageLabel)}, spørsmål ${currentQuestionNumber} av ${state.questionIds.length}.</p>
                 </div>
-                <button class="btn btn-primary btn-large" id="homeStartMixedQuizBtn" onclick="startDiagnosisFromUi()">Start nivåtest</button>
+                <div class="homework-summary">
+                    ${renderDiagnosisPrompt(question)}
+                    ${answerControls}
+                </div>
             `;
+            const diagnosisInput = document.getElementById('diagnosisAnswerInput');
+            if (diagnosisInput) setupAccentInput(diagnosisInput);
+            document.getElementById('diagnosisAnswerInput')?.focus();
         }
 
         function renderDiagnosisPrompt(question) {
@@ -24795,6 +25769,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 questionId: question.id,
                 answer,
                 correct: Boolean(answerRecord?.correct),
+                skipped: answerRecord?.resultKind === 'skipped',
                 canonicalAnswer
             };
             renderDiagnosisPanel();
@@ -24808,8 +25783,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 completeDiagnosisResult();
                 activeSessionType = null;
                 document.getElementById('homePage')?.classList.remove('hidden');
+                if (typeof refreshPracticeLevelViews === 'function') refreshPracticeLevelViews();
                 renderDiagnosisPanel();
                 renderHomePage();
+                if (typeof showToast === 'function' && typeof getPracticeLevelMeta === 'function') {
+                    showToast(`Nivåsjekk fullført. Vi har tilpasset øvingen til ${getPracticeLevelMeta().label}.`, 'success');
+                }
                 document.getElementById('homeStartMixedQuizBtn')?.focus();
                 return;
             }
@@ -24941,6 +25920,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     skillStatus: skill.contentStatus || 'ready',
                     cefrLevel,
                     cefrRank: typeof getCefrRank === 'function' ? getCefrRank(cefrLevel) : 1,
+                    fineCefrRank: typeof getFineCefrRank === 'function' ? getFineCefrRank(cefrLevel) : 1,
                     strength: Number(cell.strength) || 0,
                     attempts: Number(cell.attempts) || 0,
                     lapses: Number(cell.lapses) || 0,
@@ -24999,6 +25979,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                             skillStatus: skill.contentStatus || 'ready',
                             cefrLevel: tenseCefr,
                             cefrRank: getCefrRank(tenseCefr),
+                            fineCefrRank: typeof getFineCefrRank === 'function' ? getFineCefrRank(tenseCefr) : getCefrRank(tenseCefr),
                             strength: Number(cell.strength) || 0,
                             attempts: Number(cell.attempts) || 0,
                             lapses: Number(cell.lapses) || 0,
@@ -25012,6 +25993,16 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return candidates;
         }
 
+        function getDiagnosisQuestionCefrLevel(question, skill = null, wordItem = null) {
+            if (question?.cefrLevel) return String(question.cefrLevel).toUpperCase();
+            const bands = Array.isArray(question?.informativeBands) ? question.informativeBands : [];
+            if (bands.some(band => /^B1/i.test(String(band)))) return 'B1';
+            if (bands.some(band => /^A2/i.test(String(band)))) return 'A2';
+            if (bands.some(band => /^A1/i.test(String(band)))) return 'A1';
+            if (bands.some(band => /^A0/i.test(String(band)))) return 'A0';
+            return skill?.level || wordItem?.level || 'A1';
+        }
+
         function buildMixedQuizCandidates({ cards = [], skillsCatalog = learningCatalog, learningProgress, diagnosis, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole') }) {
             const candidates = [];
             const catalogWordIds = new Set((skillsCatalog.words || []).map(word => word.id));
@@ -25022,22 +26013,43 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             );
 
             catalogQuestions.forEach(question => {
+                const skill = question.targetType === 'skill'
+                    ? (skillsCatalog.skills || []).find(item => item.id === question.targetId)
+                    : null;
+                const wordItem = question.targetType === 'word'
+                    ? (skillsCatalog.words || []).find(item => item.id === question.targetId)
+                    : null;
+                const cefrLevel = typeof getDiagnosisQuestionCefrLevel === 'function'
+                    ? getDiagnosisQuestionCefrLevel(question, skill, wordItem)
+                    : (question.cefrLevel || skill?.level || wordItem?.level || 'A1');
+                const allowCefr = typeof isCefrAllowedForLevel === 'function'
+                    ? isCefrAllowedForLevel(cefrLevel, level)
+                    : !/^A2|^B1/i.test(String(cefrLevel || 'A1'));
+                if (!allowCefr) return;
                 const cell = getMixedQuizCandidateCell(question, learningProgress);
-                const skill = skillsCatalog.skills.find(item => item.id === question.targetId);
                 const diagnosisWeak = (diagnosis.answers || []).some(answer =>
                     answer.targetId === question.targetId && !answer.correct
                 );
-                const cefrLevel = skill?.level || 'A1';
+                const isStarterWord = question.targetType === 'word' && (
+                    String(cefrLevel).toUpperCase().startsWith('A0') ||
+                    (typeof HOME_STARTER_VOCAB_ID_SET !== 'undefined' && (
+                        HOME_STARTER_VOCAB_ID_SET.has(question.targetId) ||
+                        (wordItem?.vocabularyId && HOME_STARTER_VOCAB_ID_SET.has(wordItem.vocabularyId))
+                    ))
+                );
+                const isVerbSkill = skill?.group === 'Verb i presens'
+                    || /\bverbs\.(indefinido|imperfecto|futuro_simple|condicional|subjuntivo|pluscuamperfecto|imperativo)/.test(question.targetId);
                 candidates.push({
                     ...question,
                     sourceResponseMode: question.responseMode,
                     responseMode: getMixedQuizResponseMode(question),
                     questionId: question.id,
                     itemType: question.targetType === 'word' ? 'vocabulary' : 'skill',
-                    skillKind: skill?.group === 'Verb i presens' ? 'verb' : 'grammar',
+                    skillKind: isVerbSkill ? 'verb' : 'grammar',
                     skillStatus: skill?.contentStatus || 'ready',
                     cefrLevel,
                     cefrRank: typeof getCefrRank === 'function' ? getCefrRank(cefrLevel) : 1,
+                    fineCefrRank: isStarterWord ? 0 : (typeof getFineCefrRank === 'function' ? getFineCefrRank(cefrLevel) : 1),
                     strength: Number(cell.strength) || 0,
                     attempts: Number(cell.attempts) || 0,
                     lapses: Number(cell.lapses) || 0,
@@ -25062,6 +26074,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 const cardId = String(card.id ?? `${card.no || card.norsk}:${card.es || card.spansk}`);
                 const cefrLevel = typeof getVocabCategoryLevel === 'function' ? getVocabCategoryLevel(card.category) : 'A1';
                 const cefrRank = typeof getCefrRank === 'function' ? getCefrRank(cefrLevel) : 1;
+                const canonicalId = typeof getVocabularyCanonicalId === 'function' ? getVocabularyCanonicalId(card) : null;
+                const isStarterWord = cefrLevel === 'A1' && canonicalId && typeof HOME_STARTER_VOCAB_ID_SET !== 'undefined' && HOME_STARTER_VOCAB_ID_SET.has(canonicalId);
+                const fineCefrRank = isStarterWord ? 0 : (typeof getFineCefrRank === 'function' ? getFineCefrRank(cefrLevel) : 1);
                 [['noToEs', 'no-es', card.no || card.norsk, card.es || card.spansk], ['esToNo', 'es-no', card.es || card.spansk, card.no || card.norsk]].forEach(([direction, directionLabel, prompt, answer]) => {
                     if (!prompt || !answer) return;
                     const questionId = `mixed.vocab.${cardId}.${direction}`;
@@ -25080,6 +26095,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         skillKind: null,
                         cefrLevel,
                         cefrRank,
+                        fineCefrRank,
                         strength: Number(cell.strength) || 0,
                         attempts: Number(cell.attempts) || 0,
                         lapses: Number(cell.lapses) || 0,
@@ -25102,7 +26118,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             seed = now.slice(0, 10),
             size = 10,
             excludeIds = new Set(),
-            level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')
+            level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole'),
+            starterBand = (typeof getStarterBand === 'function' ? getStarterBand(level) : 'A0')
         } = {}) {
             const nowDate = new Date(now);
             const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
@@ -25187,6 +26204,54 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 const pickedWeakSkill = pick('spot-check', 1, candidate => isWeakLowerBand(candidate) && candidate.itemType === 'skill', { preferDistinctSkill: true, extraSort: preferClosestLowerBand });
                 if (!pickedWeakSkill) {
                     pick('spot-check', 1, candidate => isLowerBand(candidate) && candidate.itemType === 'skill', { preferDistinctSkill: true, extraSort: preferClosestLowerBand });
+                }
+                if (selected.length < size) {
+                    const pickedFrontierConf = pick('confidence', 1, candidate => candidate.strength >= 4 && candidate.attempts > 0 && isFrontier(candidate));
+                    if (!pickedFrontierConf && selected.length < size) {
+                        pick('confidence', 1, candidate => candidate.strength >= 4 && candidate.attempts > 0, { extraSort: preferFrontier });
+                    }
+                }
+
+                if (selected.length < Math.min(size, candidates.length + retries.length)) {
+                    fallbackUsed = true;
+                    const orderedRemaining = candidates.slice().sort((a, b) => preferFrontier(a, b) || compareMixedQuizCandidates(a, b, nowDate, seed));
+                    for (const candidate of orderedRemaining) {
+                        if (selected.length >= size) break;
+                        if (!canSelect(candidate)) continue;
+                        selected.push({ ...candidate, selectionBucket: 'fallback' });
+                        selectedIds.add(candidate.questionId);
+                    }
+                }
+
+                if (selected.length < size && fallbackPool.length > 0) {
+                    const orderedFallback = fallbackPool.slice().sort((a, b) => preferFrontier(a, b) || compareMixedQuizCandidates(a, b, nowDate, seed));
+                    for (const candidate of orderedFallback) {
+                        if (selected.length >= size) break;
+                        if (!canSelect(candidate)) continue;
+                        selected.push({ ...candidate, selectionBucket: 'fallback' });
+                        selectedIds.add(candidate.questionId);
+                    }
+                }
+            } else if (level === 'ungdomsskole' && starterBand === 'A1') {
+                const isFrontier = candidate => (candidate.fineCefrRank ?? 1) >= 1;
+                const isLowerBand = candidate => (candidate.fineCefrRank ?? 1) === 0;
+                const isWeakLowerBand = candidate => isLowerBand(candidate) && candidate.attempts > 0 && candidate.strength < 3;
+                const preferFrontier = (a, b) => Number(!isFrontier(a)) - Number(!isFrontier(b));
+
+                pick('vocabulary', Math.max(0, 3 - selected.length), candidate => candidate.itemType === 'vocabulary' && isFrontier(candidate));
+                if (selected.length < 4) {
+                    const pickedLowerVocab = pick('spot-check', 1, candidate => candidate.itemType === 'vocabulary' && isLowerBand(candidate) && (candidate.attempts === 0 || candidate.strength < 3))
+                        || pick('spot-check', 1, candidate => candidate.itemType === 'vocabulary' && isLowerBand(candidate));
+                    if (!pickedLowerVocab) {
+                        pick('vocabulary', 1, candidate => candidate.itemType === 'vocabulary' && isFrontier(candidate));
+                    }
+                }
+                pick('skill', 2, candidate => candidate.itemType === 'skill' && candidate.skillKind === 'grammar' && isFrontier(candidate) && candidate.strength < 4, { preferDistinctSkill: true });
+                pick('skill', 1, candidate => candidate.itemType === 'skill' && candidate.skillKind === 'verb' && isFrontier(candidate) && candidate.strength < 4, { preferDistinctSkill: true });
+                pick('recent', 2, candidate => isFrontier(candidate) && candidate.recent, { preferDistinctSkill: true });
+                const pickedWeakSkill = pick('spot-check', 1, candidate => isWeakLowerBand(candidate) && candidate.itemType === 'skill', { preferDistinctSkill: true });
+                if (!pickedWeakSkill) {
+                    pick('spot-check', 1, candidate => isLowerBand(candidate) && candidate.itemType === 'skill', { preferDistinctSkill: true });
                 }
                 if (selected.length < size) {
                     const pickedFrontierConf = pick('confidence', 1, candidate => candidate.strength >= 4 && candidate.attempts > 0 && isFrontier(candidate));
@@ -26263,6 +27328,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 exportDate: new Date().toISOString(),
                 studentName: studentName,
                 practiceLevel: getPracticeLevel(),
+                starterBand: getStarterBand(),
+                teacherFocus: loadTeacherFocus(),
                 vocabData: JSON.parse(localStorage.getItem('spansk123Data_v4') || '[]'),
                 grammarData: JSON.parse(localStorage.getItem('spansk123Grammar_v1') || '{}'),
                 practiceHistory: practiceHistory,
@@ -26304,8 +27371,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     studentName = data.studentName;
                     localStorage.setItem('spansk123_studentName', studentName);
                 }
-                const importedPracticeLevel = normalizePracticeLevel(data.practiceLevel);
-                setPracticeLevel(importedPracticeLevel || 'ungdomsskole', { persist: true, refresh: false });
+                const importedPracticeLevel = normalizePracticeLevel(data.practiceLevel) || 'ungdomsskole';
+                const importedStarterBand = normalizeStarterBand(data.starterBand) || getDefaultStarterBandForLevel(importedPracticeLevel);
+                setPracticeLevel(importedPracticeLevel, { persist: true, refresh: false, starterBand: importedStarterBand });
                 if (Array.isArray(data.vocabData)) {
                     localStorage.setItem('spansk123Data_v4', JSON.stringify(data.vocabData));
                 }
@@ -26319,6 +27387,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 if (data.activeAssignment) {
                     activeAssignment = data.activeAssignment;
                     saveActiveAssignment();
+                }
+                if (data.teacherFocus) {
+                    saveTeacherFocus(data.teacherFocus);
                 }
                 if (data.learningProgress) {
                     learningProgressWriteBlocked = false;
@@ -26725,6 +27796,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         let activeVerbFocus = 'focus';
         let selectedVerbFocuses = new Set(['ar']);
         let verbSessionStartTime = null;
+        let verbSessionSkillSnapshot = null;
 
         // ============================================
         // NAVIGATION
@@ -26875,16 +27947,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return result;
         }
 
-        function getHomeVocabularyRecommendations(cardList, progress, today, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
+        function getHomeVocabularyRecommendations(cardList, progress, today, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole'), starterBand = (typeof getStarterBand === 'function' ? getStarterBand(level) : 'A0')) {
             // Greetings, everyday verbs, and short words for joining sentences.
-            const starterIds = [
-                'vocab-0064', 'vocab-0065', 'vocab-0066', 'vocab-0412', 'vocab-0417',
-                'vocab-0421', 'vocab-0434', 'vocab-0435', 'vocab-0436', 'vocab-0437',
-                'vocab-0307', 'vocab-0438', 'vocab-0439', 'vocab-0440',
-                'vocab-0068', 'vocab-0069', 'vocab-0418', 'vocab-0419', 'vocab-0422', 'vocab-0425'
-            ];
+            const starterIds = HOME_STARTER_VOCAB_IDS;
             const priorityTopics = ['skole', 'mat-og-drikke', 'familie', 'verb', 'tidsuttrykk', 'rutiner', 'hjem', 'hobbyer', 'reise'];
             const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
+            const preferA1Vocab = level === 'ungdomsskole' && starterBand === 'A1';
             const vgsPriorityTopics = level === 'vgs2'
                 ? ['klima-miljø', 'samfunn-politikk', 'kultur-identitet', 'argumentasjon', 'teknologi-medier', 'helse-livsstil', 'utdanning-arbeid']
                 : ['teknologi-medier', 'helse-livsstil', 'utdanning-arbeid'];
@@ -26943,6 +28011,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     || (vgsTopicRank.get(a.topic) ?? vgsPriorityTopics.length) - (vgsTopicRank.get(b.topic) ?? vgsPriorityTopics.length)
                     || (topicRank.get(a.topic) ?? priorityTopics.length) - (topicRank.get(b.topic) ?? priorityTopics.length)
                     || a.id.localeCompare(b.id));
+            } else if (preferA1Vocab) {
+                unseen.sort((a, b) => Number(a.starter) - Number(b.starter)
+                    || (topicRank.get(a.topic) ?? priorityTopics.length) - (topicRank.get(b.topic) ?? priorityTopics.length)
+                    || a.id.localeCompare(b.id));
             } else {
                 unseen.sort((a, b) => (starterRank.get(a.id) ?? starterIds.length) - (starterRank.get(b.id) ?? starterIds.length)
                     || (topicRank.get(a.topic) ?? priorityTopics.length) - (topicRank.get(b.topic) ?? priorityTopics.length)
@@ -26983,7 +28055,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             } else {
                 const otherTopics = [...byTopic].filter(([topic]) => !focusTopics.has(topic))
                     .map(([, queue]) => queue.filter(entry => !entry.starter));
-                varied = [...generalStarters, ...interleaveHomeRecommendationTopics(otherTopics)];
+                varied = preferA1Vocab
+                    ? [...interleaveHomeRecommendationTopics(otherTopics), ...generalStarters]
+                    : [...generalStarters, ...interleaveHomeRecommendationTopics(otherTopics)];
             }
 
             return Array.from({ length: Math.min(homeRecommendationLimit, candidates.length) }, (_, index) => {
@@ -26992,7 +28066,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             });
         }
 
-        function getHomeRecommendationReason(entries, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
+        function getHomeRecommendationReason(entries, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole'), starterBand = (typeof getStarterBand === 'function' ? getStarterBand(level) : 'A0')) {
             if (!entries.length) return 'Du har øvd på alle ordene i anbefalingene. Du kan fortsette med repetisjon eller en egen gloseliste.';
             const recent = entries.filter(entry => entry.fromRecentTheme);
             if (recent.length) {
@@ -27004,6 +28078,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
             if (targetRank >= 2 && entries.some(entry => entry.isFrontier)) {
                 return level === 'vgs2' ? 'Nye ord på B1-nivå for VGS Spansk II.' : 'Nye ord på A2-nivå for VGS Spansk I.';
+            }
+            if (level === 'ungdomsskole' && starterBand === 'A1' && entries.some(entry => !entry.starter)) {
+                return 'Nye ord på A1-nivå for 9.–10. trinn.';
             }
             if (entries.every(entry => entry.starter)) return 'Vanlige startord du kan bruke i hverdagen.';
             if (entries.some(entry => entry.starter)) return 'Vanlige startord sammen med nye ord fra ordlista.';
@@ -27045,9 +28122,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         let visibleHomeFeedCards = new Set();
         let lastVisibleHomeFeedArea = null;
 
-        function getHomeFeedCards(progress, today, dailyQuizComplete, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
+        function getHomeFeedCards(progress, today, dailyQuizComplete, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole'), starterBand = (typeof getStarterBand === 'function' ? getStarterBand(level) : 'A0')) {
             const feed = [];
             const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
+            const isA1Starter = level === 'ungdomsskole' && starterBand === 'A1';
+            const targetFineRank = typeof getFineCefrRank === 'function'
+                ? getFineCefrRank(level === 'vgs2' ? 'B1' : level === 'vgs1' ? 'A2' : starterBand)
+                : 1;
 
             const reviewPool = getHomeVocabularyReviewPool(cards, level);
             if (reviewPool.length) feed.push({
@@ -27055,6 +28136,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 reason: 'Disse ordene er klare for repetisjon.',
                 estimatedSeconds: getDueCards(reviewPool).length * 10,
                 cefrRank: targetRank,
+                fineCefrRank: targetFineRank,
                 start() {
                     if (showPage('vocab', { skipHashUpdate: true }) !== false) startVocabSession('review', reviewPool, { reviewLimit: reviewPool.length * 2 });
                 }
@@ -27065,6 +28147,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 reason: verb.reason, size: verb.exercises.length,
                 estimatedSeconds: verb.exercises.length * 15,
                 cefrRank: verb.cefrRank || targetRank,
+                fineCefrRank: verb.cefrRank ? Math.max(1, verb.cefrRank) : targetFineRank,
                 isGapPatch: Boolean(verb.isGapPatch),
                 start: () => startRecommendedFeedVerbPractice(verb)
             });
@@ -27084,15 +28167,18 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 const goalSkill = learningCatalog.skills.find(item => item.id === goal.targetId);
                 const goalLevel = goalSkill?.level || topic.level || 'A1';
                 const topicRank = typeof getCefrRank === 'function' ? getCefrRank(goalLevel) : 1;
+                const topicFineRank = typeof getFineCefrRank === 'function' ? getFineCefrRank(goalLevel) : 1;
                 const goalCell = progress.skillProgress?.[goal.targetId] || {};
                 const isDue = Boolean(goalCell.dueAt && new Date(goalCell.dueAt) <= today);
-                const isGapPatch = topicRank < targetRank && (Number(goalCell.attempts) || 0) > 0 && ((Number(goalCell.strength) || 0) < 3 || isDue);
+                const isLowerBand = topicRank < targetRank || (isA1Starter && topicFineRank < targetFineRank);
+                const isGapPatch = isLowerBand && (Number(goalCell.attempts) || 0) > 0 && ((Number(goalCell.strength) || 0) < 3 || isDue);
                 const size = Math.min(6, topic.exercises.filter(exercise => getGrammarExerciseSkillId(topic.id, exercise) === goal.targetId).length);
                 feed.push({
                     id: `grammar:${goal.targetId}`, area: 'grammar', title: goal.label,
                     reason: isGapPatch ? 'Stikkprøve fra tidligere nivå som trenger litt mer øving.' : goal.reason,
                     size, estimatedSeconds: size * 12,
                     cefrRank: topicRank,
+                    fineCefrRank: topicFineRank,
                     isGapPatch,
                     start() {
                         if (showPage('grammar', { skipHashUpdate: true }) === false) return;
@@ -27104,14 +28190,19 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (location.protocol === 'file:' || navigator.onLine) {
                 const visibleStories = typeof getVisibleListeningStories === 'function' ? getVisibleListeningStories(level) : LISTENING_STORIES;
                 const bandDist = story => (typeof getCefrBandDistance === 'function' ? getCefrBandDistance(story.level || 'A1', level) : 0);
+                const fineStoryDist = story => isA1Starter
+                    ? Math.max(0, targetFineRank - (typeof getFineCefrRank === 'function' ? getFineCefrRank(story.level || 'A1') : 1))
+                    : 0;
                 const stories = visibleStories.filter(story => story.fullAudio && story.questions.length)
-                    .sort((a, b) => bandDist(a) - bandDist(b) || a.level.localeCompare(b.level));
+                    .sort((a, b) => bandDist(a) - bandDist(b) || fineStoryDist(a) - fineStoryDist(b) || a.level.localeCompare(b.level));
                 for (const story of stories) {
+                    const storyFineRank = typeof getFineCefrRank === 'function' ? getFineCefrRank(story.level || 'A1') : 1;
                     feed.push({
                         id: `listening:${story.id}`, area: 'listening', title: `Lytt til ${story.title}`,
                         reason: 'Lytt etter detaljer og svar på spørsmål.', size: story.questions.length,
                         estimatedSeconds: (Number(story.durationSeconds) || 0) + story.questions.length * 15,
                         cefrRank: typeof getCefrRank === 'function' ? getCefrRank(story.level || 'A1') : 1,
+                        fineCefrRank: storyFineRank,
                         start() { if (showPage('dictation', { skipHashUpdate: true }) !== false) startListeningStory(story.id); }
                     });
                 }
@@ -27123,23 +28214,47 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 reason: 'Bruk spansk til å fortelle hva du liker, har eller vil gjøre.', size: writingSize,
                 estimatedSeconds: writingSize * 25,
                 cefrRank: 1,
+                fineCefrRank: 1,
                 start() {
                     if (showPage('grammar', { skipHashUpdate: true }) !== false) startGrammarExercises({ lessonId: writing.id, limit: writingSize, typed: true });
                 }
             });
-            const newWords = getHomeVocabularyRecommendations(cards, progress, today, level);
+            const newWords = getHomeVocabularyRecommendations(cards, progress, today, level, starterBand);
             const topic = newWords[0]?.topic;
             const pool = newWords.filter(entry => entry.topic === topic).slice(0, 5);
             if (pool.length) {
                 const poolRank = typeof getCefrRank === 'function' && typeof getVocabCategoryLevel === 'function'
                     ? getCefrRank(getVocabCategoryLevel(pool[0].card.category))
                     : targetRank;
+                const poolFineRank = pool[0]?.starter
+                    ? 0
+                    : (typeof getFineCefrRank === 'function' && typeof getVocabCategoryLevel === 'function'
+                        ? getFineCefrRank(getVocabCategoryLevel(pool[0].card.category))
+                        : 1);
                 feed.push({
                     id: 'newWords', area: 'words', title: `Lær ${pool.length} nye ord`,
-                    reason: getHomeRecommendationReason(pool, level),
+                    reason: getHomeRecommendationReason(pool, level, starterBand),
                     estimatedSeconds: pool.length * 20,
                     cefrRank: poolRank,
+                    fineCefrRank: poolFineRank,
                     start: () => startHomeVocabulary(pool.map(entry => entry.card))
+                });
+            }
+            if (level === 'vgs1' || level === 'vgs2') {
+                feed.push({
+                    id: 'exam:vgs',
+                    area: 'exam',
+                    layer: 3,
+                    title: level === 'vgs2' ? 'Eksamensverkstedet for VGS II' : 'Eksamensverkstedet for VGS I',
+                    reason: level === 'vgs2'
+                        ? 'Tren på skriftlig Del 1 og 2, muntlig og utvidede tider på B1-nivå.'
+                        : 'Tren på lesing, skriving, muntlig og fortid på A2-nivå.',
+                    href: level === 'vgs2' ? 'eksamen/index.html?spor=vgs-2' : 'eksamen/index.html?spor=vgs-1',
+                    label: 'Åpne Eksamensverkstedet',
+                    estimatedSeconds: 180,
+                    cefrRank: targetRank,
+                    fineCefrRank: targetFineRank,
+                    start() { window.location.href = this.href; }
                 });
             }
 
@@ -27155,9 +28270,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 }
                 return Math.max(0, ...practiceHistory.filter(entry => entry.activity === activity).map(entry => Date.parse(entry.date) || 0));
             };
-            const frontierPriority = card => (card.id === 'review' || card.isGapPatch)
-                ? 0
-                : Math.max(0, targetRank - (card.cefrRank || 1));
+            const frontierPriority = card => {
+                if (card.id === 'review' || card.isGapPatch) return 0;
+                if (card.layer === 3) return 0.5;
+                if (targetRank >= 2) return Math.max(0, targetRank - (card.cefrRank || 1));
+                if (isA1Starter) return Math.max(0, targetFineRank - (card.fineCefrRank ?? 1));
+                return 0;
+            };
             feed.sort((a, b) => Number(homeFeedStarted.has(a.id)) - Number(homeFeedStarted.has(b.id))
                 || Number(b.id === 'review') - Number(a.id === 'review')
                 || frontierPriority(a) - frontierPriority(b)
@@ -27168,7 +28287,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 ? 'Ti spørsmål tilpasset VGS Spansk II (B1), med korte stikkprøver fra A2.'
                 : level === 'vgs1'
                     ? 'Ti spørsmål tilpasset VGS Spansk I (A2), med korte stikkprøver fra A1.'
-                    : 'Ti korte spørsmål fra ordforråd, grammatikk og verb.';
+                    : isA1Starter
+                        ? 'Ti spørsmål tilpasset 9.–10. trinn (A1), med korte stikkprøver fra A0.'
+                        : 'Ti korte spørsmål fra ordforråd, grammatikk og verb.';
             const quiz = {
                 id: 'quiz', area: 'quiz', title: dailyQuizComplete ? 'Ta en ny quiz' : 'Dagens quiz',
                 reason: quizReason,
@@ -27239,14 +28360,20 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 lastVisibleHomeFeedArea = card.area;
                 const article = document.createElement('article');
                 article.className = container.children.length ? 'home-next-practice home-feed-card' : 'home-primary-action home-feed-card';
+                const actionHtml = card.href
+                    ? `<a class="btn ${container.children.length ? 'btn-outline' : 'btn-primary'}" href="${escapeHtml(card.href)}">${escapeHtml(card.label || 'Åpne')}</a>`
+                    : `<button type="button" class="btn ${container.children.length ? 'btn-outline' : 'btn-primary'}"${card.id === 'quiz' && !container.querySelector('#homeStartMixedQuizBtn') ? ' id="homeStartMixedQuizBtn"' : ''}>${escapeHtml(card.label || 'Start økten')}</button>`;
+                const badgeText = card.href ? 'Eksamensverkstedet' : `Opptil ${card.maxXp} XP`;
                 article.innerHTML = `<div><h3${card.id === 'quiz' && !container.querySelector('#homeQuizTitle') ? ' id="homeQuizTitle"' : ''}>${escapeHtml(card.title)}</h3>
                     <p>${escapeHtml(card.reason)}${card.size ? ` ${card.size} ${card.size === 1 ? 'oppgave' : 'oppgaver'}.` : ''}</p>
-                    <span class="home-feed-card-xp">Opptil ${card.maxXp} XP</span></div>
-                    <button type="button" class="btn ${container.children.length ? 'btn-outline' : 'btn-primary'}"${card.id === 'quiz' && !container.querySelector('#homeStartMixedQuizBtn') ? ' id="homeStartMixedQuizBtn"' : ''}>${escapeHtml(card.label || 'Start økten')}</button>`;
-                const button = article.querySelector('button');
-                button.addEventListener('click', () => startHomeFeedCard(card));
+                    <span class="home-feed-card-xp">${badgeText}</span></div>
+                    ${actionHtml}`;
+                const actionEl = article.querySelector('a, button');
+                if (!card.href) {
+                    actionEl.addEventListener('click', () => startHomeFeedCard(card));
+                }
                 container.append(article);
-                firstButton ||= button;
+                firstButton ||= actionEl;
             }
             const moreBtn = document.getElementById('homeFeedMore');
             if (moreBtn) {
@@ -27254,6 +28381,181 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 moreBtn.hidden = !hasMore;
             }
             if (moveFocus) firstButton?.focus();
+        }
+
+        function getTeacherFocusActions(focus) {
+            if (!focus) return [];
+            const actions = [];
+            if (focus.wordCategory && focus.wordCount > 0) {
+                actions.push({ kind: 'words', label: `Øv på ${focus.wordCount} gloser` });
+            }
+            if (focus.grammarTopicId && grammarTopics?.[focus.grammarTopicId]) {
+                actions.push({ kind: 'grammar', label: `Øv: ${grammarTopics[focus.grammarTopicId].name}` });
+            }
+            if (focus.verbTense && VERB_TENSE_LABELS?.[focus.verbTense]) {
+                actions.push({ kind: 'verb', label: `Verb: ${VERB_TENSE_LABELS[focus.verbTense]}` });
+            }
+            if (focus.listeningStoryId) {
+                const story = LISTENING_STORIES.find(item => item.id === focus.listeningStoryId);
+                if (story) actions.push({ kind: 'listening', label: `Lytt: ${story.title}` });
+            }
+            if (actions.length === 0 && focus.level) {
+                actions.push({ kind: 'quiz', label: 'Start tilpasset quiz' });
+            }
+            return actions;
+        }
+
+        function startTeacherFocusActivity(focus = loadTeacherFocus(), targetKind = null) {
+            if (!focus) return false;
+            const actions = getTeacherFocusActions(focus);
+            const chosen = targetKind || actions[0]?.kind || 'quiz';
+            if (chosen === 'words' && focus.wordCategory) {
+                const pool = cards.filter(c => c.isCustom && c.category === focus.wordCategory);
+                if (pool.length && showPage('vocab', { skipHashUpdate: true }) !== false) {
+                    startVocabSession('custom-kapittel', pool, { newLimit: pool.length, reviewLimit: pool.length * 2 });
+                    return true;
+                }
+            }
+            if (chosen === 'grammar' && focus.grammarTopicId && grammarTopics?.[focus.grammarTopicId]) {
+                const req = resolveRequiredLevelForTeacherFocus({ grammarTopicId: focus.grammarTopicId });
+                if (req && getCefrRank(req === 'vgs2' ? 'B1' : 'A2') > getPracticeLevelTargetRank()) {
+                    setPracticeLevel(req, { persist: true, refresh: false });
+                }
+                if (showPage('grammar', { skipHashUpdate: true }) === false) return false;
+                currentGrammarTopic = grammarTopics[focus.grammarTopicId];
+                startGrammarExercises({ limit: 8 });
+                return true;
+            }
+            if (chosen === 'verb' && focus.verbTense) {
+                const req = resolveRequiredLevelForTeacherFocus({ verbTense: focus.verbTense });
+                if (req && getCefrRank(req === 'vgs2' ? 'B1' : 'A2') > getPracticeLevelTargetRank()) {
+                    setPracticeLevel(req, { persist: true, refresh: false });
+                }
+                if (showPage('verbs', { skipHashUpdate: true }) === false) return false;
+                selectTense(focus.verbTense);
+                const validKeys = getVisibleVerbEntries()
+                    .filter(([, verb]) => [0, 1, 2, 3, 5].some(p => getVerbAcceptedForms(verb, focus.verbTense, p).length > 0))
+                    .map(([key]) => key);
+                if (validKeys.length) {
+                    activeVerbFocus = 'custom';
+                    selectedVerbFocuses.clear();
+                    selectedVerbs = new Set(validKeys);
+                    renderVerbSelector();
+                } else if (selectedVerbs.size === 0) {
+                    selectAllVerbs();
+                }
+                startVerbSession();
+                return true;
+            }
+            if (chosen === 'listening' && focus.listeningStoryId) {
+                const req = resolveRequiredLevelForTeacherFocus({ listeningStoryId: focus.listeningStoryId });
+                if (req && getCefrRank(req === 'vgs2' ? 'B1' : 'A2') > getPracticeLevelTargetRank()) {
+                    setPracticeLevel(req, { persist: true, refresh: false });
+                }
+                if (showPage('dictation', { skipHashUpdate: true }) !== false) {
+                    startListeningStory(focus.listeningStoryId);
+                    return true;
+                }
+            }
+            startDailyQuizFromHome();
+            return true;
+        }
+
+        function renderHomeTeacherFocus(container, { feideHasPriority = false } = {}) {
+            if (!container) return;
+            const focus = loadTeacherFocus();
+            container.replaceChildren();
+            if (!focus) {
+                container.hidden = true;
+                return;
+            }
+            const actions = getTeacherFocusActions(focus);
+            const parts = [];
+            if (focus.level) parts.push(getPracticeLevelMeta(focus.level).label);
+            if (focus.grammarTopicId && grammarTopics?.[focus.grammarTopicId]) {
+                parts.push(`Grammatikk: ${grammarTopics[focus.grammarTopicId].name}`);
+            }
+            if (focus.verbTense && VERB_TENSE_LABELS?.[focus.verbTense]) {
+                parts.push(`Verb: ${VERB_TENSE_LABELS[focus.verbTense]}`);
+            }
+            if (focus.listeningStoryId) {
+                const story = LISTENING_STORIES.find(item => item.id === focus.listeningStoryId);
+                if (story) parts.push(`Lytting: ${story.title}`);
+            }
+            if (focus.wordCount > 0) {
+                parts.push(`${focus.wordCount} kapittelgloser`);
+            }
+            const summaryText = parts.length ? parts.join(', ') : 'Tilpasset fokus fra læreren.';
+
+            if (feideHasPriority) {
+                const compact = document.createElement('div');
+                compact.className = 'home-teacher-focus-compact';
+                const copy = document.createElement('span');
+                const strong = document.createElement('strong');
+                strong.textContent = `Delt lærerfokus: ${focus.title}`;
+                copy.append(strong, document.createTextNode(` (${summaryText})`));
+                const actionWrap = document.createElement('div');
+                actionWrap.className = 'home-teacher-focus-compact-actions';
+                if (actions[0]) {
+                    const launchBtn = document.createElement('button');
+                    launchBtn.type = 'button';
+                    launchBtn.className = 'btn btn-sm btn-outline';
+                    launchBtn.textContent = actions[0].label;
+                    launchBtn.addEventListener('click', () => startTeacherFocusActivity(focus, actions[0].kind));
+                    actionWrap.append(launchBtn);
+                }
+                const dismissBtn = document.createElement('button');
+                dismissBtn.type = 'button';
+                dismissBtn.className = 'btn btn-sm btn-secondary';
+                dismissBtn.textContent = 'Fjern';
+                dismissBtn.addEventListener('click', () => {
+                    clearTeacherFocus();
+                    renderHomePage();
+                });
+                actionWrap.append(dismissBtn);
+                compact.append(copy, actionWrap);
+                container.append(compact);
+                container.hidden = false;
+                return;
+            }
+
+            const card = document.createElement('div');
+            card.className = 'home-primary-action home-teacher-focus';
+            const copy = document.createElement('div');
+            copy.className = 'home-primary-copy';
+            const eyebrow = document.createElement('p');
+            eyebrow.className = 'home-teacher-focus-eyebrow';
+            eyebrow.textContent = 'Fra læreren';
+            const heading = document.createElement('h2');
+            heading.textContent = focus.title;
+            const desc = document.createElement('p');
+            desc.textContent = summaryText;
+            copy.append(eyebrow, heading, desc);
+
+            const actionRow = document.createElement('div');
+            actionRow.className = 'home-teacher-focus-actions';
+            actions.forEach((action, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = index === 0 ? 'btn btn-primary' : 'btn btn-outline';
+                btn.dataset.teacherFocusAction = action.kind;
+                btn.textContent = action.label;
+                btn.addEventListener('click', () => startTeacherFocusActivity(focus, action.kind));
+                actionRow.append(btn);
+            });
+            const clearBtn = document.createElement('button');
+            clearBtn.type = 'button';
+            clearBtn.className = 'btn btn-secondary btn-sm';
+            clearBtn.textContent = 'Skjul';
+            clearBtn.addEventListener('click', () => {
+                clearTeacherFocus();
+                renderHomePage();
+            });
+            actionRow.append(clearBtn);
+
+            card.append(copy, actionRow);
+            container.append(card);
+            container.hidden = false;
         }
 
         function renderHomePage() {
@@ -27265,21 +28567,38 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 <section aria-labelledby="homeFeedTitle">
                     <h1 class="home-feed-heading" id="homeFeedTitle">Anbefalt for deg</h1>
                     <div id="homeSchoolPriority" hidden></div>
+                    <div id="homeTeacherFocus" hidden></div>
+                    <div id="homeLevelUpgrade" hidden></div>
                     <div id="homeLearningFeed" class="home-feed"></div>
                     <button type="button" class="btn btn-outline" id="homeFeedMore">Vis flere</button>
                 </section>
                 ${renderHomeProgress(today, quizStats)}
             `;
             const feed = content.querySelector('#homeLearningFeed');
+            const teacherFocusEl = content.querySelector('#homeTeacherFocus');
+            renderLevelUpgradeBanner(content.querySelector('#homeLevelUpgrade'));
             visibleHomeFeedCards = new Set();
             lastVisibleHomeFeedArea = null;
             appendHomeFeedCards(feed);
             content.querySelector('#homeFeedMore').onclick = () => appendHomeFeedCards(feed, true);
-            if (/^https?:/.test(location.protocol) && /(?:^|;\s*)(?:__Host-spansk_csrf|spansk_csrf_dev)=/.test(document.cookie)) {
+            const hasSchoolCookie = /^https?:/.test(location.protocol) && /(?:^|;\s*)(?:__Host-spansk_csrf|spansk_csrf_dev)=/.test(document.cookie);
+            if (hasSchoolCookie) {
                 const priority = content.querySelector('#homeSchoolPriority');
                 import('./school.js').then(({ mountSchoolFeedPriority }) => {
-                    if (priority.isConnected) return mountSchoolFeedPriority(priority);
-                }).catch(() => { priority.hidden = true; });
+                    if (!priority.isConnected) return;
+                    return mountSchoolFeedPriority(priority, {
+                        onUpdate: ({ hasAssignment }) => {
+                            if (teacherFocusEl?.isConnected) {
+                                renderHomeTeacherFocus(teacherFocusEl, { feideHasPriority: hasAssignment });
+                            }
+                        }
+                    });
+                }).catch(() => {
+                    priority.hidden = true;
+                    if (teacherFocusEl?.isConnected) renderHomeTeacherFocus(teacherFocusEl, { feideHasPriority: false });
+                });
+            } else {
+                renderHomeTeacherFocus(teacherFocusEl, { feideHasPriority: false });
             }
         }
 
@@ -27333,6 +28652,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 verbStats = { correct: 0, total: 0 };
                 verbAnswerPending = false;
                 verbSessionStartTime = null;
+                verbSessionSkillSnapshot = null;
             } else if (activeSessionType === 'grammar') {
                 grammarExercises = [];
                 grammarCurrentIndex = 0;
@@ -36177,7 +37497,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 alert('Det er ikke nok oppgaver til å starte en quiz ennå.');
                 return;
             }
-            mixedQuizState = { quiz, index: 0, answered: 0, correct: 0, startedAt: new Date(), results: [] };
+            mixedQuizState = { quiz, index: 0, answered: 0, correct: 0, startedAt: new Date(), results: [], skillSnapshotBefore: captureSkillStrengthSnapshot() };
             activeSessionType = 'mixedQuiz';
             beginPracticeSession('mixed-quiz');
             document.getElementById('vocabSettings').classList.add('hidden');
@@ -36300,6 +37620,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 addTodayAskedQuestionIds((mixedQuizState.results || []).map(r => r.questionId).filter(Boolean));
             }
             const badgeResult = mixedQuizState.answered > 0 ? awardMasteryBadges(loadLearningProgress()) : { newlyEarned: [] };
+            const skillDeltas = mixedQuizState.answered > 0
+                ? computeSessionSkillDeltas(mixedQuizState.skillSnapshotBefore, loadLearningProgress())
+                : [];
             mixedQuizState.finalResult = {
                 total,
                 answeredCount: mixedQuizState.answered,
@@ -36307,7 +37630,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 accuracy,
                 results: structuredClone(mixedQuizState.results || []),
                 quizStats: structuredClone(quizStats),
-                newlyMastered: structuredClone(badgeResult.newlyEarned || [])
+                newlyMastered: structuredClone(badgeResult.newlyEarned || []),
+                skillDeltas: structuredClone(skillDeltas)
             };
             activeSessionType = null;
             document.querySelector('#mixedQuizStudy .study-header button')?.classList.add('hidden');
@@ -36324,6 +37648,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         <p class="font-semibold text-gray-800">${mixedQuizState.answered} av ${total} oppgaver besvart. ${mixedQuizState.answered ? `${mixedQuizState.correct} ${mixedQuizState.correct === 1 ? 'riktig' : 'riktige'} (${accuracy}%).` : 'Ingen svar ennå.'}</p>
                         <p data-practice-result-message class="sr-only">${getPracticeResultMessage(mixedQuizState.correct, mixedQuizState.answered, total)}</p>
                         ${renderHomeFeedResult('mixed-quiz')}
+                        ${renderSessionSkillDeltas(skillDeltas)}
                         ${renderQuizStreakBadge(quizStats)}
                         <p id="mixedQuizWeeklyGoal">${renderQuizWeeklyGoal(quizStats)}</p>
                         ${focusedNextStepHtml ? '<p class="mixed-quiz-continuation">Velg ett mål nedenfor. Forklar regelen etter et feil svar, eller prøv nye former hvis oppgavene gikk lett.</p>' : ''}
@@ -37203,16 +38528,25 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function renderCultureWelcomeContext() {
             const context = document.getElementById('cultureWelcomeContext');
+            const secondarySection = document.getElementById('welcomeSecondarySection');
+            const syncWelcomeSecondary = () => {
+                if (secondarySection) secondarySection.hidden = !context.hidden;
+            };
             if (location.hash.startsWith('#kapittel=') && window.SpanskQrSvg) {
                 const kapittel = window.SpanskQrSvg.decodeChapterPayload(location.hash.slice('#kapittel='.length));
                 context.replaceChildren();
                 context.hidden = !kapittel;
+                syncWelcomeSecondary();
                 if (kapittel) {
                     const title = document.createElement('p');
                     title.className = 'culture-welcome-title';
-                    title.textContent = `Du skal øve på de ${kapittel.words.length} kapittelglosene fra «${kapittel.title}».`;
+                    title.textContent = kapittel.words.length > 0
+                        ? `Du skal øve på de ${kapittel.words.length} kapittelglosene fra «${kapittel.title}».`
+                        : `Læreren har delt ukas fokus: «${kapittel.title}».`;
                     const explanation = document.createElement('p');
-                    explanation.textContent = 'Klikk «Start øving» under for å begynne med én gang, uten konto.';
+                    explanation.textContent = kapittel.words.length > 0
+                        ? 'Klikk «Start øving» under for å begynne med én gang, uten konto.'
+                        : 'Klikk «Start øving» under for å åpne opplegget med én gang, uten konto.';
                     context.append(title, explanation);
                     return;
                 }
@@ -37222,6 +38556,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const lessonBack = !set && location.hash.startsWith('#time/') ? getLessonBackLinkFromQuery(null) : null;
             context.replaceChildren();
             context.hidden = !set && !lessonBack;
+            syncWelcomeSecondary();
             if (set) {
                 const title = document.createElement('p');
                 title.className = 'culture-welcome-title';
@@ -37339,10 +38674,43 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function startSharedChapterVocabulary(token) {
             const payload = window.SpanskQrSvg?.decodeChapterPayload(token);
-            if (!payload || !Array.isArray(payload.words) || payload.words.length === 0) {
+            const hasWords = Boolean(payload && Array.isArray(payload.words) && payload.words.length > 0);
+            const hasFocus = Boolean(payload?.focus && (
+                payload.focus.level || payload.focus.grammarTopicId || payload.focus.verbTense || payload.focus.listeningStoryId
+            ));
+            if (!payload || (!hasWords && !hasFocus)) {
                 showToast('Kapittel-lenken er ugyldig.', 'info');
                 return false;
             }
+
+            if (hasFocus) {
+                const targetLevel = payload.focus.level || resolveRequiredLevelForTeacherFocus(payload.focus);
+                if (targetLevel) {
+                    const currentRank = getPracticeLevelTargetRank();
+                    const targetRank = getPracticeLevelTargetRank(targetLevel);
+                    if (payload.focus.level || targetRank > currentRank) {
+                        setPracticeLevel(targetLevel, { persist: true, refresh: false });
+                    }
+                }
+            }
+
+            saveTeacherFocus({
+                title: payload.title,
+                level: payload.focus?.level || getPracticeLevel(),
+                grammarTopicId: payload.focus?.grammarTopicId || null,
+                verbTense: payload.focus?.verbTense || null,
+                listeningStoryId: payload.focus?.listeningStoryId || null,
+                wordCategory: hasWords ? payload.title : null,
+                wordCount: hasWords ? payload.words.length : 0
+            });
+
+            if (!hasWords) {
+                if (typeof refreshPracticeLevelViews === 'function') refreshPracticeLevelViews();
+                if (showPage('home') === false) return false;
+                showToast('Ukas fokus fra læreren er festet på Øv.', 'success');
+                return true;
+            }
+
             const pool = [];
             let added = 0;
             for (const word of payload.words) {
@@ -37366,6 +38734,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 populateCategories();
                 updateStats();
             }
+            if (typeof refreshPracticeLevelViews === 'function') refreshPracticeLevelViews();
             if (showPage('vocab') === false) return false;
             startVocabSession('custom-kapittel', pool, { newLimit: pool.length, reviewLimit: pool.length * 2 });
             const context = document.getElementById('cultureVocabularyContext');
@@ -38333,6 +39702,223 @@ Vil du øve på ${pronoun} likevel?`
         // BRAINMAP FUNCTIONS
         // ============================================
 
+        function formatStrengthValue(strength) {
+            const clamped = Math.max(0, Math.min(5, Math.round((Number(strength) || 0) * 10) / 10));
+            return Number.isInteger(clamped) ? String(clamped) : clamped.toFixed(1);
+        }
+
+        function getDefaultBrainmapBand(practiceLevel = getPracticeLevel()) {
+            if (practiceLevel === 'vgs2') return 'B1';
+            if (practiceLevel === 'vgs1') return 'A2';
+            return 'A0-A1';
+        }
+
+        function getBandLabel(band) {
+            if (band === 'B1') return 'VGS Spansk II (B1)';
+            if (band === 'A2') return 'VGS Spansk I (A2)';
+            return 'Ungdomsskole (A0–A1)';
+        }
+
+        function getBandPracticeLevel(band) {
+            if (band === 'B1') return 'vgs2';
+            if (band === 'A2') return 'vgs1';
+            return 'ungdomsskole';
+        }
+
+        function resolveBrainmapLevelFilter(levelFilter, practiceLevel = getPracticeLevel()) {
+            if (!levelFilter || levelFilter === 'active') return getDefaultBrainmapBand(practiceLevel);
+            return levelFilter;
+        }
+
+        function matchesBrainmapLevelFilter(skillLevel, resolvedLevel, practiceLevel = getPracticeLevel()) {
+            if (resolvedLevel === 'all') return isCefrAllowedForLevel(skillLevel, practiceLevel);
+            if (resolvedLevel === 'A0-A1') return skillLevel === 'A0' || skillLevel === 'A1';
+            return skillLevel === resolvedLevel;
+        }
+
+        function getEffectiveSkillStrength(skillId, cell = {}) {
+            const clamped = Math.max(0, Math.min(5, Number(cell?.strength) || 0));
+            return hasVariedVerbEvidence(skillId, cell) ? clamped : Math.min(clamped, 3);
+        }
+
+        function isSkillAssumedByBaseline(skill, progress, cell = {}) {
+            if (!skill || skill.contentStatus === 'planned' || (Number(cell?.attempts) || 0) > 0) return false;
+            const baseline = progress?.placementBaseline;
+            if (!baseline || typeof baseline !== 'object') return false;
+            const fineRank = typeof getFineCefrRank === 'function' ? getFineCefrRank(skill.level) : 1;
+            const coarseRank = typeof getCefrRank === 'function' ? getCefrRank(skill.level) : 1;
+            if (Number.isFinite(baseline.assumedMasteredThroughFineRank) && baseline.assumedMasteredThroughFineRank >= 0) {
+                return fineRank <= baseline.assumedMasteredThroughFineRank;
+            }
+            return Number.isFinite(baseline.assumedMasteredThroughRank)
+                && baseline.assumedMasteredThroughRank > 0
+                && coarseRank <= baseline.assumedMasteredThroughRank;
+        }
+
+        function getBandMasterySummary(band, progress = loadLearningProgress()) {
+            const resolvedBand = band === 'B1' || band === 'A2' ? band : 'A0-A1';
+            const readySkills = (learningCatalog?.skills || []).filter(skill =>
+                skill.contentStatus !== 'planned' && matchesBrainmapLevelFilter(skill.level, resolvedBand, 'vgs2')
+            );
+            let masteredCount = 0;
+            let practicedCount = 0;
+            let assumedCount = 0;
+            readySkills.forEach(skill => {
+                const cell = progress?.skillProgress?.[skill.id] || {};
+                const attempts = Number(cell.attempts) || 0;
+                if (attempts > 0) {
+                    practicedCount++;
+                    if (getEffectiveSkillStrength(skill.id, cell) >= 4) masteredCount++;
+                } else if (isSkillAssumedByBaseline(skill, progress, cell)) {
+                    assumedCount++;
+                }
+            });
+            const totalReady = readySkills.length;
+            const ratio = totalReady > 0 ? masteredCount / totalReady : 0;
+            return {
+                band: resolvedBand,
+                label: getBandLabel(resolvedBand),
+                masteredCount,
+                practicedCount,
+                assumedCount,
+                totalReady,
+                ratio,
+                percent: Math.round(ratio * 100),
+                meetsUpgradeThreshold: totalReady > 0 && ratio >= 0.8
+            };
+        }
+
+        function getLevelUpgradeSuggestion(progress = loadLearningProgress(), level = getPracticeLevel(), { ignoreDismissed = false } = {}) {
+            if (level !== 'ungdomsskole' && level !== 'vgs1') return null;
+            if (!ignoreDismissed) {
+                try {
+                    if (localStorage.getItem(LEVEL_UPGRADE_DISMISSED_KEY) === level) return null;
+                } catch {}
+            }
+            const summary = getBandMasterySummary(getDefaultBrainmapBand(level), progress);
+            if (!summary.meetsUpgradeThreshold) return null;
+            const nextLevel = level === 'ungdomsskole' ? 'vgs1' : 'vgs2';
+            return {
+                currentLevel: level,
+                currentLabel: getPracticeLevelMeta(level).label,
+                nextLevel,
+                nextLabel: getPracticeLevelMeta(nextLevel).label,
+                masteredCount: summary.masteredCount,
+                totalReady: summary.totalReady
+            };
+        }
+
+        function acceptLevelUpgrade(nextLevel) {
+            const normalized = normalizePracticeLevel(nextLevel);
+            if (!normalized) return;
+            try { localStorage.removeItem(LEVEL_UPGRADE_DISMISSED_KEY); } catch {}
+            setPracticeLevel(normalized, { persist: true, refresh: true });
+            showToast(`Byttet til ${getPracticeLevelMeta(normalized).label}. Du kan når som helst bytte tilbake fra Nivå-knappen.`, 'info');
+        }
+
+        function dismissLevelUpgrade(level = getPracticeLevel()) {
+            const normalized = normalizePracticeLevel(level) || getPracticeLevel();
+            try { localStorage.setItem(LEVEL_UPGRADE_DISMISSED_KEY, normalized); } catch {}
+            if (currentActivePage === 'home' && !activeSessionType) renderHomePage();
+            if (currentActivePage === 'brainmap') renderBrainmap();
+        }
+
+        function renderLevelUpgradeBanner(container, { progress = loadLearningProgress(), level = getPracticeLevel() } = {}) {
+            if (!container) return;
+            const suggestion = getLevelUpgradeSuggestion(progress, level);
+            if (!suggestion) {
+                container.replaceChildren();
+                container.hidden = true;
+                return;
+            }
+            const card = document.createElement('div');
+            card.className = 'level-upgrade-banner';
+            card.dataset.levelUpgradeBanner = 'true';
+            card.dataset.nextLevel = suggestion.nextLevel;
+
+            const copy = document.createElement('div');
+            copy.className = 'level-upgrade-banner-copy';
+            const title = document.createElement('strong');
+            title.textContent = 'Klar for neste nivå?';
+            const body = document.createElement('p');
+            body.textContent = `Du mestrer ${suggestion.masteredCount} av ${suggestion.totalReady} ferdigheter i ${suggestion.currentLabel}. Du kan prøve ${suggestion.nextLabel} og bytte tilbake når som helst.`;
+            copy.append(title, body);
+
+            const actions = document.createElement('div');
+            actions.className = 'level-upgrade-banner-actions';
+            const acceptBtn = document.createElement('button');
+            acceptBtn.type = 'button';
+            acceptBtn.className = 'btn btn-primary';
+            acceptBtn.textContent = `Prøv ${suggestion.nextLabel}`;
+            acceptBtn.addEventListener('click', () => acceptLevelUpgrade(suggestion.nextLevel));
+
+            const dismissBtn = document.createElement('button');
+            dismissBtn.type = 'button';
+            dismissBtn.className = 'btn btn-secondary btn-sm';
+            dismissBtn.textContent = 'Ikke nå';
+            dismissBtn.addEventListener('click', () => dismissLevelUpgrade(suggestion.currentLevel));
+
+            actions.append(acceptBtn, dismissBtn);
+            card.append(copy, actions);
+            container.replaceChildren(card);
+            container.hidden = false;
+        }
+
+        function captureSkillStrengthSnapshot(progress = loadLearningProgress()) {
+            const snapshot = {};
+            (learningCatalog?.skills || []).forEach(skill => {
+                const cell = progress?.skillProgress?.[skill.id] || {};
+                snapshot[skill.id] = {
+                    strength: getEffectiveSkillStrength(skill.id, cell),
+                    attempts: Number(cell.attempts) || 0
+                };
+            });
+            return snapshot;
+        }
+
+        function computeSessionSkillDeltas(beforeSnapshot, afterProgress = loadLearningProgress()) {
+            if (!beforeSnapshot || typeof beforeSnapshot !== 'object') return [];
+            const deltas = [];
+            (learningCatalog?.skills || []).forEach(skill => {
+                const before = beforeSnapshot[skill.id] || { strength: 0, attempts: 0 };
+                const cell = afterProgress?.skillProgress?.[skill.id] || {};
+                const afterAttempts = Number(cell.attempts) || 0;
+                const afterStrength = getEffectiveSkillStrength(skill.id, cell);
+                if (afterAttempts > before.attempts && afterStrength > before.strength) {
+                    const status = getBrainmapStatus({ ...cell, strength: afterStrength });
+                    deltas.push({
+                        id: skill.id,
+                        label: skill.label,
+                        level: skill.level,
+                        beforeStrength: before.strength,
+                        afterStrength,
+                        delta: afterStrength - before.strength,
+                        statusLabel: status.label
+                    });
+                }
+            });
+            return deltas
+                .sort((a, b) => (b.delta - a.delta) || (b.afterStrength - a.afterStrength))
+                .slice(0, 3);
+        }
+
+        function renderSessionSkillDeltas(deltas = []) {
+            if (!Array.isArray(deltas) || !deltas.length) return '';
+            return `
+                <section class="session-skill-deltas" data-session-skill-deltas aria-label="Fremgang i økten">
+                    <h3 class="session-skill-deltas-title">Fremgang i denne økten (skala 0–5)</h3>
+                    <ul class="session-skill-deltas-list">
+                        ${deltas.map(item => `
+                            <li data-skill-delta-id="${escapeHtml(item.id)}">
+                                <span class="session-skill-delta-name">${escapeHtml(item.label)}</span>
+                                <span class="session-skill-delta-score">${formatStrengthValue(item.beforeStrength)}/5 → ${formatStrengthValue(item.afterStrength)}/5 (${escapeHtml(item.statusLabel)})</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </section>
+            `;
+        }
+
         function getBrainmapStatus(cell = {}) {
             const strength = Math.max(0, Math.min(5, Number(cell.strength) || 0));
             const attempts = Math.max(0, Number(cell.attempts) || 0);
@@ -38349,7 +39935,11 @@ Vil du øve på ${pronoun} likevel?`
         }
 
         function formatBrainmapNodeStatus(node) {
-            return node.attempts === 0 ? node.statusLabel : `${node.statusLabel}, styrke ${node.strength.toFixed(1)} av 5`;
+            if (node.assumedBaseline) return 'Antatt grunnlag (fra nivåsjekk)';
+            if (node.attempts === 0) return node.statusLabel;
+            const score = formatStrengthValue(node.strength);
+            if (node.isDue && node.strength >= 3) return `${node.statusLabel} (${score}/5, klar for repetisjon)`;
+            return `${node.statusLabel} (${score}/5)`;
         }
 
         function getBrainmapStrengthIntensity({ strength = 0, attempts = 0 } = {}) {
@@ -38524,7 +40114,7 @@ Vil du øve på ${pronoun} likevel?`
             mixedQuizState = null;
             showPage('vocab');
             const quiz = { status: 'ready', items: matching, fallbackUsed: false };
-            mixedQuizState = { quiz, index: 0, answered: 0, correct: 0, startedAt: new Date(), results: [] };
+            mixedQuizState = { quiz, index: 0, answered: 0, correct: 0, startedAt: new Date(), results: [], skillSnapshotBefore: captureSkillStrengthSnapshot() };
             activeSessionType = 'mixedQuiz';
             beginPracticeSession('mixed-quiz');
             document.getElementById('vocabSettings').classList.add('hidden');
@@ -38556,11 +40146,32 @@ Vil du øve på ${pronoun} likevel?`
             }
         }
 
-        function buildBrainmapSkillNodes(progress) {
+        function buildBrainmapSkillNodes(progress, nowMs = Date.now()) {
             return learningCatalog.skills.map(skill => {
                 const cell = getBrainmapProgressCell(progress, skill.id);
-                const status = getBrainmapStatus(hasVariedVerbEvidence(skill.id, cell) ? cell : { ...cell, strength: Math.min(Number(cell.strength) || 0, 3) });
-                return { ...skill, nodeType: 'skill', strength: status.strength, attempts: status.attempts, status: status.key, statusLabel: status.label };
+                const status = getBrainmapStatus({ ...cell, strength: getEffectiveSkillStrength(skill.id, cell) });
+                const assumedBaseline = isSkillAssumedByBaseline(skill, progress, cell);
+                const isDue = status.attempts > 0 && Boolean(cell.dueAt) && Date.parse(cell.dueAt) <= nowMs;
+                const masteryState = assumedBaseline
+                    ? 'assumed'
+                    : status.attempts === 0
+                        ? 'not-started'
+                        : (status.strength < 3 || isDue)
+                            ? 'needs-practice'
+                            : status.strength >= 4
+                                ? 'mastered'
+                                : 'practiced';
+                return {
+                    ...skill,
+                    nodeType: 'skill',
+                    strength: status.strength,
+                    attempts: status.attempts,
+                    status: assumedBaseline ? 'assumed' : status.key,
+                    statusLabel: assumedBaseline ? 'Antatt grunnlag' : status.label,
+                    assumedBaseline,
+                    isDue,
+                    masteryState
+                };
             });
         }
 
@@ -38614,6 +40225,8 @@ Vil du øve på ${pronoun} likevel?`
                 const attempts = children.reduce((sum, child) => sum + child.attempts, 0);
                 const status = getBrainmapStatus({ strength, attempts });
                 const hasAttemptedRedChild = children.some(child => child.attempts > 0 && child.status === 'red');
+                const readyChildren = children.filter(child => child.contentStatus !== 'planned');
+                const allReadyAssumed = attempts === 0 && readyChildren.length > 0 && readyChildren.every(child => child.assumedBaseline);
                 return {
                     id: groupKey,
                     level,
@@ -38621,8 +40234,8 @@ Vil du øve på ${pronoun} likevel?`
                     nodeType: 'group',
                     strength,
                     attempts,
-                    status: hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'yellow' : status.key,
-                    statusLabel: hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'På vei' : status.label,
+                    status: allReadyAssumed ? 'assumed' : (hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'yellow' : status.key),
+                    statusLabel: allReadyAssumed ? 'Antatt grunnlag' : (hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'På vei' : status.label),
                     childIds: children.map(child => child.id)
                 };
             });
@@ -38631,11 +40244,10 @@ Vil du øve på ${pronoun} likevel?`
         }
 
         function filterBrainmapModel(model, filter = {}, practiceLevel = getPracticeLevel()) {
-            const level = filter.level || 'all';
+            const resolvedLevel = resolveBrainmapLevelFilter(filter.level || 'all', practiceLevel);
             const category = filter.category || 'all';
             const skills = model.skills.filter(skill =>
-                isCefrAllowedForLevel(skill.level, practiceLevel) &&
-                (level === 'all' || skill.level === level) &&
+                matchesBrainmapLevelFilter(skill.level, resolvedLevel, practiceLevel) &&
                 (category === 'all' || skill.group === category)
             );
             const groups = model.groups.map(group => {
@@ -38644,12 +40256,14 @@ Vil du øve på ${pronoun} likevel?`
                 const attempts = children.reduce((sum, child) => sum + child.attempts, 0);
                 const status = getBrainmapStatus({ strength, attempts });
                 const hasAttemptedRedChild = children.some(child => child.attempts > 0 && child.status === 'red');
+                const readyChildren = children.filter(child => child.contentStatus !== 'planned');
+                const allReadyAssumed = attempts === 0 && readyChildren.length > 0 && readyChildren.every(child => child.assumedBaseline);
                 return {
                     ...group,
                     strength,
                     attempts,
-                    status: hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'yellow' : status.key,
-                    statusLabel: hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'På vei' : status.label,
+                    status: allReadyAssumed ? 'assumed' : (hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'yellow' : status.key),
+                    statusLabel: allReadyAssumed ? 'Antatt grunnlag' : (hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'På vei' : status.label),
                     childIds: children.map(child => child.id)
                 };
             }).filter(group => group.childIds.length > 0);
@@ -38657,21 +40271,45 @@ Vil du øve på ${pronoun} likevel?`
         }
 
         function setBrainmapFilter(field, value) {
-            brainmapFilterState = { ...brainmapFilterState, [field]: value || 'all' };
+            if (field === 'level') {
+                brainmapFilterState = { level: value || 'active', category: 'all' };
+            } else {
+                brainmapFilterState = { ...brainmapFilterState, [field]: value || 'all' };
+            }
             renderBrainmap();
         }
 
         function renderBrainmap() {
             const categories = getCategories();
+            const progress = loadLearningProgress();
             const practiceLevel = getPracticeLevel();
             const practiceMeta = getPracticeLevelMeta(practiceLevel);
-            const baseModel = buildBrainmapModel();
-            const model = filterBrainmapModel(baseModel, brainmapFilterState, practiceLevel);
-            const allowedSkills = baseModel.skills.filter(skill => isCefrAllowedForLevel(skill.level, practiceLevel));
-            const skillCategories = [...new Set(allowedSkills.map(skill => skill.group))].sort((a, b) => a.localeCompare(b, 'no'));
-            const levelOptions = [['all', 'Alle nivåer'], ['A0', 'A0'], ['A1', 'A1']];
-            if (practiceMeta.rank >= 2) levelOptions.push(['A2', 'A2']);
-            if (practiceMeta.rank >= 3) levelOptions.push(['B1', 'B1']);
+            const activeBand = getDefaultBrainmapBand(practiceLevel);
+            const resolvedLevel = resolveBrainmapLevelFilter(brainmapFilterState.level, practiceLevel);
+            const summaryBand = ['A0-A1', 'A2', 'B1'].includes(resolvedLevel) ? resolvedLevel : activeBand;
+            const bandSummary = getBandMasterySummary(summaryBand, progress);
+            const baseModel = buildBrainmapModel(progress);
+            const bandSkillsForCategories = baseModel.skills.filter(skill => matchesBrainmapLevelFilter(skill.level, resolvedLevel, practiceLevel));
+            const skillCategories = [...new Set(bandSkillsForCategories.map(skill => skill.group))].sort((a, b) => a.localeCompare(b, 'no'));
+            const effectiveCategory = brainmapFilterState.category !== 'all' && !skillCategories.includes(brainmapFilterState.category)
+                ? 'all'
+                : brainmapFilterState.category;
+            const model = filterBrainmapModel(baseModel, { level: resolvedLevel, category: effectiveCategory }, practiceLevel);
+            const levelOptions = [
+                ['A0-A1', 'Ungdomsskole (A0–A1)'],
+                ['A0', 'A0'],
+                ['A1', 'A1'],
+                ['A2', 'VGS I (A2)'],
+                ['B1', 'VGS II (B1)'],
+                ['all', 'Alle i mitt nivå']
+            ];
+            const bandButtons = [
+                ['A0-A1', 'A0–A1'],
+                ['A2', 'A2 (VGS I)'],
+                ['B1', 'B1 (VGS II)']
+            ];
+            const summaryCeftRank = getCefrRank(summaryBand === 'A0-A1' ? 'A1' : summaryBand);
+            const isPeekingUp = summaryCeftRank > practiceMeta.rank;
             const themes = {
                 'Grunnleggende': ['tall', 'farger', 'bursdag', 'klokka', 'tidsuttrykk', 'tid'],
                 'Mennesker': ['familie', 'familie-setninger', 'utseende', 'personlighet', 'yrker'],
@@ -38685,12 +40323,28 @@ Vil du øve på ${pronoun} likevel?`
                     <div class="page-header">
                         <h3 id="brainmapMicroskillsTitle">Læringskart</h3>
                         <p class="practice-level-notice" data-practice-level-status>Viser ferdigheter for <strong>${escapeHtml(practiceMeta.label)}</strong>. Fremgang lagres på tvers av alle nivåer. <button type="button" class="btn-link-inline" onclick="showSettings('level')">Endre nivå</button></p>
+                        <div class="brainmap-band-summary" id="brainmapBandSummary">
+                            <div class="brainmap-band-summary-header">
+                                <span><strong>${escapeHtml(bandSummary.label)}:</strong> ${bandSummary.masteredCount} av ${bandSummary.totalReady} ferdigheter mestret</span>
+                                ${summaryBand === activeBand ? '<span class="brainmap-active-pill">Aktivt nivå</span>' : ''}
+                            </div>
+                            <div class="brainmap-band-progress-track" role="progressbar" aria-label="${escapeHtml(`${bandSummary.label}: ${bandSummary.masteredCount} av ${bandSummary.totalReady} ferdigheter mestret`)}" aria-valuenow="${bandSummary.masteredCount}" aria-valuemin="0" aria-valuemax="${bandSummary.totalReady}">
+                                <div class="brainmap-band-progress-fill" style="width: ${bandSummary.percent}%"></div>
+                            </div>
+                            ${bandSummary.assumedCount > 0 ? `<p class="brainmap-band-submeta">${bandSummary.assumedCount} ferdigheter regnes som antatt grunnlag fra nivåsjekken.</p>` : ''}
+                        </div>
+                        <div id="brainmapLevelUpgrade" hidden></div>
+                        <div class="brainmap-band-switcher" id="brainmapBandSwitcher" role="group" aria-label="Velg CEFR-bånd">
+                            ${bandButtons.map(([band, label]) => `<button type="button" class="btn btn-sm brainmap-band-btn" data-brainmap-band="${band}" aria-pressed="${summaryBand === band ? 'true' : 'false'}" onclick="setBrainmapFilter('level', '${band}')">${escapeHtml(label)}</button>`).join('')}
+                        </div>
+                        ${isPeekingUp ? `<p class="brainmap-peek-notice">Du kikker på neste mål (${escapeHtml(bandSummary.label)}). Aktivt nivå i Øv er fortsatt ${escapeHtml(practiceMeta.label)}. <button type="button" class="btn-link-inline" onclick="acceptLevelUpgrade('${getBandPracticeLevel(summaryBand)}')">Bytt til ${escapeHtml(bandSummary.label)}</button></p>` : ''}
                         <div class="brainmap-legend" aria-label="Statusforklaring">
                             <span><i class="brainmap-legend-dot brainmap-legend-gray" aria-hidden="true"></i>Grå = ikke startet</span>
                             <span><i class="brainmap-legend-dot brainmap-legend-red" aria-hidden="true"></i>Rød = trenger øving</span>
                             <span><i class="brainmap-legend-dot brainmap-legend-yellow" aria-hidden="true"></i>Gul = på vei</span>
                             <span><i class="brainmap-legend-dot brainmap-legend-green" aria-hidden="true"></i>Grønn = sitter godt</span>
                             <span><i class="brainmap-legend-dot brainmap-legend-dark-green" aria-hidden="true"></i>Mørkegrønn = sitter svært godt</span>
+                            <span><i class="brainmap-legend-dot brainmap-legend-assumed" aria-hidden="true"></i>Blå (stiplet) = antatt grunnlag</span>
                         </div>
                     <h4 class="brainmap-section-title">Ferdigheter</h4>
                     <p class="brainmap-interaction-hint">Trykk på et emne for å lese kort og øve.</p>
@@ -38698,21 +40352,21 @@ Vil du øve på ${pronoun} likevel?`
                         <div class="brainmap-filter-field">
                             <label for="brainmapLevelFilter">Nivå</label>
                             <select id="brainmapLevelFilter" onchange="setBrainmapFilter('level', this.value)">
-                                ${levelOptions.map(([value, label]) => `<option value="${value}" ${brainmapFilterState.level === value ? 'selected' : ''}>${label}</option>`).join('')}
+                                ${levelOptions.map(([value, label]) => `<option value="${value}" ${resolvedLevel === value ? 'selected' : ''}>${label}</option>`).join('')}
                             </select>
                         </div>
                         <div class="brainmap-filter-field">
                             <label for="brainmapCategoryFilter">Kategori</label>
                             <select id="brainmapCategoryFilter" onchange="setBrainmapFilter('category', this.value)">
-                                <option value="all" ${brainmapFilterState.category === 'all' ? 'selected' : ''}>Alle kategorier</option>
-                                ${skillCategories.map(category => `<option value="${escapeHtml(category)}" ${brainmapFilterState.category === category ? 'selected' : ''}>${escapeHtml(category)}</option>`).join('')}
+                                <option value="all" ${effectiveCategory === 'all' ? 'selected' : ''}>Alle kategorier</option>
+                                ${skillCategories.map(category => `<option value="${escapeHtml(category)}" ${effectiveCategory === category ? 'selected' : ''}>${escapeHtml(category)}</option>`).join('')}
                             </select>
                         </div>
                     </div>
                     <div id="brainmapSkillDetail" class="brainmap-skill-detail hidden"></div>
                 </div>
                     <div id="brainmapMicroskills" class="brainmap-cluster-list">
-                        ${model.groups.length === 0 ? '<p class="text-sm text-gray-600 py-3">Ingen ferdigheter matcher det valgte filteret. Prøv «Alle nivåer» eller «Alle kategorier».</p>' : model.groups.map((group, groupIndex) => {
+                        ${model.groups.length === 0 ? '<p class="text-sm text-gray-600 py-3">Ingen ferdigheter matcher det valgte filteret. Prøv «Alle i mitt nivå» eller «Alle kategorier».</p>' : model.groups.map((group, groupIndex) => {
                             const children = model.skills.filter(skill => group.childIds.includes(skill.id));
                             const intensity = getBrainmapStrengthIntensity(group);
                             return `
@@ -38728,7 +40382,7 @@ Vil du øve på ${pronoun} likevel?`
                                                 ? (descriptor.kind === 'planned' ? descriptor.label : `${descriptor.label} →`)
                                                 : 'Øv nå →';
                                             return `
-                                            <button type="button" class="brainmap-node brainmap-node-${node.status} brainmap-skill-action" data-brainmap-skill-action data-brainmap-status="${node.status}" data-brainmap-intensity="${getBrainmapStrengthIntensity(node)}" onclick="activateBrainmapSkill('${node.id}')" aria-label="${escapeHtml(`${node.label}, ${node.level}, ${formatBrainmapNodeStatus(node)}. ${descriptor?.label || 'Åpne emne'}`)}">
+                                            <button type="button" class="brainmap-node brainmap-node-${node.status} brainmap-skill-action" data-brainmap-skill-action data-brainmap-status="${node.status}" data-brainmap-state="${node.masteryState}" data-brainmap-intensity="${getBrainmapStrengthIntensity(node)}" onclick="activateBrainmapSkill('${node.id}')" aria-label="${escapeHtml(`${node.label}, ${node.level}, ${formatBrainmapNodeStatus(node)}. ${descriptor?.label || 'Åpne emne'}`)}">
                                                 <span class="brainmap-node-topline"><span class="brainmap-status-dot" aria-hidden="true"></span><span class="brainmap-node-level">${escapeHtml(node.level)}</span></span>
                                                 <strong>${escapeHtml(node.label)}</strong>
                                                 <span>${escapeHtml(formatBrainmapNodeStatus(node))}</span>
@@ -38777,7 +40431,7 @@ Vil du øve på ${pronoun} likevel?`
                     </div>
                 </section>
             `;
-           /* Legacy category practice stays available below the learning map. */
+            renderLevelUpgradeBanner(document.getElementById('brainmapLevelUpgrade'), { progress, level: practiceLevel });
            /*
            ${Object.entries(themes).map(([theme, cats]) => `
                <div class="brainmap-level">
@@ -39370,6 +41024,7 @@ Vil du øve på ${pronoun} likevel?`
             verbFeedRecall = options.feedRecall || false;
             verbCurrentIndex = 0;
             verbStats = { correct: 0, answered: 0, total: verbSessionExercises.length };
+            verbSessionSkillSnapshot = captureSkillStrengthSnapshot();
             beginPracticeSession('verbs', options.assignmentId);
             verbSessionStartTime = new Date();
             activeSessionType = 'verbs';
@@ -39644,6 +41299,10 @@ Vil du øve på ${pronoun} likevel?`
             document.querySelector('#verbExercise .study-header button')?.classList.add('hidden');
             const accuracy = answered > 0 ? Math.round((verbStats.correct / answered) * 100) : 0;
             const newStars = answered > 0 ? awardMasteryBadges().newlyEarned : [];
+            const verbSkillDeltas = answered > 0
+                ? computeSessionSkillDeltas(verbSessionSkillSnapshot, loadLearningProgress())
+                : [];
+            verbSessionSkillSnapshot = null;
             document.getElementById('verbProgressFill').style.width = `${verbStats.total ? answered / verbStats.total * 100 : 0}%`;
             document.getElementById('verbSessionStats').textContent = `${verbStats.correct} / ${answered} riktig`;
             document.getElementById('verbCounter').textContent = `${answered} / ${verbStats.total}`;
@@ -39661,6 +41320,7 @@ Vil du øve på ${pronoun} likevel?`
                         ${getPracticeResultMessage(verbStats.correct, answered, verbStats.total)}
                         ${answered === 0 ? '' : accuracy >= 80 ? 'Repeter senere for å huske formene.' : 'Se på verbformene du var usikker på, og prøv en ny økt.'}
                     </p>
+                    ${renderSessionSkillDeltas(verbSkillDeltas)}
                     ${renderQuizStarAwards(newStars)}
                 </div>
             `;
@@ -41731,6 +43391,7 @@ Vil du øve på ${pronoun} likevel?`
                 plannedCount: grammarExercises.length,
                 startedAt: grammarSessionStartTime.toISOString(),
                 answers: [],
+                skillSnapshotBefore: captureSkillStrengthSnapshot(),
                 result: null
             };
             activeSessionType = 'grammar';
@@ -41957,6 +43618,10 @@ Vil du øve på ${pronoun} likevel?`
                 answers: answeredItems
             };
             resultSnapshot.newStars = answeredCount > 0 ? awardMasteryBadges().newlyEarned : [];
+            const grammarSkillDeltas = answeredCount > 0
+                ? computeSessionSkillDeltas(grammarSession?.skillSnapshotBefore, loadLearningProgress())
+                : [];
+            resultSnapshot.skillDeltas = structuredClone(grammarSkillDeltas);
             if (grammarSession) grammarSession.result = structuredClone(resultSnapshot);
             activeSessionType = null;
             const accuracy = resultSnapshot.accuracy || 0;
@@ -41995,6 +43660,7 @@ Vil du øve på ${pronoun} likevel?`
                     </p>
                     ${renderGrammarResultTheoryAction(resultSnapshot.answers, resultSnapshot.topicId)}
                     ${renderHomeFeedResult('grammar')}
+                    ${renderSessionSkillDeltas(grammarSkillDeltas)}
                     ${renderQuizStarAwards(resultSnapshot.newStars)}
                 </div>
                 <div class="button-group">
@@ -43626,6 +45292,7 @@ Vil du øve på ${pronoun} likevel?`
             }
 
             applyPracticeLevelFromUrl();
+            syncWelcomeTrackSelection();
             renderWelcomeMadrigalPreview();
             const savedName = localStorage.getItem('spansk123_studentName');
             window.addEventListener('hashchange', () => {

@@ -12,6 +12,10 @@
   const openLink = document.getElementById('chapterQrOpenLink');
   const svgWrap = document.getElementById('chapterQrSvgWrap');
   const statusEl = document.getElementById('chapterQrStatus');
+  const levelSelect = document.getElementById('chapterQrLevel');
+  const grammarSelect = document.getElementById('chapterQrGrammar');
+  const verbTenseSelect = document.getElementById('chapterQrVerbTense');
+  const listeningSelect = document.getElementById('chapterQrListening');
 
   const ACCENT_MAP = {
     a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', n: 'ñ',
@@ -110,8 +114,19 @@
     'el fin de semana - helgen',
   ].join('\n');
 
-  function buildStudentUrl(title, words) {
-    const token = qrLib.encodeChapterPayload({ title, words });
+  function getSelectedFocus() {
+    const focus = {
+      level: levelSelect?.value || '',
+      grammarTopicId: grammarSelect?.value || '',
+      verbTense: verbTenseSelect?.value || '',
+      listeningStoryId: listeningSelect?.value || '',
+    };
+    const hasAny = Object.values(focus).some(Boolean);
+    return hasAny ? focus : null;
+  }
+
+  function buildStudentUrl(title, words, focus) {
+    const token = qrLib.encodeChapterPayload({ title, words, focus });
     const target = new URL('../index.html', window.location.href);
     target.hash = `kapittel=${token}`;
     return target.toString();
@@ -119,14 +134,16 @@
 
   function renderQrSession() {
     const words = qrLib.parseGlossaryLines(wordsInput.value);
-    if (words.length === 0) {
+    const focus = getSelectedFocus();
+    if (words.length === 0 && !focus) {
       outputBox.hidden = true;
-      statusEl.textContent = 'Lim inn minst ett glosepar på formatet «spansk - norsk» (én linje per ord).';
+      statusEl.textContent = 'Lim inn minst ett glosepar på formatet «spansk - norsk», eller velg et fokus under «Valgfritt fokus».';
       return;
     }
 
-    const title = (titleInput?.value || '').trim() || 'Ukas kapittelgloser';
-    const studentUrl = buildStudentUrl(title, words);
+    const defaultTitle = words.length === 0 ? 'Ukas fokus fra læreren' : 'Ukas kapittelgloser';
+    const title = (titleInput?.value || '').trim() || defaultTitle;
+    const studentUrl = buildStudentUrl(title, words, focus);
     linkInput.value = studentUrl;
     openLink.href = studentUrl;
 
@@ -134,7 +151,13 @@
     const svg = qrLib.createQrSvgElement(studentUrl, `QR-kode for ${title}`);
     if (svg) {
       svgWrap.append(svg);
-      statusEl.textContent = `Klar! ${words.length} gloser pakket i lenke og QR-kode. Null elevkonto og null datalagring på server.`;
+      if (words.length === 0) {
+        statusEl.textContent = 'Klar! Lærerfokus pakket i lenke og QR-kode. Null elevkonto og null datalagring på server.';
+      } else if (focus) {
+        statusEl.textContent = `Klar! ${words.length} gloser og valgt lærerfokus pakket i lenke og QR-kode. Null elevkonto og null datalagring på server.`;
+      } else {
+        statusEl.textContent = `Klar! ${words.length} gloser pakket i lenke og QR-kode. Null elevkonto og null datalagring på server.`;
+      }
     } else {
       const note = document.createElement('p');
       note.className = 'qr-note';

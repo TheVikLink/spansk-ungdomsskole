@@ -16,7 +16,15 @@ const expectedDiagnosisIds = [
   'diag.a1.verbs.regular_ar.present.hablar',
   'diag.a1.verbs.regular_er.present.comer',
   'diag.a1.gustar.basic.choice',
-  'diag.a1.ser_estar.identity_or_location.choice'
+  'diag.a1.ser_estar.identity_or_location.choice',
+  'diag.a2.verbs.indefinido.hablar',
+  'diag.a2.verbs.imperfecto.jugar',
+  'diag.a2.prepositions.por_para.choice',
+  'diag.a2.pronouns.direct_indirect.choice',
+  'diag.b1.verbs.subjuntivo.tener',
+  'diag.b1.verbs.condicional.viajar',
+  'diag.b1.clauses.si_conditions.choice',
+  'diag.b1.text.connectors.choice'
 ];
 
 test.describe('learning catalog', () => {

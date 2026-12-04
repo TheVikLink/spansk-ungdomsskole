@@ -254,6 +254,91 @@ textarea:focus-visible,
     background: var(--gray-300);
 }
 
+.login-btn-outline {
+    background: white;
+    color: var(--primary-dark);
+    border: 1.5px solid var(--primary);
+}
+
+.login-btn-outline:hover {
+    background: var(--primary-soft);
+}
+
+.welcome-track-picker {
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.welcome-track-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 8px;
+}
+
+.welcome-track-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.welcome-track-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 10px;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    text-align: left;
+    cursor: pointer;
+    overflow-wrap: break-word;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.welcome-track-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.welcome-track-card:focus-visible {
+    outline: 3px solid var(--accent-terracotta);
+    outline-offset: 2px;
+    border-color: var(--primary);
+}
+
+.welcome-track-card.is-selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.welcome-track-card strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.25;
+}
+
+.welcome-track-card.is-selected strong {
+    color: var(--primary-dark);
+}
+
+.welcome-track-card span {
+    font-size: 12.5px;
+    color: var(--gray-600);
+    line-height: 1.3;
+}
+
+.welcome-secondary-section[hidden] {
+    display: none;
+}
+
 .login-divider {
     display: flex;
     align-items: center;
@@ -1535,6 +1620,131 @@ textarea:focus-visible,
 
 .home-primary-action .btn-primary:hover {
     background: var(--primary-dark);
+}
+
+#homeTeacherFocus:not([hidden]) {
+    margin-bottom: 14px;
+}
+
+.home-teacher-focus-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+}
+
+.home-teacher-focus-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.home-teacher-focus-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 14px;
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+.home-teacher-focus-compact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.level-upgrade-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin: 12px 0;
+    padding: 14px 16px;
+    border: 1px solid #a7f3d0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+    color: var(--gray-900);
+}
+
+.level-upgrade-banner-copy {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.level-upgrade-banner-copy strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #065f46;
+}
+
+.level-upgrade-banner-copy p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--gray-700);
+}
+
+.level-upgrade-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.level-upgrade-banner-actions .btn {
+    min-height: 44px;
+}
+
+.session-skill-deltas {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    background: #eef2ff;
+    text-align: left;
+}
+
+.session-skill-deltas-title {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #3730a3;
+}
+
+.session-skill-deltas-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.session-skill-deltas-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    font-size: 13px;
+}
+
+.session-skill-delta-name {
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.session-skill-delta-score {
+    font-weight: 700;
+    color: #1e40af;
+    white-space: nowrap;
 }
 
 .home-next-practice {
@@ -4029,6 +4239,100 @@ progress.session-progress-bar::-moz-progress-bar {
 .brainmap-node-green .brainmap-status-dot { background: #16a34a; }
 .brainmap-node-dark-green { border-color: #166534; background: #bbf7d0; color: #14532d; }
 .brainmap-node-dark-green .brainmap-status-dot { background: #166534; }
+.brainmap-legend-assumed { background: #0284c7; }
+.brainmap-node-assumed { border: 2px dashed #0284c7; background: #f0f9ff; }
+.brainmap-node-assumed .brainmap-status-dot { background: #0284c7; }
+
+.brainmap-band-summary {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+}
+
+.brainmap-band-summary-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--gray-900);
+}
+
+.brainmap-active-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.brainmap-band-progress-track {
+    height: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--gray-200);
+}
+
+.brainmap-band-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #16a34a 0%, #059669 100%);
+    transition: width 200ms ease;
+}
+
+.brainmap-band-submeta {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #0369a1;
+    font-weight: 600;
+}
+
+.brainmap-band-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.brainmap-band-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--gray-300);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--gray-800);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.brainmap-band-btn[aria-pressed="true"] {
+    border-color: #4f46e5;
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.brainmap-band-btn:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.brainmap-peek-notice {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: var(--gray-800);
+    font-size: 13px;
+}
 
 .brainmap-direction-split {
     margin-top: 8px !important;

@@ -374,8 +374,36 @@
     return svg;
   }
 
-  function encodeChapterPayload({ title, words }) {
-    const cleanTitle = String(title || 'Kapittelgloser').trim().slice(0, 60) || 'Kapittelgloser';
+  const COMPACT_LEVEL_TO_CODE = {
+    ungdomsskole: 'u',
+    vgs1: '1',
+    vgs2: '2',
+  };
+
+  const CODE_TO_LEVEL = {
+    u: 'ungdomsskole',
+    ungdomsskole: 'ungdomsskole',
+    '1': 'vgs1',
+    vgs1: 'vgs1',
+    '2': 'vgs2',
+    vgs2: 'vgs2',
+  };
+
+  function normalizeFocus(focus) {
+    if (!focus || typeof focus !== 'object') return null;
+    const rawLevel = String(focus.level || '').trim().toLowerCase();
+    const level = CODE_TO_LEVEL[rawLevel] || null;
+    const rawGrammar = String(focus.grammarTopicId || '').trim();
+    const grammarTopicId = /^[a-zA-Z0-9_-]{1,40}$/.test(rawGrammar) ? rawGrammar : null;
+    const rawVerb = String(focus.verbTense || '').trim();
+    const verbTense = /^[a-zA-Z0-9_-]{1,30}$/.test(rawVerb) ? rawVerb : null;
+    const rawStory = String(focus.listeningStoryId || '').trim();
+    const listeningStoryId = /^[a-z0-9-]{1,40}$/.test(rawStory) ? rawStory : null;
+    if (!level && !grammarTopicId && !verbTense && !listeningStoryId) return null;
+    return { level, grammarTopicId, verbTense, listeningStoryId };
+  }
+
+  function encodeChapterPayload({ title, words, focus }) {
     const cleanWords = (Array.isArray(words) ? words : [])
       .map((pair) => ({
         es: String(pair?.es || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 80),
@@ -384,10 +412,28 @@
       .filter((pair) => pair.es && pair.no)
       .slice(0, 40);
 
-    const compactLines = [
-      cleanTitle,
-      ...cleanWords.map((w) => `${w.es}\t${w.no}`),
-    ].join('\n');
+    const normalizedFocus = normalizeFocus(focus);
+    const defaultTitle = normalizedFocus && cleanWords.length === 0 ? 'Ukas fokus fra læreren' : 'Kapittelgloser';
+    const cleanTitle = String(title || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, 60) || defaultTitle;
+
+    let compactLines;
+    if (normalizedFocus) {
+      const headerFields = ['@v2'];
+      if (normalizedFocus.level) headerFields.push(`l=${COMPACT_LEVEL_TO_CODE[normalizedFocus.level] || normalizedFocus.level}`);
+      if (normalizedFocus.grammarTopicId) headerFields.push(`g=${normalizedFocus.grammarTopicId}`);
+      if (normalizedFocus.verbTense) headerFields.push(`v=${normalizedFocus.verbTense}`);
+      if (normalizedFocus.listeningStoryId) headerFields.push(`s=${normalizedFocus.listeningStoryId}`);
+      compactLines = [
+        headerFields.join('\t'),
+        cleanTitle,
+        ...cleanWords.map((w) => `${w.es}\t${w.no}`),
+      ].join('\n');
+    } else {
+      compactLines = [
+        cleanTitle,
+        ...cleanWords.map((w) => `${w.es}\t${w.no}`),
+      ].join('\n');
+    }
 
     const bytes = new TextEncoder().encode(compactLines);
     let bin = '';
@@ -405,16 +451,43 @@
       for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
       const text = new TextDecoder().decode(bytes);
       const lines = text.split('\n');
-      const title = (lines[0] || '').trim().slice(0, 60) || 'Kapittelgloser';
+      const isV2 = lines[0]?.startsWith('@v2');
+      let focus = null;
+      let titleLineIdx = 0;
+      let wordsStartIdx = 1;
+
+      if (isV2) {
+        const headerParts = lines[0].split('\t').slice(1);
+        const parsedFocus = {};
+        for (const part of headerParts) {
+          const eqIdx = part.indexOf('=');
+          if (eqIdx <= 0) continue;
+          const key = part.slice(0, eqIdx);
+          const val = part.slice(eqIdx + 1);
+          if (key === 'l') parsedFocus.level = val;
+          else if (key === 'g') parsedFocus.grammarTopicId = val;
+          else if (key === 'v') parsedFocus.verbTense = val;
+          else if (key === 's') parsedFocus.listeningStoryId = val;
+        }
+        focus = normalizeFocus(parsedFocus);
+        titleLineIdx = 1;
+        wordsStartIdx = 2;
+      }
+
+      const defaultTitle = focus ? 'Ukas fokus fra læreren' : 'Kapittelgloser';
+      const title = (lines[titleLineIdx] || '').trim().slice(0, 60) || defaultTitle;
       const words = [];
-      for (let i = 1; i < lines.length && words.length < 40; i += 1) {
+      for (let i = wordsStartIdx; i < lines.length && words.length < 40; i += 1) {
         const parts = lines[i].split('\t');
         if (parts.length !== 2) continue;
         const es = parts[0].trim().slice(0, 80);
         const no = parts[1].trim().slice(0, 80);
         if (es && no) words.push({ es, no });
       }
-      return words.length > 0 ? { title, words } : null;
+      if (isV2) {
+        return words.length > 0 || focus !== null ? { version: 2, title, words, focus } : null;
+      }
+      return words.length > 0 ? { version: 1, title, words, focus: null } : null;
     } catch {
       return null;
     }

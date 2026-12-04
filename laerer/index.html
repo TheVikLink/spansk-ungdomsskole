@@ -121,6 +121,74 @@
             <textarea id="chapterQrWords" class="field-textarea" rows="7" aria-describedby="chapterQrAccentHint" placeholder="el tiempo libre - fritiden&#10;quedar con amigos - møte venner&#10;tocar la guitarra - spille gitar"></textarea>
           </label>
           <p id="chapterQrAccentHint" class="qr-note">Tips: Hold inne a, e, i, o, u, n eller ? og ! på tastaturet for spanske tegn (f.eks. a → á).</p>
+          <details id="chapterQrFocusDetails" class="qr-focus-details">
+            <summary>Valgfritt fokus: nivå, grammatikk, verbtid eller lyttehistorie</summary>
+            <div class="qr-focus-grid">
+              <label class="field-label" for="chapterQrLevel">Nivå
+                <select id="chapterQrLevel" class="field-input">
+                  <option value="">Ingen (bruk elevens nivå)</option>
+                  <option value="ungdomsskole">Ungdomsskole (A0–A1)</option>
+                  <option value="vgs1">VGS Spansk I (A2)</option>
+                  <option value="vgs2">VGS Spansk II (B1)</option>
+                </select>
+              </label>
+              <label class="field-label" for="chapterQrGrammar">Grammatikktema
+                <select id="chapterQrGrammar" class="field-input">
+                  <option value="">Ingen</option>
+                  <option value="a0Foundation">A0 grunnmur</option>
+                  <option value="articles">Artikler</option>
+                  <option value="adjectives">Adjektivsamsvar</option>
+                  <option value="serEstar">Ser vs. Estar</option>
+                  <option value="hayEstar">Hay eller estar?</option>
+                  <option value="gustar">Gustar</option>
+                  <option value="reflexive">Refleksive pronomen</option>
+                  <option value="demonstratives">Pekende adjektiv</option>
+                  <option value="possessives">Eiendomsord</option>
+                  <option value="porPara">Por vs. Para (A2)</option>
+                  <option value="objectPronouns">Objektspronomen (A2)</option>
+                  <option value="relativePronouns">Relativpronomen (A2)</option>
+                  <option value="comparatives">Komparativ og superlativ (A2)</option>
+                  <option value="pastContrast">Preteritum vs. Imperfektum (A2)</option>
+                  <option value="subjuntivo">Konjunktiv (subjuntivo, B1)</option>
+                  <option value="pluscuamperfecto">Pluskvamperfektum (B1)</option>
+                  <option value="serEstarB1">Ser, estar og hay (B1)</option>
+                  <option value="siClausesIndirect">Si-setninger og indirekte tale (B1)</option>
+                  <option value="discourseConnectors">Avansert tekstbinding (B1)</option>
+                </select>
+              </label>
+              <label class="field-label" for="chapterQrVerbTense">Verbtid
+                <select id="chapterQrVerbTense" class="field-input">
+                  <option value="">Ingen</option>
+                  <option value="presente">Presens</option>
+                  <option value="futuro">Fremtid (ir a + infinitiv)</option>
+                  <option value="perfecto">Presens perfektum</option>
+                  <option value="gerundio">Gerundium (estar + -ando/-iendo)</option>
+                  <option value="indefinido">Preteritum (indefinido, A2)</option>
+                  <option value="imperfecto">Imperfektum (imperfecto, A2)</option>
+                  <option value="futuroSimple">Fremtid (futuro simple, B1)</option>
+                  <option value="condicional">Kondisjonalis (B1)</option>
+                  <option value="subjuntivo">Presens konjunktiv (subjuntivo, B1)</option>
+                  <option value="pluscuamperfecto">Pluskvamperfektum (B1)</option>
+                  <option value="imperativoAfirmativo">Imperativ (bekreftende, B1)</option>
+                  <option value="imperativoNegativo">Imperativ (nektende, B1)</option>
+                </select>
+              </label>
+              <label class="field-label" for="chapterQrListening">Lyttehistorie
+                <select id="chapterQrListening" class="field-input">
+                  <option value="">Ingen</option>
+                  <option value="carmen-madrid-a0">Carmen finner veien (A0)</option>
+                  <option value="mateo-puebla-a0">Mateo og den gule bussen (A0)</option>
+                  <option value="leo-sevilla">En lørdag i Sevilla (A1)</option>
+                  <option value="ines-valparaiso-a1">En uventet ettermiddag i Valparaíso (A1)</option>
+                  <option value="diego-cartagena-a1">Diego hjelper på stranden (A1)</option>
+                  <option value="sofia-bilbao-a2">Sofía velger fremtiden i Bilbao (A2)</option>
+                  <option value="tomas-buenos-aires-b1">Mellom to kulturer i Buenos Aires (B1)</option>
+                  <option value="clara-granada-b1">Grønnere skolevei i Granada (B1)</option>
+                  <option value="andres-guadalajara-b1">Bedre søvn i Guadalajara (B1)</option>
+                </select>
+              </label>
+            </div>
+          </details>
           <div class="cta-row">
             <button type="button" class="btn-primary" id="chapterQrGenerateBtn">Lag delbar lenke og QR-kode</button>
             <button type="button" class="btn-secondary" id="chapterQrSampleBtn">Fyll inn eksempel</button>
