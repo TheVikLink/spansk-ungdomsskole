@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="d0db5c7df84a7d9e">
+    <meta name="app-build" content="a4866dff19a7c8f5">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -352,9 +352,10 @@
                                         </label>
                                         <label class="add-word-field">
                                             <span>Spansk tekst</span>
-                                            <input type="text" id="addWordSpansk" name="custom-vocab-spanish" autocomplete="off" placeholder="Spansk" class="add-word-input">
+                                            <input type="text" id="addWordSpansk" name="custom-vocab-spanish" autocomplete="off" placeholder="Spansk" class="add-word-input" aria-describedby="addWordSpanskAccentHint">
                                         </label>
                                     </div>
+                                    <p id="addWordSpanskAccentHint" class="accent-hint">Tips: Hold inne en vokal, n, ? eller ! på tastaturet for spanske tegn (a → á, n → ñ).</p>
                                     <div class="add-word-row">
                                         <label class="add-word-field">
                                             <span>Eksisterende kategori</span>
@@ -4323,7 +4324,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     <span id="dictationSpeedValue">${rate.toFixed(1).replace('.', ',')}×</span>
                 </div>
                 <label for="dictationAnswer">Skriv det du hører</label>
-                ${renderAccentHint('dictationAccentHint', 'Hold også inne n for ñ.', { targetId: 'dictationAnswer' })}
+                ${renderAccentHint('dictationAccentHint', '', { targetId: 'dictationAnswer' })}
                 <textarea id="dictationAnswer" rows="3" autocomplete="off" aria-describedby="dictationAccentHint">${escapeHtml(answer)}</textarea>
                 <div id="dictationSolution" class="dictation-solution hidden" aria-live="polite"></div>
                 <div id="dictationControls"><button id="dictationCheckBtn" class="btn btn-primary" disabled onclick="submitDictationAnswer()">Sjekk svar</button></div>`;
@@ -19576,10 +19577,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 panel.dataset.responseMode = question.responseMode;
                 panel.dataset.acceptedAnswer = getDiagnosisAnswerValue(question.acceptedAnswers[0]);
                 const diagnosisOptions = getDiagnosisOptions(question);
+                const expectsSpanish = question.direction !== 'es-no' && question.direction !== 'esToNo';
                 const answerControls = question.responseMode === 'typed'
                     ? `
-                        <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" aria-describedby="diagnosisAnswerAccentHint" onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitDiagnosisTypedAnswer(); }">
-                        ${renderAccentHint('diagnosisAnswerAccentHint')}
+                        <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" ${expectsSpanish ? 'aria-describedby="diagnosisAnswerAccentHint"' : ''} onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitDiagnosisTypedAnswer(); }">
+                        ${expectsSpanish ? renderAccentHint('diagnosisAnswerAccentHint', '', { targetId: 'diagnosisAnswerInput' }) : ''}
                         <button class="btn btn-primary" onclick="submitDiagnosisTypedAnswer()">Svar</button>
                     `
                     : `
@@ -27081,7 +27083,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     <div class="recognition-actions"><button type="submit" id="recognitionLearningCheckBtn" class="btn btn-primary">Sjekk setningen</button><button type="button" id="recognitionLearningSkipBtn" class="btn btn-secondary" onclick="submitRecognitionLearning(true)">Jeg vet ikke ennå</button><button type="button" id="recognitionLearningHintBtn" class="btn btn-outline" onclick="showRecognitionLearningHint()" ${state.helped ? 'disabled' : ''}>${useTiles ? 'Vis støtte' : 'Vis ordbrikker (støtte)'}</button></div>
                     <p id="recognitionLearningHint" aria-live="polite">${state.helped ? 'Du bruker støtte. Riktige svar med støtte telles separat.' : ''}</p></fieldset></form>
                     <p id="recognitionLearningStatus" role="status"></p><div id="recognitionLearningFeedback" aria-live="polite"></div>`;
-                if (useTiles) updateRecognitionTokenViews();
+                if (useTiles) {
+                    updateRecognitionTokenViews();
+                } else {
+                    const recognitionInput = document.getElementById('recognitionLearningInput');
+                    if (recognitionInput) setupAccentInput(recognitionInput);
+                }
             }
             document.getElementById('recognitionLearningTitle')?.focus();
         }
@@ -29328,7 +29335,7 @@ Vil du øve på ${pronoun} likevel?`
                     </div>
                     <p id="verbPronounMeaning" class="conjugation-translation"><span lang="es">${pronouns[pronounIndex]}</span> = ${pronounsNorwegian[pronounIndex]}</p>
 
-                    ${renderAccentHint('verbAccentHint', 'Hold også inne n for ñ, ? for ¿ eller ! for ¡.', { targetId: 'verbInput' })}
+                    ${renderAccentHint('verbAccentHint', '', { targetId: 'verbInput' })}
                     <div class="conjugation-input-container">
                         <input type="text" class="conjugation-input" id="verbInput"
                                placeholder="Skriv svaret..." autocomplete="off" aria-describedby="verbAccentHint" autofocus>
@@ -30160,8 +30167,8 @@ Vil du øve på ${pronoun} likevel?`
                 ? `<div class="app-accent-bar" role="group" aria-label="Spanske tegn">${chars.map(ch => `<button type="button" tabindex="-1" class="app-accent-btn" data-accent-char="${ch}" data-accent-target="${escapeHtml(targetId)}" aria-label="Sett inn ${ch}">${ch}</button>`).join('')}</div>`
                 : '';
             const tip = showButtons
-                ? `Hold inne en vokal på tastaturet (a → á) eller trykk på et tegn.${extra ? ` ${extra}` : ''}`
-                : `Hold inne en vokal på tastaturet, for eksempel a → á.${extra ? ` ${extra}` : ''}`;
+                ? `Hold inne en vokal, n, ? eller ! på tastaturet (a → á, n → ñ) eller trykk på et tegn.${extra ? ` ${extra}` : ''}`
+                : `Hold inne en vokal, n, ? eller ! på tastaturet, for eksempel a → á og n → ñ.${extra ? ` ${extra}` : ''}`;
             return `<p id="${id}" class="accent-hint">${tip}</p>${bar}`;
         }
 

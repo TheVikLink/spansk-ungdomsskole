@@ -327,6 +327,12 @@ h3 {
   margin: 0.5rem 0 0.75rem;
 }
 
+.accent-hint {
+  margin: 0.45rem 0 0.35rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
 .accent-btn {
   min-width: 44px;
   min-height: 44px;
@@ -753,6 +759,7 @@ h3 {
   .track-tabs,
   .section-jump-nav,
   .toolbar-row,
+  .accent-hint,
   .accent-bar,
   .phrase-bank-card,
   .timer-box,

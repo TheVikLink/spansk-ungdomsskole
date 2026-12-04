@@ -45,9 +45,27 @@ for (const viewport of [
       await expect(page.getByRole('heading', { name: 'Eksamensverksted i spansk' })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
-      // Verify outline builder with accents, phrase bank, persistence, print mirror, two-step clear, and random draw
+      // Verify outline builder with accents, long-press, hint, phrase bank, persistence, print mirror, two-step clear, and random draw
+      await expect(page.locator('#tenTrinnAccentHint')).toBeVisible();
       const firstTextarea = page.locator('textarea[data-draft-field="intro"]');
+      await expect(firstTextarea).toHaveAccessibleDescription(/Hold inne.*a → á/);
       await firstTextarea.focus();
+      await page.keyboard.down('a');
+      await page.waitForTimeout(450);
+      await page.keyboard.up('a');
+      await page.keyboard.press('e');
+      await page.keyboard.down('n');
+      await page.waitForTimeout(450);
+      await page.keyboard.up('n');
+      await page.keyboard.down('Shift');
+      await page.keyboard.down('?');
+      await page.waitForTimeout(450);
+      await page.keyboard.up('?');
+      await page.keyboard.up('Shift');
+      await expect(firstTextarea).toHaveValue('áeñ¿');
+      const longPressMirror = await page.locator('.print-mirror[data-mirror-field="intro"]').textContent();
+      expect(longPressMirror).toContain('áeñ¿');
+
       await page.getByRole('button', { name: 'Sett inn ñ' }).click();
       await page.locator('.phrase-chip').first().click();
       await expect(firstTextarea).not.toHaveValue('');
@@ -82,8 +100,24 @@ for (const viewport of [
       await expect(firstVgsBtn).toBeFocused();
       await expect(page.locator('#section-sprak .quiz-feedback').first()).toBeVisible();
 
+      await expect(page.locator('#vgsWritingAccentHint')).toBeVisible();
       const vgsWriting = page.locator('#vgsWritingTextarea');
+      await expect(vgsWriting).toHaveAccessibleDescription(/Hold inne.*a → á/);
       await expect(page.locator('label[for="vgsWritingTextarea"]')).toBeVisible();
+      await vgsWriting.focus();
+      await page.keyboard.down('e');
+      await page.waitForTimeout(450);
+      await page.keyboard.up('e');
+      await page.keyboard.press('l');
+      await page.keyboard.down('Shift');
+      await page.keyboard.down('!');
+      await page.waitForTimeout(450);
+      await page.keyboard.up('!');
+      await page.keyboard.up('Shift');
+      await expect(vgsWriting).toHaveValue('él¡');
+      await expect(page.locator('#vgsWordCounterBar')).toContainText('Antall ord: 1');
+      await expect(page.locator('#vgsWritingPrintMirror')).toContainText('él¡');
+
       await vgsWriting.fill('Hola Lucía me llamo Nora y vivo en Bergen');
       await expect(page.locator('#vgsWordCounterBar')).toContainText('Antall ord: 9');
       await expect(page.locator('#vgsWritingPrintMirror')).toContainText('Hola Lucía me llamo Nora');
@@ -92,6 +126,14 @@ for (const viewport of [
       await page.getByRole('button', { name: /VGS Spansk II/ }).click();
       await expect(page.getByRole('heading', { name: /VGS Spansk II og viderekommende/ })).toBeVisible();
       await expect(page.locator('#section-lytting')).toContainText('Spania (es-ES)');
+      await expect(page.locator('#vgsWritingAccentHint')).toBeVisible();
+      const vgs2Writing = page.locator('#vgsWritingTextarea');
+      await expect(vgs2Writing).toHaveAccessibleDescription(/Hold inne.*a → á/);
+      await vgs2Writing.focus();
+      await page.keyboard.down('a');
+      await page.waitForTimeout(450);
+      await page.keyboard.up('a');
+      await expect(vgs2Writing).toHaveValue('á');
 
       // 3. Utvidede tider (gerundium og preteritum)
       await page.getByRole('button', { name: 'Utvidede tider', exact: true }).click();
@@ -110,7 +152,16 @@ for (const viewport of [
       await expect(page.locator('#adminTitle')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
-      // Test Kapittelgloser -> QR & sharable link flow on /laerer/
+      // Test Kapittelgloser -> QR & sharable link flow on /laerer/ (including long-press accent input)
+      await expect(page.locator('#chapterQrAccentHint')).toBeVisible();
+      const qrWords = page.locator('#chapterQrWords');
+      await expect(qrWords).toHaveAccessibleDescription(/Hold inne.*a → á/);
+      await qrWords.focus();
+      await page.keyboard.down('a');
+      await page.waitForTimeout(450);
+      await page.keyboard.up('a');
+      await expect(qrWords).toHaveValue('á');
+
       await page.getByRole('button', { name: 'Fyll inn eksempel' }).click();
       await expect(page.locator('#chapterQrSvgWrap svg')).toBeVisible();
       const sharedUrl = await page.locator('#chapterQrLinkInput').inputValue();

@@ -44,6 +44,92 @@
 
   window.EXAM_WORKSHOP_SHUFFLE = getShuffledOptions;
 
+  const ACCENT_MAP = {
+    a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', n: 'ñ',
+    A: 'Á', E: 'É', I: 'Í', O: 'Ó', U: 'Ú', N: 'Ñ',
+    '?': '¿', '!': '¡',
+  };
+
+  function insertCharacter(input, char) {
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    input.setRangeText(char, start, end, 'end');
+    if (input.selectionEnd === input.value.length) {
+      input.scrollLeft = input.scrollWidth;
+      if (input.tagName === 'TEXTAREA') input.scrollTop = input.scrollHeight;
+    }
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function setupAccentInput(inputElement) {
+    if (!inputElement || inputElement.dataset.accentInputReady === 'true') return;
+    inputElement.dataset.accentInputReady = 'true';
+    const longPressTimers = new Map();
+    const canHandle = (e) => !inputElement.disabled && !inputElement.readOnly && !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey;
+
+    inputElement.addEventListener('keypress', (e) => {
+      if (ACCENT_MAP[e.key] && canHandle(e)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+
+    inputElement.addEventListener('keydown', (e) => {
+      const key = e.key;
+      const physicalKey = e.code || key;
+      if (!ACCENT_MAP[key] || !canHandle(e)) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (e.repeat) return;
+
+      if (longPressTimers.has(physicalKey)) {
+        clearTimeout(longPressTimers.get(physicalKey));
+        longPressTimers.delete(physicalKey);
+      }
+
+      const start = inputElement.selectionStart ?? inputElement.value.length;
+      const plainCharacter = e.shiftKey ? key.toUpperCase() : key;
+      insertCharacter(inputElement, plainCharacter);
+      const insertedPosition = start + 1;
+
+      const timer = setTimeout(() => {
+        const value = inputElement.value;
+        const insertedChar = value.charAt(insertedPosition - 1);
+        if ((!e.shiftKey || key === '?' || key === '!') && insertedChar === plainCharacter && !inputElement.disabled && !inputElement.readOnly) {
+          const selectionStart = inputElement.selectionStart;
+          const selectionEnd = inputElement.selectionEnd;
+          inputElement.setRangeText(ACCENT_MAP[key], insertedPosition - 1, insertedPosition, 'preserve');
+          inputElement.selectionStart = selectionStart;
+          inputElement.selectionEnd = selectionEnd;
+          if (inputElement.selectionEnd === inputElement.value.length) {
+            inputElement.scrollLeft = inputElement.scrollWidth;
+            if (inputElement.tagName === 'TEXTAREA') inputElement.scrollTop = inputElement.scrollHeight;
+          }
+          inputElement.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        longPressTimers.delete(physicalKey);
+      }, 400);
+      longPressTimers.set(physicalKey, timer);
+    }, true);
+
+    inputElement.addEventListener('keyup', (e) => {
+      const physicalKey = e.code || e.key;
+      if (!longPressTimers.has(physicalKey)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      clearTimeout(longPressTimers.get(physicalKey));
+      longPressTimers.delete(physicalKey);
+    }, true);
+
+    inputElement.addEventListener('blur', () => {
+      for (const timer of longPressTimers.values()) clearTimeout(timer);
+      longPressTimers.clear();
+    });
+  }
+
+  window.EXAM_WORKSHOP_SETUP_ACCENT_INPUT = setupAccentInput;
+
   if (!DATA || !root) return;
 
   let activeTrack = resolveInitialTrack();
@@ -278,6 +364,15 @@
     textarea.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
+  function createAccentHint(id) {
+    return el('p', {
+      id,
+      className: 'accent-hint no-print',
+      textContent:
+        'Tips: Hold inne a, e, i, o, u, n eller ? og ! på tastaturet for spanske tegn (f.eks. a → á), eller klikk på knappene under.',
+    });
+  }
+
   function createAccentBar(defaultTextareaGetter) {
     const bar = el('div', { className: 'accent-bar no-print', role: 'group', 'aria-label': 'Spanske spesialtegn' });
     for (const ch of DATA.accentChars) {
@@ -287,6 +382,7 @@
           className: 'accent-btn',
           textContent: ch,
           'aria-label': `Sett inn ${ch}`,
+          onMousedown: (e) => e.preventDefault(),
           onClick: () => {
             const target = activeTextarea && document.body.contains(activeTextarea)
               ? activeTextarea
@@ -828,8 +924,9 @@
       el('p', {
         className: 'status-note no-print',
         textContent:
-          'Klikk i et felt og bruk aksentknappene eller frasebanken ved siden av. Notatene lagres automatisk lokalt i denne nettleseren.',
+          'Klikk i et felt og skriv stikkordene dine på spansk, eller sett inn forslag fra frasebanken ved siden av. Notatene lagres automatisk lokalt i denne nettleseren.',
       }),
+      createAccentHint('tenTrinnAccentHint'),
       createAccentBar(() => textareaRefs[0]),
     );
 
@@ -844,6 +941,7 @@
         rows: '3',
         lang: 'es',
         placeholder: f.placeholder,
+        'aria-describedby': 'tenTrinnAccentHint',
         'data-draft-field': f.key,
         onFocus: (e) => {
           activeTextarea = e.target;
@@ -853,6 +951,7 @@
           mirror.textContent = e.target.value.trim() ? e.target.value : '—';
         },
       });
+      setupAccentInput(ta);
       const initialVal = typeof drafts[storageId] === 'string' ? drafts[storageId] : '';
       ta.value = initialVal;
       mirror.textContent = initialVal.trim() ? initialVal : '—';
@@ -1249,11 +1348,14 @@
       rows: '10',
       lang: 'es',
       id: 'vgsWritingTextarea',
-      placeholder: 'Skriv teksten din på spansk her. Bruk aksentknappene og frasebanken under...',
+      'aria-describedby': 'vgsWritingAccentHint',
+      placeholder:
+        'Skriv teksten din på spansk her. Hold inne a, e, i, o, u, n, ? eller ! for spanske tegn (a → á), eller bruk knappene og frasebanken over...',
       onFocus: (e) => {
         activeTextarea = e.target;
       },
     });
+    setupAccentInput(writingTextarea);
     const initialWriting = typeof drafts[draftKey] === 'string' ? drafts[draftKey] : '';
     writingTextarea.value = initialWriting;
     writingMirror.textContent = initialWriting.trim() ? initialWriting : '—';
@@ -1290,6 +1392,7 @@
       el('p', { className: 'font-semibold', textContent: wt.prompt }),
       el('h4', { className: 'my-sm no-print', textContent: 'Foreslått disposisjon' }),
       el('ul', { className: 'no-print' }, wt.outline.map((o) => el('li', { textContent: o }))),
+      createAccentHint('vgsWritingAccentHint'),
       createAccentBar(() => writingTextarea),
       el(
         'div',
