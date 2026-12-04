@@ -46,6 +46,7 @@ const forbiddenFragments = [
   },
   {
     text: 'váis',
+    pattern: /(?<![\p{L}])váis(?![\p{L}])/u,
     reason: 'The present-tense vosotros form of ir is vais.',
   },
   {
@@ -104,7 +105,10 @@ const requiredFragments = [
 const failures = [];
 
 for (const fragment of forbiddenFragments) {
-  if (checkedSource.includes(fragment.text)) {
+  const matched = fragment.pattern
+    ? fragment.pattern.test(checkedSource)
+    : checkedSource.includes(fragment.text);
+  if (matched) {
     failures.push(`Forbidden fragment found: "${fragment.text}" (${fragment.reason})`);
   }
 }

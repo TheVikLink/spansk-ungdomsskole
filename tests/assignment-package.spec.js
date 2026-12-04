@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
@@ -184,7 +185,7 @@ test.describe('teacher assignment packages', () => {
 
     await page.fill('#studentNameInput', '9A-14');
     await page.locator('.login-btn-primary').click();
-    await page.click('#navHomework');
+    await openNavItem(page, '#navHomework');
 
     const assignmentJson = JSON.stringify({
       schemaVersion: 'assignment-v1',
@@ -211,7 +212,7 @@ test.describe('teacher assignment packages', () => {
     await page.goto(appUrl);
     await page.fill('#studentNameInput', 'Syntetisk elev');
     await page.locator('.login-btn-primary').click();
-    await page.click('#navHomework');
+    await openNavItem(page, '#navHomework');
     await page.setInputFiles('#assignmentFileInput', {
       name: 'for-stor.json',
       mimeType: 'application/json',
@@ -390,7 +391,7 @@ test.describe('teacher assignment packages', () => {
     await page.goto(appUrl);
     await page.fill('#studentNameInput', 'Lærer');
     await page.locator('.login-btn-primary').click();
-    await page.click('#navHomework');
+    await openNavItem(page, '#navHomework');
 
     await expect(page.getByRole('heading', { name: 'Lag leksepakke' })).toBeVisible();
     await expect(page.getByText('For lærer', { exact: true })).toBeVisible();
@@ -432,7 +433,7 @@ test.describe('teacher assignment packages', () => {
     await page.goto(appUrl);
     await page.fill('#studentNameInput', 'Lærer');
     await page.locator('.login-btn-primary').click();
-    await page.click('#navHomework');
+    await openNavItem(page, '#navHomework');
 
     await expect(page.getByRole('heading', { name: 'Lag leksepakke' })).toBeVisible();
     await page.locator('#assignmentBuilder > summary').click();
@@ -486,7 +487,7 @@ test.describe('teacher assignment packages', () => {
     await page.goto(appUrl);
     await page.fill('#studentNameInput', 'Lærer');
     await page.locator('.login-btn-primary').click();
-    await page.click('#navHomework');
+    await openNavItem(page, '#navHomework');
 
     await expect(page.locator('#homeworkPage')).not.toContainText('mandag/tirsdag');
     await expect(page.locator('#homeworkPage')).not.toContainText('Mandag og tirsdag');

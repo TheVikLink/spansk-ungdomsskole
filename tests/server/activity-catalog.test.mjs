@@ -89,3 +89,28 @@ test('category-specific vocabulary activities and in-memory textAnswer grading w
   const listening = snapshotActivity(getActivity('listening.leo-sevilla.v1'));
   assert.equal(evaluateSnapshot(listening.snapshot, listening.snapshot.questions[0].id, undefined, 'Sevilla'), null);
 });
+
+test('keeps A0-A1 middle-school verb catalog shielded from VGS A2-B1 verbs while exposing VGS verb activities', () => {
+  const baseVerbs = getActivity('verbs.present.v1');
+  assert.ok(baseVerbs, 'expected verbs.present.v1');
+  assert.equal(baseVerbs.questions.some((q) => /levantarse|seguir|proteger/i.test(q.prompt)), false);
+
+  const vgsPresent = getActivity('verbs.vgs.present.v1');
+  const vgsIndefinido = getActivity('verbs.vgs.indefinido.v1');
+  assert.ok(vgsPresent && vgsPresent.questions.length > 0);
+  assert.ok(vgsIndefinido && vgsIndefinido.questions.length > 0);
+  assert.ok(vgsPresent.questions.some((q) => /levantarse/i.test(q.prompt)));
+  const q0 = vgsIndefinido.questions[0];
+  assert.equal(evaluateAnswer('verbs.vgs.indefinido.v1', q0.id, q0.correctOptionId)?.outcome, 'correct');
+
+  const baseVocab = getActivity('vocabulary.all.v1');
+  assert.ok(baseVocab && baseVocab.questions.length > 0 && baseVocab.questions.length <= 1000);
+  assert.equal(baseVocab.questions.some((q) => /bærekraft|klimaendring|kunstig intelligens/i.test(q.prompt)), false);
+
+  const vgsTech = getActivity('vocabulary.teknologi-medier.v1');
+  const vgsClimate = getActivity('vocabulary.klima-miljo.v1');
+  assert.ok(vgsTech && vgsTech.title.includes('(A2)') && vgsTech.questions.length >= 30);
+  assert.ok(vgsClimate && vgsClimate.title.includes('(B1)') && vgsClimate.questions.length >= 30);
+  const c0 = vgsClimate.questions[0];
+  assert.equal(evaluateAnswer('vocabulary.klima-miljo.v1', c0.id, c0.correctOptionId)?.outcome, 'correct');
+});

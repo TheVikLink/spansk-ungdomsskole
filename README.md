@@ -1,296 +1,342 @@
 # 🇪🇸 Spansk på 1-2-3
 
-Besøksstatistikk og offentlig Vercel-overgang er [beskrevet her](docs/besoksstatistikk.md). Integrasjonen er standard av og er ennå ikke aktivert på den offentlige siden.
+En interaktiv læringsplattform for **norsk ungdomsskole (8.–10. trinn)** og **videregående skole (VGS Spansk I og II)**, utviklet av **Oversikt AS** (org.nr. 930 687 758).
 
-En interaktiv læringsapp for **hele ungdomsskolen og spansk nivå I i videregående**. Dagens grunnapp er gratis og kan brukes uten innlogging. Innhold velges etter tema og forkunnskaper; de eksisterende A0–A1-merkene beskriver oppgavenes nivå og betyr ikke at produktet er avgrenset til ett klassetrinn eller dekker hele læreplanen.
+**[🚀 Prøv appen på www.spansk123.no](https://www.spansk123.no/)**
 
-Produktretningen er **Feide-innlogging, enkel digital leksetildeling og lærerens oversikt over elevfremgang i ordforråd, grammatikk, verbbøying og lytting**. Målet er enklere tildeling og oppfølging uten utskrift og filutdeling. Feide-tjenesten er registrert, og ekstern Feide-innlogging, roller og lekseflyt er dokumentert prøvd med testkontoer i beskyttet staging. Dette er ikke ordinær skoleproduksjon eller godkjenning for elevdata. Drift/gjenoppretting, avtaler, skoleeiergodkjenning og faglig/utstyrsmessig prøve gjenstår. Se [pilotstatus og leveransekandidat](docs/feide/pilotskole/pilotstatus.md), [Feide-underlaget](docs/feide/README.md) og [salgsplanen](thoughts/shared/plans/2026-09-28_go-to-market-og-salg.md).
+Se også [prosjektstatus](docs/STATUS.md), [arkitekturoversikt](ARCHITECTURE.md), [besøksstatistikk og personvern](docs/besoksstatistikk.md) og [Feide-underlaget](docs/feide/README.md).
 
-**[🚀 Prøv appen](https://theviklink.github.io/spansk-ungdomsskole/)**
+## Produktflater
 
-Prioritet 9. november 2026: første skoleleveranse. Nye funksjoner og innholdspakker er fryst som prioritering; eksisterende lokal øving og eksport/import beholdes. [Demo, lærersidetekst og tilbudsgrunnlag](docs/salg/forste-skolepakke.md) er klargjort lokalt. [Pilotstatus](docs/feide/pilotskole/pilotstatus.md) skiller historiske testbevis fra fersk kontroll. Arbeidskopien er ikke bekreftet publisert eller godkjent for elevbruk.
+- **Øvingsappen (`/`):** Gratis lokal-først klasseromsapp uten innlogging med læringsfeed, 591 gloser (SM-2), godkjent enkeltordlyd, 34 verb, grammatikk, Brainmap, 5 lyttehistorier, 5 diktater, Refold-uttaleskole, spill og lokal ukeslekse. Fungerer både på nett og offline via service worker.
+- **Eksamensverkstedet (`/eksamen/`):** Gratis eksamensforberedelse uten innlogging for 10. trinn muntlig (LK20), VGS Spansk I (A2), VGS Spansk II (A2–B1) og utvidede verbtider, med 30 innspilte eksamenslydspor, Karakterkompasset og lokal kladdelagring.
+- **For spansklærere (`/laerer/`):** Trinnvis oversikt for 8.–10. trinn og VGS, 1-klikks elevforhåndsvisning (`/?demo=laerer`), budsjett- og EHF-grunnlag, og **Kapittel-QR (`#kapittel-qr`)** for å lage delbare gloselenker og skannbare QR-koder direkte i nettleseren.
+- **Undervisningspakken (`/undervisning/`):** 46 ferdige 45-minutters undervisningstimer (39 glosetemaer og 7 kultur- og hverdagslivstimer) med separat lærerside og elevside, autentiske lyttedialoger i tre hastigheter, tospråklige elevark (PDF) og utskrivbare A/B-samtalekort (PDF). Fire prøvetimer er åpne for alle, og de øvrige 42 låses opp med tilstandsløs skolekode uten elevdata i skyen.
+- **Skolepakke med Feide (`/school`):** Digital leksetildeling fra alle 46 undervisningstimer, klasseinvitasjon med lærergodkjenning, «Fra læreren»-prioritet i læringsfeeden og minimert læreroversikt i ordforråd, grammatikk, verb og lytting. Aktiveres per skole eller kommune etter signert skole- og databehandleravtale (DBA).
 
-## ✨ Funksjoner
+---
+
+## ✨ Funksjoner i øvingsappen (`/`)
+
+### 🎯 Læringsfeed på Start (`#start`)
+
+Startvisningen samler dagens anbefalte øving uten innlogging:
+
+- **Dagens quiz og repetisjonskø:** «Repeter gloser» viser antall ord som er klare for repetisjon (hvert ord telles én gang selv om begge retninger er klare), og starter opptil 50 oppgaver på tvers av kategorier. Når køen er tom, vises neste faktiske repetisjonsdato ved lokal midnatt.
+- **Interaktiv forhåndsvisning av gjenkjennelige ord:** Kort introduksjon fra «Spansk du kjenner igjen» der eleven prøver å koble spanske ord som ligner på norsk.
+- **Ukentlig mestringskort og direkte lærerlekser:** Viser ukens øvingsdager, lokale leksemål og eventuelle oppgaver tildelt via Feide-skolemodus («Fra læreren»).
 
 ### 🔑 Spansk du kjenner igjen
 
-Åpne **Gloser → Spansk du kjenner igjen → Utforsk temaet**. Samlingen har 87 ord med forbindelser til norsk og/eller engelsk, og et startutvalg på 18 ord. «Oppdag ordene» gir ti korte oppgaver fra spansk til norsk: eleven prøver før betydningen og forbindelsen vises. Hint er valgfrie, og riktige svar med støtte oppsummeres separat. Runden lagrer ikke svar og endrer ikke repetisjonsplanen eller stjernene.
+Åpne **Gloser → Spansk du kjenner igjen → Utforsk temaet**. Samlingen har 87 ord med forbindelser til norsk og/eller engelsk, og et startutvalg på 18 ord:
 
-Temaet har en lærerveiledning til første spansktime: **Gjett betydningen → finn likheten → lag en setning**. Hele ordlisten kan åpnes underveis. Samlingen omfatter internasjonale ord med ulik opprinnelse; alle omtales ikke som latinske, og gjenkjenning regnes ikke som ferdig innlært ordforråd.
+- **Oppdag ordene:** Ti korte oppgaver fra spansk til norsk der eleven prøver før betydningen og forbindelsen vises. Valgfrie hint telles separat i oppsummeringen. Runden lagrer ikke svar og endrer ikke repetisjonsplanen eller stjernene.
+- **Bygg setninger:** Åtte setninger med **es / no es** og ord fra startutvalget. De fire første bygges med ordbrikker, og de fire siste skrives. Småordene `el/la/un/una` forklares før start, og valgfri støtte gir ordbrikkene tilbake og telles separat.
+- **Oppdag ordfamilier:** Sju korte sider med eksempler, forbehold og ett valgfritt prøveord (`-sjon/-ción`, `-ist/-ista`, `-el/-al`, `-ell/-lig/-al`, `-ant/-ent` mot `-ante/-ente`, `-isk` mot `-ico/-ica`, og engelsk `-ble`-bro). Egnet for både elevgjennomgang og storskjerm.
+- **Lærerveiledning og vanlig gloseøving:** Veiledningen bruker opplegget **Gjett betydningen → finn likheten → lag en setning**. «Øv på startutvalget» og «Øv på hele samlingen» bruker vanlig gloseøving og deler fremgang med ordenes ordinære kategorier.
 
-«Øv på startutvalget» og «Øv på hele samlingen» bruker vanlig gloseøving og samme fremgang som ordenes ordinære kategorier. Ingen doble standardkort, ny innlogging, lydgenerering eller eksterne tjenester er lagt til. Temaet er innebygd i appen og fungerer fra den lagrede appen uten nett.
+Standardord og fasit vedlikeholdes i [`data/vocabulary-canonical-review.json`](data/vocabulary-canonical-review.json); temamedlemskap, startrekkefølge, setninger og ordfamilier ligger i [`data/vocabulary-recognition-theme.json`](data/vocabulary-recognition-theme.json). Metodeinspirasjon: Margarita Madrigal, *Madrigal’s Magic Key to Spanish*, forord og leksjon 1–5 (forklaringer og ordutvalg er utformet selvstendig). Se også [faglig gjennomgang](docs/madrigal-faglig-gjennomgang-2026-10-27.md) og [verifikasjonsnotat](docs/recognition-learning-verification-2026-10-28.md).
 
-Standardord og fasit vedlikeholdes i `data/vocabulary-canonical-review.json`; temamedlemskap, startrekkefølge og betydningsbroer ligger i `data/vocabulary-recognition-theme.json`. `npm run build:app` bygger begge inn i appen, og `npm run check:vocabulary` kontrollerer synkronisering og referanser. Ordutvalget er gjennomgått av kodeagenten; uavhengig spansklærervurdering er ikke dokumentert. Metodeinspirasjon: Margarita Madrigal, *Madrigal’s Magic Key to Spanish*, forord og leksjon 1–5; forklaringer og ordutvalg er utformet selvstendig.
+### 📚 Gloselæring (`#gloser`)
 
-Temaet har også **Bygg setninger**: åtte setninger med **es / no es** og ord fra startutvalget. De fire første bygges med ordbrikker, de fire siste skrives. Småordene el/la/un/una forklares før start. Valgfri støtte gir ordbrikkene tilbake og telles separat.
+- **591 lærerreviderte gloser** i tematiske kategorier (familie, mat og drikke, dyr, farger, skole, rutiner, osv.) med spaced repetition basert på SM-2-algoritmen.
+- **Øv begge veier:** Norsk → Spansk og Spansk → Norsk, med aktiv produksjon før fasit.
+- **Godkjent spansk enkeltordlyd:** 596 forhåndsinnspilte ordopptak i [`data/approved-word-audio.json`](data/approved-word-audio.json) (577 Luvvoice `es-ES` og 19 Refold) dekker alle 591 standardgloser. Manuell avspilling er tilgjengelig for alle gloser uavhengig av øvingsretning og om svaret var riktig eller galt. Automatisk avspilling etter svar (`spansk123_audioOnCorrect`) er **av som standard** for klasserom og styres med ett klikk på bryteren ved siden av lydknappen (`Autolyd: av/på`), mens tastaturfokus alltid blir stående på «Neste»-knappen.
+- **Lærerimport og delbare kapitteløkter:** Importer egne gloser fra JSON-fil (`eksempel-gloser-laerer.json`) eller åpne en kapitteløkt direkte via lenke eller QR-kode (`/#kapittel=<token>`) laget på `/laerer/`.
+- **Tastatur og skriving:** Mellomrom viser fasiten; når fasiten er synlig, velger `1` eller `Mellomrom` **Bra**, og `2` **Igjen**. Hold inne `a/e/i/o/u/n` for aksenter (`á/é/í/ó/ú/ñ`) og `?` eller `!` for `¿` og `¡` (også med Shift). Lange tekstsvar følger markøren slik at slutten er synlig mens du skriver.
 
-**Oppdag ordfamilier** gir sju korte sider med eksempler, forbehold og ett annet prøveord: -sjon/-ción, -ist/-ista, -el/-al, -ell/-lig/-al, -ant/-ent mot -ante/-ente, -isk mot -ico/-ica, og en uttrykkelig engelsk -ble-bro. Sidene kan brukes som elevgjennomgang eller presentasjon på storskjerm. Menyen og forrige/neste lar læreren velge rekkefølge. Prøveord er valgfrie; oppsummeringen viser bare besvarte ord og skiller støtte fra svar uten støtte. Likhetsmønstre presenteres som ledetråder, aldri som en automatisk oversettelsesregel.
+### 🏃 Verbøving (`#verb`)
 
-Begge aktivitetene fungerer offline og holder runde, støtte og resultat i minnet. Ingen elevsvar eller nye fremgangsfelt lagres. Avbrudd går gjennom det vanlige navigasjonsvernet. Setninger og familier vedlikeholdes i temakilden og kontrolleres under bygging; oppgavene lager ikke vilkårlige kombinasjoner.
+- **34 spanske verb** i [`src/data/verbs.json`](src/data/verbs.json).
+- **Tre tider:** Presens, Futuro (`ir a + infinitiv`) og Presens perfektum.
+- **Støtte og vurdering:** Viser pronomenets norske betydning uten å røpe bøyningen, full bøyingstabell ved feil svar og valgfri hint-funksjon.
+- **Variasjonskrav for kart og stjerner:** Vanlig verbtrening oppdaterer ferdighetskartet for de relevante presensmålene. Regelrette grupper krever riktige svar på minst seks ulike former, minst to verb og tre personer før de gir et sterkt kartresultat eller oppgavemerke. Sterkere tidligere svar gir runder med personord og verbform.
 
-Den faglige agentgjennomgangen 27. oktober 2026, med kildegrunnlag, rettinger og vurdering av alle 87 ord, finnes i [gjennomgangsrapporten](docs/madrigal-faglig-gjennomgang-2026-10-27.md).
+### 📖 Grammatikk (`#grammatikk`)
 
-Setningsbygging, ordfamilier og regresjonstester for lokal overlapping er beskrevet i [verifikasjonen 28. oktober](docs/recognition-learning-verification-2026-10-28.md).
+- **9 grammatikktemaer** (artikler `el/la/un/una`, adjektivsamsvar, `ser` vs. `estar`, `hay` vs. `estar`, `gustar`, refleksive verb, pekende adjektiv, eiendomsord og grunnleggende uttrykksmønstre) pluss egen preposisjonsøving.
+- **8 korte grammatikkleksjoner** i [`src/data/grammar-lessons.json`](src/data/grammar-lessons.json) med direkte vei fra resultat til forklaring og ny øving.
+- **Minst 5 oppgaver per mikroferdighet:** Hver publisert `skillId` har minst fem fullstendige oppgaver med norsk kontekst. Teori åpnes automatisk ved behov.
 
-### 📚 Gloselæring
-- **Over 500 gloser** for grunnleggende spansk og repetisjon
-- Repetisjon over tid med SM-2-algoritmen
-- Lær begge veier: Norsk → Spansk og Spansk → Norsk
-- Kategorisert etter tema (familie, mat, dyr, farger, osv.)
-- Importer gloser fra JSON-fil
-- Mellomrom viser fasiten. Når fasiten er synlig, velger **1 eller mellomrom Bra**, og **2 Igjen**.
-- Hold inne **?** eller **!** for **¿** og **¡**, også når tegnet skrives med Shift. Lange tekstsvar følger markøren slik at slutten er synlig mens du skriver.
+### 🧠 Brainmap (`#kunnskapskart`), stjerner og spill (`#spill`)
 
-### 🏃 Verbøving
-- 34 spanske verb
-- Tre tider: Presens, Futuro (ir a + infinitiv), Presens perfektum
-- Fullstendig bøyingstabell ved feil svar
-- Hint-funksjon
+- **64 A0- og A1-mikroferdigheter** gruppert etter nivå og språkområde i [`src/data/learning-catalog.json`](src/data/learning-catalog.json): 37 ferdigheter med egen øvingsrute og 27 åpent merket som planlagt innhold.
+- **Fargekoding:** Grå (ikke startet), rød (trenger øving), gul (på vei), grønn (sitter godt) og mørkegrønn (sitter svært godt).
+- **Stjerner og quizrekke:** Quiz-, grammatikk- og verbresultater viser stjerner basert på andelen riktige blant de siste 20 vurderte svarene i temaet (minst 10 svar): **bronse fra 50 %, sølv fra 75 %, gull fra 90 % og diamant ved 100 %**. Aksentfeil og nesten riktige svar teller ikke som riktige i stjernescore. Et eget grønt merke med gåfigur teller sammenhengende dager med minst én fullført quiz.
+- **Spill (`#spill`):** Lingo Links (fire starttemaer, lærerens valg av fire temaer eller bare tidligere øvde ord, pluss skriving av to ord uten brett etter runden) og Setningspuslespill (med forklart ordplassering etter forsøk). Spilldata holdes bare i minnet.
 
-### 📖 Grammatikk
-- 10 grammatikktemaer med målrettet øving, blant annet:
-  - Artikler (el/la/un/una)
-  - Adjektivsamsvar
-  - Ser vs Estar
-  - Gustar
-  - Refleksive verb
-  - Pekende adjektiv
-  - Eiendomsord
-- Teori vises automatisk ved behov
-- Åtte korte grammatikkleksjoner med vei fra resultat til forklaring og ny øving
-- Resultater beskriver besvarte oppgaver; de er ikke en validert mestringsvurdering
+### 🎧 Lytting, diktat og uttale (`#lytting`, `#uttale`)
 
-### 🧠 Brainmap
-- Visuell oversikt over A0- og A1-mikroskills og ordforråd
-- Mikroskills er gruppert etter nivå og språkområde
-- Fargekoding: grå (ikke startet), rød (trenger øving), gul (på vei), grønn (sitter godt) og mørkegrønn (sitter svært godt)
-- Ferdigheter uten ferdig øvingsrute vises åpent som planlagt innhold og skjules ikke som om de var mestret
-- Katalogen har 64 ferdigheter: 37 med relevant øvingsrute og 27 planlagte. Dette er ikke et komplett A0–A1-kurs.
-- Eksisterende lokal progresjon og eksport/import beholdes når Brainmap-katalogen utvides
+All modelllyd er ferdige opptak levert og godkjent av produkteieren. Appen bruker **aldri** kunstig tekst-til-tale fra nettleser, operativsystem eller skytjeneste. Manglende eller uspillbar lyd gir en tydelig norsk melding og mulighet til å prøve igjen.
 
-### 📝 Ukeslekse
-- Sporer øvingsdager automatisk
-- Lager lokal lekseoppsummering uten å sende data
-- Standardmål: øv to dager per uke; dagens oppsummering er tilgjengelig fra første dag
-- Læreren kan lage og dele en lokal leksepakke med gloser, verbgrupper, flere grammatikktemaer og tidsmål
+- **5 lyttehistorier i presens (`audio/lyttehistorier/`):** Leo i Sevilla (A1, 63 s), Carmen i Madrid (A0, 46 s), Mateo i Puebla (A0, 48 s), Inés i Valparaíso (A1, 44 s) og Diego i Cartagena (A1, 46 s). Hver historie har tre flervalgsoppgaver med blandet rekkefølge. Transkripsjon og oversettelse åpnes først etter at avspilling er startet og alle spørsmål er besvart. Se [LYTTEHISTORIER-PRESENS.md](LYTTEHISTORIER-PRESENS.md).
+- **5 diktathistorier (`audio/diktat/`):** Viser hvor mange deler eleven svarte på og hvor mange som stemte med fasiten; bare historie-ID og lokal fullføringsdato lagres når alle deler er forsøkt.
+- **Offline-lyd for lytting og diktat:** Åpne en historie på nett og velg «Last ned lyd til bruk uten nett» før klasseromsbruk uten nettdekning.
+- **Uttaleskolen (`#uttale`):** 10 temaer, 31 lydkort og 62 Refold-opptak ([`data/pronunciation-refold.json`](data/pronunciation-refold.json), ca. 1,7 MB under `audio/uttale/refold-v1/`). Direkte temalenker støttes på `#uttale/<tema>` (for eksempel `#uttale/vokaler`). «Finn en lyd» gir klasseromsdemonstrasjon uten fremgangsregistrering. Valgfritt midlertidig egenopptak lagrer opptaket bare i nettleserens minne under økten (maks 15 sekunder / 1 MB, ingen opplasting, lagring, nedlasting, transkripsjon eller poengsetting), og mikrofonspor stoppes før avspilling. Bare selvrapportert «øvd»-metadata lagres lokalt i `spansk123_pronunciation_v1`. Se [lærerveiledningen](docs/uttale/laererveiledning.md), [rettigheter](docs/uttale/refold-rettigheter.md) og [faglig gjennomgang](docs/uttale/faglig-gjennomgang.md).
 
-### 🏫 Skolemodus (lokal prototype)
-- Syntetisk OIDC-testinnlogging, klasseinvitasjon, lekser og læreroversikt for ordforråd, grammatikk, verb og lytting.
-- Krever lokal PostgreSQL og lokal testidentitetstilbyder. Dette er ikke ekte Feide-test, produksjonstilbud eller godkjenning fra Sikt/skoleeier.
-- Se [lokal oppstart og verifikasjonsstatus](docs/feide/README.md). Ikke bruk ekte elevdata.
+Før lyttehistorier og diktater tas i bruk med elever, gjennomlytter spansklærer de valgte opptakene mot manus og på fysisk skoleutstyr (`spansk-ungdomsskole-4or0`).
 
-## 🔒 Personvern
+### 📝 Ukeslekse (`#lekse`) og direkte nettadresser
 
-- **Ingen data sendes til skyen i standardoppsettet** - all fremgang lagres lokalt i nettleseren
-- Ingen innlogging eller brukerkontoer
-- Elevene kan eksportere/importere fremgang som JSON-fil
-- Ukeslekse viser en lokal oppsummering som kan skrives ut eller lagres som PDF. Det finnes ingen ekstern innlevering i pilotversjonen.
-- Elever blir ikke lagt inn i en felles klasse, og standardversjonen har ingen sentral lærerinnboks.
-- No-login-modusen lagrer fremgang lokalt. Skolemodus-prototypen har egen sentral datamodell og må ikke brukes med ekte elevdata før gjenstående avtaler, tilgangstester, sletting/restore og skoleeiers vurderinger er ferdige. Se [statusen for Feide-underlaget](docs/feide/README.md).
+- Sporer øvingsdager automatisk og lager en lokal lekseoppsummering samt utskrivbart ukentlig mestringskort fra første dag (standardmål: to øvingsdager per uke).
+- Læreren kan lage og laste ned en lokal leksepakke (JSON) med avkrysset innhold (gloser, verbgrupper, grammatikktemaer) og valgfritt tidsmål i minutter. JSON-opplastingsfeltene i Lekse- og Innstillinger-visningene ligger sammenklappet som standard for å holde elevvisningen ryddig.
+- Støttede hash-ruter og parametere i hovedappen:
+  - `#start`, `#gloser`, `#gloser/<sett>`, `#time/<id>`, `#kapittel=<token>`, `#kunnskapskart`, `#verb`, `#grammatikk`, `#spill`, `#lytting`, `#uttale`, `#uttale/<tema>`, `#lekse`
+  - `/?demo=laerer` for 1-klikks elevforhåndsvisning fra lærersiden.
 
-### Lokal fremgang, avbrudd og sikkerhetskopi
+---
 
-Elevkoden er en lokal etikett, ikke en konto. Samme kode i en annen nettleser gir ikke tilgang til tidligere arbeid. Last ned fremgang fra Lekse-fanen før enhetsbytte eller sletting, finn JSON-filen og importer den i den nye nettleseren. Filen inneholder kode/kallenavn, fremgang, øvingshistorikk og aktiv leksepakke. Eldre eksportfiler kan også inneholde historiske diagnosedata. Del den bare med noen du stoler på.
+## 🎓 Eksamensverkstedet (`/eksamen/`)
 
-Besvarte gloser, verb, grammatikk og quizoppgaver lagres fortløpende. Ved omlasting avsluttes en uferdig økt som avbrutt; appen viser hvor mange svar som er bevart. Oppgaver som ikke er besvart, telles ikke. En ny økt starter med en ny oppgaverekke. «Angre» i gloser tilbakefører både kortfremgang og øktens opptelling.
+Eksamensverkstedet gir målrettet eksamenstrening uten innlogging og uten skylagring (alle notater lagres lokalt i `spansk123_exam_drafts_v1`):
 
-Historikken bruker fortsatt `spansk123_practiceHistory` og fremgangseksport `spansk123_export_v1`. Nye poster har valgfrie lokale økt- og pakkereferanser (`sessionId`, `assignmentId`) og status (`inProgress`, `interrupted`), i tillegg til eksisterende dato, aktivitet, antall, riktige svar og tid. Referansene hindrer dobbeltelling og skiller leksepakker; de identifiserer ikke elever og sendes ikke ut. Ingen nye fritekstsvar eller lydopptak legges til historikken. Økten dateres på første besvarte oppgave etter lokal kalender. Historikken beholder de siste 30 dagene ved ny registrering; den samlede læringsfremgangen beholdes. Eksport/import og «Slett all data» omfatter disse feltene.
+- **10. trinn muntlig (`?spor=10-trinn`):** 6 komplette eksamensoppgaver i tråd med LK20 (presens, presens perfektum, enkel fremtid med `ir a` og valgfritt gerundium), stikkordbygger, nedtellingstimer, **26** innspilte spanske sensorspørsmål (`audio/eksamen/10-trinn/`) og **Karakterkompasset** som viser konkrete svareksempler for karakter 3, 4 og 5–6.
+- **VGS Spansk I (`?spor=vgs-1`, A2) og VGS Spansk II (`?spor=vgs-2`, A2–B1):** 3 eksamenssett per spor med todelt opplegg: Del 1 (leseforståelse, grammatikk i kontekst og autentisk lytting med **4** regionale lydopptak `es-ES`, `es-MX`, `es-CO` i `audio/eksamen/vgs/`) og Del 2 (skriveverksted med levende ordteller og 220–320-ords mønstertekster).
+- **Utvidede tider (`?spor=tider`):** 4 treningskategorier for gerundium, preteritum (*indefinido*), imperfektum (*imperfecto*) og preteritum mot imperfektum i samme tekst.
 
-Pakkens tidsmål teller bare økter startet med pakkens egne knapper, fra importdatoen. Ukens pakkedager telles separat fra all øving. Rapporten viser pakkens egne antall ved siden av den generelle oversikten. Eldre historikk uten pakketilknytning beholdes som generell øving. Tid er medgått økttid og kan inkludere pauser; den dokumenterer ikke konsentrasjon. Null svar gir ingen øvingstid. Hver nylaget leksepakke har egen ID; ny import av samme fil beholder tilknytningen.
+Alle 30 eksamenslydfiler registreres i [`eksamen/exam-audio-manifest.json`](eksamen/exam-audio-manifest.json) og har hastighetskontroll og persistent avspiller i `eksamen/eksamen.js`.
 
-### Lokal filimport og eksport
+---
 
-Den lokale filvelgeren foreslår JSON-filer med `.json`-endelse for fremgang, leksepakke og lærergloser; dette er en nettleserhjelp, ikke en sikkerhetsgrense. Innholdet må parses som JSON og bestå importfunksjonens strukturkontroller. Hver fil kan være maksimalt 5 MiB; større filer avvises før innlesing og JSON-parsing. Arkivfiler pakkes ikke ut. Importen skjer i nettleseren, og filinnholdet sendes ikke til en server. Eksportfiler lages lokalt av appen. Klasseoversiktens nedlastingsnavn bygges fra klassenavnet etter at tegn utenfor bokstaver, tall og bindestrek er erstattet; elevens dataeksport får et fast navn. Ingen brukeropplastede filer serveres videre eller skannes av antivirus i denne versjonen.
+## 👩‍🏫 For spansklærere og Kapittel-QR (`/laerer/`)
 
-I «Lag leksepakke» velger læreren innhold med avkryssing. Ingen oppgaver er forhåndsvalgt, og minuttene starter på 0. Null betyr at valgt innhold ikke har et tidsmål; det fjerner ikke aktiviteten. Et positivt tidsmål trenger tilhørende innhold. Valgene beholdes når læreren går til en annen fane og tilbake, men en usendt kladd lagres ikke ved omlasting. Etter nedlasting vises en elevinstruks med nettadresse, importsteg og startknapper for akkurat de inkluderte aktivitetene. Kopiering skjer bare når læreren ber om det; ved avvist utklippstavletilgang kan teksten kopieres manuelt. Del instruksen og JSON-filen gjennom skolens avtalte kanal. Elevens PDF eller lokale rapport deles også manuelt.
+[`laerer/index.html`](laerer/index.html) samler innganger etter klassetrinn (8. trinn, 9. trinn, 10. trinn og VGS Spansk I/II), eksempel fra Karakterkompasset, 1-klikks elevvisning (`/?demo=laerer`), budsjett- og EHF-grunnlag for avdelingsleder, og **Kapittel-QR (`#kapittel-qr`)**:
 
-En vellykket import viser hvor mange gloser i pakken som er klare, og skiller mellom nye og eksisterende ord. Eksisterende komplette kort brukes uten å nullstille fremgangen eller lage ekstra alternativkort. Nye alternative oversettelser blir tilgjengelige i leksen, og en pakke med gloser som ikke kan startes får en tydelig melding. På Start vises neste faktiske repetisjonsdato når ingen ord er klare nå. Datoen følger den eksisterende grensen ved lokal midnatt, også ved sommertid; visningen endrer ikke repetisjonsplanen. Grammatikkartiklene har øvingsknapp både ved introduksjonen og nederst. Verbøving viser pronomenets norske betydning uten å røpe bøyningen.
+- Lim inn valgfritt kapittelnavn og glosepar (`spansk - norsk`, ett par per linje).
+- Nettleseren (`laerer/chapter-qr.js` og `laerer/qr-svg.js`) pakker ordlisten inn i en direkte elevlenke (`/#kapittel=<token>`) og genererer en skannbar SVG-QR-kode helt lokalt, uten brukerkonto, serverlagring eller filopplasting.
+
+---
+
+## 📚 Undervisningspakken (`/undervisning/`) og kulturpakker (`docs/kultur/`)
+
+- **46 ferdige 45-minutters undervisningstimer** (39 glosetemaer fra [`data/lesson-themes.json`](data/lesson-themes.json) og 7 kultur- og hverdagslivstimer fra [`data/lesson-culture.json`](data/lesson-culture.json)), filtrerbare på trinn (`?trinn=8`, `?trinn=9`, `?trinn=10-vgs1`).
+- **Komplett timeoppsett:** Hver time har separat lærerside (`index.html`), elevside (`elev.html`), gloseøkt koblet til standardglosene, skriveøving med spansk aksentlinje og langt trykk, lyttedialog med avspilling i `1x`, `0.75x` og `0.5x`, tospråklig 1-sides elevark (`arbeidsark.pdf`) og utskrivbare A4-samtalekort med informasjonskløft (`partnerkort.pdf`, `partnerkort-a.pdf`, `partnerkort-b.pdf`).
+- **Tilstandsløs skolekode:** 4 prøvetimer er gratis for alle (`wordkeys-recognizable`, `hilsener`, `tall`, `jul-spania-chile`). De øvrige 42 timene låses opp uten database og uten elevkontoer med en HMAC-SHA256-signert skolekode (`SP123.*`) håndtert av [`server/undervisning-access.js`](server/undervisning-access.js) og [`src/domain/school-license.js`](src/domain/school-license.js). Lærere kan dele enkeltstående elevtimer via tidssatte elevtokens (`SP123E.*`). En tidsbegrenset prøvekode (`SPANSK2026`, gyldig ut 2026-12-31) gir umiddelbar utprøving av hele pakken.
+- **Kulturpakker i `docs/kultur/`:** Samler [Jul i Spania og Chile](docs/kultur/jul-spania-chile/README.md) og [seks Mundo AM-opplegg](docs/kultur/mundo-am/README.md) (Copán Ruinas, Cartagena, Oaxaca, Valencia, Cusco og Bata) med lokal glosekobling til hovedappen.
+
+---
+
+## 🏫 Skolepakke med Feide (`/school`)
+
+Skolemodusen i `server/` gir Feide/OIDC-innlogging, klasseinvitasjon med lærergodkjenning, 1-klikks leksetildeling fra de 46 undervisningstimene, «Fra læreren»-prioritet øverst i elevens læringsfeed og samlet læreroversikt for **ordforråd, grammatikk, verb og lytting**.
+
+- **Minimal datainnsamling:** Skrivesvar rettes i minnet av [`src/domain/answer-grading.js`](src/domain/answer-grading.js) og [`server/activity-catalog.js`](server/activity-catalog.js) og lagres aldri i databasen; kun minimerte læringsutfall (`correct`/`incorrect`, forsøk, hint og økttilknytning) lagres under Row-Level Security (RLS) i PostgreSQL, med separat `journalPool` for sikkerhetskritiske tilbakekallinger.
+- **Offentlig visning og aktivering:** Når skoleruntime ikke er konfigurert på den offentlige tjenesten, viser `/school` en informasjonsside med prisoversikt, DBA-underlag (bilag A–D) og direkte bestilling av 15-minutters demo. Aktivering med ekte elevdata skjer per skole eller kommune etter signert skole- og databehandleravtale (DBA), lokal gjennomlytting av valgt lyd (`spansk-ungdomsskole-4or0`) og produksjonsklargjøring av kundebundne PG 17.12-databaser og varig retensjon (`spansk-ungdomsskole-twkq`, `spansk-ungdomsskole-zq9b`). Se [prosjektstatus](docs/STATUS.md) og [Feide-underlaget](docs/feide/README.md).
+
+### Priser (Oversikt AS, ikke mva-registrert)
+
+| Pakke | Pris | Innhold og personvern |
+| --- | --- | --- |
+| **Øvingsapp, Eksamensverksted og Kapittel-QR** | **0 kr** | Åpen bruk uten innlogging; all lagring skjer lokalt i nettleseren |
+| **Undervisningspakken (`/undervisning/`)** | **3 490 kr** per skole per år | Alle 46 timer med lyd, elevark og A/B-kort; én skolekode, null elevdata i skyen, ingen DBA |
+| **Skolepakke med Feide (`/school`)** | **4 995 kr** første år (deretter **7 900 kr**/år) | Alt i Undervisningspakken pluss Feide-innlogging, digital lekseflyt, læreroversikt og DBA/DPIA-pakke |
+| **Kommune- eller fylkespakke** | **19 900 kr** per år | Felles lisens for inntil 5 skoler |
+
+---
+
+## 🔒 Personvern, lokal lagring og besøksstatistikk
+
+### Standardmodus uten innlogging
+
+- **Ingen skyoverføring:** Fremgang, repetisjonsplan, leksehistorikk og valgfri elevkode lagres kun lokalt i nettleseren (`localStorage`).
+- **Elevkoden er en lokal etikett:** Samme kode i en annen nettleser gir ikke tilgang til tidligere arbeid. Eksporter fremgang som JSON før enhetsbytte eller sletting av nettleserdata.
+- **Lokal lagringskontrakt (`localStorage`):**
+  - `spanskSRData` / `spansk123_export_v1`: kortfremgang, læringsprogresjon og JSON-sikkerhetskopi (inkludert valgfritt `pronunciation`-felt).
+  - `spansk123_practiceHistory`: 30 dagers rullerende økthistorikk med valgfrie lokale referanser (`sessionId`, `assignmentId`, `xp`) og status (`inProgress`, `interrupted`).
+  - `spansk123_learningProgress_v1`: ferdighetsprogresjon, `starResults` (høyst 20 boolske verdier, ingen svartekst eller personopplysninger) og `verbForms`.
+  - `spansk123_quizStats_v1`, `spansk123_diagnosis_v2`, `spansk123_dictation_v1`, `spansk123_pronunciation_v1`, `spansk123_audioOnCorrect` (standard av), `spansk123_studentFeedback_v1` og `spansk123_exam_drafts_v1`.
+
+### Avbrudd, leksepakker og lokal filimport
+
+- Besvarte gloser, verb, grammatikk og quizoppgaver lagres fortløpende. Ved omlasting avsluttes en uferdig økt som avbrutt med bevarte svar. «Angre» i gloser tilbakefører både kortfremgang og øktens opptelling.
+- Leksepakkens tidsmål teller bare økter startet med pakkens egne knapper, fra importdatoen. Null minutter betyr at valgt innhold ikke har et tidsmål.
+- JSON-filer for fremgang, leksepakke og lærergloser har en grense på maks **5 MiB** før innlesing og parsing, og må bestå strukturkontroll. Arkivfiler pakkes ikke ut, og ingenting sendes til server.
 
 ### 📢 Tilbakemeldinger på oppgaver
 
-Elever kan melde inn når de mener et svar er feilvurdert ved å klikke «Jeg mener svaret mitt er riktig» etter feil svar. Innspillet lagres **bare lokalt** på enheten.
+Elever kan melde inn når de mener et svar er feilvurdert via «Jeg mener svaret mitt er riktig» etter feil svar. Innspillet lagres **bare lokalt** (`spansk123_studentFeedback_v1`), er **anonymt som standard** (advarsel: «Skriv ikke navn på andre elever»), endrer ikke poengsummen automatisk, og følger ikke med i vanlig fremgangseksport. Lærer eller elev eksporterer innspill som egen JSON-fil fra Innstillinger → Tilbakemeldinger.
 
-- **Anonym som standard** – eleven må aktivt velge å signere med elevkode.
-- **Lærer kan eksportere** alle innspill som JSON-fil fra Innstillinger → Tilbakemeldinger.
-- **Send JSON-filen til utvikler** for gjennomgang og oppdatering av ordlisten.
-- Ingen data sendes automatisk til noen server.
-- Advarsel i dialogen: «Skriv ikke navn på andre elever.»
-- Innspill endrer ikke poengsummen automatisk. Eleven må vise innspillet til læreren.
-- Innspill følger **ikke** med i vanlig fremgangseksport. Eksporter dem separat før nettleserdata slettes, og gjennomgå elevsvar/forklaringer før deling.
+### 📊 Besøksstatistikk og offentlige tillits- og søkeruter
 
-## 🎒 Skolestartpilot
+- **Besøksstatistikk:** Offentlige sider på `/` og `/undervisning/` på `https://www.spansk123.no` bruker personvernsikret Vercel Web Analytics uten cookies, uten tverrsidig sporing og uten queryparametere. `/eksamen/`, `/laerer/`, `/school`, `/auth/`, `/api/`, `localhost`, preview-domener og `file://` er utelukket, og `Global Privacy Control` / `Do Not Track` respekteres. Kun tre anonyme hendelser sendes fra `/undervisning/` (`pdf_download`, `audio_play`, `license_activate`). Se [docs/besoksstatistikk.md](docs/besoksstatistikk.md) og `/besoksstatistikk.html`.
+- **Tillits- og agentklare ruter (`server/agent-readiness.js`):** `/about`, `/contact`, `/privacy`, `/besoksstatistikk.html`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, samt `Accept: text/markdown`-forhandling på hovedruter (`/`, `/about`, `/contact`, `/privacy` og 404-svar).
 
-Målet for første pilot er å gi spansklærere et lavterskel supplement til undervisningen uten innlogging, elevkontoer eller sentral datalagring.
+---
 
-- Gratis pilot i 2-4 uker for utvalgte lærere/skoler
-- Pris for skoleproduktet med Feide, digitale lekser og læreroppfølging fastsettes etter kostnadsberegning og samtaler med kjøpere; det tidligere prisforslaget er ikke et vedtatt tilbud for denne utvidelsen
-- Best egnet for gloser, repetisjon, verb, grammatikk og korte øvingsøkter i eller mellom timer
-- Feide, digital leksetildeling og lærerens fremgangsoversikt er neste planlagte produktleveranse. Arbeidet følger den dokumenterte data-/personvernmodellen før kontoer eller sentral lagring tas i bruk.
+## 🛠️ Utvikling, kommandoer og deploy
 
-Begynn med faglig lærerkontroll og en kort demonstrasjon eller liten, moderert prøve. Se [PILOT.md](PILOT.md) for ett konkret 20-minutters opplegg, reserveplan og spørsmål før eventuell selvstendig helklassebruk. Ingen slik elevpilot er gjennomført som del av den tekniske rettingen.
+Prosjektet krever **Node.js `>=22.12 <23`**.
 
-## 🛠️ Oppsett for lærere
+### Helsesjekk og bygg
 
-### 1. Bruk standard lokal pilotflyt
+| Kommando | Formål og opsjoner |
+| --- | --- |
+| `npm run doctor` | Rask helse- og synkroniseringskontroll (bygg-ID, kataloger, `docs/STATUS.md`, `ARCHITECTURE.md`, git og Beads). Støtter `--json` (`npm run doctor -- --json`). |
+| `npm run check:fast` | Kjører alle synkroniserings-, innholds-, katalog-, Tailwind- og offline-kontroller pluss `node --test tests/*.test.mjs` på få sekunder. |
+| `npm run build:app` | Fullt appbygg: bygger undervisningstimer, synkroniserer gloser, kultur, uttale, enkeltordlyd og `src/data/`-kataloger, kompilerer `dist/tailwind.css`, stempler `APP_BUILD` i `index.html`/`sw.js` og bygger `server/content-catalog.json`. |
+| `npm run build:vercel` | Kjører `npm run build:app` og stager offentlige statiske filer i `public/` (`eksamen/`, `laerer/`, `audio/`, gratis prøvetimer). Valgfritt flagg `--visitor-analytics`. |
+| `npm run build:css` | Kompilerer og minimerer `src/styles/tailwind.css` til `dist/tailwind.css`. |
+| `npm run build:school-content` | Bygger skolekatalogen og innholdsadresserte lydkopier til `server/content-catalog.json` og `server/content-media/`. |
+| `node scripts/build-lesson-plans.mjs [--check]` | Genererer eller kontrollerer alle 46 undervisningstimer under `undervisning/`. |
+| `node scripts/print-lesson-cards.mjs [lesson-id]` | Genererer PDF-er (`arbeidsark.pdf`, `partnerkort.pdf`, `partnerkort-a.pdf`, `partnerkort-b.pdf`) med Playwright Chromium for alle timer eller én valgt time. |
 
-Før en demonstrasjon kontrollerer læreren valgt innhold og versjonsmerket. Den offentlige lenken oppdateres først ved en egen publisering; en lokal retting eller PR endrer ikke den publiserte appen. Elevene skriver elevkode eller fornavn, øver lokalt og kan laste ned fremgang som JSON-fil. Leksefanen viser en lokal oppsummering, men sender ingenting.
+### Kildesynkronisering og innholdskontroller
 
-Standardversjonen har ikke en felles klasse som elevene blir meldt inn i. Hvis en lærer vil bruke egne gloser, deler læreren en JSON-fil basert på `eksempel-gloser-laerer.json`, og eleven importerer filen lokalt i appen.
+- **Gloser:** [`data/vocabulary-canonical-review.json`](data/vocabulary-canonical-review.json) er eneste redigerbare fasit for standardgloser og godkjente svar (`es-no` / `no-es`). Behold stabile `id`-er. Synkroniser og kontroller med `npm run sync:vocabulary` og `npm run check:vocabulary` (`--dry-run` støttes ved synkronisering). Ikke rediger den genererte `data/vocabulary-canonical.json` eller innebygde tabeller direkte.
+- **Enkeltordlyd:** [`data/approved-word-audio.json`](data/approved-word-audio.json) registrerer godkjente enkeltordopptak i `audio/ord/` og Refold-lyd. Synkroniser og kontroller mot `index.html` med `npm run sync:word-audio` og `npm run check:word-audio`.
+- **Uttaleskole:** [`data/pronunciation-refold.json`](data/pronunciation-refold.json), [`data/pronunciation-audio-manifest.json`](data/pronunciation-audio-manifest.json) og `src/pronunciation-*.js` synkroniseres og verifiseres med `npm run sync:pronunciation` og `npm run check:pronunciation`.
+- **Kulturpakker og øvrige kataloger:** `npm run sync:culture` (`--app-only` valgfritt) / `npm run check:culture`, `npm run sync:catalogs` / `npm run check:catalogs`, `npm run check:content`, `npm run check:content-accuracy`, `npm run check:grammar-lessons`, `npm run check:diagnosis-catalog`, `npm run check:learning-catalog`, `npm run check:tailwind`, `npm run check:offline-build`.
 
-### Valgfrie tema til tekster
+### Lydproduksjon (krever `ffmpeg` og `ffprobe`)
 
-[Undervisningstimer](undervisning/index.html) samler 45-minuttersopplegg for standardkategoriene og kultursettene. Hver time har en avgrenset gloseøkt, skriveoppgaver, innlesingsmanus med fasit og et A4-ark med partnerkort A og B. Legg et godkjent opptak i temamappen med MP3-navnet i manuset. Standardglosene deler elevens eksisterende repetisjonsplan. Bygg sidene med `node scripts/build-lesson-plans.mjs` og oppdater PDF-ene etter kortendringer med `node scripts/print-lesson-cards.mjs`.
+- **Enkeltord i `audio/ord/`:**
+  - `npm run export:word-audio-batches` (opsjoner: `--limit`, `--batch-size`, `--start-batch`, `--prefix`, `--out`, `--include-existing`) eksporterer prioriterte bolker til `output/word-audio-batches/`.
+  - `node scripts/split-word-audio-batch.mjs --input <fil.mp3> --batch <batchId>` (opsjoner: `--manifest`, `--silence-db`, `--min-silence`, `--pad`, `--skip-loudnorm`, `--dry-run`) deler opptak med stillhetsdeteksjon, normaliserer lydstyrke, oppdaterer `data/approved-word-audio.json` og synkroniserer `index.html`.
+- **Eksamenslyd i `audio/eksamen/`:**
+  - `npm run export:exam-audio-batches` eksporterer manus for 10. trinn og VGS til `output/exam-audio-batches/`.
+  - `npm run process:exam-audio -- --input <fil> --batch <batchId>` (opsjoner: `--mode split|whole`, `--min-silence`, `--silence-db`, `--skip-loudnorm`, `--dry-run`) kutter eller konverterer eksamensopptak og oppdaterer `eksamen/exam-data.js` og `eksamen/exam-audio-manifest.json`.
 
-[På markedet i Oaxaca](docs/kultur/un-dia-en-mexico/markedstime.html) er en 45-minutters undervisningstime med ti gloser, setningsskriving, lyttemanus og utskrivbare A/B-kort.
+### Undervisningspakken, skolekoder og lokal skolemodus
 
-Den lokale [kulturoversikten](docs/kultur/index.html) samler [julepakken Spania–Chile](docs/kultur/jul-spania-chile/README.md) og [seks Mundo AM-opplegg](docs/kultur/mundo-am/README.md) om Copán Ruinas, Cartagena, Oaxaca, Valencia, Cusco og Bata. Oppleggene kombinerer lesing høyt, muntlig oversettelse i par, oversettelser direkte i teksten, bildeord, oppgaver og gloseøving. Knappen «Lær …glosene» åpner pakkens eget sett i hovedappen. Settene finnes også under Gloser → kategorier → Valgfrie tema fra tekster.
+- **Forhåndsvisning av Undervisningspakken:** `npm run preview:undervisning` starter lokal Express-server på `http://127.0.0.1:4173` med aktiv paywall og skriver ut en ferdig testkode og 1-klikks opplåsingslenke. Miljøvariabler: `PORT`, `PREVIEW_SCHOOL`, `PREVIEW_EXPIRES`, `LICENSE_SIGNING_SECRET`.
+- **Generere skolekoder:**
+  ```bash
+  npm run license:create -- --school="Eksempel ungdomsskole" --expires=2027-08-31 [--plan=undervisningspakke|skolepakke|kommunepakke] [--id=skole-01] [--origin=https://www.spansk123.no]
+  ```
+  Krever `LICENSE_SIGNING_SECRET` eller `SESSION_SECRET` (minst 16 tegn) i miljøvariabler eller `.env`. Sett `UNDERVISNING_PAYWALL=false` for å skru av lisenssperren i lokal utvikling.
+- **Lokal skolemodus (Docker PostgreSQL + syntetisk OIDC):**
+  ```bash
+  npm run build:app
+  npm run setup:school-demo
+  npm run school:db:up
+  npm run school:migrate
+  npm run school:seed
+  # I separate terminaler:
+  npm run school:oidc
+  npm run school:start
+  ```
+  Øvrige driftskommandoer: `npm run school:db:stop`, `npm run school:retention`, `npm run school:bootstrap-admin`, `npm run school:owner`.
 
-Eksisterende ord gjenbruker samme kort og fasit. Nye temaord opprettes først når eleven velger temaet, og velges separat fra standardutvalget. Temaøving bruker vanlig lokal fremgang og uendret eksport/import. Leseoppslagene hjelper med oversettelse; hvert øvingssett har ti nøkkelord. Separate elev- og lærer-PDF-er har papirordlister og fasit. Oppleggene er lokale arbeidsutkast, og inngår ennå ikke i den publiserte Vercel-pakken.
+### Innholdsaudit
 
-### 2. Deploy
+- `npm run extract:items`: trekker ut alt læringsinnhold til `output/audit-items.json`.
+- `npm run audit:curriculum` og `npm run audit:approved`: genererer lokal auditrapport og forslag fra kildeuttrekk i `scripts/audit-sources/snapshots/` (kun lokalt lagret når lisens tillater det; krever manuell godkjenning i `data/vocabulary-canonical-review.json` før det påvirker fasiten).
+- `npm run build:corpus`, `npm run audit:apply` og `npm run generate:vocabulary-canonical`: vedlikeholds- og synkroniseringsskript rundt `vocabulary-canonical-review.json`.
 
-Kjør `npm run build:app` og `npm run check:offline-build` før levering. Publiser `index.html`, `dist/tailwind.css`, `sw.js`, `manifest.webmanifest`, `PILOT.md` og de tilhørende `audio/diktat/`- og `audio/lyttehistorier/`-mappene sammen på GitHub Pages, Netlify eller skolens HTTPS-server. Bare HTML-filen er ikke tilstrekkelig. Bevar relative stier, aksenter og mellomrom i lydfilnavn. Lokal åpning av HTML-filen fungerer med CSS- og lydmappene ved siden av, men installasjon og nettleserens offline-cache krever HTTPS eller localhost.
+### Tester
 
-Byggkommandoen gir HTML og service worker samme innholdsstyrte versjon. Etter oppdatering får en åpen app beskjed om at en ny versjon er klar. Eleven avslutter økten og velger «Last inn oppdateringen»; aktivt svar tømmes ikke automatisk. En eldre v4-installasjon kan trenge én ekstra omlasting etter at den nye service workeren er hentet. Fremgang ligger i lokal lagring og slettes ikke ved oppdatering.
+| Kommando | Dekning |
+| --- | --- |
+| `npm run test:all` | Full leveranseport: leksjonssjekk, alle `check:*`-kontroller, enhetstester (`tests/*.test.mjs`), skolebackend (`tests/server/*.test.mjs`) og alle Playwright-nettlesertester (`npm run test:browser`). |
+| `npm run test:school` | 21 server-, PGlite-, OIDC-, RLS- og gjenopprettingstester i `tests/server/*.test.mjs`. |
+| `npm run test:browser` | Kjører hele Playwright-suiten i Chromium (styrt av `scripts/test-browser.mjs`). |
+| `npm run test:elevreiser` | Følger syntetiske elever gjennom standardgloser, kulturgloser, grammatikk og verbbøying i Chromium. |
+| `npm run test:school:postgres` | Verifiserer HTTP-flyt, roller/RLS og `pg_dump`/`pg_restore`-gjenoppretting mot kjørende lokal PostgreSQL og OIDC. |
+| `npm run test:school:postgres:ui` | Verifiserer lærer- og elevflyt i headless Chromium mot lokal PostgreSQL og OIDC. |
+| `npm run audit:student-video` | Kjører modell-elev-videoaudit og etterprosesserer rapport i `output/student-agent-audit/latest`. |
 
-### Lyd uten nett
+### Deploy til produksjon
 
-All modelllyd skal være ferdige opptak som produkteieren har levert og har bruksrett til. Valgfri midlertidig elevlyd i uttaleskolen følger den avgrensede modellen nedenfor. Appen bruker aldri tekst-til-tale, verken fra nettleseren, operativsystemet eller en skytjeneste. Manglende eller uspillbar lyd i lytte- og diktatøvelser gir en tydelig beskjed, ikke syntetisk erstatningslyd. Gloser og blandet quiz har foreløpig ikke egne opptak og viser verken lydknapper eller en fast melding om manglende lyd.
+Produksjon på `https://www.spansk123.no/` publiseres automatisk fra grenen `main` via Vercel-prosjektet `spansk123-www`. Kjør alltid `npm run build:app` og `npm run test:all` før autorisert levering til `main`, og verifiser offentlig release med `vercel ls spansk123-www` og HTTP-sjekk mot `https://www.spansk123.no/`.
 
-Appskallet lagres separat fra lyd. Åpne en historie i Lytteøvelser på nett og velg «Last ned lyd til bruk uten nett». Vent på bekreftelsen om at hele historien er lastet ned. Test deretter uten nett på samme enhet. Deler som mangler eller en avbrutt nedlasting gir en tydelig beskjed; Start/Sjekk svar venter på tilgjengelig lyd. Nettleseren kan slette cache ved plassmangel, så sjekk før timen.
+For frittstående offline-publisering (GitHub Pages, Netlify eller skolens HTTPS-server): kjør `npm run build:app` og `npm run check:offline-build`, og publiser `index.html`, `dist/tailwind.css`, `sw.js`, `manifest.webmanifest`, `PILOT.md` og `audio/`-mappene sammen med bevarte relative stier. Nettleserens offline-cache og PWA-installasjon krever HTTPS eller `localhost`. Etter oppdatering varsler service workeren en åpen økt slik at eleven kan fullføre økten og velge «Last inn oppdateringen» uten å miste lokal fremgang.
 
-Diktat viser hvor mange deler eleven faktisk skrev et svar til og hvor mange som stemte med fasiten. Tom gjennomgang gir ikke fullføringsregistrering. Bare historie-ID og lokal fullføringsdato lagres når alle deler er forsøkt; ny gjennomføring på en annen dag bevares uten doble datoer ved import. Elevteksten og avspilt lyd lagres ikke som elevdata. Fysisk lydkvalitet og uttale må fortsatt prøves med lærer og elever.
-
-Lyttehistorier er en egen innholdstype, adskilt fra diktat, med egne manus og lydfiler under `audio/lyttehistorier/`. Fem historier er teknisk tilgjengelige: Leo i Sevilla (A1, 68 sekunder), Carmen i Madrid (A0, 36 sekunder), Mateo i Puebla (A0, 39 sekunder), Inés i Valparaíso (A1, 31 sekunder) og Diego i Cartagena (A1, 32 sekunder). Inés og Diego er omskrevet til presens og bruker nå egne, nye MP3-opptak. De gamle WAV-filene er bevart, men ikke koblet til disse oppgavene. [Oppdaterte manus, oversettelser og fasit](LYTTEHISTORIER-PRESENS.md) ligger lokalt og er samordnet med Google-dokumentet «Lytteforståelse historier» i mappen «Spansk nettside».
-
-Hver historie har tre lokale flervalgsoppgaver med blandet rekkefølge på svaralternativene. Eleven må starte avspillingen og svare på alle spørsmålene før spansk transkripsjon eller norsk oversettelse kan åpnes. Eleven kan spille historien flere ganger før og under spørsmålene, også etter at et svar er sjekket. Avspilling endrer ikke svarene, og stoppes når eleven går videre eller avslutter. Ved lydfeil vises en norsk melding og mulighet til å prøve igjen. Appen kontrollerer ikke at hele opptaket er hørt. Svar, resultat og lydbruk ligger bare i minnet og lagres ikke i fremgang, eksport eller historikk. Last ned en tilgjengelig historie på nett før den skal brukes uten nett.
-
-Nivåmerkene er foreløpige, ikke en lærergodkjenning. Før lyd brukes med elever må en spansklærer lytte til de valgte opptakene på skoleutstyret, sammenligne dem med manus og kontrollere uttale, pauser, tempo og spørsmål. Full lydgodkjenning omfatter alle fem lyttehistorier og fem diktater; den første artikkelpiloten i PILOT.md trenger ikke lyd. Carmen er den korte A0-historien, men også hun og Mateo kan kreve støtte. Inés og Diego bruker nå presens og enklere setninger; de nye MP3-opptakene er teknisk spillbare, men må kontrolleres mot manus og vurderes for klassen. Beregnet tempo på omtrent 179 og 183 ord per minutt gjør dette særlig viktig. Teknisk kontroll av filkobling og avspilling dokumenterer ikke at opptaket følger manuset. Se [gjeldende releaseverifikasjon](docs/release-verification-2026-09-23.md), [historisk lytteaudit](thoughts/shared/plans/2026-09-15_listening-release-audit-report.md) og Beads `spansk-ungdomsskole-4or0` for den åpne lærerkontrollen.
-
-### Uttaleskolen
-
-Den lokale uttaleskolen finnes på Start og under Flere områder → Uttale. Ti temaer samler 31 lydkort og 62 Refold-opptak, brukt med tillatelse. Eleven gjør korte økter på omtrent 5–8 minutter: les høyt, hør modellene direkte og prøv igjen. Forklaring, ord og setning er samlet på ett lydkort, med Forrige/Neste og ingen vokalgjetting eller flervalgsprøve. Temaet kan deles som en direkte lekseadresse med `#uttale/vokaler` eller via «Lenke til temaet». Dette er lokal øving; ingen ny Feide-tildeling eller lærerinnsending er lagt til. «Finn en lyd» gir samme innhold uten fremgangsregistrering.
-
-Valgfritt **midlertidig egenopptak** er med i første versjon. Eleven starter selv og gir mikrofontillatelse. Maks 15 sekunder / 1 MB; mikrofonspor stoppes før avspilling. Ett opptak holdes midlertidig i nettleseren, uten opplasting, varig lagring, nedlasting, transkripsjon eller uttalescore. Nytt opptak, neste steg, avslutning, skjult fane, innstillinger og reset fjerner lydreferansen. Nettleseren/operativsystemet styrer eget midlertidig minne. Hele øvingen kan gjøres uten mikrofon.
-
-Bare «øvd»-metadata lagres i `spansk123_pronunciation_v1`: skjemaversjon, katalogversjon, kort-ID/innholdsversjon og seneste lokale øvingsdato. Ingen elevlyd eller råsvar følger med. Metadata inngår i `spansk123_export_v1` som valgfritt `pronunciation`-felt. Eldre filer bevares; ukjent/ugyldig uttalefelt avvises uten overskriving og med beskjed om å beholde originalfilen. Ved reeksport gjennom en eldre app kan uttaledelen gå tapt. Maks 64 KiB, 155 oppføringer og fem innholdsversjoner per kort. Ukjent skjema lagres aldri som råbackup. «Slett bare uttaleøving» og vanlig nullstilling fjerner metadata.
-
-De separate bokstavopptakene er tatt ut av apppakken etter eiers ønske. Uttalen vises med ord og setninger, uten lydskrift. Kildekartleggingen dokumenterer fortsatt originalpakken. En meny over alle lydene nederst åpner øving på den valgte lyden. Valgfritt opptaksfelt rulles automatisk inn i visningen når det åpnes.
-
-«Last ned hele uttaleskolen» lagrer ca. 1,7 MB modelllyd under `audio/uttale/refold-v1/`. Vent på 62 av 62 før offline-bruk. `npm run sync:pronunciation` bygger inn katalog og de nye avgrensede modulene fra `src/pronunciation-*.js` i HTML; rediger disse kildene, ikke den genererte blokken. `npm run check:pronunciation` kontrollerer lydhash, full dekning, quizfri katalog, markeringer og samsvar med appen. Ingen nye avhengigheter eller talesyntese.
-
-Se [lærerveiledningen](docs/uttale/laererveiledning.md), [rettighetene](docs/uttale/refold-rettigheter.md) og [faglig status](docs/uttale/faglig-gjennomgang.md). Teknisk avspilling er kontrollert; ordrett menneskelig gjennomlytting, fysisk skoleutstyr og klasseprøve gjenstår før elevpilot. Nytt innhold er ikke publisert av denne lokale implementeringen.
-
-## 📚 Innhold og rettigheter
-
-Ikke importer eller del skannede læreboksider, uttrukket forlagsinnhold eller annet materiale du ikke har rettigheter til. Kapittelimporten er ment for lærerens egne ordlister og manuelt godkjent innhold.
-
-### Utvikleraudit av svarvarianter
-
-`npm run check:content-accuracy` kjører 13 mekaniske kontroller og, når referansekorpuset finnes, tre konsistenskontroller for synonymer og foreldreløse korpusoppføringer. ñ-kontrollen er målrettet mot kjente feilformer i norsk betydningskontekst, ikke generell stavekontroll. Korpuset bygger i stor grad på samme ordliste. Grønt resultat bekrefter derfor ikke all idiomatikk eller gyldigheten til alle distraktorer; kommandoen opplyser alltid at denne faglige gjennomgangen ikke er utført. Mutasjonstester inngår i `npm run test:all`.
-
-Repoet har en offline audit-pipeline for å finne mulige norske/spanske svarvarianter. Kildeuttrekk legges i `scripts/audit-sources/snapshots/` bare når lisensen tillater lokal lagring, og må ha provenance, lisens og hash. Kildene brukes kun til forslag; en utvikler/lærer må sette `status` til `approved` før en variant kan legges i appens svaralternativer. `tradere` og lignende kandidater skal derfor kunne stå som `false_positive` uten å påvirke elevfasiten.
-
-**[`data/vocabulary-canonical-review.json`](data/vocabulary-canonical-review.json) er den autoritative fasiten for standardgloser og godkjente svar.** Rediger `norsk`, `spansk`, `kategori` og svarlistene `svar.es-no`/`svar.no-es` der. Behold en oppførings `id` ved tekstrettelser, og bruk en ny, unik ID for nye ord. Kjør `npm run build:app`: byggingen leser alltid review-filen først og genererer `data/vocabulary-canonical.json`, ordlisten, svaralternativene og nivåtestens glosefasit i `index.html`. Ingen manuell kopiering mellom JSON-filene er nødvendig. Den genererte canonical-filen og de innebygde glosetabellene skal ikke redigeres separat.
-
-`npm run check:vocabulary` kontrollerer uten å skrive at alle genererte data følger review-filen. Den inngår først i `npm run test:all` og CI, slik at en glemt generering oppdages. En fjernet oppføring som fortsatt er referert av Dagens quiz-katalogen stopper byggingen med beskjed om hvilken referanse som må fjernes eller erstattes. Standardgloser bruker bare svar som står i review-filen; automatisk gjettede bøyninger legges ikke til. Gloseøving, Dagens quiz og Lingo Links deler samme svarvurdering. Egne og lærerimporterte gloser beholder sin egen fasit. Verb-, grammatikk- og lytteoppgaver har egne oppgavekataloger.
-
-Standardkort får en stabil `canonicalId` uten å endre elevens kort-ID eller fremgang. Når et slikt ord fjernes, arkiveres kortet utenfor øvingen, men beholdes i samme lokale lagringsarray og i vanlig sikkerhetskopi. Den tidligere standardglosen «sjokoladedrikk / el Cola Cao» gjenkjennes også fra gamle sikkerhetskopier uten `canonicalId`. Egne/lærerimporterte ord beholdes. Arkiverte ID-er gjenbrukes ikke; et ord som gjeninnføres med samme canonical-ID får sin lagrede fremgang tilbake. Ukjente, umerkede gloser slettes ikke ved gjetning.
-
-Review-filen ble lærergjennomgått 2026-09-09: blant annet rettelse av «allehelgensdagen» til «el Día de Todos los Santos», «loft» til «el ático», personlig «a» i «visitar a mi abuela», ny kategori «Mat og drikke», og fjerning av de 15 verbbøying-kortene (verbbøying øves via verbmodulen).
-
-Kjør lokal rapport med `npm run audit:curriculum`. `npm run audit:approved` eksporterer forslag til gjennomgang; ønskede svar legges i review-filen før bygging. De eldre kommandoene `npm run audit:apply -- --apply` og `npm run generate:vocabulary-canonical` synkroniserer nå også fra review-filen og kan ikke hente tilbake svar fra en eldre nettside eller auditrapport. Vanlig audit har ingen nettverkskall. Kilderegisteret og oppdatering av snapshots er en separat utviklerprosess.
-
-Etter bygging og tester må den verifiserte endringen committes og leveres til GitHub Pages-grenen `main`. Push til en arbeidsgren oppdaterer ikke nettsiden. Kontroller publisert bygg-ID og fasit etter publisering.
+---
 
 ## 📁 Filstruktur
 
 ```
-├── index.html              # Hovedapp (alt-i-ett)
-├── eksempel-gloser-laerer.json # Mal for lærerimport
-├── manifest.webmanifest    # PWA-metadata
-├── sw.js                   # Lokal/offline cache
-├── dist/tailwind.css        # Bygd stilark
-├── audio/diktat/            # Diktatlyd med opprinnelige filnavn
-├── audio/lyttehistorier/    # Selvstendige lyttehistorier
-├── PILOT.md                # Første 20 minutter og menneskelig prøve
+├── index.html                      # Lokal-først klasseromsapp (alt-i-ett med synkroniserte blokker)
+├── manifest.webmanifest            # PWA-metadata
+├── sw.js                           # Service worker for offline-cache
+├── eksempel-gloser-laerer.json     # Mal for lærerimport av gloser
+├── eksamen/                        # Eksamensverkstedet (/eksamen/)
+│   ├── index.html, eksamen.{js,css}
+│   └── exam-data.js, exam-audio-manifest.json
+├── laerer/                         # Lærerside og Kapittel-QR (/laerer/)
+│   └── index.html, laerer.css, chapter-qr.js, qr-svg.js
+├── undervisning/                   # 46 ferdige 45-minutters timer (/undervisning/)
+│   ├── index.html, time.css, pakke.js, teacher.js, writing.js, analytics.js
+│   └── <tema>/                     # index.html, elev.html, arbeidsark.{html,pdf}, partnerkort*.{html,pdf}, lyd
+├── server/                         # Express 5 + PostgreSQL (RLS + journalPool) for /school og Vercel-ruting
+│   ├── vercel-app.js, agent-readiness.js, undervisning-access.js
+│   ├── migrations/ & journal-migrations/
+│   └── public/                     # school.{html,js,css}
+├── src/                            # Modulære JS-, data-, lyd- og stilkilder
+│   ├── domain/                     # DOM-fri logikk: answer-grading.js, sm2.js, audio-paths.js, school-license.js
+│   ├── data/                       # JSON-kataloger: verbs, listening-stories, dictation-stories, diagnosis, grammar-lessons, learning-catalog
+│   ├── styles/tailwind.css         # Tailwind v4-kilde (kompileres til dist/tailwind.css)
+│   └── pronunciation-*.js          # Moduler for Uttaleskolen
+├── data/                           # Autoritativt ordforråd, lydmanifester og leksjonskilder
+│   ├── vocabulary-canonical-review.json  # Eneste redigerbare kilde for standardgloser
+│   ├── approved-word-audio.json          # 596 godkjente enkeltordopptak
+│   ├── pronunciation-refold.json         # Uttaleskolen (31 kort, 62 opptak)
+│   ├── vocabulary-recognition-theme.json # Spansk du kjenner igjen (Madrigal)
+│   ├── lesson-themes.json, lesson-culture.json, culture-packages.json
+├── audio/                          # Forhåndsinnspilt og godkjent lyd
+│   ├── ord/                        # Enkeltord (es-ES)
+│   ├── eksamen/                    # 10-trinn/ (26 opptak) og vgs/ (4 opptak)
+│   ├── diktat/                     # Diktatopptak
+│   ├── lyttehistorier/             # Lyttehistorier i presens
+│   └── uttale/refold-v1/           # 62 Refold-opptak
+├── docs/                           # Status, besøksstatistikk, Feide-underlag, kulturpakker og salg
+├── scripts/                        # Bygg-, synkroniserings-, lyd- og verifikasjonsskript
+├── tests/                          # Enhetstester (*.test.mjs), Playwright-spec (*.spec.js) og tests/server/
+├── ARCHITECTURE.md                 # Teknisk arkitektur- og modulkart
+├── LYTTEHISTORIER-PRESENS.md       # Manus, oversettelser og fasit for lyttehistorier
+├── PILOT.md                        # Første 20 minutter i klasserommet
 └── README.md
 ```
 
+---
+
 ## 📥 Importere fremgang
 
-Elever kan importere fremgang fra:
-- ✅ Denne appen (eksportert JSON)
-- ✅ Gammel "Spansk Gloselæring"-app (appVersion: spansk_v1)
+Elever kan importere lokal fremgang fra:
+
+- ✅ Denne appen (eksportert JSON fra `spansk123_export_v1`)
+- ✅ Eldre «Spansk Gloselæring»-app (`appVersion: spansk_v1`)
 
 **Slik gjør du:**
-1. I gammel app: Eksporter fremgang → Last ned JSON
-2. I ny app: Startskjerm eller Lekse-fanen → "Importer fremgang"
-3. Velg filen → Ferdig!
+
+1. Eksporter fremgang → Last ned JSON-fil
+2. Åpne Startskjermen eller Lekse-fanen → «Importer fremgang»
+3. Velg filen → Ferdig
+
+Arkiverte ord-ID-er fra tidligere standardordlister beholdes i lagringsarrayen og sikkerhetskopien uten å slettes, og gjentatt import lager ikke duplikater av merker eller historikk.
 
 ## ⌨️ Hurtigtaster
 
 | Tast | Funksjon |
-|------|----------|
+| --- | --- |
 | `Mellomrom` / `Enter` | Vis fasiten på et skjult glosekort |
 | `1` / `Mellomrom` | Bra, når fasiten er synlig |
 | `2` | Igjen, når fasiten er synlig |
 | `Enter` | Sjekk svar (verb) |
-| Hold `a/e/i/o/u/n` | Aksent (á/é/í/ó/ú/ñ) |
-| Hold `?` / `!` | Spansk tegn (¿/¡) |
+| Hold `a/e/i/o/u/n` | Aksent (`á/é/í/ó/ú/ñ`) i app, timer og skolemodus |
+| Hold `?` / `!` | Spansk tegn (`¿/¡`), også med Shift |
 
 ## ❓ FAQ
 
-**Q: Hva skjer hvis eleven bytter nettleser/enhet?**  
-A: De må eksportere fremgang fra gammel enhet og importere på ny.
+**Q: Hva skjer hvis eleven bytter nettleser eller enhet?**
+A: I gratismodus uten innlogging må eleven eksportere fremgang til JSON fra gammel enhet og importere filen på den nye.
 
-**Q: Kan eleven bruke appen på mobil?**  
-A: Ja! Appen fungerer på mobil. Fremgang lagres per nettleser.
+**Q: Kan eleven bruke appen på mobil?**
+A: Ja. Appen, Eksamensverkstedet og elevsidene i Undervisningspakken fungerer på mobil, og fremgang lagres per nettleser.
 
-**Q: Hva hvis eleven sletter nettleserdata?**  
-A: Fremgangen forsvinner. Oppfordre til jevnlig eksport.
+**Q: Hva hvis eleven sletter nettleserdata?**
+A: Lokal fremgang og lokale eksamensnotater forsvinner. Oppfordre til jevnlig eksport av fremgangsfilen.
 
 ## 🤝 Bidra
 
-Pull requests er velkomne! For store endringer, åpne gjerne en issue først.
+Pull requests er velkomne. For større endringer, åpne gjerne en issue først.
 
 ## 📄 Lisens
 
-MIT License - bruk fritt i undervisning!
+MIT License — fri bruk i undervisning for den åpne kildekoden og standardøvingsappen. Kommersielle skolelisenser (Undervisningspakken og Skolepakke med Feide) forvaltes av Oversikt AS.
 
 ## 🙏 Kreditt
 
-- Spaced repetition basert på SM-2 algoritmen
-- Bygget for norske spanskelever
-
----
-
-**Spørsmål?** Åpne en [issue](https://github.com/TheVikLink/spansk-ungdomsskole/issues)
-
-### Første undervisningsøkt og dagens oppsummering
-
-Start viser Dagens quiz og «Repeter gloser», med antall ord som er klare for repetisjon. Hvert ord telles én gang selv om begge øvingsretninger er klare. «Start repetisjon» åpner opptil 50 oppgaver fra repetisjonskøen, på tvers av kategorier. Når køen er tom, er knappen deaktivert. Hovedknappen starter Dagens quiz direkte.
-
-Lærerintroduksjonen vises ikke lenger på velkomstsiden eller Start. Artikkelforklaringen (el/la/los/las) finnes under Grammatikk. [PILOT.md](PILOT.md) beskriver fortsatt mål, støtte, utfordring og avslutning for lærerens utprøving.
-
-Lekser → «Vis dagens oppsummering» fungerer fra første dag. Ukemålet sperrer ikke visning. Rapporten åpnes lokalt uten automatisk utskrift eller innsending; eleven velger selv utskrift/PDF ved behov. Start viser dagens besvarte gloser, verb, grammatikk og blandet quiz samt ferdig forsøkt diktat.
-
-### Målrettet øving og spillstøtte
-
-Vanlig verbtrening oppdaterer ferdighetskartet for de relevante presensmålene. Isolert bøying av modalverb dokumenterer ikke bruk sammen med infinitiv, og fremtidsformer teller ikke som presens. Regelrette grupper trenger riktige svar på minst seks ulike former, minst to verb og tre personer før de kan gi et sterkt kartresultat eller oppgavemerke. Dette er en forsiktig produktregel, ikke en validert mestringsterskel. Gamle sikkerhetskopier mangler dette variasjonsgrunnlaget og gir ikke automatisk et bredt verbmerke.
-
-Nye stjerner vises med korte temanavn på quiz-, grammatikk- og verbresultater: **bronse fra 50 %, sølv fra 75 %, gull fra 90 % og diamant ved 100 %**. Scoren er andelen riktige blant de siste 20 vurderte svarene i temaet, med minst ti svar før en stjerne. Variasjonskravene for verb gjelder i tillegg. Diamant krever at alle svar i dette vinduet er riktige; gamle feil kan erstattes av nyere øving. Aksentfeil og nesten riktige svar teller ikke som riktige i stjernescore. Dette er et øvingsresultat, ikke KwizIQs confidence-modell eller en validert mestringsprosent.
-
-Klikk på en stjerne, eller bruk Tab og Enter, for å se mål og svargrunnlag. «Om stjernene» viser skalaen. Bare nye eller høyere nivåer varsles; opptjente belønninger beholdes ved senere feil. Gamle grå merker beholdes som tidligere merker uten å tilordnes en oppdiktet prosent. Et separat grønt merke med gåfigur viser sammenhengende dager med minst én fullført quiz. Flere quizer samme dag øker ikke antall dager, og rekken vises som inaktiv når en hel dag hoppes over. Forklaringen kan åpnes fra merket.
-
-Det valgfrie feltet `learningProgress.skillProgress[id].starResults` inneholder høyst 20 boolske riktig/feil-verdier. Ingen svartekst, nye tidsstempler eller personopplysninger legges til. Feltet følger eksisterende lokale lagring, eksport/import og sletting. Eldre filer uten feltet beholder summer og tidligere merker; stjernegrunnlaget bygges fra nye svar. Nivå-ID-er som `star:gold:<skillId>` lagres i samme liste som tidligere `mastery:<skillId>`-merker, med samme schemaVersion 1. Gamle ID-er slettes ikke, og gjentatt import gir ikke nye kopier av belønningene.
-
-Den eksisterende lokale `learningProgress.skillProgress` kan ha `verbForms`, en begrenset liste med oppgavereferanser som `hablar:0`. Ingen råsvar lagres i feltet. Det følger fremgangseksport/import og slettes med fremgangen. En feil på formen fjerner den fra listen over riktige former. Målrettede runder unngår allerede valgte former så lenge det finnes nye i samme sidebesøk; dette utvalgsminnet forsvinner ved omlasting. Støttet øving ber om verbformen, mens sterke tidligere svar gir en runde med personord og verbform.
-
-Lingo Links tilbyr fire starttemaer, lærerens valg av fire temaer eller bare tidligere øvde ord. Et for lite utvalg gir beskjed uten å fylle på med ukjente ord. Etter et gruppeforsøk kan eleven vise betydningen av de fire ordene. Etter brettet følger to ord som skal skrives uten brettet. Setningspuslespillet tilbyr en forklart plassering etter et forsøk. Disse spillenes svar og etteroppgaver lagres bare i minnet mens aktiviteten er åpen.
-
-### Samlet verifikasjon
-
-`npm run build:app` bygger CSS og felles versjonsmerke. `npm run test:all` kontrollerer innhold, kataloger, leksjoner og offline-bygg og kjører alle lokale nettleserregresjoner, inkludert `report-*.spec.js`. De tre manuelle auditopptakene/deploy-probene kjøres separat; offentlig versjon testes først etter autorisert publisering.
-
-Kjør `npm run test:elevreiser` for å følge syntetiske elever gjennom standardgloser, gloser fra kulturtekstene, grammatikk og verbbøying i Chromium. Gloseelevene kommer tilbake på simulerte øvingsdager. Testene tar flere minutter og inngår også i `npm run test:browser`.
+- Spaced repetition basert på SM-2-algoritmen
+- Uttaleskolen bruker 62 opptak fra Refold med tillatelse
+- Bygget for norske spanskelever av spansklærer Ole Henrik Vik (Oversikt AS)

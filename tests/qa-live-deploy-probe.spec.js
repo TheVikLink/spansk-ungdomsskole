@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import { openNavItem } from './helpers/nav.js';
 
 // QA live-probe: dokumenterer hva elevene faktisk ser på GitHub Pages i dag.
 // serviceWorkers blokkert for å teste rå deployet build (ikke gammel cache).
@@ -48,7 +49,7 @@ test('QA: live deploy probe', async ({ page }) => {
     await checkpoint('live-home');
 
     // Glosemodus: finnes kapittel-seksjon fortsatt på live?
-    await page.locator('#navVocab').click();
+    await openNavItem(page, '#navVocab');
     const bodyText = await page.locator('#vocabPage').innerText();
     expect(bodyText, 'retired chapter practice must not appear on live').not.toMatch(/KAPITTELØVING|Kapittel 7/);
     events.push({ step: 'live-vocab', note: 'Kapitteløving ikke synlig.' });
@@ -65,7 +66,7 @@ test('QA: live deploy probe', async ({ page }) => {
     // the same local student state rather than navigating away from it.
     const grammarPage = await page.context().newPage();
     await grammarPage.goto(liveUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    await grammarPage.locator('#navGrammar').click();
+    await openNavItem(grammarPage, '#navGrammar');
     await grammarPage.locator('#grammarTopicGrid button').filter({ hasText: /Gustar/ }).first().click();
     const startEx = grammarPage.getByRole('button', { name: /Start øvelser/ });
     await expect(startEx).toBeVisible();

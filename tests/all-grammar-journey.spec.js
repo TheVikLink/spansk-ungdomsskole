@@ -59,10 +59,12 @@ test('elev fullfører alle grammatikkleksjoner og mestrer hvert tema over flere 
   // The banks describe expected coverage and answers. All progress comes from the UI.
   const { lessons, topics } = await page.evaluate(() => ({
     lessons: grammarLessonCatalog.lessons.filter(lesson => lesson.status === 'published'),
-    topics: Object.values(grammarTopics).map(topic => ({
-      id: topic.id, name: topic.name, exercises: topic.exercises,
-      skills: [...new Set(topic.exercises.map(ex => getGrammarExerciseSkillId(topic.id, ex)))]
-    }))
+    topics: Object.values(grammarTopics)
+      .filter(topic => isCefrAllowedForLevel(topic.level || 'A1'))
+      .map(topic => ({
+        id: topic.id, name: topic.name, exercises: topic.exercises,
+        skills: [...new Set(topic.exercises.map(ex => getGrammarExerciseSkillId(topic.id, ex)))]
+      }))
   }));
   expect(topics.length).toBeGreaterThan(0);
   expect(lessons.length).toBeGreaterThan(0);

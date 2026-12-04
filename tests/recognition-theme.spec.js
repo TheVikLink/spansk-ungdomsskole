@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { startStaticAppServer } from './helpers/static-app-server.js';
+import { openNavItem } from './helpers/nav.js';
 
 let appServer;
 test.beforeAll(async () => { appServer = await startStaticAppServer(); });
@@ -8,7 +9,7 @@ async function openTheme(page, url = appServer.url) {
   await page.goto(url);
   await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
-  await page.locator('#navVocab').click();
+  await openNavItem(page, '#navVocab');
   await page.locator('#recognitionOpenBtn').click();
   await expect(page.locator('#recognitionTitle')).toContainText('Spansk du kjenner igjen');
 }
@@ -59,7 +60,7 @@ test('old review dates do not block discovery, and navigation guards preserve th
   await page.locator('#navHome').click();
   await expect(page.locator('#homePage')).toBeVisible();
   expect(await page.evaluate(() => recognitionRound)).toBeNull();
-  await page.locator('#navVocab').click();
+  await openNavItem(page, '#navVocab');
   await page.locator('#recognitionOpenBtn').click();
   await page.locator('#recognitionDiscoverBtn').click();
   await expect(page.locator('.recognition-prompt')).toHaveText('el hotel');
@@ -246,7 +247,7 @@ test('the built-in collection and discovery work from the cached shell offline',
     server.setOffline(true);
     await context.setOffline(true);
     await page.reload();
-    await page.locator('#navVocab').click();
+    await openNavItem(page, '#navVocab');
     await page.locator('#recognitionOpenBtn').click();
     await expect(page.locator('#recognitionTitle')).toContainText('Spansk du kjenner igjen');
     await page.locator('#recognitionDiscoverBtn').click();

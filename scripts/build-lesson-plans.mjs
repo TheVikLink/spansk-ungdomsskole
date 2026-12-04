@@ -134,7 +134,20 @@ function verifyCoverage(expected, actual) {
   }
 }
 
-verifyCoverage(new Set([...words.values()].map(word => word.kategori)), themes.filter(l => l.category).map(l => l.category));
+const VGS_PRACTICE_VOCAB_CATEGORIES = new Set([
+  'teknologi-medier',
+  'helse-livsstil',
+  'utdanning-arbeid',
+  'klima-miljø',
+  'samfunn-politikk',
+  'kultur-identitet',
+  'argumentasjon',
+]);
+
+verifyCoverage(
+  new Set([...words.values()].map(word => word.kategori).filter(cat => !VGS_PRACTICE_VOCAB_CATEGORIES.has(cat))),
+  themes.filter(l => l.category).map(l => l.category),
+);
 verifyCoverage(new Set(packs.keys()), culture.map(l => l.pack));
 verifyCoverage(new Set([recognition.id]), themes.filter(l => l.theme).map(l => l.theme));
 

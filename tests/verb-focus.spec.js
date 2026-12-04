@@ -161,6 +161,7 @@ test.describe('verb focus categories', () => {
       showPage('verbs');
     });
 
+    await page.locator('#verbCustomizeDisclosure > summary').click();
     await expect(page.locator('[data-verb-focus="stem-e-ie"]')).toContainText('Stammeendring e→ie');
     await expect(page.locator('[data-verb-focus="stem-o-ue"]')).toContainText('Stammeendring o→ue');
     await expect(page.locator('[data-verb-focus="stem-e-i"]')).toContainText('Stammeendring e→i');

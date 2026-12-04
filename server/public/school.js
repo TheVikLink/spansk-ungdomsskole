@@ -96,7 +96,7 @@ export async function isSchoolFeedStudent(signal) {
   }
 }
 
-export function mountSchoolFeedPriority(container) {
+export function mountSchoolFeedPriority(container, options = {}) {
   priorityMount?.dispose();
   const controller = new AbortController();
   const { signal } = controller;
@@ -114,7 +114,10 @@ export function mountSchoolFeedPriority(container) {
     const key = student && (assignment ? `${assignment.id}:${assignment.pinnedUntil}:${assignment.answered}` : 'school');
     window.clearTimeout(expiresTimer);
     if (assignment) expiresTimer = window.setTimeout(() => show(assignments, student), Date.parse(assignment.pinnedUntil) - now);
-    if (key === displayed) return;
+    if (key === displayed) {
+      options?.onUpdate?.({ hasAssignment: Boolean(assignment), isStudent: Boolean(student) });
+      return;
+    }
     displayed = key;
     container.replaceChildren();
     if (assignment) {
@@ -129,6 +132,7 @@ export function mountSchoolFeedPriority(container) {
     }
     if (student) container.append(node('a', 'Mine lekser', { href: schoolAssignmentsHref, className: 'btn btn-secondary' }));
     container.hidden = !student;
+    options?.onUpdate?.({ hasAssignment: Boolean(assignment), isStudent: Boolean(student) });
   }
 
   async function refresh() {

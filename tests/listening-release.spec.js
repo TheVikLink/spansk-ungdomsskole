@@ -108,7 +108,7 @@ test('alle tilgjengelige historier henter og dekoder egen lyd; diktatfilene og m
     await expect.poll(() => page.locator('#listeningStoryAudio').evaluate(audio => audio.currentTime)).toBeGreaterThan(0);
     await page.evaluate(() => endListeningStory());
   }
-  expect(new Set(listeningHashes).size).toBe(5);
+  expect(new Set(listeningHashes).size).toBe(9);
 });
 
 test('spørsmål kan ikke åpnes av play før lyden er klar; feilstatus gjenopprettes', async ({ page }) => {
@@ -128,7 +128,7 @@ test('spørsmål kan ikke åpnes av play før lyden er klar; feilstatus gjenoppr
 });
 
 for (const browserOffline of [true, false]) {
-  test(`last ned de fem tilgjengelige lyttefilene, last om uten nett og spill dem med byteområder (browserOffline=${browserOffline})`, async ({ page, context }, testInfo) => {
+  test(`last ned alle ni tilgjengelige lyttefilene, last om uten nett og spill dem med byteområder (browserOffline=${browserOffline})`, async ({ page, context }, testInfo) => {
     const mediaRequests = [];
     page.on('response', response => {
       if (response.url().includes('/audio/')) mediaRequests.push({ url: response.url(), status: response.status(), headers: response.headers(), worker: response.fromServiceWorker() });
@@ -145,7 +145,7 @@ for (const browserOffline of [true, false]) {
       await page.evaluate(() => endListeningStory());
     }
     const cached = await page.evaluate(async () => (await (await caches.open(DICTATION_AUDIO_CACHE)).keys()).map(key => new URL(key.url).pathname));
-    expect(cached).toHaveLength(5);
+    expect(cached).toHaveLength(9);
     expect(cached.every(path => path.includes('/audio/lyttehistorier/'))).toBe(true);
     server.setOffline(true);
     if (browserOffline) await context.setOffline(true);
@@ -223,7 +223,7 @@ test('tilgjengelige lyttehistorier viser tekststøtte etter svarene uten lagring
   await openApp(page);
   const before = await page.evaluate(() => ({ storage: { ...localStorage }, exported: buildProgressExportData().dictation }));
   const stories = await page.evaluate(() => LISTENING_STORIES.filter(story => story.fullAudio));
-  expect(stories).toHaveLength(5);
+  expect(stories).toHaveLength(9);
   for (const story of stories) {
     await page.evaluate(id => startListeningStory(id), story.id);
     await page.locator('#listeningStoryAudio').evaluate(audio => audio.play());
@@ -242,7 +242,7 @@ test('tilgjengelige lyttehistorier viser tekststøtte etter svarene uten lagring
       await expect(page.locator('#listeningStoryTextSupport')).toHaveCount(0);
       await page.locator('#listeningStoryCheckBtn').click();
     }
-    await expect(page.locator('#listeningStoryResult')).toContainText('2 av 3 riktige');
+    await expect(page.locator('#listeningStoryResult')).toContainText(`${story.questions.length - 1} av ${story.questions.length} riktige`);
     await expect(page.locator('#listeningStoryTextSupport')).toHaveJSProperty('open', false);
     await page.locator('#listeningStoryTextSupport summary').click();
     await expect(page.locator('#listeningStoryTextSupport')).toContainText(story.transcript);

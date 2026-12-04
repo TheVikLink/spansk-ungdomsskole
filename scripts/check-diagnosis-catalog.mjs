@@ -12,6 +12,10 @@ for (const question of questions) {
   if (!Number.isInteger(question.contentVersion) || question.contentVersion < 1) failures.push(`${question.id}: invalid contentVersion`);
   if (!question.instructionNb || !question.prompt) failures.push(`${question.id}: missing instruction or prompt`);
   if (!['typed', 'choice'].includes(question.responseMode)) failures.push(`${question.id}: invalid responseMode`);
+  if (!['A0', 'A1', 'A2', 'B1'].includes(question.cefrLevel)) failures.push(`${question.id}: invalid cefrLevel`);
+  if (!['a0_confirm', 'a0_supplement', 'a1_entry', 'a2_frontier', 'b1_frontier'].includes(question.stage)) {
+    failures.push(`${question.id}: invalid stage`);
+  }
   if (!question.primaryConstruct) failures.push(`${question.id}: missing primaryConstruct`);
   if (!question.sourceNote) failures.push(`${question.id}: missing sourceNote`);
   if (!question.ambiguityReview?.passed || !question.ambiguityReview?.reviewedBy?.length || !question.ambiguityReview?.reviewedAt || !question.ambiguityReview?.notes || !question.ambiguityReview.checkedForAlternativeCorrectAnswers || !question.ambiguityReview.checkedForRegionalVariation) {
@@ -33,7 +37,11 @@ for (const question of questions) {
   }
 }
 
-if (questions.length !== 12) failures.push(`Expected 12 diagnosis questions, found ${questions.length}`);
+if (questions.length !== 20) failures.push(`Expected 20 diagnosis questions, found ${questions.length}`);
+for (const stage of ['a0_confirm', 'a0_supplement', 'a1_entry', 'a2_frontier', 'b1_frontier']) {
+  const count = questions.filter(question => question.stage === stage).length;
+  if (count !== 4) failures.push(`Expected 4 diagnosis questions for stage ${stage}, found ${count}`);
+}
 
 if (failures.length) {
   console.error(failures.join('\n'));

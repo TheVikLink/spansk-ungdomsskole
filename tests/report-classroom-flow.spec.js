@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
 for (const width of [390, 1440]) {
@@ -18,7 +19,7 @@ test('F13: the bounded article lesson remains available through grammar navigati
   await page.goto(appUrl);
   await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
-  await page.locator('#navGrammar').click();
+  await openNavItem(page, '#navGrammar');
   await page.locator('.grammar-topic-card[data-topic-id="articles"] .grammar-topic-theory-link').click();
   await expect(page.locator('#grammarLessonPage')).toBeVisible();
   await page.locator('.grammar-lesson-actions button').first().click();
@@ -35,7 +36,7 @@ test('F14/F15: a first-day grammar answer is acknowledged and can be shown local
   await page.evaluate(() => { endGrammarSession(); showPage('home'); });
   await expect(page.locator('#homeQuizWeeklyGoal')).toContainText('1 av 4 øvingsdager');
   await expect(page.locator('#homeFeedWeeklyXp')).toContainText('0 XP');
-  await page.locator('#navHomework').click();
+  await openNavItem(page, '#navHomework');
   await page.getByRole('button', { name: 'Vis dagens oppsummering', exact: true }).click();
   await expect(page.locator('#weeklyReportPrintRoot')).toContainText('Dagens oppsummering');
   await expect(page.locator('#weeklyReportPrintRoot')).toContainText('Ingen data er sendt');

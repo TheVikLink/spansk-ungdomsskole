@@ -82,7 +82,7 @@ test.describe('A0-A1 Brainmap catalog', () => {
           const targets = action.practiceSkillIds || [action.practiceSkillId || skill.id];
           return !targets.every(id => grammarTopics[action.topicId]?.exercises.some(exercise => getGrammarExerciseSkillId(action.topicId, exercise) === id));
         }
-        if (action.kind === 'verbs') return !Object.values(verbDatabase).some(verb => getVerbPracticeSkillId({ verb, tense: 'presente' }) === skill.id);
+        if (action.kind === 'verbs') return !Object.values(verbDatabase).some(verb => getVerbPracticeSkillId({ verb, tense: action.tense || 'presente' }) === skill.id);
         if (action.kind === 'lesson') return !getGrammarLesson(action.lessonId)?.transferExercises.some(exercise => exercise.skillId === skill.id);
         if (action.kind === 'skillDetail') return !candidates.some(candidate => candidate.targetId === skill.id);
         return true;
@@ -103,7 +103,7 @@ test.describe('A0-A1 Brainmap catalog', () => {
 
     expect(catalog.length).toBeGreaterThan(20);
     expect(new Set(catalog.map(skill => skill.id)).size).toBe(catalog.length);
-    expect(new Set(catalog.map(skill => skill.level))).toEqual(new Set(['A0', 'A1']));
+    expect(new Set(catalog.map(skill => skill.level))).toEqual(new Set(['A0', 'A1', 'A2', 'B1']));
     expect(catalog.filter(skill => skill.level === 'A0').length).toBeGreaterThan(5);
     expect(catalog.filter(skill => skill.level === 'A1').length).toBeGreaterThan(15);
     expect(catalog.every(skill => skill.category && ['ready', 'planned'].includes(skill.status))).toBe(true);

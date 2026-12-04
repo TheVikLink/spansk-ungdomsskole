@@ -7,6 +7,8 @@
     "targetType": "word",
     "targetId": "core.hola",
     "direction": "esToNo",
+    "cefrLevel": "A0",
+    "stage": "a0_confirm",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -61,6 +63,8 @@
     "targetType": "word",
     "targetId": "core.gracias",
     "direction": "noToEs",
+    "cefrLevel": "A0",
+    "stage": "a0_confirm",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -110,6 +114,8 @@
     "targetType": "word",
     "targetId": "core.madre",
     "direction": "esToNo",
+    "cefrLevel": "A0",
+    "stage": "a0_supplement",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -169,6 +175,8 @@
     "targetType": "word",
     "targetId": "core.cinco",
     "direction": "noToEs",
+    "cefrLevel": "A0",
+    "stage": "a0_supplement",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -218,6 +226,8 @@
     "targetType": "skill",
     "targetId": "a0.identity.me_llamo",
     "direction": null,
+    "cefrLevel": "A0",
+    "stage": "a0_confirm",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -280,6 +290,8 @@
     "targetType": "skill",
     "targetId": "a0.identity.soy_de",
     "direction": null,
+    "cefrLevel": "A0",
+    "stage": "a0_supplement",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -342,6 +354,8 @@
     "targetType": "skill",
     "targetId": "a0.articles.indefinite_singular",
     "direction": null,
+    "cefrLevel": "A0",
+    "stage": "a0_confirm",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -417,6 +431,8 @@
     "targetType": "skill",
     "targetId": "a0.articles.definite_singular",
     "direction": null,
+    "cefrLevel": "A0",
+    "stage": "a0_supplement",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -492,6 +508,8 @@
     "targetType": "skill",
     "targetId": "a1.verbs.regular_ar.present",
     "direction": null,
+    "cefrLevel": "A1",
+    "stage": "a1_entry",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -549,6 +567,8 @@
     "targetType": "skill",
     "targetId": "a1.verbs.regular_er.present",
     "direction": null,
+    "cefrLevel": "A1",
+    "stage": "a1_entry",
     "responseMode": "typed",
     "acceptedAnswers": [
       {
@@ -606,6 +626,8 @@
     "targetType": "skill",
     "targetId": "a1.gustar.basic",
     "direction": null,
+    "cefrLevel": "A1",
+    "stage": "a1_entry",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -681,6 +703,8 @@
     "targetType": "skill",
     "targetId": "a1.ser_estar.identity_or_location",
     "direction": null,
+    "cefrLevel": "A1",
+    "stage": "a1_entry",
     "responseMode": "choice",
     "acceptedAnswers": [
       {
@@ -753,6 +777,588 @@
       ],
       "reviewedAt": "2026-08-11",
       "notes": "Lokasjon er eksplisitt; itemet tester ikke permanent/midlertidig-regelen.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.a2.verbs.indefinido.hablar",
+    "contentVersion": 1,
+    "instructionNb": "Skriv riktig preteritumsform (indefinido) av hablar.",
+    "prompt": "Ayer yo ___ con María. (hablar)",
+    "promptNo": "I går snakket jeg med María.",
+    "targetType": "skill",
+    "targetId": "a2.verbs.indefinido",
+    "direction": null,
+    "cefrLevel": "A2",
+    "stage": "a2_frontier",
+    "responseMode": "typed",
+    "acceptedAnswers": [
+      {
+        "answerId": "hable",
+        "value": "hablé",
+        "canonicalMeaningId": "indefinido_hablar_yo"
+      }
+    ],
+    "primaryConstruct": "verb_indefinido",
+    "secondaryConstructs": [
+      "productive_control"
+    ],
+    "informativeBands": [
+      "A2"
+    ],
+    "productiveAnchor": true,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": true
+    },
+    "variantRules": [
+      {
+        "ruleId": "hable_without_accent",
+        "values": [
+          "hable"
+        ],
+        "classification": "accent_or_case_variant",
+        "evidenceWeight": 0.9,
+        "reasonCode": "missing_diacritic"
+      }
+    ],
+    "nearMissRules": [
+      {
+        "ruleId": "hablo_present",
+        "values": [
+          "hablo"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "present_for_past"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Tidsmarkør ayer og eksplisitt pronomen yo avgrenser til hablé.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.a2.verbs.imperfecto.jugar",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig imperfektumform for en vane i fortid.",
+    "prompt": "De pequeño, siempre ___ al fútbol los sábados. (jugar)",
+    "promptNo": "Som liten spilte jeg alltid fotball på lørdager.",
+    "targetType": "skill",
+    "targetId": "a2.verbs.imperfecto",
+    "direction": null,
+    "cefrLevel": "A2",
+    "stage": "a2_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "jugaba",
+        "value": "jugaba",
+        "canonicalMeaningId": "imperfecto_jugar_yo"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "jugaba",
+        "label": "jugaba"
+      },
+      {
+        "optionId": "jugue",
+        "label": "jugué"
+      },
+      {
+        "optionId": "juego",
+        "label": "juego"
+      },
+      {
+        "optionId": "jugare",
+        "label": "jugaré"
+      }
+    ],
+    "primaryConstruct": "verb_imperfecto",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "A2"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "jugue_indefinido",
+        "values": [
+          "jugué"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "indefinido_for_imperfecto"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Vane i fortid med de pequeño og siempre krever imperfektum jugaba.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.a2.prepositions.por_para.choice",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig preposisjon for mottaker.",
+    "prompt": "Este regalo es ___ mi hermana.",
+    "promptNo": "Denne gaven er til søsteren min.",
+    "targetType": "skill",
+    "targetId": "a2.prepositions.por_para",
+    "direction": null,
+    "cefrLevel": "A2",
+    "stage": "a2_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "para",
+        "value": "para",
+        "canonicalMeaningId": "para_recipient"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "para",
+        "label": "para"
+      },
+      {
+        "optionId": "por",
+        "label": "por"
+      },
+      {
+        "optionId": "de",
+        "label": "de"
+      },
+      {
+        "optionId": "en",
+        "label": "en"
+      }
+    ],
+    "primaryConstruct": "por_para_recipient",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "A2"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "por_confusion",
+        "values": [
+          "por"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "por_para_confusion"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Eksplisitt norsk betydning («til») og mottaker gjør para entydig.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.a2.pronouns.direct_indirect.choice",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig direkte objektspronomen som erstatter «el libro».",
+    "prompt": "¿Tienes el libro? Sí, ___ tengo en la mochila.",
+    "promptNo": "Har du boka? Ja, jeg har den i sekken.",
+    "targetType": "skill",
+    "targetId": "a2.pronouns.direct_indirect",
+    "direction": null,
+    "cefrLevel": "A2",
+    "stage": "a2_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "lo",
+        "value": "lo",
+        "canonicalMeaningId": "direct_object_masculine_singular"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "lo",
+        "label": "lo"
+      },
+      {
+        "optionId": "la",
+        "label": "la"
+      },
+      {
+        "optionId": "le",
+        "label": "le"
+      },
+      {
+        "optionId": "los",
+        "label": "los"
+      }
+    ],
+    "primaryConstruct": "direct_object_pronoun",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "A2"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "le_confusion",
+        "values": [
+          "le"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "indirect_for_direct"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Inanimate maskulin entall el libro tar alltid direkte objekt lo.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.b1.verbs.subjuntivo.tener",
+    "contentVersion": 1,
+    "instructionNb": "Skriv presens konjunktiv (subjuntivo) av tener.",
+    "prompt": "Espero que tú ___ un buen viaje. (tener)",
+    "promptNo": "Jeg håper at du får en god reise.",
+    "targetType": "skill",
+    "targetId": "b1.verbs.subjuntivo",
+    "direction": null,
+    "cefrLevel": "B1",
+    "stage": "b1_frontier",
+    "responseMode": "typed",
+    "acceptedAnswers": [
+      {
+        "answerId": "tengas",
+        "value": "tengas",
+        "canonicalMeaningId": "subjuntivo_tener_tu"
+      }
+    ],
+    "primaryConstruct": "verb_subjuntivo",
+    "secondaryConstructs": [
+      "productive_control"
+    ],
+    "informativeBands": [
+      "B1"
+    ],
+    "productiveAnchor": true,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "tienes_indicative",
+        "values": [
+          "tienes"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "indicative_for_subjunctive"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Subjektskifte med espero que tú utløser entydig tengas.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.b1.verbs.condicional.viajar",
+    "contentVersion": 1,
+    "instructionNb": "Skriv kondisjonalis (yo) av viajar.",
+    "prompt": "Con más tiempo, yo ___ por América Latina. (viajar)",
+    "promptNo": "Med mer tid ville jeg reist rundt i Latin-Amerika.",
+    "targetType": "skill",
+    "targetId": "b1.verbs.condicional",
+    "direction": null,
+    "cefrLevel": "B1",
+    "stage": "b1_frontier",
+    "responseMode": "typed",
+    "acceptedAnswers": [
+      {
+        "answerId": "viajaria",
+        "value": "viajaría",
+        "canonicalMeaningId": "condicional_viajar_yo"
+      }
+    ],
+    "primaryConstruct": "verb_condicional",
+    "secondaryConstructs": [
+      "productive_control"
+    ],
+    "informativeBands": [
+      "B1"
+    ],
+    "productiveAnchor": true,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": true
+    },
+    "variantRules": [
+      {
+        "ruleId": "viajaria_without_accent",
+        "values": [
+          "viajaria"
+        ],
+        "classification": "accent_or_case_variant",
+        "evidenceWeight": 0.9,
+        "reasonCode": "missing_diacritic"
+      }
+    ],
+    "nearMissRules": [
+      {
+        "ruleId": "viajare_future",
+        "values": [
+          "viajaré"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "future_for_conditional"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Eksplisitt yo og norsk «ville reist» gjør viajaría entydig.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.b1.clauses.si_conditions.choice",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig verbform i en hypotetisk si-setning.",
+    "prompt": "Si ___ más tiempo, aprendería otro idioma.",
+    "promptNo": "Hvis jeg hadde mer tid, ville jeg lært et annet språk.",
+    "targetType": "skill",
+    "targetId": "b1.clauses.si_conditions",
+    "direction": null,
+    "cefrLevel": "B1",
+    "stage": "b1_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "tuviera",
+        "value": "tuviera",
+        "canonicalMeaningId": "si_imperfect_subjunctive_tener"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "tuviera",
+        "label": "tuviera"
+      },
+      {
+        "optionId": "tengo",
+        "label": "tengo"
+      },
+      {
+        "optionId": "tendre",
+        "label": "tendré"
+      },
+      {
+        "optionId": "tenia",
+        "label": "tenía"
+      }
+    ],
+    "primaryConstruct": "si_hypothetical",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "B1"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "tenia_indicative",
+        "values": [
+          "tenía"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "indicative_in_hypothetical_si"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Kondisjonalis aprendería krever pretérito imperfecto de subjuntivo; bare tuviera passer av alternativene.",
+      "checkedForAlternativeCorrectAnswers": true,
+      "checkedForRegionalVariation": true
+    },
+    "sourceNote": "written-original"
+  },
+  {
+    "id": "diag.b1.text.connectors.choice",
+    "contentVersion": 1,
+    "instructionNb": "Velg riktig tekstbinder for motsetning («selv om»).",
+    "prompt": "Salimos a caminar ___ hacía frío.",
+    "promptNo": "Vi gikk ut for å gå tur selv om det var kaldt.",
+    "targetType": "skill",
+    "targetId": "b1.text.connectors",
+    "direction": null,
+    "cefrLevel": "B1",
+    "stage": "b1_frontier",
+    "responseMode": "choice",
+    "acceptedAnswers": [
+      {
+        "answerId": "aunque",
+        "value": "aunque",
+        "canonicalMeaningId": "connector_aunque"
+      }
+    ],
+    "options": [
+      {
+        "optionId": "aunque",
+        "label": "aunque"
+      },
+      {
+        "optionId": "porque",
+        "label": "porque"
+      },
+      {
+        "optionId": "por_eso",
+        "label": "por eso"
+      },
+      {
+        "optionId": "sin_embargo",
+        "label": "sin embargo"
+      }
+    ],
+    "primaryConstruct": "text_connector_concession",
+    "secondaryConstructs": [
+      "recognition"
+    ],
+    "informativeBands": [
+      "B1"
+    ],
+    "productiveAnchor": false,
+    "maxEvidence": 1,
+    "normalization": {
+      "unicode": "NFC",
+      "trimOuterWhitespace": true,
+      "collapseInternalWhitespace": true,
+      "ignoreTerminalPunctuation": true,
+      "caseSensitive": false,
+      "diacriticSensitive": false
+    },
+    "variantRules": [],
+    "nearMissRules": [
+      {
+        "ruleId": "sin_embargo_syntax",
+        "values": [
+          "sin embargo"
+        ],
+        "evidenceWeight": 0.5,
+        "errorTag": "wrong_clause_connector"
+      }
+    ],
+    "ambiguityReview": {
+      "passed": true,
+      "reviewedBy": [
+        "content-review-2026-12-04"
+      ],
+      "reviewedAt": "2026-12-04",
+      "notes": "Eksplisitt norsk leddsetningsbetydning («selv om») skiller aunque fra adverbet sin embargo.",
       "checkedForAlternativeCorrectAnswers": true,
       "checkedForRegionalVariation": true
     },

@@ -91,6 +91,7 @@ export function extractGrammarTopics(html) {
       flat.push({
         topicId: topic.id,
         topicName: topic.name,
+        level: topic.level || 'A1',
         sentence: cleanedSentence,
         answer: exercise.answer,
         options: exercise.options,
@@ -131,8 +132,11 @@ export function extractAllItems(html) {
       infinitive: verb.infinitive,
       translation: verb.translation,
       type: verb.type,
+      level: verb.level || 'A1',
+      reflexive: Boolean(verb.reflexive),
       presente: verb.presente,
-      participio: verb.participio
+      participio: verb.participio,
+      ...(verb.indefinido ? { indefinido: verb.indefinido } : {})
     })),
     pronouns,
     haberPresente,

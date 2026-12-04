@@ -241,6 +241,86 @@
       "sourceNote": "curriculum-derived"
     },
     {
+      "id": "a1.verbs.gerundio",
+      "level": "A1",
+      "group": "Verb, tid og bøying",
+      "label": "Bruke gerundium (estar + -ando/-iendo)",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "a2.verbs.reflexive",
+      "level": "A2",
+      "group": "Verb, tid og bøying",
+      "label": "Bøye refleksive verb i flere tider",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "a2.verbs.indefinido",
+      "level": "A2",
+      "group": "Verb, tid og bøying",
+      "label": "Bøye verb i preteritum (indefinido)",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "a2.verbs.imperfecto",
+      "level": "A2",
+      "group": "Verb, tid og bøying",
+      "label": "Bøye verb i imperfektum (imperfecto)",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "b1.verbs.futuro_simple",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bøye verb i fremtid (futuro simple)",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "b1.verbs.condicional",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bøye verb i kondisjonalis",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "b1.verbs.imperativo_afirmativo",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bruke bekreftende imperativ",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "b1.verbs.imperativo_negativo",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bruke nektende imperativ",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "b1.verbs.subjuntivo",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bøye verb i presens konjunktiv (subjuntivo)",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
+      "id": "b1.verbs.pluscuamperfecto",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bruke pluskvamperfektum (había + partisipp)",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
       "id": "a1.adjectives.gender_number",
       "level": "A1",
       "group": "Adjektiv og adverb",
@@ -503,6 +583,102 @@
       "label": "Skille mellom él og el",
       "contentStatus": "planned",
       "sourceNote": "curriculum-derived"
+    },
+    {
+      "id": "a2.prepositions.por_para",
+      "level": "A2",
+      "group": "Preposisjoner og bindeord",
+      "label": "Skille mellom por og para i kontekst",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "a2.pronouns.direct_indirect",
+      "level": "A2",
+      "group": "Pronomen",
+      "label": "Bruke direkte og indirekte objektspronomen",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.pronouns.double_se_lo",
+      "level": "B1",
+      "group": "Pronomen",
+      "label": "Kombinere objektspronomen (se lo / se la)",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "a2.pronouns.relatives",
+      "level": "A2",
+      "group": "Pronomen",
+      "label": "Bruke relativpronomen (que, quien, donde, lo que)",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "a2.adjectives.comparatives_superlatives",
+      "level": "A2",
+      "group": "Adjektiv og adverb",
+      "label": "Lage komparativ og superlativ",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "a2.verbs.indefinido_vs_imperfecto",
+      "level": "A2",
+      "group": "Verb, tid og bøying",
+      "label": "Skille mellom preteritum (indefinido) og imperfektum",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.verbs.subjuntivo_present",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bruke presens konjunktiv (subjuntivo) etter ønske og tvil",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.grammar.pluscuamperfecto",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bruke pluskvamperfektum (había + partisipp) i kontekst",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.verbs.ser_estar_meaning_change",
+      "level": "B1",
+      "group": "Setninger og uttrykk",
+      "label": "Skille betydningsendrende adjektiv med ser og estar",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.clauses.si_conditions",
+      "level": "B1",
+      "group": "Setninger og uttrykk",
+      "label": "Lage reelle og hypotetiske si-setninger",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.clauses.indirect_speech",
+      "level": "B1",
+      "group": "Setninger og uttrykk",
+      "label": "Bruke indirekte tale i fortid",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.text.connectors",
+      "level": "B1",
+      "group": "Preposisjoner og bindeord",
+      "label": "Bruke avanserte bindeord i drøfting",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
     }
   ],
   "words": [

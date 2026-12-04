@@ -8,6 +8,7 @@ test('F03: quiz builders retain every approved vocabulary answer in both directi
   const result = await page.evaluate(() => {
     studentName = 'Test';
     showMainApp();
+    setPracticeLevel('vgs2', { syncSelections: false, render: false });
     const candidates = buildMixedQuizCandidates({ cards, learningProgress: loadLearningProgress(), diagnosis: { answers: [] } });
     const failures = [];
     let checked = 0;

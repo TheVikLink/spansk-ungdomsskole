@@ -136,7 +136,7 @@ function buildVocabularyQuestionList(items, pool = items) {
 }
 
 function vocabularyQuestions() {
-  const items = catalog.vocabulary.filter((item) => !/^\d+$/u.test(item.no));
+  const items = catalog.vocabulary.filter((item) => !/^\d+$/u.test(item.no) && (!item.level || item.level === 'A0' || item.level === 'A1'));
   return buildVocabularyQuestionList(items, items);
 }
 
@@ -156,20 +156,32 @@ function grammarQuestions(topicId) {
   });
 }
 
-function verbQuestions() {
+function verbQuestions(verbFilter = (verb) => !verb.reflexive && (!verb.level || verb.level === 'A0' || verb.level === 'A1'), tenseField = 'presente', tenseLabel = 'presens') {
   const pronouns = ['yo', 'tú', 'él / ella', 'nosotros / nosotras', 'vosotros / vosotras', 'ellos / ellas'];
-  return catalog.verbs.flatMap((verb) => verb.presente.map((form, person) => {
-    const allForms = catalog.verbs.flatMap((other) => other.presente).filter((candidate) => candidate !== form);
+  const refl = ['me', 'te', 'se', 'nos', 'os', 'se'];
+  const selectedVerbs = catalog.verbs.filter((verb) => verbFilter(verb) && Array.isArray(verb[tenseField]));
+  const formatForm = (verb, raw, person) => (verb.reflexive ? `${refl[person]} ${raw}` : raw);
+  const allForms = selectedVerbs.flatMap((verb) => verb[tenseField].map((raw, person) => formatForm(verb, raw, person)));
+  return selectedVerbs.flatMap((verb) => verb[tenseField].map((raw, person) => {
+    const form = formatForm(verb, raw, person);
+    const pool = allForms.filter((candidate) => candidate !== form);
     const picks = [];
     let offset = 0;
-    while (picks.length < 3 && offset < allForms.length * 2) {
-      const candidate = allForms[(hashIndex(`${verb.key}:${person}:${offset}`, allForms.length) + offset) % allForms.length];
+    while (picks.length < 3 && offset < pool.length * 2) {
+      const candidate = pool[(hashIndex(`${verb.key}:${tenseField}:${person}:${offset}`, pool.length) + offset) % pool.length];
       if (candidate !== form && !picks.includes(candidate)) picks.push(candidate);
       offset += 1;
     }
     const options = uniqueOptions([form, ...picks].map((text) => ({ id: text, text })))
-      .sort((a, b) => hashIndex(`${verb.key}:${person}:${a.id}`, 100000) - hashIndex(`${verb.key}:${person}:${b.id}`, 100000));
-    return { id: `${verb.id}:${person}`, prompt: `Bøy «${verb.infinitive}» i presens: ${pronouns[person]}`, options, correctOptionId: form, explanation: `${pronouns[person]} ${form} (${verb.translation}).` };
+      .sort((a, b) => hashIndex(`${verb.key}:${tenseField}:${person}:${a.id}`, 100000) - hashIndex(`${verb.key}:${tenseField}:${person}:${b.id}`, 100000));
+    const displayPronoun = verb.reflexive ? `${pronouns[person]} (${refl[person]})` : pronouns[person];
+    return {
+      id: `${verb.id}:${tenseField}:${person}`,
+      prompt: `Bøy «${verb.infinitive}» i ${tenseLabel}: ${displayPronoun}`,
+      options,
+      correctOptionId: form,
+      explanation: `${pronouns[person]} ${form} (${verb.translation}).`,
+    };
   }));
 }
 
@@ -184,6 +196,10 @@ function listeningQuestions() {
 const vocabularyCategories = [...new Set(catalog.vocabulary.map((item) => item.category).filter(Boolean))]
   .sort((a, b) => a.localeCompare(b, 'nb'));
 
+const isVgsVerb = (verb) => verb.level === 'A2' || verb.level === 'B1';
+const vgsPresentQuestions = verbQuestions(isVgsVerb, 'presente', 'presens');
+const vgsIndefinidoQuestions = verbQuestions(isVgsVerb, 'indefinido', 'preteritum (indefinido)');
+
 const allQuestions = {
   'vocabulary.all.v1': vocabularyQuestions(),
   ...Object.fromEntries(vocabularyCategories.map((category) => [
@@ -191,6 +207,8 @@ const allQuestions = {
     vocabularyCategoryQuestions(category),
   ])),
   'verbs.present.v1': verbQuestions(),
+  ...(vgsPresentQuestions.length ? { 'verbs.vgs.present.v1': vgsPresentQuestions } : {}),
+  ...(vgsIndefinidoQuestions.length ? { 'verbs.vgs.indefinido.v1': vgsIndefinidoQuestions } : {}),
   'listening.leo-sevilla.v1': listeningQuestions(),
   ...Object.fromEntries([...new Set(catalog.grammar.map((item) => item.topicId))].map((topicId) => [
     `grammar.${topicId}.v1`, grammarQuestions(topicId),
@@ -199,16 +217,29 @@ const allQuestions = {
 
 export const activities = Object.freeze([
   { id: 'vocabulary.all.v1', area: 'vocabulary', title: areas.vocabulary.title, questions: allQuestions['vocabulary.all.v1'] },
-  ...vocabularyCategories.map((category) => ({
-    id: `vocabulary.${categorySlug(category)}.v1`,
-    area: 'vocabulary',
-    title: `Ordforråd – ${category}`,
-    questions: allQuestions[`vocabulary.${categorySlug(category)}.v1`],
-  })),
-  ...[...new Set(catalog.grammar.map((item) => item.topicId))].map((topicId) => ({
-    id: `grammar.${topicId}.v1`, area: 'grammar', title: `Grammatikk – ${catalog.grammar.find((item) => item.topicId === topicId).topicName}`, questions: allQuestions[`grammar.${topicId}.v1`],
-  })),
+  ...vocabularyCategories.map((category) => {
+    const sample = catalog.vocabulary.find((item) => item.category === category);
+    const levelPrefix = sample?.level === 'A2' || sample?.level === 'B1' ? ` (${sample.level})` : '';
+    return {
+      id: `vocabulary.${categorySlug(category)}.v1`,
+      area: 'vocabulary',
+      title: `Ordforråd${levelPrefix} – ${category}`,
+      questions: allQuestions[`vocabulary.${categorySlug(category)}.v1`],
+    };
+  }),
+  ...[...new Set(catalog.grammar.map((item) => item.topicId))].map((topicId) => {
+    const sample = catalog.grammar.find((item) => item.topicId === topicId);
+    const levelPrefix = sample.level === 'A2' || sample.level === 'B1' ? ` (${sample.level})` : '';
+    return {
+      id: `grammar.${topicId}.v1`,
+      area: 'grammar',
+      title: `Grammatikk${levelPrefix} – ${sample.topicName}`,
+      questions: allQuestions[`grammar.${topicId}.v1`],
+    };
+  }),
   { id: 'verbs.present.v1', area: 'verbs', title: areas.verbs.title, questions: allQuestions['verbs.present.v1'] },
+  ...(vgsPresentQuestions.length ? [{ id: 'verbs.vgs.present.v1', area: 'verbs', title: 'Verb (A2–B1) – Presens', questions: vgsPresentQuestions }] : []),
+  ...(vgsIndefinidoQuestions.length ? [{ id: 'verbs.vgs.indefinido.v1', area: 'verbs', title: 'Verb (A2–B1) – Preteritum (indefinido)', questions: vgsIndefinidoQuestions }] : []),
   { id: 'listening.leo-sevilla.v1', area: 'listening', title: `Lytting – ${catalog.listening.title}`, audio: catalog.listening.audio.startsWith('/') ? catalog.listening.audio : `/${catalog.listening.audio}`, questions: allQuestions['listening.leo-sevilla.v1'] },
 ]);
 

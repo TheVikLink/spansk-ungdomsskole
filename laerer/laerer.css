@@ -417,6 +417,34 @@ h3 {
   color: var(--ink-muted);
 }
 
+.qr-focus-details {
+  margin: 0.55rem 0 0.85rem;
+  padding: 0.6rem 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+}
+
+.qr-focus-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.qr-focus-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+@media (min-width: 600px) {
+  .qr-focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .portal-footer {
   margin-top: 2rem;
   padding-top: 1rem;

@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import express from 'express';
 import { createServer } from 'node:http';
 import { attachLocalStaticAssets } from '../server/local-static-assets.js';
+import { openNavItem } from './helpers/nav.js';
 
 const STATIC_MODULE_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 
@@ -179,10 +180,11 @@ for (const viewport of [
       await expect(page.locator('#teacherDemoBanner')).toBeVisible();
       await expect(page.locator('#teacherDemoBanner').getByRole('link', { name: 'Tilbake til lærersiden' })).toHaveAttribute('href', 'laerer/index.html');
       await expect(page.locator('#userName')).toHaveText('Lærer (forhåndsvisning)');
+      await page.locator('#navExploreSummary').click();
       await expect(page.locator('#navExam')).toHaveAttribute('href', 'eksamen/index.html');
 
       // Verify Verb page links to Utvidede tider
-      await page.locator('#navVerbs').click();
+      await openNavItem(page, '#navVerbs');
       await expect(page.getByRole('link', { name: 'Åpne Utvidede tider' })).toHaveAttribute('href', 'eksamen/index.html?spor=tider');
 
       // 6. Open shared #kapittel= URL from /laerer/ and verify zero-upload practice session

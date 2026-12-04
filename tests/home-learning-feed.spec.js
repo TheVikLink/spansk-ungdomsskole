@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
@@ -22,10 +23,10 @@ for (const width of [390, 1440]) {
         await expect(feed.locator('article').nth(initial.length).getByRole('button')).toBeFocused();
         await expect(page.locator('#homePrimaryContent > section')).toHaveCount(2);
         await expect(page.locator('#homePage')).not.toContainText(/Velg tema selv|Grammatikkart|Ingen registrert øving/);
-        await expect(page.getByRole('navigation').getByRole('link', { name: 'Undervisningstimer' })).toHaveAttribute('href', 'undervisning/index.html');
+        await expect(page.getByRole('navigation').getByRole('link', { name: 'For lærere' })).toHaveAttribute('href', 'laerer/index.html');
+        await expect(page.getByRole('navigation').getByRole('link', { name: 'Undervisningstimer' })).toHaveCount(0);
         await expect(page.locator('#homePage').getByRole('link', { name: 'Undervisningstimer' })).toHaveCount(0);
-        if (width === 390) await page.locator('.nav-more summary').click();
-        await page.locator('#navGrammar').click();
+        await openNavItem(page, '#navGrammar');
         await expect(page.locator('#grammarPage')).toBeVisible();
         await page.locator('#navHome').click();
         await page.locator('#homeStartMixedQuizBtn').click();

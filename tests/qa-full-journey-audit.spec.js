@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 // QA-audit av hele elevreisen mot lokal index.html (release-kandidat).
 // Evidens: output/qa-audit/latest/{checkpoints,manifest.json}
@@ -160,7 +161,7 @@ test('QA: full student journey audit', async ({ page }) => {
     }
 
     // ===== STAGE 4: Grammatikk =====
-    await page.locator('#navGrammar').click();
+    await openNavItem(page, '#navGrammar');
     await checkpoint('s4-grammar-topics', 'Grammatikk temaoversikt.');
     const grammarAudit = {};
     for (const topicId of ['gustar', 'demonstratives', 'possessives', 'articles']) {
@@ -214,7 +215,7 @@ test('QA: full student journey audit', async ({ page }) => {
     }
 
     // ===== STAGE 5: Verb =====
-    await page.locator('#navVerbs').click();
+    await openNavItem(page, '#navVerbs');
     await checkpoint('s5-verb-settings', 'Verb innstillinger.');
     await page.getByRole('button', { name: /Start øving|Start oving/ }).click();
     let verbTableSeen = false;
@@ -240,7 +241,7 @@ test('QA: full student journey audit', async ({ page }) => {
     }
 
     // ===== STAGE 6: Glosemodus =====
-    await page.locator('#navVocab').click();
+    await openNavItem(page, '#navVocab');
     await checkpoint('s6-vocab-home', 'Gloseinnstillinger med moduskort.');
     // Seed: gjor noen kort modne for aa teste response-moduser i repetisjon
     await page.evaluate(() => {
@@ -257,7 +258,7 @@ test('QA: full student journey audit', async ({ page }) => {
         saveData();
     });
     await page.reload();
-    await page.locator('#navVocab').click();
+    await openNavItem(page, '#navVocab');
     const reviewBtn = page.locator('.vocab-mode-card.review');
     await expect(reviewBtn).toBeVisible();
     const reviewMeta = await page.locator('#reviewModeMeta').innerText();
@@ -305,7 +306,7 @@ test('QA: full student journey audit', async ({ page }) => {
         quizStats: localStorage.getItem('spansk123_quizStats_v1')
     }));
     // Full eksport fra Lekse-fanen
-    await page.locator('#navHomework').click();
+    await openNavItem(page, '#navHomework');
     await page.locator('#progressBackupDisclosure > summary').click();
     const dlFull = page.waitForEvent('download');
     await page.getByRole('button', { name: /Last ned fremgang/ }).click();
@@ -316,7 +317,7 @@ test('QA: full student journey audit', async ({ page }) => {
     events.push({ step: 's9-full-export', note: `nokler: ${Object.keys(fullData).join(',')}` });
 
     // Kort-eksport fra Gloser-fanen
-    await page.locator('#navVocab').click();
+    await openNavItem(page, '#navVocab');
     await page.locator('.vocab-advanced summary').click();
     const dlCards = page.waitForEvent('download');
     await page.getByRole('button', { name: /Eksporter/ }).click();
@@ -334,7 +335,7 @@ test('QA: full student journey audit', async ({ page }) => {
     await page.reload();
     await page.locator('#studentNameInput').fill('QA-Elev');
     await page.locator('#welcomeScreen').getByRole('button', { name: /Start|Begynn|Kom i gang/ }).click();
-    await page.locator('#navVocab').click();
+    await openNavItem(page, '#navVocab');
     await page.locator('.vocab-advanced summary').click();
     const chooser = page.waitForEvent('filechooser');
     await page.getByRole('button', { name: /Importer/ }).first().click();

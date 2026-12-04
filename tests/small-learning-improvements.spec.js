@@ -52,7 +52,7 @@ for (const areas of [['vocabulary'], ['verbs'], ['grammar'], ['vocabulary', 'ver
     const instructions = await page.locator('#assignmentPupilInstructions').inputValue();
     expect(instructions).toContain('https://www.spansk123.no');
     expect(instructions).toContain('Hent leksepakke fra lærer');
-    expect(instructions).toContain('Flere områder');
+    expect(instructions).toContain('Utforsk');
     for (const [area, action] of [['vocabulary', 'Start gloser'], ['verbs', 'Start verb'], ['grammar', 'Start grammatikk']]) {
       expect(instructions.includes(action)).toBe(areas.includes(area));
     }

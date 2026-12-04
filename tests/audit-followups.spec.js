@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { startStaticAppServer } from './helpers/static-app-server.js';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
@@ -144,12 +145,11 @@ for (const width of [390, 1280]) {
     await page.reload();
 
     await expect(page.locator('#brainmapPage')).toBeVisible();
-    await page.locator('#navVocab').click();
+    await openNavItem(page, '#navVocab');
     await expect(page).toHaveURL(/#gloser$/);
     await expect(page.locator('#vocabPage')).toBeVisible();
 
-    if (width === 390) await page.locator('.nav-more summary').click();
-    await page.locator('#navHomework').click();
+    await openNavItem(page, '#navHomework');
     await expect(page).toHaveURL(/#lekse$/);
     await expect(page.locator('#homeworkPage')).toBeVisible();
 
@@ -265,7 +265,7 @@ test.describe('daily quiz audio coverage and A0 microskill depth', () => {
 
       // JSON assignment import and local backup stay collapsed by default in #homeworkPage
       await page.locator('#grammarExercise').getByRole('button', { name: '✕ Avslutt' }).click();
-      await page.locator('#navHomework').click();
+      await openNavItem(page, '#navHomework');
       await expect(page.locator('#assignmentImportDisclosure')).not.toHaveAttribute('open', '');
       await expect(page.locator('#progressBackupDisclosure')).not.toHaveAttribute('open', '');
       await expect(page.locator('#assignmentDropzone')).not.toBeVisible();

@@ -9102,6 +9102,3442 @@
           "famosa"
         ]
       }
+    },
+    {
+      "id": "vocab-0592",
+      "norsk": "teknologi",
+      "spansk": "la tecnología",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "teknologi",
+          "teknologien"
+        ],
+        "no-es": [
+          "la tecnología"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0593",
+      "norsk": "internett",
+      "spansk": "internet",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "internett",
+          "internettet"
+        ],
+        "no-es": [
+          "internet"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0594",
+      "norsk": "sosiale medier",
+      "spansk": "las redes sociales",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "sosiale medier"
+        ],
+        "no-es": [
+          "las redes sociales"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0595",
+      "norsk": "smarttelefon",
+      "spansk": "el teléfono inteligente",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "smarttelefon",
+          "smarttelefonen",
+          "mobilen"
+        ],
+        "no-es": [
+          "el teléfono inteligente",
+          "el móvil"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0596",
+      "norsk": "nettbrett",
+      "spansk": "la tableta",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "nettbrett",
+          "nettbrettet"
+        ],
+        "no-es": [
+          "la tableta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0597",
+      "norsk": "skjerm",
+      "spansk": "la pantalla",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "skjerm",
+          "skjermen"
+        ],
+        "no-es": [
+          "la pantalla"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0598",
+      "norsk": "app",
+      "spansk": "la aplicación",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "app",
+          "appen",
+          "applikasjon",
+          "applikasjonen"
+        ],
+        "no-es": [
+          "la aplicación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0599",
+      "norsk": "melding",
+      "spansk": "el mensaje",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "melding",
+          "meldingen",
+          "meldinga"
+        ],
+        "no-es": [
+          "el mensaje"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0600",
+      "norsk": "passord",
+      "spansk": "la contraseña",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "passord",
+          "passordet"
+        ],
+        "no-es": [
+          "la contraseña"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0601",
+      "norsk": "bruker",
+      "spansk": "el usuario",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "bruker",
+          "brukeren"
+        ],
+        "no-es": [
+          "el usuario"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0602",
+      "norsk": "lenke",
+      "spansk": "el enlace",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "lenke",
+          "lenken",
+          "lenka"
+        ],
+        "no-es": [
+          "el enlace"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0603",
+      "norsk": "nettside",
+      "spansk": "la página web",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "nettside",
+          "nettsiden",
+          "nettsida"
+        ],
+        "no-es": [
+          "la página web"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0604",
+      "norsk": "nyhet",
+      "spansk": "la noticia",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "nyhet",
+          "nyheten"
+        ],
+        "no-es": [
+          "la noticia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0605",
+      "norsk": "avis",
+      "spansk": "el periódico",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "avis",
+          "avisen",
+          "avisa"
+        ],
+        "no-es": [
+          "el periódico"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0606",
+      "norsk": "reklame",
+      "spansk": "la publicidad",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "reklame",
+          "reklamen"
+        ],
+        "no-es": [
+          "la publicidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0607",
+      "norsk": "kunstig intelligens",
+      "spansk": "la inteligencia artificial",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "kunstig intelligens"
+        ],
+        "no-es": [
+          "la inteligencia artificial"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0608",
+      "norsk": "personvern",
+      "spansk": "la privacidad",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "personvern",
+          "personvernet"
+        ],
+        "no-es": [
+          "la privacidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0609",
+      "norsk": "data",
+      "spansk": "los datos",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "data",
+          "dataene"
+        ],
+        "no-es": [
+          "los datos"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0610",
+      "norsk": "kamera",
+      "spansk": "la cámara",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "kamera",
+          "kameraet"
+        ],
+        "no-es": [
+          "la cámara"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0611",
+      "norsk": "video",
+      "spansk": "el vídeo",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "video",
+          "videoen"
+        ],
+        "no-es": [
+          "el vídeo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0612",
+      "norsk": "podkast",
+      "spansk": "el pódcast",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "podkast",
+          "podkasten"
+        ],
+        "no-es": [
+          "el pódcast"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0613",
+      "norsk": "å dele",
+      "spansk": "compartir",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "å dele"
+        ],
+        "no-es": [
+          "compartir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0614",
+      "norsk": "å laste ned",
+      "spansk": "descargar",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "å laste ned"
+        ],
+        "no-es": [
+          "descargar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0615",
+      "norsk": "å søke",
+      "spansk": "buscar",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "å søke"
+        ],
+        "no-es": [
+          "buscar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0616",
+      "norsk": "å publisere",
+      "spansk": "publicar",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "å publisere"
+        ],
+        "no-es": [
+          "publicar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0617",
+      "norsk": "å kommentere",
+      "spansk": "comentar",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "å kommentere"
+        ],
+        "no-es": [
+          "comentar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0618",
+      "norsk": "å følge",
+      "spansk": "seguir",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "å følge"
+        ],
+        "no-es": [
+          "seguir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0619",
+      "norsk": "å koble til",
+      "spansk": "conectar",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "å koble til"
+        ],
+        "no-es": [
+          "conectar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0620",
+      "norsk": "å sende",
+      "spansk": "enviar",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "å sende"
+        ],
+        "no-es": [
+          "enviar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0621",
+      "norsk": "digital",
+      "spansk": "digital",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "digital"
+        ],
+        "no-es": [
+          "digital"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0622",
+      "norsk": "på nett",
+      "spansk": "en línea",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "på nett"
+        ],
+        "no-es": [
+          "en línea"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0623",
+      "norsk": "skjermtid",
+      "spansk": "el tiempo de pantalla",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "skjermtid",
+          "skjermtiden"
+        ],
+        "no-es": [
+          "el tiempo de pantalla"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0624",
+      "norsk": "falske nyheter",
+      "spansk": "las noticias falsas",
+      "kategori": "teknologi-medier",
+      "svar": {
+        "es-no": [
+          "falske nyheter"
+        ],
+        "no-es": [
+          "las noticias falsas"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0625",
+      "norsk": "helse",
+      "spansk": "la salud",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "helse",
+          "helsa",
+          "helsen"
+        ],
+        "no-es": [
+          "la salud"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0626",
+      "norsk": "livsstil",
+      "spansk": "el estilo de vida",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "livsstil",
+          "livsstilen"
+        ],
+        "no-es": [
+          "el estilo de vida"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0627",
+      "norsk": "trening",
+      "spansk": "el ejercicio",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "trening",
+          "treningen",
+          "treninga"
+        ],
+        "no-es": [
+          "el ejercicio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0628",
+      "norsk": "kosthold",
+      "spansk": "la dieta",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "kosthold",
+          "kostholdet"
+        ],
+        "no-es": [
+          "la dieta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0629",
+      "norsk": "søvn",
+      "spansk": "el sueño",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "søvn",
+          "søvnen"
+        ],
+        "no-es": [
+          "el sueño"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0630",
+      "norsk": "stress",
+      "spansk": "el estrés",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "stress",
+          "stresset"
+        ],
+        "no-es": [
+          "el estrés"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0631",
+      "norsk": "energi",
+      "spansk": "la energía",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "energi",
+          "energien"
+        ],
+        "no-es": [
+          "la energía"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0632",
+      "norsk": "sykdom",
+      "spansk": "la enfermedad",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "sykdom",
+          "sykdommen"
+        ],
+        "no-es": [
+          "la enfermedad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0633",
+      "norsk": "feber",
+      "spansk": "la fiebre",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "feber",
+          "feberen"
+        ],
+        "no-es": [
+          "la fiebre"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0634",
+      "norsk": "hodepine",
+      "spansk": "el dolor de cabeza",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "hodepine",
+          "hodepinen"
+        ],
+        "no-es": [
+          "el dolor de cabeza"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0635",
+      "norsk": "forkjølelse",
+      "spansk": "el resfriado",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "forkjølelse",
+          "forkjølelsen"
+        ],
+        "no-es": [
+          "el resfriado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0636",
+      "norsk": "medisin",
+      "spansk": "la medicina",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "medisin",
+          "medisinen"
+        ],
+        "no-es": [
+          "la medicina"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0637",
+      "norsk": "apotek",
+      "spansk": "la farmacia",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "apotek",
+          "apoteket"
+        ],
+        "no-es": [
+          "la farmacia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0638",
+      "norsk": "pasient",
+      "spansk": "el paciente",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "pasient",
+          "pasienten"
+        ],
+        "no-es": [
+          "el paciente"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0639",
+      "norsk": "mental helse",
+      "spansk": "la salud mental",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "mental helse"
+        ],
+        "no-es": [
+          "la salud mental"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0640",
+      "norsk": "velvære",
+      "spansk": "el bienestar",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "velvære",
+          "velværet"
+        ],
+        "no-es": [
+          "el bienestar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0641",
+      "norsk": "vane",
+      "spansk": "el hábito",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "vane",
+          "vanen"
+        ],
+        "no-es": [
+          "el hábito"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0642",
+      "norsk": "balanse",
+      "spansk": "el equilibrio",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "balanse",
+          "balansen"
+        ],
+        "no-es": [
+          "el equilibrio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0643",
+      "norsk": "fritidsaktivitet",
+      "spansk": "la actividad de ocio",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "fritidsaktivitet",
+          "fritidsaktiviteten"
+        ],
+        "no-es": [
+          "la actividad de ocio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0644",
+      "norsk": "å mosjonere",
+      "spansk": "hacer ejercicio",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "å mosjonere",
+          "å trene fysisk"
+        ],
+        "no-es": [
+          "hacer ejercicio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0645",
+      "norsk": "å hvile",
+      "spansk": "descansar",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "å hvile"
+        ],
+        "no-es": [
+          "descansar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0646",
+      "norsk": "å føle seg",
+      "spansk": "sentirse",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "å føle seg"
+        ],
+        "no-es": [
+          "sentirse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0647",
+      "norsk": "å bekymre seg",
+      "spansk": "preocuparse",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "å bekymre seg"
+        ],
+        "no-es": [
+          "preocuparse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0648",
+      "norsk": "å ta vare på",
+      "spansk": "cuidar",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "å ta vare på"
+        ],
+        "no-es": [
+          "cuidar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0649",
+      "norsk": "å unngå",
+      "spansk": "evitar",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "å unngå"
+        ],
+        "no-es": [
+          "evitar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0650",
+      "norsk": "sunn",
+      "spansk": "sano",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "sunn",
+          "sunt",
+          "frisk"
+        ],
+        "no-es": [
+          "sano"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0651",
+      "norsk": "usunn",
+      "spansk": "poco saludable",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "usunn",
+          "usunt"
+        ],
+        "no-es": [
+          "poco saludable"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0652",
+      "norsk": "sliten",
+      "spansk": "cansado",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "sliten",
+          "trøtt"
+        ],
+        "no-es": [
+          "cansado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0653",
+      "norsk": "aktiv",
+      "spansk": "activo",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "aktiv",
+          "aktivt"
+        ],
+        "no-es": [
+          "activo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0654",
+      "norsk": "balansert",
+      "spansk": "equilibrado",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "balansert"
+        ],
+        "no-es": [
+          "equilibrado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0655",
+      "norsk": "syk",
+      "spansk": "enfermo",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "syk",
+          "sykt"
+        ],
+        "no-es": [
+          "enfermo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0656",
+      "norsk": "frisk (om helse)",
+      "spansk": "saludable",
+      "kategori": "helse-livsstil",
+      "svar": {
+        "es-no": [
+          "frisk (om helse)",
+          "frisk",
+          "sunn"
+        ],
+        "no-es": [
+          "saludable"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0657",
+      "norsk": "utdanning",
+      "spansk": "la educación",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "utdanning",
+          "utdanningen",
+          "utdanninga"
+        ],
+        "no-es": [
+          "la educación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0658",
+      "norsk": "arbeid",
+      "spansk": "el trabajo",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "arbeid",
+          "arbeidet",
+          "jobb"
+        ],
+        "no-es": [
+          "el trabajo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0659",
+      "norsk": "karriere",
+      "spansk": "la carrera",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "karriere",
+          "karrieren"
+        ],
+        "no-es": [
+          "la carrera"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0660",
+      "norsk": "fremtid",
+      "spansk": "el futuro",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "fremtid",
+          "fremtiden",
+          "framtiden"
+        ],
+        "no-es": [
+          "el futuro"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0661",
+      "norsk": "eksamen",
+      "spansk": "el examen",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "eksamen",
+          "eksamenen"
+        ],
+        "no-es": [
+          "el examen"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0662",
+      "norsk": "karakter (på skolen)",
+      "spansk": "la nota",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "karakter (på skolen)",
+          "karakter",
+          "karakteren"
+        ],
+        "no-es": [
+          "la nota"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0663",
+      "norsk": "fag (på skolen)",
+      "spansk": "la asignatura",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "fag (på skolen)",
+          "fag",
+          "faget"
+        ],
+        "no-es": [
+          "la asignatura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0664",
+      "norsk": "lekse",
+      "spansk": "los deberes",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "lekse",
+          "leksen",
+          "leksa"
+        ],
+        "no-es": [
+          "los deberes"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0665",
+      "norsk": "prosjekt",
+      "spansk": "el proyecto",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "prosjekt",
+          "prosjektet"
+        ],
+        "no-es": [
+          "el proyecto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0666",
+      "norsk": "presentasjon",
+      "spansk": "la presentación",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "presentasjon",
+          "presentasjonen"
+        ],
+        "no-es": [
+          "la presentación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0667",
+      "norsk": "erfaring",
+      "spansk": "la experiencia",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "erfaring",
+          "erfaringen"
+        ],
+        "no-es": [
+          "la experiencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0668",
+      "norsk": "ferdighet",
+      "spansk": "la habilidad",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "ferdighet",
+          "ferdigheten"
+        ],
+        "no-es": [
+          "la habilidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0669",
+      "norsk": "kunnskap",
+      "spansk": "el conocimiento",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "kunnskap",
+          "kunnskapen"
+        ],
+        "no-es": [
+          "el conocimiento"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0670",
+      "norsk": "lønn",
+      "spansk": "el salario",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "lønn",
+          "lønnen",
+          "lønna"
+        ],
+        "no-es": [
+          "el salario"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0671",
+      "norsk": "kontor",
+      "spansk": "la oficina",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "kontor",
+          "kontoret"
+        ],
+        "no-es": [
+          "la oficina"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0672",
+      "norsk": "bedrift",
+      "spansk": "la empresa",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "bedrift",
+          "bedriften",
+          "selskap"
+        ],
+        "no-es": [
+          "la empresa"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0673",
+      "norsk": "sjef",
+      "spansk": "el jefe",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "sjef",
+          "sjefen"
+        ],
+        "no-es": [
+          "el jefe"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0674",
+      "norsk": "kollega",
+      "spansk": "el compañero de trabajo",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "kollega",
+          "kollegaen"
+        ],
+        "no-es": [
+          "el compañero de trabajo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0675",
+      "norsk": "intervju",
+      "spansk": "la entrevista",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "intervju",
+          "intervjuet"
+        ],
+        "no-es": [
+          "la entrevista"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0676",
+      "norsk": "søknad",
+      "spansk": "la solicitud",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "søknad",
+          "søknaden"
+        ],
+        "no-es": [
+          "la solicitud"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0677",
+      "norsk": "CV",
+      "spansk": "el currículum",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "CV",
+          "CV-en"
+        ],
+        "no-es": [
+          "el currículum"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0678",
+      "norsk": "deltid",
+      "spansk": "a tiempo parcial",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "deltid"
+        ],
+        "no-es": [
+          "a tiempo parcial"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0679",
+      "norsk": "heltid",
+      "spansk": "a tiempo completo",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "heltid"
+        ],
+        "no-es": [
+          "a tiempo completo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0680",
+      "norsk": "utveksling",
+      "spansk": "el intercambio",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "utveksling",
+          "utvekslingen"
+        ],
+        "no-es": [
+          "el intercambio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0681",
+      "norsk": "stipend",
+      "spansk": "la beca",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "stipend",
+          "stipendet"
+        ],
+        "no-es": [
+          "la beca"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0682",
+      "norsk": "å søke på jobb",
+      "spansk": "solicitar un trabajo",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "å søke på jobb"
+        ],
+        "no-es": [
+          "solicitar un trabajo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0683",
+      "norsk": "å velge",
+      "spansk": "elegir",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "å velge"
+        ],
+        "no-es": [
+          "elegir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0684",
+      "norsk": "å bestemme",
+      "spansk": "decidir",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "å bestemme"
+        ],
+        "no-es": [
+          "decidir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0685",
+      "norsk": "å oppnå",
+      "spansk": "conseguir",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "å oppnå"
+        ],
+        "no-es": [
+          "conseguir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0686",
+      "norsk": "å forbedre",
+      "spansk": "mejorar",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "å forbedre"
+        ],
+        "no-es": [
+          "mejorar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0687",
+      "norsk": "ansvar",
+      "spansk": "la responsabilidad",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "ansvar",
+          "ansvaret"
+        ],
+        "no-es": [
+          "la responsabilidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0688",
+      "norsk": "mulighet",
+      "spansk": "la oportunidad",
+      "kategori": "utdanning-arbeid",
+      "svar": {
+        "es-no": [
+          "mulighet",
+          "muligheten"
+        ],
+        "no-es": [
+          "la oportunidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0689",
+      "norsk": "miljø",
+      "spansk": "el medio ambiente",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "miljø",
+          "miljøet"
+        ],
+        "no-es": [
+          "el medio ambiente"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0690",
+      "norsk": "klima",
+      "spansk": "el clima",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "klima",
+          "klimaet"
+        ],
+        "no-es": [
+          "el clima"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0691",
+      "norsk": "klimaendring",
+      "spansk": "el cambio climático",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "klimaendring",
+          "klimaendringen",
+          "klimaendringer"
+        ],
+        "no-es": [
+          "el cambio climático"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0692",
+      "norsk": "global oppvarming",
+      "spansk": "el calentamiento global",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "global oppvarming"
+        ],
+        "no-es": [
+          "el calentamiento global"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0693",
+      "norsk": "forurensning",
+      "spansk": "la contaminación",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "forurensning",
+          "forurensningen"
+        ],
+        "no-es": [
+          "la contaminación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0694",
+      "norsk": "utslipp",
+      "spansk": "las emisiones",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "utslipp",
+          "utslippet",
+          "utslippene"
+        ],
+        "no-es": [
+          "las emisiones"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0695",
+      "norsk": "bærekraft",
+      "spansk": "la sostenibilidad",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "bærekraft",
+          "bærekraften"
+        ],
+        "no-es": [
+          "la sostenibilidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0696",
+      "norsk": "bærekraftig",
+      "spansk": "sostenible",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "bærekraftig"
+        ],
+        "no-es": [
+          "sostenible"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0697",
+      "norsk": "fornybar energi",
+      "spansk": "la energía renovable",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "fornybar energi"
+        ],
+        "no-es": [
+          "la energía renovable"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0698",
+      "norsk": "solenergi",
+      "spansk": "la energía solar",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "solenergi",
+          "solenergien"
+        ],
+        "no-es": [
+          "la energía solar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0699",
+      "norsk": "vindkraft",
+      "spansk": "la energía eólica",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "vindkraft",
+          "vindkraften"
+        ],
+        "no-es": [
+          "la energía eólica"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0700",
+      "norsk": "resirkulering",
+      "spansk": "el reciclaje",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "resirkulering",
+          "resirkuleringen",
+          "gjenvinning"
+        ],
+        "no-es": [
+          "el reciclaje"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0701",
+      "norsk": "avfall",
+      "spansk": "los residuos",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "avfall",
+          "avfallet",
+          "søppel"
+        ],
+        "no-es": [
+          "los residuos"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0702",
+      "norsk": "plast",
+      "spansk": "el plástico",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "plast",
+          "plasten"
+        ],
+        "no-es": [
+          "el plástico"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0703",
+      "norsk": "natur",
+      "spansk": "la naturaleza",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "natur",
+          "naturen"
+        ],
+        "no-es": [
+          "la naturaleza"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0704",
+      "norsk": "skog",
+      "spansk": "el bosque",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "skog",
+          "skogen"
+        ],
+        "no-es": [
+          "el bosque"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0705",
+      "norsk": "hav",
+      "spansk": "el mar",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "hav",
+          "havet"
+        ],
+        "no-es": [
+          "el mar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0706",
+      "norsk": "elv",
+      "spansk": "el río",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "elv",
+          "elven",
+          "elva"
+        ],
+        "no-es": [
+          "el río"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0707",
+      "norsk": "isbre",
+      "spansk": "el glaciar",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "isbre",
+          "isbreen"
+        ],
+        "no-es": [
+          "el glaciar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0708",
+      "norsk": "tørke",
+      "spansk": "la sequía",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "tørke",
+          "tørken"
+        ],
+        "no-es": [
+          "la sequía"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0709",
+      "norsk": "flom",
+      "spansk": "la inundación",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "flom",
+          "flommen"
+        ],
+        "no-es": [
+          "la inundación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0710",
+      "norsk": "truet art",
+      "spansk": "la especie amenazada",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "truet art",
+          "truet",
+          "truede arter"
+        ],
+        "no-es": [
+          "la especie amenazada"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0711",
+      "norsk": "kollektivtransport",
+      "spansk": "el transporte público",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "kollektivtransport",
+          "kollektivtransporten"
+        ],
+        "no-es": [
+          "el transporte público"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0712",
+      "norsk": "elbil",
+      "spansk": "el coche eléctrico",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "elbil",
+          "elbilen"
+        ],
+        "no-es": [
+          "el coche eléctrico"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0713",
+      "norsk": "forbruk",
+      "spansk": "el consumo",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "forbruk",
+          "forbruket"
+        ],
+        "no-es": [
+          "el consumo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0714",
+      "norsk": "økologi",
+      "spansk": "la ecología",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "økologi",
+          "økologien"
+        ],
+        "no-es": [
+          "la ecología"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0715",
+      "norsk": "økologisk",
+      "spansk": "ecológico",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "økologisk"
+        ],
+        "no-es": [
+          "ecológico"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0716",
+      "norsk": "å resirkulere",
+      "spansk": "reciclar",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "å resirkulere"
+        ],
+        "no-es": [
+          "reciclar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0717",
+      "norsk": "å beskytte",
+      "spansk": "proteger",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "å beskytte"
+        ],
+        "no-es": [
+          "proteger"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0718",
+      "norsk": "å forurense",
+      "spansk": "contaminar",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "å forurense"
+        ],
+        "no-es": [
+          "contaminar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0719",
+      "norsk": "å redusere",
+      "spansk": "reducir",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "å redusere"
+        ],
+        "no-es": [
+          "reducir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0720",
+      "norsk": "å spare",
+      "spansk": "ahorrar",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "å spare"
+        ],
+        "no-es": [
+          "ahorrar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0721",
+      "norsk": "å gjenbruke",
+      "spansk": "reutilizar",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "å gjenbruke"
+        ],
+        "no-es": [
+          "reutilizar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0722",
+      "norsk": "å ødelegge",
+      "spansk": "destruir",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "å ødelegge"
+        ],
+        "no-es": [
+          "destruir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0723",
+      "norsk": "miljøvennlig",
+      "spansk": "respetuoso con el medio ambiente",
+      "kategori": "klima-miljø",
+      "svar": {
+        "es-no": [
+          "miljøvennlig"
+        ],
+        "no-es": [
+          "respetuoso con el medio ambiente"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0724",
+      "norsk": "samfunn",
+      "spansk": "la sociedad",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "samfunn",
+          "samfunnet"
+        ],
+        "no-es": [
+          "la sociedad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0725",
+      "norsk": "politikk",
+      "spansk": "la política",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "politikk",
+          "politikken"
+        ],
+        "no-es": [
+          "la política"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0726",
+      "norsk": "demokrati",
+      "spansk": "la democracia",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "demokrati",
+          "demokratiet"
+        ],
+        "no-es": [
+          "la democracia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0727",
+      "norsk": "regjering",
+      "spansk": "el gobierno",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "regjering",
+          "regjeringen"
+        ],
+        "no-es": [
+          "el gobierno"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0728",
+      "norsk": "valg (politisk)",
+      "spansk": "las elecciones",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "valg (politisk)",
+          "valg",
+          "valget"
+        ],
+        "no-es": [
+          "las elecciones"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0729",
+      "norsk": "lov",
+      "spansk": "la ley",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "lov",
+          "loven"
+        ],
+        "no-es": [
+          "la ley"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0730",
+      "norsk": "rettighet",
+      "spansk": "el derecho",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "rettighet",
+          "rettigheten",
+          "rettigheter"
+        ],
+        "no-es": [
+          "el derecho"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0731",
+      "norsk": "menneskerettigheter",
+      "spansk": "los derechos humanos",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "menneskerettigheter"
+        ],
+        "no-es": [
+          "los derechos humanos"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0732",
+      "norsk": "likestilling",
+      "spansk": "la igualdad",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "likestilling",
+          "likestillingen"
+        ],
+        "no-es": [
+          "la igualdad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0733",
+      "norsk": "frihet",
+      "spansk": "la libertad",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "frihet",
+          "friheten"
+        ],
+        "no-es": [
+          "la libertad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0734",
+      "norsk": "ytringsfrihet",
+      "spansk": "la libertad de expresión",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "ytringsfrihet",
+          "ytringsfriheten"
+        ],
+        "no-es": [
+          "la libertad de expresión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0735",
+      "norsk": "borger",
+      "spansk": "el ciudadano",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "borger",
+          "borgeren"
+        ],
+        "no-es": [
+          "el ciudadano"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0736",
+      "norsk": "befolkning",
+      "spansk": "la población",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "befolkning",
+          "befolkningen"
+        ],
+        "no-es": [
+          "la población"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0737",
+      "norsk": "økonomi",
+      "spansk": "la economía",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "økonomi",
+          "økonomien"
+        ],
+        "no-es": [
+          "la economía"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0738",
+      "norsk": "fattigdom",
+      "spansk": "la pobreza",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "fattigdom",
+          "fattigdommen"
+        ],
+        "no-es": [
+          "la pobreza"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0739",
+      "norsk": "arbeidsledighet",
+      "spansk": "el desempleo",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "arbeidsledighet",
+          "arbeidsledigheten"
+        ],
+        "no-es": [
+          "el desempleo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0740",
+      "norsk": "innvandring",
+      "spansk": "la inmigración",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "innvandring",
+          "innvandringen"
+        ],
+        "no-es": [
+          "la inmigración"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0741",
+      "norsk": "integrering",
+      "spansk": "la integración",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "integrering",
+          "integreringen"
+        ],
+        "no-es": [
+          "la integración"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0742",
+      "norsk": "solidaritet",
+      "spansk": "la solidaridad",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "solidaritet",
+          "solidariteten"
+        ],
+        "no-es": [
+          "la solidaridad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0743",
+      "norsk": "rettferdighet",
+      "spansk": "la justicia",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "rettferdighet",
+          "rettferdigheten"
+        ],
+        "no-es": [
+          "la justicia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0744",
+      "norsk": "fred",
+      "spansk": "la paz",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "fred",
+          "freden"
+        ],
+        "no-es": [
+          "la paz"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0745",
+      "norsk": "konflikt",
+      "spansk": "el conflicto",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "konflikt",
+          "konflikten"
+        ],
+        "no-es": [
+          "el conflicto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0746",
+      "norsk": "diskriminering",
+      "spansk": "la discriminación",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "diskriminering",
+          "diskrimineringen"
+        ],
+        "no-es": [
+          "la discriminación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0747",
+      "norsk": "frivillighet",
+      "spansk": "el voluntariado",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "frivillighet",
+          "frivilligheten"
+        ],
+        "no-es": [
+          "el voluntariado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0748",
+      "norsk": "fellesskap",
+      "spansk": "la comunidad",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "fellesskap",
+          "fellesskapet"
+        ],
+        "no-es": [
+          "la comunidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0749",
+      "norsk": "utfordring",
+      "spansk": "el desafío",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "utfordring",
+          "utfordringen"
+        ],
+        "no-es": [
+          "el desafío"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0750",
+      "norsk": "løsning",
+      "spansk": "la solución",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "løsning",
+          "løsningen"
+        ],
+        "no-es": [
+          "la solución"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0751",
+      "norsk": "å stemme (ved valg)",
+      "spansk": "votar",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "å stemme (ved valg)",
+          "å stemme"
+        ],
+        "no-es": [
+          "votar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0752",
+      "norsk": "å delta",
+      "spansk": "participar",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "å delta"
+        ],
+        "no-es": [
+          "participar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0753",
+      "norsk": "å støtte",
+      "spansk": "apoyar",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "å støtte"
+        ],
+        "no-es": [
+          "apoyar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0754",
+      "norsk": "å forsvare",
+      "spansk": "defender",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "å forsvare"
+        ],
+        "no-es": [
+          "defender"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0755",
+      "norsk": "å kreve",
+      "spansk": "exigir",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "å kreve"
+        ],
+        "no-es": [
+          "exigir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0756",
+      "norsk": "å respektere",
+      "spansk": "respetar",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "å respektere"
+        ],
+        "no-es": [
+          "respetar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0757",
+      "norsk": "å utvikle",
+      "spansk": "desarrollar",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "å utvikle"
+        ],
+        "no-es": [
+          "desarrollar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0758",
+      "norsk": "offentlig",
+      "spansk": "público",
+      "kategori": "samfunn-politikk",
+      "svar": {
+        "es-no": [
+          "offentlig"
+        ],
+        "no-es": [
+          "público"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0759",
+      "norsk": "identitet",
+      "spansk": "la identidad",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "identitet",
+          "identiteten"
+        ],
+        "no-es": [
+          "la identidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0760",
+      "norsk": "kulturarv",
+      "spansk": "el patrimonio cultural",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "kulturarv",
+          "kulturarven"
+        ],
+        "no-es": [
+          "el patrimonio cultural"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0761",
+      "norsk": "skulptur",
+      "spansk": "la escultura",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "skulptur",
+          "skulpturen"
+        ],
+        "no-es": [
+          "la escultura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0762",
+      "norsk": "utstilling",
+      "spansk": "la exposición",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "utstilling",
+          "utstillingen"
+        ],
+        "no-es": [
+          "la exposición"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0763",
+      "norsk": "skikk (tradisjon)",
+      "spansk": "la costumbre",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "skikk (tradisjon)",
+          "skikk",
+          "skikken"
+        ],
+        "no-es": [
+          "la costumbre"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0764",
+      "norsk": "språk",
+      "spansk": "el idioma",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "språk",
+          "språket"
+        ],
+        "no-es": [
+          "el idioma"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0765",
+      "norsk": "morsmål",
+      "spansk": "la lengua materna",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "morsmål",
+          "morsmålet"
+        ],
+        "no-es": [
+          "la lengua materna"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0766",
+      "norsk": "flerspråklig",
+      "spansk": "plurilingüe",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "flerspråklig"
+        ],
+        "no-es": [
+          "plurilingüe"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0767",
+      "norsk": "mangfold",
+      "spansk": "la diversidad",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "mangfold",
+          "mangfoldet"
+        ],
+        "no-es": [
+          "la diversidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0768",
+      "norsk": "kunst",
+      "spansk": "el arte",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "kunst",
+          "kunsten"
+        ],
+        "no-es": [
+          "el arte"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0769",
+      "norsk": "litteratur",
+      "spansk": "la literatura",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "litteratur",
+          "litteraturen"
+        ],
+        "no-es": [
+          "la literatura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0770",
+      "norsk": "forfatter",
+      "spansk": "el autor",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "forfatter",
+          "forfatteren"
+        ],
+        "no-es": [
+          "el autor"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0771",
+      "norsk": "roman",
+      "spansk": "la novela",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "roman",
+          "romanen"
+        ],
+        "no-es": [
+          "la novela"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0772",
+      "norsk": "dikt",
+      "spansk": "el poema",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "dikt",
+          "diktet"
+        ],
+        "no-es": [
+          "el poema"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0773",
+      "norsk": "maleri (kunstverk)",
+      "spansk": "la pintura",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "maleri (kunstverk)",
+          "maleri",
+          "maleriet"
+        ],
+        "no-es": [
+          "la pintura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0774",
+      "norsk": "arkitektur",
+      "spansk": "la arquitectura",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "arkitektur",
+          "arkitekturen"
+        ],
+        "no-es": [
+          "la arquitectura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0775",
+      "norsk": "fortid",
+      "spansk": "el pasado",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "fortid",
+          "fortiden",
+          "fortida"
+        ],
+        "no-es": [
+          "el pasado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0776",
+      "norsk": "hovedstad",
+      "spansk": "la capital",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "hovedstad",
+          "hovedstaden"
+        ],
+        "no-es": [
+          "la capital"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0777",
+      "norsk": "region",
+      "spansk": "la región",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "region",
+          "regionen"
+        ],
+        "no-es": [
+          "la región"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0778",
+      "norsk": "turisme",
+      "spansk": "el turismo",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "turisme",
+          "turismen"
+        ],
+        "no-es": [
+          "el turismo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0779",
+      "norsk": "masseturisme",
+      "spansk": "el turismo de masas",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "masseturisme",
+          "masseturismen"
+        ],
+        "no-es": [
+          "el turismo de masas"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0780",
+      "norsk": "lokalsamfunn",
+      "spansk": "la comunidad local",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "lokalsamfunn",
+          "lokalsamfunnet"
+        ],
+        "no-es": [
+          "la comunidad local"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0781",
+      "norsk": "opprinnelse",
+      "spansk": "el origen",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "opprinnelse",
+          "opprinnelsen"
+        ],
+        "no-es": [
+          "el origen"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0782",
+      "norsk": "tilhørighet",
+      "spansk": "la pertenencia",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "tilhørighet",
+          "tilhørigheten"
+        ],
+        "no-es": [
+          "la pertenencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0783",
+      "norsk": "verdi",
+      "spansk": "el valor",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "verdi",
+          "verdien"
+        ],
+        "no-es": [
+          "el valor"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0784",
+      "norsk": "fordom",
+      "spansk": "el prejuicio",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "fordom",
+          "fordommen"
+        ],
+        "no-es": [
+          "el prejuicio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0785",
+      "norsk": "toleranse",
+      "spansk": "la tolerancia",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "toleranse",
+          "toleransen"
+        ],
+        "no-es": [
+          "la tolerancia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0786",
+      "norsk": "å feire",
+      "spansk": "celebrar",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "å feire"
+        ],
+        "no-es": [
+          "celebrar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0787",
+      "norsk": "å bevare",
+      "spansk": "conservar",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "å bevare"
+        ],
+        "no-es": [
+          "conservar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0788",
+      "norsk": "å oppdage",
+      "spansk": "descubrir",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "å oppdage"
+        ],
+        "no-es": [
+          "descubrir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0789",
+      "norsk": "å uttrykke",
+      "spansk": "expresar",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "å uttrykke"
+        ],
+        "no-es": [
+          "expresar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0790",
+      "norsk": "flerkulturell",
+      "spansk": "multicultural",
+      "kategori": "kultur-identitet",
+      "svar": {
+        "es-no": [
+          "flerkulturell"
+        ],
+        "no-es": [
+          "multicultural"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0791",
+      "norsk": "mening",
+      "spansk": "la opinión",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "mening",
+          "meningen",
+          "meninga"
+        ],
+        "no-es": [
+          "la opinión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0792",
+      "norsk": "argument",
+      "spansk": "el argumento",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "argument",
+          "argumentet"
+        ],
+        "no-es": [
+          "el argumento"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0793",
+      "norsk": "årsak",
+      "spansk": "la causa",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "årsak",
+          "årsaken"
+        ],
+        "no-es": [
+          "la causa"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0794",
+      "norsk": "konsekvens",
+      "spansk": "la consecuencia",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "konsekvens",
+          "konsekvensen"
+        ],
+        "no-es": [
+          "la consecuencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0795",
+      "norsk": "fordel",
+      "spansk": "la ventaja",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "fordel",
+          "fordelen"
+        ],
+        "no-es": [
+          "la ventaja"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0796",
+      "norsk": "ulempe",
+      "spansk": "la desventaja",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "ulempe",
+          "ulempen"
+        ],
+        "no-es": [
+          "la desventaja"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0797",
+      "norsk": "forskjell",
+      "spansk": "la diferencia",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "forskjell",
+          "forskjellen"
+        ],
+        "no-es": [
+          "la diferencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0798",
+      "norsk": "sammenligning",
+      "spansk": "la comparación",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "sammenligning",
+          "sammenligningen"
+        ],
+        "no-es": [
+          "la comparación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0799",
+      "norsk": "eksempel",
+      "spansk": "el ejemplo",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "eksempel",
+          "eksempelet"
+        ],
+        "no-es": [
+          "el ejemplo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0800",
+      "norsk": "konklusjon",
+      "spansk": "la conclusión",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "konklusjon",
+          "konklusjonen"
+        ],
+        "no-es": [
+          "la conclusión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0801",
+      "norsk": "etter min mening",
+      "spansk": "en mi opinión",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "etter min mening"
+        ],
+        "no-es": [
+          "en mi opinión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0802",
+      "norsk": "jeg mener at",
+      "spansk": "opino que",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "jeg mener at"
+        ],
+        "no-es": [
+          "opino que"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0803",
+      "norsk": "jeg tror at",
+      "spansk": "creo que",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "jeg tror at"
+        ],
+        "no-es": [
+          "creo que"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0804",
+      "norsk": "jeg er enig",
+      "spansk": "estoy de acuerdo",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "jeg er enig"
+        ],
+        "no-es": [
+          "estoy de acuerdo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0805",
+      "norsk": "jeg er uenig",
+      "spansk": "no estoy de acuerdo",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "jeg er uenig"
+        ],
+        "no-es": [
+          "no estoy de acuerdo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0806",
+      "norsk": "ifølge",
+      "spansk": "según",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "ifølge"
+        ],
+        "no-es": [
+          "según"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0807",
+      "norsk": "for eksempel",
+      "spansk": "por ejemplo",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "for eksempel"
+        ],
+        "no-es": [
+          "por ejemplo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0808",
+      "norsk": "til tross for",
+      "spansk": "a pesar de",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "til tross for"
+        ],
+        "no-es": [
+          "a pesar de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0809",
+      "norsk": "følgelig",
+      "spansk": "por lo tanto",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "følgelig"
+        ],
+        "no-es": [
+          "por lo tanto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0810",
+      "norsk": "derimot",
+      "spansk": "en cambio",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "derimot"
+        ],
+        "no-es": [
+          "en cambio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0811",
+      "norsk": "imidlertid",
+      "spansk": "no obstante",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "imidlertid"
+        ],
+        "no-es": [
+          "no obstante"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0812",
+      "norsk": "på grunn av",
+      "spansk": "a causa de",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "på grunn av"
+        ],
+        "no-es": [
+          "a causa de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0813",
+      "norsk": "for det første",
+      "spansk": "en primer lugar",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "for det første"
+        ],
+        "no-es": [
+          "en primer lugar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0814",
+      "norsk": "for det andre",
+      "spansk": "en segundo lugar",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "for det andre"
+        ],
+        "no-es": [
+          "en segundo lugar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0815",
+      "norsk": "til slutt",
+      "spansk": "por último",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "til slutt"
+        ],
+        "no-es": [
+          "por último"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0816",
+      "norsk": "kort sagt",
+      "spansk": "en resumen",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "kort sagt"
+        ],
+        "no-es": [
+          "en resumen"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0817",
+      "norsk": "for å konkludere",
+      "spansk": "para concluir",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "for å konkludere"
+        ],
+        "no-es": [
+          "para concluir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0818",
+      "norsk": "det er viktig at",
+      "spansk": "es importante que",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "det er viktig at"
+        ],
+        "no-es": [
+          "es importante que"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0819",
+      "norsk": "det er nødvendig at",
+      "spansk": "es necesario que",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "det er nødvendig at"
+        ],
+        "no-es": [
+          "es necesario que"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0820",
+      "norsk": "jeg håper at",
+      "spansk": "espero que",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "jeg håper at"
+        ],
+        "no-es": [
+          "espero que"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0821",
+      "norsk": "å argumentere",
+      "spansk": "argumentar",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "å argumentere"
+        ],
+        "no-es": [
+          "argumentar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0822",
+      "norsk": "å diskutere",
+      "spansk": "debatir",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "å diskutere"
+        ],
+        "no-es": [
+          "debatir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0823",
+      "norsk": "å forklare",
+      "spansk": "explicar",
+      "kategori": "argumentasjon",
+      "svar": {
+        "es-no": [
+          "å forklare"
+        ],
+        "no-es": [
+          "explicar"
+        ]
+      }
     }
   ]
 }

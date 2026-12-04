@@ -1,15 +1,15 @@
 # Besøksstatistikk (Vercel Web Analytics)
 
-Status: oppdatert 26. november 2026.
+Status: oppdatert 3. desember 2026.
 
 ## Formål og omfang
 
-Spansk på 1-2-3 bruker Vercels HTML-integrasjon av Web Analytics (`window.va` kø + `/_vercel/insights/script.js`) på de offentlige flatene på `https://www.spansk123.no`:
+Spansk på 1-2-3 bruker Vercels HTML-integrasjon av Web Analytics (`window.va`-kø + `/_vercel/insights/script.js`) på de offentlige flatene på `https://www.spansk123.no`:
 
 - Øvingsappen på `/` (`index.html`)
 - Undervisningsportalen og alle 46 undervisningsoppleggene under `/undervisning/` (`undervisning/analytics.js`, lastet på `/undervisning/index.html`, `<id>/index.html` og `<id>/elev.html`)
 
-Følgende ruter utelukkes alltid både fra lasting og `beforeSend`: `/school`, `/auth/`, `/api/`, samt `localhost`, preview-domener og `file://`.
+Følgende ruter utelukkes alltid både fra lasting og `beforeSend`: `/eksamen/`, `/laerer/`, `/school`, `/auth/`, `/api/`, samt `localhost`, preview-domener og `file://`.
 
 ## Anonyme egendefinerte hendelser (custom events)
 
@@ -21,12 +21,11 @@ I tillegg til anonyme sidevisninger sendes kun tre tillatte hendelser fra `/unde
 
 ## Dataminimering og personvern
 
-- `beforeSend` normaliserer `event.url` til `origin + pathname` (alle queryparametere som `?kode=`, `?elev=`, `?laerer=`, `?fbclid=` og `#...` fjernes), avviser blokkerte stier og filtrerer hendelser til kun allowlisten over.
-- Ingen elevsvar, navn, lokale profiler, fremgangsdata, taleopptak, IP-adresser eller rå lisens-/elevkoder sendes.
+- `beforeSend` støtter både flate og nøstede `payload`-hendelsesstrukturer, normaliserer `event.url` til `origin + pathname` (alle queryparametere som `?kode=`, `?elev=`, `?laerer=`, `?fbclid=` og `#...` fjernes), avviser blokkerte stier og filtrerer hendelser til kun allowlisten over.
+- Ingen elevsvar, navn, lokale profiler, fremgangsdata, taleopptak, IP-adresser eller rå lisens- eller elevkoder sendes.
 - Scriptet `/_vercel/insights/script.js` lastes bare på offentlig HTTPS (`www.spansk123.no` / `spansk123.no`) og hoppes over ved `Global Privacy Control`, `Do Not Track = 1`, offline nettleser eller `__va_attribution` i `localStorage`.
 - `sw.js` sender `/_vercel/` utenom offline-cachen slik at verken service worker eller offline-tester påvirkes.
-- Public informasjonsside: `/besoksstatistikk.html` (servert fra `src/visitor-analytics-privacy.html` i `server/vercel-app.js`, lenket fra `/` og `/undervisning/index.html`).
-- Merk: `src/visitor-analytics.js` og tilhørende `build-vercel-public.mjs` opt-in-flagg holdes uendret slik at eksisterende regresjonstester fortsatt består.
+- Offentlige informasjonssider: `/besoksstatistikk.html` (servert fra `src/visitor-analytics-privacy.html` i `server/vercel-app.js`, lenket fra `/`, `/undervisning/index.html` og `/school`) og `/privacy`.
 
 ## Tilgang, lagring og styring
 
