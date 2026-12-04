@@ -57,6 +57,42 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
   assert.equal(tenSerialized.includes('imperfektum'), false, '10. trinn track must not mention imperfektum');
   assert.equal(tenSerialized.includes('imperfecto'), false, '10. trinn track must not mention imperfecto');
 
+  // Ensure 10. trinn Svarløft never uses gerundium, accidental subjuntivo, or numeric grade labels
+  for (const task of tenTasks) {
+    assert.deepEqual(
+      Array.from(task.gradeCompass.levels, (l) => l.grade),
+      ['Grunnleggende', 'Sammenhengende', 'Utdypet og selvstendig'],
+      `expected non-numeric Svarløft levels for ${task.id}`,
+    );
+    const compassText = JSON.stringify(task.gradeCompass).toLowerCase();
+    assert.equal(compassText.includes('gerundium'), false, `10. trinn gradeCompass for ${task.id} must not mention gerundium`);
+    assert.equal(
+      /\b(?:jugando|tocando|preparando|pensando|haciendo|estudiando|practicando)\b/i.test(compassText),
+      false,
+      `10. trinn gradeCompass for ${task.id} must not use gerund forms`,
+    );
+    assert.equal(
+      /\b(?:sean|cene)\b/i.test(compassText),
+      false,
+      `10. trinn gradeCompass for ${task.id} must not use subjuntivo`,
+    );
+  }
+  const laererHtml = await readFile('laerer/index.html', 'utf8');
+  const compassSectionMatch = laererHtml.match(/<section class="compass-proof"[\s\S]*?<\/section>/i);
+  assert.ok(compassSectionMatch, 'expected compass-proof section in laerer/index.html');
+  const compassSectionText = compassSectionMatch[0].toLowerCase();
+  assert.equal(compassSectionText.includes('gerundium'), false, 'laerer/index.html compass-proof must not mention gerundium');
+  assert.equal(compassSectionText.includes('jugando'), false, 'laerer/index.html compass-proof must not contain jugando');
+  assert.equal(compassSectionText.includes('tocando'), false, 'laerer/index.html compass-proof must not contain tocando');
+
+  for (const file of ['eksamen/exam-data.js', 'eksamen/eksamen.js', 'eksamen/index.html', 'laerer/index.html']) {
+    const content = await readFile(file, 'utf8');
+    assert.equal(/karakterkompass/i.test(content), false, `${file} must not contain Karakterkompass`);
+    assert.equal(/\bkarakter\s+[1-6]/i.test(content), false, `${file} must not contain numeric grade labels`);
+    assert.equal(content.includes('3 vs. 4'), false, `${file} must not contain "3 vs. 4"`);
+    assert.equal(content.includes('3 til 6'), false, `${file} must not contain "3 til 6"`);
+  }
+
   let listeningTasksCount = 0;
   for (const vgsId of ['vgs-1', 'vgs-2']) {
     const sets = data.tracks[vgsId]?.sets;

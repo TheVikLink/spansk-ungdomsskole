@@ -11,8 +11,8 @@ Tilbakemeldingene fra november/desember viste to klare mønstre:
 2. Flere videregående skoler svarte at de ikke har Spansk nivå I (bare Spansk II), og tidligere hadde plattformen et A1-tak.
 
 Nå har vi tre konkrete verktøy å vise frem på fem sekunder:
-- **Eksamensverkstedet (`/eksamen/`):** Egen muntlig eksamenstrener for **10. trinn** (presens, presens perfektum, `ir a` og valgfritt gerundium), samt todelt skriftlig og muntlig trening for **VGS Spansk I og II** med preteritum, imperfektum, fullengde 220–320-ords mønstertekster og karakterkompass (3 vs. 4 vs. 5–6).
-- **Lærerside (`/laerer/`):** Oversikt sortert etter klassetrinn (8., 9., 10. trinn og VGS), synlig Karakterkompass-utdrag, gratis QR-verktøy for ukas kapittelgloser, samt tydelig «Til avdelingsleder»-seksjon.
+- **Eksamensverkstedet (`/eksamen/`):** Egen muntlig eksamenstrener for **10. trinn** (presens, presens perfektum og `ir a`), samt todelt skriftlig og muntlig trening for **VGS Spansk I og II** med preteritum, imperfektum, fullengde 220–320-ords mønstertekster og svarløft (grunnleggende, sammenhengende og utdypet).
+- **Lærerside (`/laerer/`):** Oversikt sortert etter klassetrinn (8., 9., 10. trinn og VGS), synlig Svarløft-utdrag, gratis QR-verktøy for ukas kapittelgloser, samt tydelig «Til avdelingsleder»-seksjon.
 - **46 undervisningstimer (`/undervisning/`):** Kategorisert etter trinn og læreboktema for **8.–10. trinn og VGS Spansk I (A0–A1)**, med utskrivbare A/B-samtalekort.
 
 **Hovedregel for all ny kontakt:** Send direkte til navngitte **spansklærere** eller fagansvarlige for fremmedspråk. Hold e-posten under 90 ord, gi bort én konkret lenke og avslutt med ett tydelig spørsmål. Ikke legg inn prisliste, DBA-detaljer eller mva-uttrykk i første e-post.
@@ -29,7 +29,7 @@ Jeg er spansklærer og har laget et gratis **Eksamensverksted for 10. trinn** so
 
 [https://www.spansk123.no/eksamen/?spor=10-trinn](https://www.spansk123.no/eksamen/?spor=10-trinn)
 
-Elevene bygger stikkord til seks muntlige eksamensoppgaver, skriver ut et rent stikkordark, øver på sensorspørsmål og ser konkrete forskjeller på karakter 3, 4 og 5–6 i presens, perfektum og `ir a`.
+Elevene bygger stikkord til seks muntlige eksamensoppgaver, skriver ut et rent stikkordark, øver på sensorspørsmål og ser konkrete eksempler på hvordan de løfter korte svar til mer utdypede svar i presens, perfektum og `ir a`.
 
 Hvis du tar en kjapp titt: ville dette spart deg tid før muntlig for 10. trinn, eller er det noe konkret du savner?
 
@@ -63,11 +63,11 @@ ole@spansk123.no
 
 ## Innlegg til Facebook-gruppen (Spansklærere i Norge)
 
-> **Trenger du en konkret måte å vise 10. trinn eller VGS forskjellen på karakter 3, 4 og 5–6 før eksamen?**
+> **Trenger du en konkret måte å vise 10. trinn eller VGS hvordan de bygger ut korte spansksvar til mer selvstendige svar før eksamen?**
 >
 > Jeg har lagt ut et åpent **Eksamensverksted på norsk** på [spansk123.no/eksamen/](https://www.spansk123.no/eksamen/) uten reklame og uten at elevene trenger konto.
 >
-> - **10. trinn muntlig:** 6 oppgaver, stikkordbygger, utskriftsklart stikkordark, sensorspørsmål og side-om-side-eksempler for 3, 4 og 5–6 (kun presens, presens perfektum, `ir a` og valgfritt gerundium).
+> - **10. trinn muntlig:** 6 oppgaver, stikkordbygger, utskriftsklart stikkordark, sensorspørsmål og svarløft med eksempler på tre nivåer (kun presens, presens perfektum og `ir a`).
 > - **VGS Spansk I og II (A2–B1):** Del 1 lesing og grammatikk i kontekst med forklaring på bokmål, Del 2 skrivefelt med 220–320-ords mønstertekster, pluss egen trener for preteritum vs. imperfektum.
 > - **Gratis QR-gloser for eget lærebokkapittel:** [spansk123.no/laerer/](https://www.spansk123.no/laerer/)
 >

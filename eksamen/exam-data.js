@@ -11,10 +11,10 @@
         badge: 'Ungdomsskole LK20',
         title: '10. trinn: Muntlig eksamensverksted',
         subtitle:
-          'Komplett forberedelse og sensorsimulering for 10. trinn. Bygg disposisjon, øv på uforberedte oppfølgingsspørsmål og se nøyaktig hva som skiller karakter 3, 4 og 5–6.',
+          'Komplett forberedelse og sensorsimulering for 10. trinn. Bygg disposisjon, øv på uforberedte oppfølgingsspørsmål og se hvordan du løfter et enkelt svar til et mer utdypet og selvstendig svar.',
         tensesRuleTitle: 'Tidsformer for 10. trinn',
         tensesRuleBody:
-          'På ungdomsskolen holder det å mestre presens, presens perfektum (he + participio) for fortid og enkel fremtid (ir a + infinitiv), samt gerundium (estar + -ando/-iendo) for det som skjer akkurat nå.',
+          'På ungdomsskolen holder det å mestre presens, presens perfektum (he + participio) for fortid og enkel fremtid (ir a + infinitiv). Gerundium er ikke nødvendig for å få høy karakter.',
         tasks: [
           {
             id: 'hverdag-fritid',
@@ -36,7 +36,7 @@
               'Forbered én tydelig mening med begrunnelse (Prefiero... porque... / Creo que...).',
             ],
             allowedTensesNote:
-              'Tillatte tidsformer i dette sporet: presens, presens perfektum (he + participio), enkel fremtid (ir a + infinitiv) og valgfritt gerundium (estar + -ando/-iendo).',
+              'Tidsformer du trenger i dette sporet: presens, presens perfektum (he + participio) og enkel fremtid (ir a + infinitiv).',
             phraseBank: [
               {
                 group: 'Innledning',
@@ -51,7 +51,7 @@
                 phrases: [
                   'Esta semana he entrenado dos veces con mis amigos.',
                   'Últimamente he escuchado mucha música en español.',
-                  'Hoy he estudiado español y estoy practicando para el examen.',
+                  'Hoy he estudiado español y también he practicado para el examen.',
                 ],
               },
               {
@@ -126,7 +126,7 @@
               questionEs: '¿Qué haces en tu tiempo libre y qué has hecho esta semana?',
               levels: [
                 {
-                  grade: 'Karakter 3',
+                  grade: 'Grunnleggende',
                   label: 'Enkelt og forståelig (én tidsform)',
                   spanish:
                     'En mi tiempo libre juego al fútbol y escucho música. También estoy con mis amigos. Es divertido.',
@@ -135,7 +135,7 @@
                   highlights: ['Kun presens', 'Ingen bindeord', 'Ingen tids- eller kultursammenligning'],
                 },
                 {
-                  grade: 'Karakter 4',
+                  grade: 'Sammenhengende',
                   label: 'Sammenhengende med begrunnelse og én tid ekstra',
                   spanish:
                     'En mi tiempo libre me gusta jugar al fútbol porque es muy divertido. Además, esta semana he entrenado dos veces con mi equipo. El sábado voy a ver una película.',
@@ -144,13 +144,13 @@
                   highlights: ['Begrunnelse med porque', 'Presens perfektum (he entrenado)', 'Enkel fremtid (voy a ver)'],
                 },
                 {
-                  grade: 'Karakter 5–6',
+                  grade: 'Utdypet og selvstendig',
                   label: 'Variert, selvstendig og med kulturkobling',
                   spanish:
-                    'Normalmente paso mi tiempo libre jugando al fútbol o tocando la guitarra, porque me ayuda a relajarme después del instituto. Esta semana he entrenado bastante y hoy estoy preparando un partido importante. Sin embargo, este fin de semana voy a descansar y salir a cenar con mi familia, algo muy común también entre los jóvenes en España.',
+                    'Normalmente en mi tiempo libre juego al fútbol o toco la guitarra, porque me ayuda a relajarme después del instituto. Esta semana he entrenado bastante con mi equipo para un partido importante. Sin embargo, este fin de semana voy a descansar y salir a cenar con mi familia, algo muy común también entre los jóvenes en España.',
                   norwegianWhy:
-                    'Naturlig flyt, varierte bindeord (normalmente, porque, sin embargo), presens, gerundium (estoy preparando), presens perfektum (he entrenado), enkel fremtid (voy a descansar) og kulturkobling.',
-                  highlights: ['Gerundium + perfektum + fremtid', 'Kontrast med sin embargo', 'Kulturkobling til Spania'],
+                    'Naturlig flyt, varierte bindeord (normalmente, porque, sin embargo), presens, presens perfektum (he entrenado), enkel fremtid (voy a descansar) og kulturkobling.',
+                  highlights: ['Presens + perfektum + fremtid', 'Kontrast med sin embargo', 'Kulturkobling til Spania'],
                 },
               ],
             },
@@ -173,7 +173,7 @@
               'Øv på «he viajado», «he probado», «he visto» og «voy a visitar».',
             ],
             allowedTensesNote:
-              'Tillatte tidsformer i dette sporet: presens, presens perfektum (he + participio), enkel fremtid (ir a + infinitiv) og valgfritt gerundium.',
+              'Tidsformer du trenger i dette sporet: presens, presens perfektum (he + participio) og enkel fremtid (ir a + infinitiv).',
             phraseBank: [
               {
                 group: 'Preferanser',
@@ -257,7 +257,7 @@
               questionEs: '¿Qué país hispanohablante quieres visitar y qué vas a hacer allí?',
               levels: [
                 {
-                  grade: 'Karakter 3',
+                  grade: 'Grunnleggende',
                   label: 'Enkelt svar med få detaljer',
                   spanish:
                     'Quiero ir a España. Me gusta la playa y el sol. Como comida buena allí.',
@@ -266,7 +266,7 @@
                   highlights: ['Forstår spørsmålet', 'Mangler voy a + infinitiv', 'Få detaljer'],
                 },
                 {
-                  grade: 'Karakter 4',
+                  grade: 'Sammenhengende',
                   label: 'Tydelig fremtid og enkel begrunnelse',
                   spanish:
                     'Quiero visitar México porque me gusta la comida mexicana y el buen tiempo. Allí voy a visitar el mercado y voy a hablar español.',
@@ -275,7 +275,7 @@
                   highlights: ['Begrunnelse med porque', 'Enkel fremtid (voy a visitar)', 'Temaordforråd'],
                 },
                 {
-                  grade: 'Karakter 5–6',
+                  grade: 'Utdypet og selvstendig',
                   label: 'Erfaring, fremtid og kulturell innsikt',
                   spanish:
                     'Ya he visitado España una vez y me ha encantado, pero el próximo año quiero conocer México. Primero voy a visitar un mercado en Oaxaca para probar fruta fresca y platos típicos. Además, voy a practicar español todos los días, porque creo que hablar el idioma hace el viaje mucho más auténtico.',
@@ -304,7 +304,7 @@
               'Øv på å sammenligne: «En Noruega celebramos... pero en España...».',
             ],
             allowedTensesNote:
-              'Tillatte tidsformer i dette sporet: presens, presens perfektum (he + participio), enkel fremtid (ir a + infinitiv) og valgfritt gerundium.',
+              'Tidsformer du trenger i dette sporet: presens, presens perfektum (he + participio) og enkel fremtid (ir a + infinitiv).',
             phraseBank: [
               {
                 group: 'Tradisjoner og sammenligning',
@@ -373,7 +373,7 @@
               questionEs: '¿En qué se diferencia la Navidad en España y en Noruega?',
               levels: [
                 {
-                  grade: 'Karakter 3',
+                  grade: 'Grunnleggende',
                   label: 'Enkelt faktasvar',
                   spanish:
                     'En Noruega es frío y nieva. En España es más calor y comen uvas.',
@@ -382,7 +382,7 @@
                   highlights: ['Får frem forskjell', 'Enkelt ordforråd', 'Mangler bindeord'],
                 },
                 {
-                  grade: 'Karakter 4',
+                  grade: 'Sammenhengende',
                   label: 'God sammenligning med bindeord',
                   spanish:
                     'En Noruega celebramos la Nochebuena el veinticuatro de diciembre. En cambio, en España el Día de Reyes es muy importante el seis de enero.',
@@ -391,7 +391,7 @@
                   highlights: ['Sammenligningsord (en cambio)', 'Presise kulturdetaljer', 'God setningsbygning'],
                 },
                 {
-                  grade: 'Karakter 5–6',
+                  grade: 'Utdypet og selvstendig',
                   label: 'Kulturforståelse koblet til egen erfaring og fremtid',
                   spanish:
                     'En Noruega normalmente celebramos con la familia en casa porque hace frío. En cambio, en países como Chile hace calor en diciembre, y en España el Día de Reyes también es una gran fiesta. En mi casa siempre hemos mantenido nuestras tradiciones, pero este diciembre voy a preparar un plato español para probar algo nuevo.',
@@ -420,14 +420,14 @@
               'Øv på å si hva du har jobbet med: «Este año he aprendido mucho...».',
             ],
             allowedTensesNote:
-              'Tillatte tidsformer i dette sporet: presens, presens perfektum (he + participio), enkel fremtid (ir a + infinitiv) og valgfritt gerundium.',
+              'Tidsformer du trenger i dette sporet: presens, presens perfektum (he + participio) og enkel fremtid (ir a + infinitiv).',
             phraseBank: [
               {
                 group: 'Skole og fag',
                 phrases: [
                   'Mi asignatura favorita es la historia porque es muy interesante.',
                   'Las matemáticas son un poco difíciles, pero importantes.',
-                  'En clase de español estamos practicando para el examen oral.',
+                  'En clase de español practicamos mucho para el examen oral.',
                 ],
               },
               {
@@ -442,7 +442,7 @@
                 phrases: [
                   'Después del décimo curso, voy a empezar en el bachillerato.',
                   'En el futuro quiero estudiar y tal vez trabajar en otro país.',
-                  'Voy a seguir estudiando español porque abre muchas puertas.',
+                  'Voy a continuar con el español porque abre muchas puertas.',
                 ],
               },
             ],
@@ -481,7 +481,7 @@
                 es: '¿Qué profesión te interesa para el futuro?',
                 no: 'Hvilket yrke interesserer deg for fremtiden?',
                 tipEs:
-                  'Me interesa trabajar como médico o profesor, pero todavía estoy pensando en mis opciones.',
+                  'Me interesa trabajar como médico o profesor, pero todavía no he decidido.',
                 audioSrc: '../audio/eksamen/10-trinn/skole-fremtid-q4.mp3',
                 expectedAudioPath: 'audio/eksamen/10-trinn/skole-fremtid-q4.mp3',
               },
@@ -490,7 +490,7 @@
               questionEs: '¿Qué vas a hacer después de este curso escolar?',
               levels: [
                 {
-                  grade: 'Karakter 3',
+                  grade: 'Grunnleggende',
                   label: 'Kort svar uten utdyping',
                   spanish:
                     'Voy a ir al nuevo colegio. También voy a tener vacaciones.',
@@ -499,7 +499,7 @@
                   highlights: ['Riktig voy a', 'Mangler begrunnelse', 'Kort ordforråd'],
                 },
                 {
-                  grade: 'Karakter 4',
+                  grade: 'Sammenhengende',
                   label: 'Klar plan med begrunnelse',
                   spanish:
                     'Después de este curso, primero voy a descansar en verano. En agosto voy a empezar en el bachillerato porque quiero estudiar más idiomas y ciencias.',
@@ -508,13 +508,13 @@
                   highlights: ['Tidsuttrykk (primero, en agosto)', 'Begrunnelse med porque', 'Skoleordforråd'],
                 },
                 {
-                  grade: 'Karakter 5–6',
+                  grade: 'Utdypet og selvstendig',
                   label: 'Helhetlig refleksjon over fortid, nåtid og fremtid',
                   spanish:
-                    'Este año he trabajado mucho y he aprendido bastante español, aunque a veces ha sido difícil. Por eso, en verano voy a descansar con mi familia y luego voy a empezar en el bachillerato. Además, estoy pensando en seguir con español, porque creo que es una gran ventaja para mi futuro.',
+                    'Este año he trabajado mucho y he aprendido bastante español, aunque a veces ha sido difícil. Por eso, en verano voy a descansar con mi familia y luego voy a empezar en el bachillerato. Además, quiero seguir con español, porque creo que es una gran ventaja para mi futuro.',
                   norwegianWhy:
-                    'Kombinerer «he trabajado / ha sido» (perfektum), «aunque» (innrømmelse), «estoy pensando» (gerundium) og «voy a empezar» (fremtid).',
-                  highlights: ['Perfektum + gerundium + fremtid', 'Avansert bindeord (aunque)', 'Moden begrunnelse'],
+                    'Kombinerer «he trabajado / ha sido» (perfektum), «aunque» (innrømmelse), «quiero / creo» (presens) og «voy a empezar» (fremtid).',
+                  highlights: ['Perfektum + presens + fremtid', 'Avansert bindeord (aunque)', 'Moden begrunnelse'],
                 },
               ],
             },
@@ -537,7 +537,7 @@
               'Husk forskjellen på «ser» (egenskaper) og «estar» (plassering/humør).',
             ],
             allowedTensesNote:
-              'Tillatte tidsformer i dette sporet: presens, presens perfektum (he + participio), enkel fremtid (ir a + infinitiv) og valgfritt gerundium.',
+              'Tidsformer du trenger i dette sporet: presens, presens perfektum (he + participio) og enkel fremtid (ir a + infinitiv).',
             phraseBank: [
               {
                 group: 'Familie og beskrivelse',
@@ -605,7 +605,7 @@
               questionEs: '¿Cómo es una mañana normal en tu casa?',
               levels: [
                 {
-                  grade: 'Karakter 3',
+                  grade: 'Grunnleggende',
                   label: 'Enkle rutiner uten flyt',
                   spanish:
                     'Yo levanto a las siete. Como pan y voy al colegio.',
@@ -614,7 +614,7 @@
                   highlights: ['Forståelig innhold', 'Mangler «me» i refleksive verb', 'Veldig kort'],
                 },
                 {
-                  grade: 'Karakter 4',
+                  grade: 'Sammenhengende',
                   label: 'Riktig refleksivt verb og god rekkefølge',
                   spanish:
                     'Normalmente me despierto a las siete y me levanto rápido. Después desayuno con mi hermano y salimos de casa a las ocho.',
@@ -623,13 +623,13 @@
                   highlights: ['me despierto / me levanto', 'God rekkefølge', 'Flere verb'],
                 },
                 {
-                  grade: 'Karakter 5–6',
-                  label: 'Rik beskrivelse med ekstra tidsform',
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Rik beskrivelse med flere tidsformer',
                   spanish:
-                    'Por la mañana me despierto a las siete, pero a veces estoy muy cansado y me quedo cinco minutos más en la cama. Hoy he preparado el desayuno para toda mi familia, y ahora mismo mi madre está haciendo café. Mañana voy a levantarme más temprano porque tengo un examen.',
+                    'Por la mañana me despierto a las siete, pero a veces estoy muy cansado y me quedo cinco minutos más en la cama. Hoy he preparado el desayuno para toda mi familia, y después desayunamos todos juntos en la cocina. Mañana voy a levantarme más temprano porque tengo un examen.',
                   norwegianWhy:
-                    'Viser mestring av refleksive verb, «estar» for tilstand, presens perfektum, gerundium og fremtid på en helt naturlig måte.',
-                  highlights: ['Refleksive verb + estar', 'Perfektum + gerundium + ir a', 'Levende detaljer'],
+                    'Viser mestring av refleksive verb, «estar» for tilstand, presens, presens perfektum og fremtid på en helt naturlig måte.',
+                  highlights: ['Refleksive verb + estar', 'Presens + perfektum + ir a', 'Levende detaljer'],
                 },
               ],
             },
@@ -652,7 +652,7 @@
               'Ta med måltidstider i Spania (la comida rundt kl. 14 som hovedmåltid, la cena rundt kl. 21–22).',
             ],
             allowedTensesNote:
-              'Tillatte tidsformer i dette sporet: presens, presens perfektum (he + participio), enkel fremtid (ir a + infinitiv) og valgfritt gerundium.',
+              'Tidsformer du trenger i dette sporet: presens, presens perfektum (he + participio) og enkel fremtid (ir a + infinitiv).',
             phraseBank: [
               {
                 group: 'Mat og preferanser',
@@ -714,7 +714,7 @@
               questionEs: '¿Qué te gusta comer y qué diferencias hay con España?',
               levels: [
                 {
-                  grade: 'Karakter 3',
+                  grade: 'Grunnleggende',
                   label: 'Enkelt svar om egen smak',
                   spanish:
                     'Me gusta la pizza y la fruta. En España comen paella.',
@@ -723,7 +723,7 @@
                   highlights: ['Riktig me gusta', 'Kort kulturreferanse', 'Mangler sammenligning'],
                 },
                 {
-                  grade: 'Karakter 4',
+                  grade: 'Sammenhengende',
                   label: 'Riktig kongruens og tydelig forskjell',
                   spanish:
                     'Me gustan mucho las tapas y el queso, pero no me gusta la carne. En Noruega cenamos a las cinco, mientras que en España la gente cena mucho más tarde.',
@@ -732,10 +732,10 @@
                   highlights: ['me gustan vs. me gusta', 'Sammenligning av måltidstider', 'Flytende setning'],
                 },
                 {
-                  grade: 'Karakter 5–6',
+                  grade: 'Utdypet og selvstendig',
                   label: 'Variert, presis og med tidsformskifte',
                   spanish:
-                    'Me gustan mucho las verduras frescas y la comida mediterránea. Esta semana he cocinado una paella sencilla con mi padre, porque quiero aprender recetas nuevas. Además, me llama la atención que en España las comidas sean más sociales y que la gente cene tan tarde, por ejemplo a las nueve y media. El próximo verano voy a probar tapas auténticas en Valencia.',
+                    'Me gustan mucho las verduras frescas y la comida mediterránea. Esta semana he cocinado una paella sencilla con mi padre, porque quiero aprender recetas nuevas. Además, en España las comidas son más sociales y la gente cena mucho más tarde que en Noruega, por ejemplo a las nueve y media. El próximo verano voy a probar tapas auténticas en Valencia.',
                   norwegianWhy:
                     'Presist ordforråd, kulturell refleksjon, presens perfektum (he cocinado), enkel fremtid (voy a probar) og bindeord.',
                   highlights: ['Kulturinnsikt + personlig vinkling', 'Perfektum + fremtid', 'Presist vokabular'],
@@ -949,13 +949,13 @@
               ],
               models: [
                 {
-                  grade: 'Karakter 3-nivå (eksempel)',
+                  grade: 'Grunnleggende eksempel',
                   text: 'Hola Lucía. Me llamo Henrik y tengo dieciséis años. Vivo en Bergen. Voy al colegio todos los días. Me gusta el fútbol y la música. Hoy como pan con queso. El sábado voy a jugar al fútbol con mis amigos. Adiós.',
                   comment:
                     'Forståelig, men altfor kort for målområdet, repetitive startord og lite sammenbinding.',
                 },
                 {
-                  grade: 'Karakter 5–6-nivå (eksempel)',
+                  grade: 'Utdypet eksempel',
                   text: '¡Hola, Lucía! ¡Qué interesante tu viernes en Valencia! Me llamo Nora, tengo dieciséis años y vivo en Bergen, una ciudad con mucha lluvia pero muy bonita. Normalmente, mis clases empiezan a las ocho y cuarto y terminan a las tres. Mi asignatura favorita es el español porque quiero viajar a España algún día y hablar con la gente local. Esta semana he tenido bastante tarea de matemáticas, pero también he practicado natación dos veces con mis amigas del club. En Noruega cenamos temprano en casa, hacia las cinco, así que me sorprende que vosotros cenéis tan tarde. Además, hoy estoy escuchando música española para practicar antes del examen oral. El próximo fin de semana voy a visitar a mis abuelos en el campo y, si hace buen tiempo, vamos a caminar por la montaña. ¿Qué música escuchas tú normalmente y qué vas a hacer este verano? ¡Un abrazo desde Noruega!',
                   comment:
                     'God sjangerfølelse (svarer direkte på brevet til Lucía), 150 ord (godt over minstekravet på 120), variert ordforråd, tre tidsformer (presens, perfektum, fremtid + gerundium) og spørsmål tilbake.',
@@ -1185,12 +1185,12 @@
               ],
               models: [
                 {
-                  grade: 'Karakter 3-nivå (eksempel)',
+                  grade: 'Grunnleggende eksempel',
                   text: 'Estoy en Madrid. El hotel es bonito y está en la ciudad. Hoy como paella y veo el Parque del Retiro. Mañana voy al museo. Me gusta mucho España.',
                   comment: 'Altfor kort med gjentakende «es/está» og enkle hovedsetninger. Mangler detaljer, presens perfektum og bindeord.',
                 },
                 {
-                  grade: 'Karakter 5–6-nivå (eksempel)',
+                  grade: 'Utdypet eksempel',
                   text: '¡Saludos desde Cartagena en Colombia! El viaje desde Bogotá ha sido un poco largo, pero la ciudad es preciosa y hace mucho calor junto al Caribe. Nuestro hotel pequeño está en el centro antiguo, donde hay casas de colores, balcones con flores y mucha música en las calles. Esta mañana he caminado por la muralla cerca del mar y he probado frutas frescas y jugo de maracuyá en un puesto local. Al principio tenía un poco de miedo de hablar español con desconocidos, pero la gente aquí es muy simpática, habla con calma y me entiende bien. Además, he comprado una pulsera y un regalo pequeño para mi hermana. Sin embargo, también hace falta beber mucha agua por el calor. Mañana voy a visitar una playa famosa cerca de la ciudad y por la tarde vamos a comer pescado fresco con arroz de coco. ¡Es una experiencia inolvidable!',
                   comment: 'God struktur (148 ord), riktige stedsbeskrivelser (es vs. está vs. hay), flere tidsformer, kontraster med «sin embargo» og levende detaljer.',
                 },
@@ -1344,12 +1344,12 @@
               ],
               models: [
                 {
-                  grade: 'Karakter 3-nivå (eksempel)',
+                  grade: 'Grunnleggende eksempel',
                   text: 'El medio ambiente es importante. Yo reciclo en casa y voy al colegio en bici. No me gusta la basura en la calle. Es malo.',
                   comment: 'Kort, enkelt ordforråd og få sammenbindinger.',
                 },
                 {
-                  grade: 'Karakter 5–6-nivå (eksempel)',
+                  grade: 'Utdypet eksempel',
                   text: 'Hoy en día, cuidar el medio ambiente es una responsabilidad de todos los ciudadanos, también de los jóvenes. En mi vida diaria intento tomar buenas decisiones: normalmente voy al instituto en autobús o en bicicleta cuando no llueve, y en casa siempre separamos el plástico, el papel y el vidrio en diferentes contenedores. Además, este año nuestra clase ha participado en una campaña escolar para reducir el uso de bolsas de plástico y ahorrar energía en las aulas. Hemos preparado carteles en español y en noruego para informar a los estudiantes más jóvenes. Sin embargo, todavía veo demasiada basura cerca del centro comercial después del fin de semana. Por eso, el próximo mes vamos a organizar un día de limpieza en el barrio, igual que los estudiantes de Valparaíso. Creo que las acciones pequeñas también cuentan mucho si trabajamos juntos.',
                   comment: 'Solid ordforråd (140 ord), klar oppbygning, sterke bindeord (además, sin embargo, por eso) og god variasjon i tider.',
                 },
@@ -1596,12 +1596,12 @@
               ],
               models: [
                 {
-                  grade: 'Karakter 3–4-nivå (kort utdrag)',
+                  grade: 'Grunnleggende eksempel (kort utdrag)',
                   text: 'Las redes sociales son muy populares hoy. Por un lado puedes hablar con amigos. Por otro lado pierdes mucho tiempo y duermes mal. Antes yo usaba el móvil mucho, pero ahora intento usarlo menos. Creo que es importante tener reglas.',
                   comment: 'Klar mening og riktig bruk av «por un lado / por otro lado», men noe enkelt språk og lite dybde.',
                 },
                 {
-                  grade: 'Karakter 5–6-nivå (eksempel, full lengde)',
+                  grade: 'Utdypet eksempel (full lengde)',
                   text: 'Hoy en día resulta casi imposible imaginar la adolescencia sin redes sociales, pero nuestra relación con estas plataformas cambia rápidamente con la edad. Cuando yo tenía trece años, apenas usaba aplicaciones para comunicarme y pasaba casi todas las tardes entrenando o charlando con mis amigos en el barrio sin mirar la pantalla. Sin embargo, cuando empecé en el instituto, descargué varias redes populares para no sentirme excluido y pronto noté lo rápido que desaparecían las horas libres.\n\nPor un lado, las redes sociales ofrecen ventajas reales: nos permiten mantener el contacto con amigos que viven lejos, descubrir música de otros países y practicar español de forma auténtica mediante vídeos breves y podcasts. Por otro lado, la presión constante por mostrar una vida perfecta, la comparación física y las notificaciones nocturnas pueden afectar gravemente el descanso, la autoestima y la concentración escolar. Muchas veces abrimos una aplicación por costumbre, sin buscar nada concreto.\n\nPor eso, el otoño pasado tomé una decisión práctica: desactivé todas las notificaciones durante la semana y dejé el teléfono fuera del dormitorio antes de dormir. Aunque los primeros tres días me costó bastante acostumbrarme y sentía cierta inquietud, después de una semana dormí mucho mejor y recuperé tiempo para leer y estudiar con calma. En el futuro, espero que tanto los colegios como las familias fomenten una educación digital realista y abierta, en lugar de recurrir únicamente a prohibiciones totales.',
                   grammarHighlights: [
                     { category: 'Imperfektum', examples: 'tenía, usaba, pasaba, desaparecían, sentía' },
@@ -1844,12 +1844,12 @@
               ],
               models: [
                 {
-                  grade: 'Karakter 3–4-nivå (utdrag)',
+                  grade: 'Grunnleggende eksempel (utdrag)',
                   text: 'Muchas personas viajan a España porque hay sol y playa. El turismo da trabajo pero también crea problemas con precios altos. Es mejor viajar en tren y respetar a las personas que viven allí.',
                   comment: 'Tydelig poeng, men mangler utdyping, eksempler og avanserte bindeord.',
                 },
                 {
-                  grade: 'Karakter 5–6-nivå (eksempel, full lengde)',
+                  grade: 'Utdypet eksempel (full lengde)',
                   text: 'El turismo internacional aporta enormes beneficios económicos a países como España y Costa Rica, pero también plantea retos serios para el medio ambiente y las comunidades locales. A lo largo de las últimas décadas, millones de viajeros han elegido destinos soleados sin pensar demasiado en las consecuencias. Cuando era más joven, mi familia también viajaba en avión casi todos los veranos a zonas muy concurridas, porque nos parecía lo más cómodo y rápido.\n\nEn ciudades históricas como Barcelona, sin embargo, el aumento descontrolado de visitantes encareció la vivienda, llenó las calles principales y dificultó la vida cotidiana de muchos residentes. El año pasado, el ayuntamiento aprobó nuevas medidas para limitar los pisos turísticos y proteger los barrios tradicionales. Al mismo tiempo, países como Costa Rica muestran que existe una alternativa viable: allí el ecoturismo financia directamente la conservación de los bosques tropicales y genera ingresos estables para pequeños negocios familiares.\n\nNo obstante, el cambio no depende solo de los gobiernos, sino también de nuestras decisiones individuales. Por un lado, viajar nos abre la mente y crea empleo; por otro lado, debemos evitar la saturación de los mismos lugares en julio y agosto. Si pudiera planificar mi próximo viaje con total libertad, elegiría destinos menos masificados, viajaría en tren siempre que fuera posible y permanecería más días en cada lugar. En definitiva, es necesario que viajemos de manera más consciente para que las generaciones futuras también puedan disfrutar del mundo.',
                   grammarHighlights: [
                     { category: 'Imperfektum', examples: 'viajaba, parecía' },
@@ -2026,12 +2026,12 @@
               ],
               models: [
                 {
-                  grade: 'Karakter 3–4-nivå (utdrag)',
+                  grade: 'Grunnleggende eksempel (utdrag)',
                   text: 'Hola, me llamo Sara y quiero trabajar en Valencia este verano. Estudio español en el colegio y soy simpática. Me gusta hablar con la gente. Espero recibir una respuesta.',
                   comment: 'For uformell og veldig kort, men viser vilje og grunnleggende struktur.',
                 },
                 {
-                  grade: 'Karakter 5–6-nivå (eksempel, full lengde)',
+                  grade: 'Utdypet eksempel (full lengde)',
                   text: 'Estimados responsables del programa:\n\nMe llamo Sara Solberg, tengo diecisiete años y actualmente curso el segundo año de bachillerato en Trondheim. Me dirijo a ustedes porque me gustaría solicitar una plaza en su programa de intercambio juvenil en Valencia durante el próximo trimestre de otoño.\n\nLlevo casi cinco años estudiando español en el colegio y siempre he disfrutado aprendiendo sobre la historia y la vida cotidiana del mundo hispanohablante. El verano pasado trabajé como voluntaria en un campamento deportivo internacional cerca de mi ciudad, donde organicé actividades para niños y aprendí a colaborar con personas de distintas culturas. Al principio me ponía un poco nerviosa cuando tenía que resolver problemas en otro idioma, pero poco a poco gané confianza y descubrí que escuchar con atención es tan importante como hablar rápido.\n\nAunque sé que los primeros días en España supondrán un reto lingüístico, estoy convencida de que convivir con una familia anfitriona me permitirá mejorar mi fluidez oral de una manera que ningún libro puede sustituir. Además, en el futuro quiero estudiar relaciones internacionales y trabajar con proyectos educativos entre Europa y América Latina, por lo que esta estancia sería una base excelente para mi formación. Por mi parte, puedo aportar entusiasmo, puntualidad y ganas de compartir costumbres noruegas con mis compañeros de clase. Espero que consideren positivamente mi solicitud.\n\nAgradezco de antemano su tiempo y atención.\nAtentamente,\nSara Solberg',
                   grammarHighlights: [
                     { category: 'Imperfektum', examples: 'ponía, tenía' },

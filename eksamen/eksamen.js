@@ -648,10 +648,15 @@
     return el(
       'section',
       { className: 'card compass-section no-print', id: 'section-kompass', 'aria-labelledby': 'compassTitle' },
-      el('h2', { id: 'compassTitle', textContent: 'Karakterkompass: Slik løfter du svaret (3 vs. 4 vs. 5–6)' }),
+      el('h2', { id: 'compassTitle', textContent: 'Svarløft: Slik bygger du ut svaret' }),
       el('p', {
         className: 'lead',
         textContent: `Sammenlign tre svar på samme spørsmål: «${compass.questionEs}»`,
+      }),
+      el('p', {
+        className: 'status-note',
+        textContent:
+          'Eksemplene viser hvordan du kan utvide et kort svar med begrunnelse, bindeord og tidsformskifte. På eksamen gjør sensor alltid en helhetsvurdering av hele samtalen, forståelsen og uttalen.',
       }),
       el(
         'div',
@@ -740,7 +745,7 @@
         { id: 'section-oppgave', label: 'Oppgave' },
         { id: 'section-stikkord', label: 'Stikkordark' },
         { id: 'section-sensor', label: 'Sensor' },
-        { id: 'section-kompass', label: 'Kompass' },
+        { id: 'section-kompass', label: 'Svarløft' },
       ]),
       el(
         'section',
@@ -1322,7 +1327,7 @@
       el(
         'details',
         { className: 'no-print mt-md' },
-        el('summary', { textContent: 'Sammenlign mønstertekster (Karakter 3 vs. 5–6)' }),
+        el('summary', { textContent: 'Sammenlign mønstertekster (grunnleggende vs. utdypet)' }),
         el(
           'div',
           { className: 'models-stack' },
