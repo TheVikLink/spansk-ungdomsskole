@@ -27,7 +27,10 @@ test('F12: upgrading the old v4 cache keeps downloaded audio and unrelated cache
   version = 'test-upgraded';
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
   await expect(page.locator('#appUpdateNotice')).toBeVisible();
-  await page.getByRole('button', { name: 'Last inn oppdateringen', exact: true }).click();
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.getByRole('button', { name: 'Last inn oppdateringen', exact: true }).click()
+  ]);
   await expect(page.locator('meta[name="app-build"]')).toHaveAttribute('content', 'test-upgraded');
   const cachesAfter = await page.evaluate(() => caches.keys());
   expect(cachesAfter).toContain('unrelated-example');
@@ -110,7 +113,10 @@ test('F12: same used profile receives build B and keeps answers through update a
   await expect(page.locator('meta[name="app-build"]')).toHaveAttribute('content', 'test-a');
   await expect(page.locator('#verbFeedback [data-feedback-next]')).toBeVisible();
   await page.evaluate(() => endVerbSession());
-  await page.getByRole('button', { name: 'Last inn oppdateringen', exact: true }).click();
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.getByRole('button', { name: 'Last inn oppdateringen', exact: true }).click()
+  ]);
   await expect(page.locator('meta[name="app-build"]')).toHaveAttribute('content', 'test-b');
   expect(await page.evaluate(() => practiceHistory.reduce((sum, entry) => sum + entry.words, 0))).toBe(1);
   server.setOffline(true);

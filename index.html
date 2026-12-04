@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="19c3438eab39b756">
+    <meta name="app-build" content="d6e6c1ae3b17cb6a">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -37907,7 +37907,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 if (target?.closest('textarea, select, [contenteditable="true"]')) return;
                 if (target?.closest('input') && !['typedVocabInput', 'verbInput'].includes(target.id)) return;
                 const nativeControl = target?.closest('button, a[href], summary');
-                if (nativeControl && !nativeControl.disabled && ['Enter', ' '].includes(e.key)) return;
+                if (nativeControl && !nativeControl.disabled && ['Enter', ' '].includes(e.key)) {
+                    if (e.repeat) e.preventDefault();
+                    return;
+                }
                 if (diagnosisFeedback && e.key === 'Enter' && e.target?.id !== 'diagnosisAnswerInput') {
                     e.preventDefault();
                     if (e.repeat) return;
@@ -45325,7 +45328,7 @@ Vil du øve på ${pronoun} likevel?`
             if (navigator.onLine !== false) {
                 const keepBuild = latestSwAppBuild || document.querySelector('meta[name="app-build"]')?.content || '';
                 await pruneStaleShellCaches(keepBuild);
-                if (appRegistration) {
+                if (appRegistration && !latestSwAppBuild) {
                     try { await appRegistration.update(); } catch {}
                 }
             }
