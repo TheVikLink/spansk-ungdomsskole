@@ -1,14 +1,14 @@
 # Samordnet elevopplevelse og nivåtilpasset læringsfeed (UX- og feed-arkitektur)
 
-Dato: 4. desember 2026  
-Status: Revidert etter kodegjennomgang, klar for Fase 1  
-Låst eierbeslutning: Behold 3 nivåer i toppmenyens `Nivå`-pille (`Ungdomsskole (A0–A1)`, `VGS I (A2)`, `VGS II (B1)`), og skill 8. trinn (`A0`) fra 9.–10. trinn (`A1`) via `spansk123_starterBand`.  
-Beads-epikk: `spansk-ungdomsskole-anby`  
-Deloppgaver:
-- `spansk-ungdomsskole-anby.1` — Fase 1: 10-sekunders nivåstart, A0/A1-prioritering og roligere velkomstskjerm (P1, klar)
-- `spansk-ungdomsskole-anby.2` — Fase 2: Adaptiv nivåsjekk (A0–B1) og myk grunnlinje i Mitt nivå (P1, blokkert av `.1`)
-- `spansk-ungdomsskole-anby.3` — Fase 3: Felles «Fra læreren»-spor (kompakt QR-fokus + Feide) og Lag 3 i trelags læringsfeed (P1, blokkert av `.1`)
-- `spansk-ungdomsskole-anby.4` — Fase 4: Nivåførst Mitt nivå (Kunnskapskart), synlig fremgangsdelta og nivåoppgraderingsforslag (P2, blokkert av `.2`)
+- **Dato:** 4. desember 2026
+- **Status:** Fullført og verifisert (Fase 1–4 lukket i Beads)
+- **Låst eierbeslutning:** Behold 3 nivåer i toppmenyens `Nivå`-pille (`Ungdomsskole (A0–A1)`, `VGS I (A2)`, `VGS II (B1)`), og skill 8. trinn (`A0`) fra 9.–10. trinn (`A1`) via `spansk123_starterBand`.
+- **Beads-epikk:** `spansk-ungdomsskole-anby` (lukket)
+- **Deloppgaver:**
+- `spansk-ungdomsskole-anby.1` — Fase 1: 10-sekunders nivåstart, A0/A1-prioritering og roligere velkomstskjerm (P1, lukket)
+- `spansk-ungdomsskole-anby.2` — Fase 2: Adaptiv nivåsjekk (A0–B1) og myk grunnlinje i Mitt nivå (P1, lukket)
+- `spansk-ungdomsskole-anby.3` — Fase 3: Felles «Fra læreren»-spor (kompakt QR-fokus + Feide) og Lag 3 i trelags læringsfeed (P1, lukket)
+- `spansk-ungdomsskole-anby.4` — Fase 4: Nivåførst Mitt nivå (Kunnskapskart), synlig fremgangsdelta og nivåoppgraderingsforslag (P2, lukket)
 
 ---
 
