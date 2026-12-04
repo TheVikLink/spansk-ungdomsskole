@@ -7,7 +7,7 @@ const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 test.describe('lyttehistorier og fortellingsbasert diktat', () => {
   test('fire ekstra lyttehistorier har egne manus, spørsmål og lydfiler', async ({ page }) => {
     await page.goto(appUrl);
-    const stories = await page.evaluate(() => LISTENING_STORIES.filter(story => story.id !== 'leo-sevilla'));
+    const stories = await page.evaluate(() => LISTENING_STORIES.filter(story => story.id !== 'leo-sevilla' && isCefrAllowedForLevel(story.level, 'ungdomsskole')));
     expect(stories).toHaveLength(4);
     expect(stories.map(story => story.id)).toEqual(['carmen-madrid-a0', 'mateo-puebla-a0', 'ines-valparaiso-a1', 'diego-cartagena-a1']);
     expect(Object.fromEntries(stories.map(story => [story.id, story.fullAudio]))).toEqual({
@@ -20,7 +20,7 @@ test.describe('lyttehistorier og fortellingsbasert diktat', () => {
     for (const story of stories) {
       expect(story.transcript.length).toBeGreaterThan(100);
       expect(story.translation.length).toBeGreaterThan(80);
-      expect(story.questions).toHaveLength(3);
+      expect(story.questions.length).toBeGreaterThanOrEqual(3);
       if (story.fullAudio) {
         expect(story.durationSeconds).toEqual(expect.any(Number));
         expect(story.fullAudio).toMatch(/\.(wav|mp3)$/);
@@ -134,7 +134,7 @@ test.describe('lyttehistorier og fortellingsbasert diktat', () => {
     await page.goto(appUrl);
     const stories = await page.evaluate(() => LISTENING_STORIES);
     for (const story of stories) {
-      expect(story.questions).toHaveLength(3);
+      expect(story.questions.length).toBeGreaterThanOrEqual(3);
       for (const question of story.questions) {
         expect(question.prompt).toBeTruthy();
         expect(question.explanation).toBeTruthy();

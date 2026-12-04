@@ -170,8 +170,46 @@ test.describe('cumulative practice level selector', () => {
     await page.evaluate(() => selectCategoryAndStudy('klima-miljø'));
     await page.locator('#flashcardArea .flashcard[role="button"]').click();
     await expect(page.locator('#flashcardArea .correct-audio-missing')).toContainText('Lydopptak for dette ordet er ikke lagt inn ennå.');
+    await page.locator('#buttonArea .rating-good').waitFor({ state: 'visible' });
     await page.waitForTimeout(20);
     await expect(page.locator('#buttonArea .rating-good')).toBeFocused();
     expect(await page.evaluate(() => window.__ttsCalls)).toBe(0);
+  });
+
+  test('gates A2/B1 listening stories by practice level and plays B1 audio', async ({ page }) => {
+    await page.goto(appUrl);
+    await page.locator('#studentNameInput').fill('LytteVGS');
+    await page.locator('.login-btn-primary').click();
+    await page.locator('#navDictation').click();
+
+    await expect(page.locator('#listeningStoryList .listening-story-card')).toHaveCount(5);
+    await expect(page.locator('#listeningStoryList')).not.toContainText('Sofía velger fremtiden i Bilbao');
+    await expect(page.locator('#listeningStoryList')).not.toContainText('Mellom to kulturer i Buenos Aires');
+
+    await page.evaluate(() => setPracticeLevel('vgs1'));
+    await expect(page.locator('#listeningStoryList .listening-story-card')).toHaveCount(6);
+    await expect(page.locator('#listeningStoryList')).toContainText('Sofía velger fremtiden i Bilbao');
+    await expect(page.locator('#listeningStoryList')).not.toContainText('Mellom to kulturer i Buenos Aires');
+
+    await page.evaluate(() => setPracticeLevel('vgs2'));
+    await expect(page.locator('#listeningStoryList .listening-story-card')).toHaveCount(9);
+    for (const title of [
+      'Sofía velger fremtiden i Bilbao',
+      'Mellom to kulturer i Buenos Aires',
+      'Grønnere skolevei i Granada',
+      'Bedre søvn i Guadalajara',
+    ]) {
+      await expect(page.locator('#listeningStoryList')).toContainText(title);
+    }
+
+    await page.locator('#listeningStoryList .listening-story-card', { hasText: 'Mellom to kulturer i Buenos Aires' })
+      .getByRole('button', { name: 'Start lyttehistorien', exact: true })
+      .click();
+    await expect(page.locator('#listeningStoryAudio')).toHaveAttribute('src', /Tomas-BuenosAires-B1\.mp3/);
+    await expect(page.locator('#listeningStoryStartBtn')).toBeDisabled();
+    await page.locator('#listeningStoryAudio').evaluate(audio => audio.play());
+    await expect(page.locator('#listeningStoryStartBtn')).toBeEnabled();
+    await page.locator('#listeningStoryStartBtn').click();
+    await expect(page.locator('#listeningExercise')).toContainText('Spørsmål 1 / 4');
   });
 });

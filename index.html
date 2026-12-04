@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="c6f3d650ff70fa3e">
+    <meta name="app-build" content="c9e395c4ffc18d92">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -354,9 +354,10 @@
                                         </label>
                                         <label class="add-word-field">
                                             <span>Spansk tekst</span>
-                                            <input type="text" id="addWordSpansk" name="custom-vocab-spanish" autocomplete="off" placeholder="Spansk" class="add-word-input">
+                                            <input type="text" id="addWordSpansk" name="custom-vocab-spanish" autocomplete="off" placeholder="Spansk" class="add-word-input" aria-describedby="addWordSpanskAccentHint">
                                         </label>
                                     </div>
+                                    <p id="addWordSpanskAccentHint" class="accent-hint">Tips: Hold inne en vokal, n, ? eller ! på tastaturet for spanske tegn (a → á, n → ñ).</p>
                                     <div class="add-word-row">
                                         <label class="add-word-field">
                                             <span>Eksisterende kategori</span>
@@ -750,6 +751,7 @@
         <div id="dictationPage" class="panel hidden">
             <div id="listeningOverview">
                 <div class="page-header"><h2>🎧 Lyttehistorier</h2><p>Lytt til en litt lengre historie før du svarer på spørsmålene.</p></div>
+                <p class="practice-level-notice" data-practice-level-status></p>
                 <div id="listeningStoryList" class="dictation-story-list"></div>
             </div>
             <div id="dictationOverview">
@@ -4074,6 +4076,254 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     "explanation": "Diego er trøtt, men glad: «Estoy cansado, pero contento»."
                 }
             ]
+        }, {
+            id: 'sofia-bilbao-a2',
+            title: 'Sofía velger fremtiden i Bilbao',
+            level: 'A2',
+            region: 'Spania',
+            place: 'Bilbao',
+            theme: 'Utdanning og fremtid',
+            durationSeconds: 47.67,
+            intro: 'Sofía forteller om skoleåret og valget hun tar etter videregående i Bilbao.',
+            fullAudio: 'Sofia-Bilbao-A2.mp3',
+            transcript: 'Hola, me llamo Sofía y tengo diecisiete años. Vivo en Bilbao, en el norte de España, y este año termino el bachillerato. Cuando era pequeña, quería estudiar medicina porque me encantaba ayudar a la gente. Sin embargo, el verano pasado hice unas prácticas de dos semanas en un estudio de arquitectura y cambié completamente de opinión. Mientras trabajaba allí, aprendí cómo se diseñan edificios sostenibles para ahorrar energía. Por eso, en septiembre voy a solicitar plaza en la universidad para estudiar arquitectura. Además, me gustaría hacer un semestre de intercambio en el extranjero, quizá en Noruega o en Alemania. Mis padres me apoyan mucho, aunque al principio pensaban que la carrera era demasiado difícil. Sé que tendré que esforzarme bastante, pero creo que elegir algo que te apasiona es la mejor decisión para el futuro.',
+            translation: 'Hei, jeg heter Sofía og er sytten år. Jeg bor i Bilbao, nord i Spania, og i år fullfører jeg videregående. Da jeg var liten, ville jeg studere medisin fordi jeg elsket å hjelpe folk. I fjor sommer hadde jeg imidlertid to ukers praksis på et arkitektkontor og skiftet mening helt. Mens jeg jobbet der, lærte jeg hvordan man tegner bærekraftige bygninger for å spare energi. Derfor skal jeg søke studieplass på universitetet i september for å studere arkitektur. I tillegg kunne jeg tenke meg et utvekslingssemester i utlandet, kanskje i Norge eller i Tyskland. Foreldrene mine støtter meg mye, selv om de i begynnelsen trodde at studiet var for vanskelig. Jeg vet at jeg må jobbe ganske hardt, men jeg tror at å velge noe man brenner for, er den beste avgjørelsen for fremtiden.',
+            questions: [
+                {
+                    id: 'sofia-change',
+                    prompt: 'Hvorfor ombestemte Sofía seg om hva hun vil studere?',
+                    options: [
+                        { id: 'internship', text: 'Hun hadde praksis på et arkitektkontor i fjor sommer.' },
+                        { id: 'biology', text: 'Hun strøk på en prøve i biologi.' },
+                        { id: 'parents', text: 'Foreldrene hennes ville at hun skulle studere arkitektur.' },
+                        { id: 'moved', text: 'Hun flyttet til en annen by i Spania.' }
+                    ],
+                    correctOptionId: 'internship',
+                    explanation: 'Hun hadde to ukers praksis på et arkitektkontor: «hice unas prácticas de dos semanas en un estudio de arquitectura».'
+                },
+                {
+                    id: 'sofia-learned',
+                    prompt: 'Hva lærte hun mens hun jobbet på arkitektkontoret?',
+                    options: [
+                        { id: 'sustainable', text: 'Hvordan man tegner bærekraftige bygninger for å spare energi.' },
+                        { id: 'bridges', text: 'Hvordan man reparerer gamle broer i Bilbao.' },
+                        { id: 'budget', text: 'Hvordan man lager budsjett for sykehus.' },
+                        { id: 'bikes', text: 'Hvordan man bygger sykkelstier i sentrum.' }
+                    ],
+                    correctOptionId: 'sustainable',
+                    explanation: 'Hun lærte hvordan man tegner bærekraftige bygninger: «cómo se diseñan edificios sostenibles para ahorrar energía».'
+                },
+                {
+                    id: 'sofia-exchange',
+                    prompt: 'Hva har hun lyst til å gjøre i løpet av studietiden?',
+                    options: [
+                        { id: 'abroad', text: 'Ta et utvekslingssemester i utlandet, for eksempel i Norge eller Tyskland.' },
+                        { id: 'gap-year', text: 'Ta et friår for å reise rundt i Sør-Amerika.' },
+                        { id: 'hospital', text: 'Jobbe fulltid på et sykehus i Madrid.' },
+                        { id: 'company', text: 'Starte sitt eget byggefirma med en venn.' }
+                    ],
+                    correctOptionId: 'abroad',
+                    explanation: 'Hun vil gjerne ta et utvekslingssemester i utlandet: «un semestre de intercambio en el extranjero, quizá en Noruega o en Alemania».'
+                },
+                {
+                    id: 'sofia-parents',
+                    prompt: 'Hvordan reagerte foreldrene hennes på studievalget?',
+                    options: [
+                        { id: 'support', text: 'De trodde først studiet var for vanskelig, men støtter henne mye nå.' },
+                        { id: 'refuse', text: 'De nekter å la henne søke på universitetet.' },
+                        { id: 'medicine', text: 'De mente medisin var et mye dårligere valg fra starten.' },
+                        { id: 'germany', text: 'De vil at hun skal flytte til Tyskland med én gang.' }
+                    ],
+                    correctOptionId: 'support',
+                    explanation: 'Foreldrene støtter henne mye nå, selv om de først syntes studiet virket for vanskelig: «me apoyan mucho, aunque al principio pensaban que la carrera era demasiado difícil».'
+                }
+            ]
+        }, {
+            id: 'tomas-buenos-aires-b1',
+            title: 'Mellom to kulturer i Buenos Aires',
+            level: 'B1',
+            region: 'Sør-Amerika',
+            place: 'Buenos Aires',
+            theme: 'Kultur og identitet',
+            durationSeconds: 46.2,
+            intro: 'Tomás forteller om en familiedag og sine galisiske røtter i Buenos Aires.',
+            fullAudio: 'Tomas-BuenosAires-B1.mp3',
+            transcript: 'Me llamo Tomás y nací en Buenos Aires, aunque mis abuelos llegaron a Argentina desde Galicia hace más de sesenta años. En mi casa siempre hemos mezclado costumbres de los dos lugares. El domingo pasado organizamos una comida familiar para celebrar el cumpleaños de mi abuela. Antes de que llegaran los invitados, yo ya había preparado una empanada gallega siguiendo la receta que ella me había enseñado de niño. Durante la tarde, mi abuelo nos contó cómo fue su primer viaje en barco y lo difícil que resultó empezar una nueva vida lejos de su pueblo. Aunque a veces no me siento completamente español ni solo argentino, creo que crecer entre dos culturas me ha dado una mirada más abierta sobre el mundo. En resumen, conocer nuestra historia familiar nos ayuda a entender mejor quiénes somos hoy.',
+            translation: 'Jeg heter Tomás og er født i Buenos Aires, selv om besteforeldrene mine kom til Argentina fra Galicia for over seksti år siden. Hjemme hos oss har vi alltid blandet skikker fra begge steder. Sist søndag arrangerte vi en familiemiddag for å feire bursdagen til bestemoren min. Før gjestene kom, hadde jeg allerede laget en galisisk empanada etter oppskriften hun hadde lært meg som barn. I løpet av ettermiddagen fortalte bestefaren min oss hvordan den første båtreisen hans var, og hvor vanskelig det var å starte et nytt liv langt borte fra landsbyen sin. Selv om jeg noen ganger verken føler meg helt spansk eller bare argentinsk, tror jeg at det å vokse opp mellom to kulturer har gitt meg et mer åpent blikk på verden. Kort sagt hjelper det å kjenne familiehistorien vår oss til å forstå bedre hvem vi er i dag.',
+            questions: [
+                {
+                    id: 'tomas-origin',
+                    prompt: 'Hvor kom besteforeldrene til Tomás fra?',
+                    options: [
+                        { id: 'galicia', text: 'Fra Galicia i Spania.' },
+                        { id: 'chile', text: 'Fra en liten by i Chile.' },
+                        { id: 'madrid', text: 'Fra Madrid i Spania.' },
+                        { id: 'mexico', text: 'Fra en kystby i Mexico.' }
+                    ],
+                    correctOptionId: 'galicia',
+                    explanation: 'Besteforeldrene kom til Argentina fra Galicia for over seksti år siden: «llegaron a Argentina desde Galicia hace más de sesenta años».'
+                },
+                {
+                    id: 'tomas-prepared',
+                    prompt: 'Hva hadde Tomás allerede gjort før gjestene kom på søndag?',
+                    options: [
+                        { id: 'empanada', text: 'Han hadde laget en galisisk empanada etter bestemors oppskrift.' },
+                        { id: 'cake', text: 'Han hadde kjøpt en kake på et bakeri i sentrum.' },
+                        { id: 'garden', text: 'Han hadde ryddet hagen sammen med bestefaren sin.' },
+                        { id: 'speech', text: 'Han hadde skrevet en tale om Argentina.' }
+                    ],
+                    correctOptionId: 'empanada',
+                    explanation: 'Han hadde laget en galisisk empanada etter oppskriften bestemoren lærte ham som barn: «yo ya había preparado una empanada gallega».'
+                },
+                {
+                    id: 'tomas-grandfather',
+                    prompt: 'Hva fortalte bestefaren om i løpet av ettermiddagen?',
+                    options: [
+                        { id: 'voyage', text: 'Om sin første båtreise og hvor vanskelig det var å starte et nytt liv.' },
+                        { id: 'meeting', text: 'Om hvordan han møtte bestemoren i Buenos Aires.' },
+                        { id: 'summer-trip', text: 'Om en ny tur familien skal ta til Spania neste sommer.' },
+                        { id: 'teacher-job', text: 'Om jobben sin som lærer i Galicia.' }
+                    ],
+                    correctOptionId: 'voyage',
+                    explanation: 'Bestefaren fortalte om den første båtreisen sin og hvor krevende det var å starte på nytt: «su primer viaje en barco y lo difícil que resultó empezar una nueva vida».'
+                },
+                {
+                    id: 'tomas-identity',
+                    prompt: 'Hvordan ser Tomás på det å vokse opp mellom to kulturer?',
+                    options: [
+                        { id: 'open-mind', text: 'Han mener det har gitt ham et mer åpent blikk på verden.' },
+                        { id: 'confusion', text: 'Han synes det bare skaper forvirring i hverdagen.' },
+                        { id: 'only-spanish', text: 'Han føler seg helt spansk og lite argentinsk.' },
+                        { id: 'history-small', text: 'Han mener familiehistorie betyr lite i dag.' }
+                    ],
+                    correctOptionId: 'open-mind',
+                    explanation: 'Han sier at to kulturer har gitt ham et mer åpent syn på verden: «me ha dado una mirada más abierta sobre el mundo».'
+                }
+            ]
+        }, {
+            id: 'clara-granada-b1',
+            title: 'Grønnere skolevei i Granada',
+            level: 'B1',
+            region: 'Spania',
+            place: 'Granada',
+            theme: 'Klima og lokalt engasjement',
+            durationSeconds: 48.93,
+            intro: 'Clara forteller om et elevprosjekt for miljø og sykkelveier i Granada.',
+            fullAudio: 'Clara-Granada-B1.mp3',
+            transcript: 'Hola, soy Clara y vivo en Granada. En los últimos años hemos notado que los veranos son cada vez más calurosos y secos en Andalucía. Por esta razón, un grupo de estudiantes de mi instituto decidió crear un proyecto ambiental el otoño pasado. Primero hicimos una encuesta para saber cómo venían los alumnos a clase y descubrimos que muchos usaban el coche incluso para trayectos cortos. Luego propusimos al ayuntamiento mejorar los carriles bici y plantar más árboles cerca del centro. Aunque al principio dudábamos de que nos escucharan, la alcaldesa respondió con interés y apoyó nuestra iniciativa. En mi opinión, es fundamental que los jóvenes participemos en las decisiones locales. Si cada barrio redujera un poco el tráfico, el aire sería mucho más limpio. Espero que nuestro ejemplo anime a otros institutos a actuar.',
+            translation: 'Hei, jeg heter Clara og bor i Granada. De siste årene har vi merket at somrene blir stadig varmere og tørrere i Andalucía. Av denne grunn bestemte en gruppe elever på skolen min seg for å starte et miljøprosjekt i fjor høst. Først lagde vi en spørreundersøkelse for å finne ut hvordan elevene kom seg til skolen, og vi oppdaget at mange brukte bil selv på korte avstander. Deretter foreslo vi for kommunen å forbedre sykkelstiene og plante flere trær nær sentrum. Selv om vi i starten tvilte på at de ville høre på oss, svarte ordføreren med interesse og støttet initiativet vårt. Etter min mening er det avgjørende at ungdom deltar i lokale beslutninger. Hvis hvert nabolag reduserte trafikken litt, ville luften blitt mye renere. Jeg håper eksempelet vårt oppmuntrer andre skoler til å handle.',
+            questions: [
+                {
+                    id: 'clara-reason',
+                    prompt: 'Hva var bakgrunnen for miljøprosjektet på Claras skole?',
+                    options: [
+                        { id: 'summers', text: 'Somrene i Andalucía blir stadig varmere og tørrere.' },
+                        { id: 'buses', text: 'Det manglet skolebusser i hele Granada.' },
+                        { id: 'beach', text: 'Kommunen ba skolen om å rydde en strand.' },
+                        { id: 'sorting', text: 'Rektor ville innføre nye regler for søppelsortering.' }
+                    ],
+                    correctOptionId: 'summers',
+                    explanation: 'De har merket at somrene blir varmere og tørrere i Andalucía: «los veranos son cada vez más calurosos y secos en Andalucía».'
+                },
+                {
+                    id: 'clara-survey',
+                    prompt: 'Hva viste spørreundersøkelsen som elevene gjennomførte?',
+                    options: [
+                        { id: 'short-car', text: 'At mange elever brukte bil selv på korte strekninger.' },
+                        { id: 'all-biked', text: 'At nesten alle elevene allerede syklet til skolen.' },
+                        { id: 'far-away', text: 'At de fleste bodde over én time fra sentrum.' },
+                        { id: 'longer-days', text: 'At elevene ønsket lengre skoledager.' }
+                    ],
+                    correctOptionId: 'short-car',
+                    explanation: 'Undersøkelsen viste at mange brukte bil også på korte turer: «muchos usaban el coche incluso para trayectos cortos».'
+                },
+                {
+                    id: 'clara-proposal',
+                    prompt: 'Hva foreslo elevgruppen for kommunen?',
+                    options: [
+                        { id: 'bikes-trees', text: 'Å forbedre sykkelstiene og plante flere trær nær sentrum.' },
+                        { id: 'close-buses', text: 'Å stenge sentrum helt for alle busser.' },
+                        { id: 'parking', text: 'Å bygge en ny parkeringsplass ved skolen.' },
+                        { id: 'fields', text: 'Å gjøre alle fotballbaner om til parker.' }
+                    ],
+                    correctOptionId: 'bikes-trees',
+                    explanation: 'De foreslo bedre sykkelstier og flere trær: «mejorar los carriles bici y plantar más árboles cerca del centro».'
+                },
+                {
+                    id: 'clara-opinion',
+                    prompt: 'Hva mener Clara er spesielt viktig for å få til endring?',
+                    options: [
+                        { id: 'youth-voice', text: 'At ungdom deltar i lokale beslutninger.' },
+                        { id: 'politicians-only', text: 'At bare politikere tar miljøvalg uten å spørre skolene.' },
+                        { id: 'leave-cities', text: 'At alle flytter ut av byene om sommeren.' },
+                        { id: 'no-digital', text: 'At skolene slutter å bruke digitale hjelpemidler.' }
+                    ],
+                    correctOptionId: 'youth-voice',
+                    explanation: 'Clara understreker at ungdom må delta i lokale beslutninger: «es fundamental que los jóvenes participemos en las decisiones locales».'
+                }
+            ]
+        }, {
+            id: 'andres-guadalajara-b1',
+            title: 'Bedre søvn i Guadalajara',
+            level: 'B1',
+            region: 'Mexico',
+            place: 'Guadalajara',
+            theme: 'Helse og skjermvaner',
+            durationSeconds: 54.59,
+            intro: 'Andrés forteller om hvordan han endret skjerm- og søvnvanene sine i Guadalajara.',
+            fullAudio: 'Andres-Guadalajara-B1.mp3',
+            transcript: 'Hola, soy Andrés y estudio en Guadalajara, en México. Hace unos meses me di cuenta de que casi nunca descansaba bien porque miraba el teléfono hasta la medianoche. Me acostaba muy tarde, me costaba levantarme por la mañana y durante las clases perdía la concentración con facilidad. Un día, nuestra orientadora nos recomendó que dejáramos el celular fuera del dormitorio al menos una hora antes de dormir. Al principio me pareció casi imposible, ya que temía perderme mensajes importantes de mis amigos. Sin embargo, decidí probarlo durante dos semanas y sustituir la pantalla por un libro o algo de música tranquila. Además, empecé a salir a correr tres veces por semana con mi hermano. El cambio ha sido enorme: ahora duermo mejor, tengo más energía y rindo mucho más en los exámenes. Por último, he aprendido que desconectar un rato cada día también es cuidar la salud mental.',
+            translation: 'Hei, jeg heter Andrés og studerer i Guadalajara i Mexico. For noen måneder siden la jeg merke til at jeg nesten aldri fikk hvilt skikkelig fordi jeg så på telefonen helt til midnatt. Jeg la meg veldig sent, slet med å stå opp om morgenen og mistet lett konsentrasjonen i timene. En dag anbefalte rådgiveren vår oss å la mobilen ligge utenfor soverommet minst én time før leggetid. I begynnelsen virket det nesten umulig, siden jeg var redd for å gå glipp av viktige meldinger fra vennene mine. Likevel bestemte jeg meg for å prøve det i to uker og bytte ut skjermen med en bok eller litt rolig musikk. I tillegg begynte jeg å løpe tre ganger i uken med broren min. Forandringen har vært enorm: nå sover jeg bedre, har mer energi og presterer mye bedre på prøver. Til slutt har jeg lært at det å koble av en stund hver dag også handler om å ta vare på den psykiske helsen.',
+            questions: [
+                {
+                    id: 'andres-problem',
+                    prompt: 'Hva var hovedproblemet til Andrés for noen måneder siden?',
+                    options: [
+                        { id: 'late-phone', text: 'Han så på telefonen til midnatt, sov dårlig og mistet konsentrasjonen i timene.' },
+                        { id: 'evening-training', text: 'Han trente for mye sent på kvelden med broren sin.' },
+                        { id: 'long-commute', text: 'Han hadde for lang skolevei i Guadalajara.' },
+                        { id: 'no-music', text: 'Han klarte ikke å finne rolig musikk å høre på.' }
+                    ],
+                    correctOptionId: 'late-phone',
+                    explanation: 'Han så på telefonen til midnatt og mistet konsentrasjonen: «miraba el teléfono hasta la medianoche» og «perdía la concentración con facilidad».'
+                },
+                {
+                    id: 'andres-advice',
+                    prompt: 'Hvilket råd fikk elevene av rådgiveren?',
+                    options: [
+                        { id: 'outside-room', text: 'Å legge mobilen utenfor soverommet minst én time før leggetid.' },
+                        { id: 'quit-weekdays', text: 'Å slutte helt å bruke mobil på hverdager.' },
+                        { id: 'nine-pm', text: 'Å legge seg klokken ni hver eneste kveld.' },
+                        { id: 'homework-bed', text: 'Å gjøre lekser rett før man sovner.' }
+                    ],
+                    correctOptionId: 'outside-room',
+                    explanation: 'Rådgiveren anbefalte å la mobilen ligge utenfor soverommet minst én time før søvn: «dejáramos el celular fuera del dormitorio al menos una hora antes de dormir».'
+                },
+                {
+                    id: 'andres-worry',
+                    prompt: 'Hvorfor nølte Andrés i starten?',
+                    options: [
+                        { id: 'messages', text: 'Han var redd for å gå glipp av viktige meldinger fra vennene sine.' },
+                        { id: 'alarm', text: 'Han trengte telefonen som vekkerklokke på rommet.' },
+                        { id: 'no-books', text: 'Han hadde ingen bøker å lese hjemme.' },
+                        { id: 'brother-disagreed', text: 'Broren hans mente rådet var unødvendig.' }
+                    ],
+                    correctOptionId: 'messages',
+                    explanation: 'Han fryktet å gå glipp av meldinger fra venner: «temía perderme mensajes importantes de mis amigos».'
+                },
+                {
+                    id: 'andres-habit',
+                    prompt: 'Hvilken ny vane la han til i tillegg til å lese eller høre på rolig musikk?',
+                    options: [
+                        { id: 'running', text: 'Han begynte å løpe tre ganger i uken med broren sin.' },
+                        { id: 'swimming', text: 'Han begynte å svømme hver morgen før skolen.' },
+                        { id: 'book-club', text: 'Han meldte seg inn i en leseklubb på skolen.' },
+                        { id: 'no-coffee', text: 'Han sluttet å drikke kaffe etter lunsj.' }
+                    ],
+                    correctOptionId: 'running',
+                    explanation: 'Han begynte å løpe tre ganger i uken med broren sin: «empecé a salir a correr tres veces por semana con mi hermano».'
+                }
+            ]
         }];
         let dictationState = null;
         let listeningState = null;
@@ -4107,10 +4357,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         // HTTP audio needs anonymous CORS for network and service-worker byte ranges
         // to share a media buffer. Keep file:// playback outside the CORS fetch path.
         function listeningAudioUrl(story) { return story.fullAudio ? `audio/lyttehistorier/${encodeURIComponent(story.fullAudio.normalize('NFC')).replaceAll('%20',' ')}` : null; }
+        function getVisibleListeningStories(level = typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole') {
+            return LISTENING_STORIES.filter(story => typeof isCefrAllowedForLevel === 'function' ? isCefrAllowedForLevel(story.level || 'A1', level) : true);
+        }
         function renderListeningOverview() {
             const list = document.getElementById('listeningStoryList');
             if (!list) return;
-            list.innerHTML = LISTENING_STORIES.map(story => {
+            list.innerHTML = getVisibleListeningStories().map(story => {
                 const seconds = Number(story.durationSeconds) || 0;
                 const duration = seconds < 60 ? `ca. ${Math.round(seconds)} sekunder` : `ca. ${Math.round(seconds / 60)} minutt`;
                 return `<article class="dictation-story-card listening-story-card"><h3>${escapeHtml(story.title)}</h3><p>${escapeHtml(story.intro)}</p><p class="dictation-meta">${story.level} – ${story.region} – ${escapeHtml(story.place)}${story.fullAudio ? ' – ' + duration : ''}</p>${story.fullAudio
@@ -4344,7 +4597,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     <span id="dictationSpeedValue">${rate.toFixed(1).replace('.', ',')}×</span>
                 </div>
                 <label for="dictationAnswer">Skriv det du hører</label>
-                ${renderAccentHint('dictationAccentHint', 'Hold også inne n for ñ.', { targetId: 'dictationAnswer' })}
+                ${renderAccentHint('dictationAccentHint', '', { targetId: 'dictationAnswer' })}
                 <textarea id="dictationAnswer" rows="3" autocomplete="off" aria-describedby="dictationAccentHint">${escapeHtml(answer)}</textarea>
                 <div id="dictationSolution" class="dictation-solution hidden" aria-live="polite"></div>
                 <div id="dictationControls"><button id="dictationCheckBtn" class="btn btn-primary" disabled onclick="submitDictationAnswer()">Sjekk svar</button></div>`;
@@ -22709,6 +22962,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (typeof updateStats === 'function') updateStats();
             if (typeof renderVerbSelector === 'function') renderVerbSelector();
             if (typeof renderGrammarTopics === 'function') renderGrammarTopics();
+            if (typeof renderListeningOverview === 'function') renderListeningOverview();
             if (typeof renderBrainmap === 'function' && currentActivePage === 'brainmap') renderBrainmap();
             if (typeof renderHomePage === 'function' && currentActivePage === 'home' && !activeSessionType) renderHomePage();
         }
@@ -24405,10 +24659,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 panel.dataset.responseMode = question.responseMode;
                 panel.dataset.acceptedAnswer = getDiagnosisAnswerValue(question.acceptedAnswers[0]);
                 const diagnosisOptions = getDiagnosisOptions(question);
+                const expectsSpanish = question.direction !== 'es-no' && question.direction !== 'esToNo';
                 const answerControls = question.responseMode === 'typed'
                     ? `
-                        <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" aria-describedby="diagnosisAnswerAccentHint" onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitDiagnosisTypedAnswer(); }">
-                        ${renderAccentHint('diagnosisAnswerAccentHint')}
+                        <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" ${expectsSpanish ? 'aria-describedby="diagnosisAnswerAccentHint"' : ''} onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitDiagnosisTypedAnswer(); }">
+                        ${expectsSpanish ? renderAccentHint('diagnosisAnswerAccentHint', '', { targetId: 'diagnosisAnswerInput' }) : ''}
                         <button class="btn btn-primary" onclick="submitDiagnosisTypedAnswer()">Svar</button>
                     `
                     : `
@@ -26610,7 +26865,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 });
             }
             if (location.protocol === 'file:' || navigator.onLine) {
-                const stories = LISTENING_STORIES.filter(story => story.fullAudio && story.questions.length)
+                const visibleStories = typeof getVisibleListeningStories === 'function' ? getVisibleListeningStories() : LISTENING_STORIES;
+                const stories = visibleStories.filter(story => story.fullAudio && story.questions.length)
                     .sort((a, b) => a.level.localeCompare(b.level));
                 for (const story of stories) {
                     feed.push({
@@ -36441,7 +36697,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     <div class="recognition-actions"><button type="submit" id="recognitionLearningCheckBtn" class="btn btn-primary">Sjekk setningen</button><button type="button" id="recognitionLearningSkipBtn" class="btn btn-secondary" onclick="submitRecognitionLearning(true)">Jeg vet ikke ennå</button><button type="button" id="recognitionLearningHintBtn" class="btn btn-outline" onclick="showRecognitionLearningHint()" ${state.helped ? 'disabled' : ''}>${useTiles ? 'Vis støtte' : 'Vis ordbrikker (støtte)'}</button></div>
                     <p id="recognitionLearningHint" aria-live="polite">${state.helped ? 'Du bruker støtte. Riktige svar med støtte telles separat.' : ''}</p></fieldset></form>
                     <p id="recognitionLearningStatus" role="status"></p><div id="recognitionLearningFeedback" aria-live="polite"></div>`;
-                if (useTiles) updateRecognitionTokenViews();
+                if (useTiles) {
+                    updateRecognitionTokenViews();
+                } else {
+                    const recognitionInput = document.getElementById('recognitionLearningInput');
+                    if (recognitionInput) setupAccentInput(recognitionInput);
+                }
             }
             document.getElementById('recognitionLearningTitle')?.focus();
         }
@@ -38844,7 +39105,7 @@ Vil du øve på ${pronoun} likevel?`
                     <p id="verbPronounMeaning" class="conjugation-translation"><span lang="es">${promptPronoun}</span> = ${promptMeaning}</p>
                     ${reflexiveCue ? `<p class="conjugation-translation" id="verbReflexiveCue">${escapeHtml(reflexiveCue)}</p>` : ''}
 
-                    ${renderAccentHint('verbAccentHint', 'Hold også inne n for ñ, ? for ¿ eller ! for ¡.', { targetId: 'verbInput' })}
+                    ${renderAccentHint('verbAccentHint', '', { targetId: 'verbInput' })}
                     <div class="conjugation-input-container">
                         <input type="text" class="conjugation-input" id="verbInput"
                                placeholder="Skriv svaret..." autocomplete="off" aria-describedby="verbAccentHint" autofocus>
@@ -39679,8 +39940,8 @@ Vil du øve på ${pronoun} likevel?`
                 ? `<div class="app-accent-bar" role="group" aria-label="Spanske tegn">${chars.map(ch => `<button type="button" tabindex="-1" class="app-accent-btn" data-accent-char="${ch}" data-accent-target="${escapeHtml(targetId)}" aria-label="Sett inn ${ch}">${ch}</button>`).join('')}</div>`
                 : '';
             const tip = showButtons
-                ? `Hold inne en vokal på tastaturet (a → á) eller trykk på et tegn.${extra ? ` ${extra}` : ''}`
-                : `Hold inne en vokal på tastaturet, for eksempel a → á.${extra ? ` ${extra}` : ''}`;
+                ? `Hold inne en vokal, n, ? eller ! på tastaturet (a → á, n → ñ) eller trykk på et tegn.${extra ? ` ${extra}` : ''}`
+                : `Hold inne en vokal, n, ? eller ! på tastaturet, for eksempel a → á og n → ñ.${extra ? ` ${extra}` : ''}`;
             return `<p id="${id}" class="accent-hint">${tip}</p>${bar}`;
         }
 
