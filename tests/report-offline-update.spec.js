@@ -3,12 +3,13 @@ import { startStaticAppServer } from './helpers/static-app-server.js';
 import { legacyWorker } from './helpers/legacy-worker.js';
 import { openNavItem } from './helpers/nav.js';
 
-let server, version = 'test-a';
+let server, version = 'test-a', stripCssVersion = false;
 test.beforeAll(async () => {
   server = await startStaticAppServer({ transform: (filename, bytes) => {
     if (filename === 'sw.js' && version === 'legacy') return legacyWorker;
     if (filename === 'sw.js') return bytes.toString().replace(/const APP_BUILD = '[^']*'/, `const APP_BUILD = '${version}'`) + `\n// ${version}`;
     if (filename === 'index.html') return bytes.toString().replace(/name="app-build" content="[^"]*"/, `name="app-build" content="${version}"`);
+    if (filename === 'dist/tailwind.css' && stripCssVersion) return bytes.toString().replace(/--app-css-version:[^;]+;/g, '');
     return bytes;
   } });
 });
@@ -37,7 +38,10 @@ test('F12: upgrading the old v4 cache keeps downloaded audio and unrelated cache
   expect(await page.evaluate(() => practiceHistory[0].words)).toBe(3);
 });
 test.afterAll(async () => server.close());
-test.afterEach(() => server.setOffline(false));
+test.afterEach(() => {
+  server.setOffline(false);
+  stripCssVersion = false;
+});
 
 async function openApp(page) {
   await page.goto(server.url);
@@ -113,4 +117,41 @@ test('F12: same used profile receives build B and keeps answers through update a
   await context.setOffline(true); await page.reload();
   await expect(page.locator('meta[name="app-build"]')).toHaveAttribute('content', 'test-b');
   expect(await page.evaluate(() => practiceHistory.reduce((sum, entry) => sum + entry.words, 0))).toBe(1);
+});
+
+test('CSS self-healing reloads once on stale CSS, clears guard on recovery, and avoids infinite loops if CSS stays stale', async ({ page }) => {
+  let staleLoads = 0;
+  let loadEvents = 0;
+  page.on('load', () => { loadEvents += 1; });
+
+  await page.context().route('**/dist/tailwind.css*', async route => {
+    staleLoads += 1;
+    if (staleLoads <= 2) {
+      const response = await route.fetch();
+      const css = (await response.text()).replace(/--app-css-version:[^;]+;/g, '');
+      await route.fulfill({ response, body: css });
+      return;
+    }
+    await route.continue();
+  });
+
+  await page.goto(server.url);
+  await expect.poll(() => loadEvents).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => page.evaluate(() => ({
+    cssVersion: getComputedStyle(document.documentElement).getPropertyValue('--app-css-version').trim().replace(/^["']|["']$/g, ''),
+    guard: sessionStorage.getItem('spansk123_cssHealAttempt')
+  }))).toEqual({
+    cssVersion: '2026-12-04-ux4',
+    guard: null
+  });
+
+  await page.context().unrouteAll();
+
+  // Persistent stale CSS must reload at most once and stay guarded by sessionStorage
+  stripCssVersion = true;
+  loadEvents = 0;
+  await page.goto(server.url);
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('spansk123_cssHealAttempt'))).toBe('1');
+  await page.waitForTimeout(300);
+  expect(loadEvents).toBeLessThanOrEqual(2);
 });

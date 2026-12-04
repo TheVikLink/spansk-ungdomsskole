@@ -99,6 +99,7 @@
 }
 
 :root {
+    --app-css-version: "2026-12-04-ux4";
     --primary: #173a32;
     --primary-dark: #0f2b25;
     --primary-soft: #edf4f1;
@@ -1313,14 +1314,23 @@ textarea:focus-visible,
 @media (max-width: 640px) {
     .nav-bar {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr);
         align-items: center;
         padding: 8px 10px;
         gap: 6px;
     }
 
     body.in-practice-session .nav-bar,
-    body:has(#vocabStudy:not(.hidden), #mixedQuizStudy:not(.hidden), #verbExercise:not(.hidden), #grammarExercise:not(.hidden), #dictationExercise:not(.hidden), #listeningExercise:not(.hidden), #recognitionAnswerInput, #recognitionLearningInput) .nav-bar {
+    body:has(
+        #vocabPage:not(.hidden) #vocabStudy:not(.hidden),
+        #vocabPage:not(.hidden) #mixedQuizStudy:not(.hidden),
+        #vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionAnswerInput,
+        #vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionLearningInput,
+        #verbPage:not(.hidden) #verbExercise:not(.hidden),
+        #grammarPage:not(.hidden) #grammarExercise:not(.hidden),
+        #dictationPage:not(.hidden) #dictationExercise:not(.hidden),
+        #dictationPage:not(.hidden) #listeningExercise:not(.hidden)
+    ) .nav-bar {
         display: none;
     }
 
@@ -1330,17 +1340,19 @@ textarea:focus-visible,
     }
 
     .nav-brand {
-        font-size: 15px;
+        font-size: 16px;
         justify-content: flex-start;
-        grid-column: 1;
+        grid-column: 1 / -1;
         order: initial;
+        flex-shrink: 0;
         white-space: nowrap;
     }
 
     .user-info {
-        grid-column: 2;
+        grid-column: 1 / -1;
+        width: 100%;
         order: initial;
-        justify-content: flex-end;
+        justify-content: flex-start;
         flex-wrap: wrap;
         padding: 0;
         gap: 6px;
@@ -4993,7 +5005,9 @@ progress.session-progress-bar::-moz-progress-bar {
     .conjugation-table-grid {
         grid-template-columns: 1fr;
     }
+}
 
+@media (min-width: 641px) and (max-width: 768px) {
     .nav-brand {
         width: auto;
         justify-content: flex-start;

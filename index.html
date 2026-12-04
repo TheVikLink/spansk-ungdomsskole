@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="0ba6fb34278b657b">
+    <meta name="app-build" content="19c3438eab39b756">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -25962,11 +25962,14 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         const forms = getVerbAcceptedForms(verb, tense, pronounIndex);
                         if (!forms.length) continue;
                         const questionId = `mixed.verb.${tense}.${verb.infinitive}.${pronounIndex}`;
+                        const verbTranslation = verb.translation || verb.norwegian || '';
                         candidates.push({
                             questionId,
                             targetType: 'skill',
                             targetId: skillId,
-                            prompt: `${pronouns[pronounIndex]} + ${verb.infinitive} (${verb.norwegian})`,
+                            prompt: verbTranslation
+                                ? `${pronouns[pronounIndex]} + ${verb.infinitive} (${verbTranslation})`
+                                : `${pronouns[pronounIndex]} + ${verb.infinitive}`,
                             promptNo: null,
                             instructionNb: `Bøy verbet i ${tenseLabel}.`,
                             responseMode: 'typed',
@@ -28710,7 +28713,14 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function syncPracticeSessionBodyClass() {
             const active = Boolean(document.querySelector(
-                '#vocabStudy:not(.hidden), #mixedQuizStudy:not(.hidden), #verbExercise:not(.hidden), #grammarExercise:not(.hidden), #dictationExercise:not(.hidden), #listeningExercise:not(.hidden), #recognitionAnswerInput, #recognitionLearningInput'
+                '#vocabPage:not(.hidden) #vocabStudy:not(.hidden), ' +
+                '#vocabPage:not(.hidden) #mixedQuizStudy:not(.hidden), ' +
+                '#vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionAnswerInput, ' +
+                '#vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionLearningInput, ' +
+                '#verbPage:not(.hidden) #verbExercise:not(.hidden), ' +
+                '#grammarPage:not(.hidden) #grammarExercise:not(.hidden), ' +
+                '#dictationPage:not(.hidden) #dictationExercise:not(.hidden), ' +
+                '#dictationPage:not(.hidden) #listeningExercise:not(.hidden)'
             ));
             document.body?.classList.toggle('in-practice-session', active);
         }
@@ -28732,6 +28742,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (dictationState) endDictation();
             // Hide all pages
             document.getElementById('recognitionThemePanel').classList.add('hidden');
+            document.getElementById('vocabStudy').classList.add('hidden');
+            document.getElementById('mixedQuizStudy').classList.add('hidden');
+            document.getElementById('verbExercise').classList.add('hidden');
+            document.getElementById('grammarExercise').classList.add('hidden');
+            document.getElementById('dictationExercise').classList.add('hidden');
+            document.getElementById('listeningExercise').classList.add('hidden');
             document.getElementById('homePage').classList.add('hidden');
             document.getElementById('vocabPage').classList.add('hidden');
             document.getElementById('brainmapPage').classList.add('hidden');
@@ -41109,6 +41125,22 @@ Vil du øve på ${pronoun} likevel?`
                         : `Refleksivt verb: husk pronomenet «${REFLEXIVE_PRONOUNS[pronounIndex]}».`)
                 : (exercise.tense === 'imperativoNegativo' ? 'Nektende imperativ: no + konjunktiv.' : '');
 
+            const VERB_FEED_RECALL_CUES = {
+                presente: 'Cada día',
+                futuro: 'Mañana',
+                perfecto: 'Esta semana',
+                gerundio: 'Ahora mismo',
+                indefinido: 'Ayer',
+                imperfecto: 'En aquella época',
+                futuroSimple: 'El próximo año',
+                condicional: 'Con más tiempo',
+                imperativoAfirmativo: '',
+                imperativoNegativo: '',
+                subjuntivo: 'Es importante que',
+                pluscuamperfecto: 'Antes de eso'
+            };
+            const feedRecallCue = verbFeedRecall ? (VERB_FEED_RECALL_CUES[exercise.tense] || '') : '';
+
             document.getElementById('verbExerciseArea').innerHTML = `
                 <div class="conjugation-exercise">
                     ${renderAssignmentSessionGoal('verbs', 'verb')}
@@ -41120,7 +41152,7 @@ Vil du øve på ${pronoun} likevel?`
                     <div class="conjugation-tense">${tenseDisplay}</div>
 
                     <div class="conjugation-prompt">
-                        ${verbFeedRecall ? `<span>${{ presente: 'Cada día', futuro: 'Mañana', perfecto: 'Esta semana' }[exercise.tense]}</span>` : ''}
+                        ${feedRecallCue ? `<span>${escapeHtml(feedRecallCue)}</span>` : ''}
                         <span class="pronoun">${promptPronoun}</span> + ${verb.infinitive}
                     </div>
                     <p id="verbPronounMeaning" class="conjugation-translation"><span lang="es">${promptPronoun}</span> = ${promptMeaning}</p>
@@ -45228,17 +45260,74 @@ Vil du øve på ${pronoun} likevel?`
 
 
         // Initialize app
+        const EXPECTED_CSS_VERSION = '2026-12-04-ux4';
+        const CSS_HEAL_GUARD_KEY = 'spansk123_cssHealAttempt';
         let appRegistration = null;
+        let latestSwAppBuild = null;
+        function isTailwindStylesheetLoaded() {
+            const link = document.querySelector('link[rel="stylesheet"][href*="tailwind.css"]');
+            return Boolean(link && link.sheet);
+        }
+        function isLoadedCssStale() {
+            if (!isTailwindStylesheetLoaded()) return false;
+            const raw = getComputedStyle(document.documentElement).getPropertyValue('--app-css-version') || '';
+            const actual = raw.trim().replace(/^["']|["']$/g, '');
+            return actual !== EXPECTED_CSS_VERSION;
+        }
+        async function pruneStaleShellCaches(keepBuild = '') {
+            if (!('caches' in window)) return;
+            try {
+                const keys = await caches.keys();
+                const keepName = keepBuild ? `spansk123-shell-${keepBuild}` : '';
+                await Promise.all(
+                    keys
+                        .filter(key => key.startsWith('spansk123-shell-') && key !== keepName)
+                        .map(key => caches.delete(key))
+                );
+            } catch {}
+        }
+        async function healStaleStylesheet(registration = null) {
+            if (!location.protocol.startsWith('http') || navigator.onLine === false) return false;
+            if (!isLoadedCssStale()) {
+                try { sessionStorage.removeItem(CSS_HEAL_GUARD_KEY); } catch {}
+                return false;
+            }
+            try {
+                if (sessionStorage.getItem(CSS_HEAL_GUARD_KEY) === '1') return false;
+                sessionStorage.setItem(CSS_HEAL_GUARD_KEY, '1');
+            } catch {
+                return false;
+            }
+            await pruneStaleShellCaches('');
+            if (registration) {
+                try { await registration.update(); } catch {}
+            } else if ('serviceWorker' in navigator) {
+                try {
+                    const existing = await navigator.serviceWorker.getRegistration('./sw.js');
+                    if (existing) await existing.update();
+                } catch {}
+            }
+            location.reload();
+            return true;
+        }
         function showAppUpdate(build) {
+            if (build) latestSwAppBuild = build;
             if (build === document.querySelector('meta[name="app-build"]').content || document.getElementById('appUpdateNotice')) return;
             document.body.insertAdjacentHTML('afterbegin', '<div id="appUpdateNotice" class="grammar-feedback" role="status">En oppdatert versjon er klar. Avslutt økten før du laster den inn. Fremgangen beholdes. <button class="btn btn-primary btn-sm" onclick="applyAppUpdate()">Last inn oppdateringen</button></div>');
         }
-        function applyAppUpdate() {
+        async function applyAppUpdate() {
             const visibleGame = ['sentencePuzzleGame', 'lingoLinksGame', 'verbInvadersGame', 'prepoInvadersGame'].some(id => document.getElementById(id)?.getClientRects().length);
             const visibleDiagnosis = document.getElementById('diagnosisPanel')?.getClientRects().length && loadDiagnosisState().status === 'in_progress';
             if (activeSessionType || visibleGame || (dictationState && !dictationState.completed) || visibleDiagnosis || document.querySelector('.settings-modal')) {
                 showToast('Avslutt økten eller lukk dialogen først. Svaret ditt beholdes på skjermen.', 'info');
                 return;
+            }
+            if (navigator.onLine !== false) {
+                const keepBuild = latestSwAppBuild || document.querySelector('meta[name="app-build"]')?.content || '';
+                await pruneStaleShellCaches(keepBuild);
+                if (appRegistration) {
+                    try { await appRegistration.update(); } catch {}
+                }
             }
             location.reload();
         }
@@ -45281,13 +45370,20 @@ Vil du øve på ${pronoun} likevel?`
                     if (event.data?.type === 'APP_BUILD') showAppUpdate(event.data.build);
                 });
                 navigator.serviceWorker.addEventListener('controllerchange', () => navigator.serviceWorker.controller?.postMessage({ type: 'GET_APP_BUILD' }));
-                window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(registration => {
+                window.addEventListener('load', async () => {
+                    let registration = null;
+                    try {
+                        registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
                         appRegistration = registration;
                         navigator.serviceWorker.controller?.postMessage({ type: 'GET_APP_BUILD' });
-                    }).catch(error => {
+                    } catch (error) {
                         console.warn('Service worker registration failed', error);
-                    });
+                    }
+                    await healStaleStylesheet(registration);
+                });
+            } else if (location.protocol.startsWith('http')) {
+                window.addEventListener('load', () => {
+                    healStaleStylesheet(null);
                 });
             }
 
