@@ -1297,4 +1297,122 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
     });
     expect(clearedKey).toBeNull();
   });
+
+  test('renders all 12 verb tenses in recall mode without undefined and never builds undefined VGS verb quiz prompts', async ({ page }) => {
+    await page.goto(appUrl);
+    await page.locator('#studentNameInput').fill('Verb Sjekk');
+    await page.locator('.login-btn-primary').click();
+
+    const audit = await page.evaluate(() => {
+      const tenseKeys = Object.keys(VERB_TENSE_LABELS);
+      const feedResults = {};
+      for (const tense of tenseKeys) {
+        selectedVerbs = new Set(['hablar']);
+        selectedTense = tense;
+        startVerbSession({
+          exercises: [{
+            verb: verbDatabase.hablar,
+            tense,
+            pronounIndex: tense.startsWith('imperativo') ? 1 : 0
+          }],
+          feedRecall: true
+        });
+        const promptEl = document.querySelector('#verbExerciseArea .conjugation-prompt');
+        const spans = [...promptEl.querySelectorAll('span')].map(el => ({
+          cls: el.className,
+          text: el.textContent.trim()
+        }));
+        feedResults[tense] = {
+          promptText: promptEl.textContent.replace(/\s+/g, ' ').trim(),
+          spans,
+          hasEmptySpan: spans.some(s => s.text.length === 0)
+        };
+      }
+      endVerbSession();
+      verbFeedRecall = false;
+
+      const candidateIssues = [];
+      for (const level of ['ungdomsskole', 'vgs1', 'vgs2']) {
+        const candidates = buildFrontierVerbQuizCandidates({
+          level,
+          learningProgress: normalizeLearningProgress(null)
+        });
+        for (const c of candidates) {
+          if (/undefined|\bnull\b|\(\s*\)/i.test(`${c.prompt} ${c.instructionNb}`)) {
+            candidateIssues.push({ level, id: c.questionId, prompt: c.prompt });
+          }
+        }
+      }
+
+      return { tenseKeys, feedResults, candidateIssues };
+    });
+
+    expect(audit.tenseKeys).toHaveLength(12);
+    expect(audit.candidateIssues).toEqual([]);
+    for (const tense of audit.tenseKeys) {
+      const entry = audit.feedResults[tense];
+      expect(entry.promptText, `tense ${tense}`).not.toContain('undefined');
+      expect(entry.hasEmptySpan, `empty span for ${tense}`).toBe(false);
+    }
+    expect(audit.feedResults.subjuntivo.promptText).toContain('Es importante que');
+    expect(audit.feedResults.imperativoNegativo.spans.filter(s => !s.cls)).toEqual([]);
+  });
+
+  test('keeps mobile nav visible after Dagens quiz or recognition panel and prevents 390px header squeeze', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(appUrl);
+    await page.locator('#studentNameInput').fill('Aleksander Kristiansen-Solberg');
+    await page.locator('.login-btn-primary').click();
+
+    await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: Ungdomsskole');
+    const headerLayout = await page.evaluate(() => {
+      const brand = document.querySelector('.nav-brand');
+      const userInfo = document.querySelector('.user-info');
+      const range = document.createRange();
+      range.selectNodeContents(brand);
+      const lineRects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+      const uniqueTops = new Set(lineRects.map(r => Math.round(r.top)));
+      return {
+        brandBox: brand.getBoundingClientRect().toJSON(),
+        userInfoBox: userInfo.getBoundingClientRect().toJSON(),
+        brandLineCount: uniqueTops.size,
+        overflow: document.documentElement.scrollWidth > window.innerWidth
+      };
+    });
+
+    expect(headerLayout.overflow).toBe(false);
+    expect(headerLayout.brandLineCount).toBe(1);
+    expect(headerLayout.brandBox.bottom).toBeLessThanOrEqual(headerLayout.userInfoBox.top + 2);
+
+    // Start Dagens quiz -> nav bar hides during active quiz -> Se Kunnskapskart restores nav bar
+    await openNavItem(page, '#navVocab');
+    await page.locator('#startMixedQuizBtn').click();
+    await expect(page.locator('#mixedQuizStudy')).toBeVisible();
+    await expect(page.locator('.nav-bar')).toBeHidden();
+
+    await page.evaluate(() => {
+      mixedQuizState.answered = mixedQuizState.quiz.items.length;
+      finishMixedQuiz();
+    });
+    await page.locator('#mixedQuizQuestion').getByRole('button', { name: 'Se Kunnskapskart' }).first().click();
+    await expect(page.locator('#brainmapPage')).toBeVisible();
+    await expect(page.locator('#mixedQuizStudy')).toBeHidden();
+    await expect(page.locator('.nav-bar')).toBeVisible();
+    expect(await page.evaluate(() => document.body.classList.contains('in-practice-session'))).toBe(false);
+
+    // Even if recognition inputs remain inside hidden #recognitionThemePanel, nav bar stays visible on other pages
+    await page.evaluate(() => {
+      showPage('vocab');
+      const panel = document.getElementById('recognitionThemePanel');
+      panel.classList.remove('hidden');
+      panel.innerHTML = '<input id="recognitionAnswerInput" value="hola">';
+      syncPracticeSessionBodyClass();
+    });
+    await expect(page.locator('.nav-bar')).toBeHidden();
+
+    await page.evaluate(() => showPage('brainmap'));
+    await expect(page.locator('#brainmapPage')).toBeVisible();
+    await expect(page.locator('.nav-bar')).toBeVisible();
+    expect(await page.evaluate(() => document.body.classList.contains('in-practice-session'))).toBe(false);
+  });
 });

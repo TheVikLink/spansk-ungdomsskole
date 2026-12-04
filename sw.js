@@ -1,5 +1,5 @@
 // Generated build identifier; run npm run build:app after changing app assets.
-const APP_BUILD = '0ba6fb34278b657b';
+const APP_BUILD = '19c3438eab39b756';
 const CACHE_NAME = `spansk123-shell-${APP_BUILD}`;
 const AUDIO_CACHE = 'spansk123-audio-v1';
 const APP_SHELL = ['./index.html', './dist/tailwind.css', './manifest.webmanifest'];
@@ -70,15 +70,57 @@ async function audioResponse(request) {
   return new Response(bytes.slice(start, end + 1), { status: 206, headers });
 }
 
+async function networkFirstShell(request, isHtmlShell) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const response = await fetch(request, { cache: 'no-cache' });
+    const contentType = (response.headers.get('content-type') || '').toLowerCase();
+    const expectedType = isHtmlShell ? 'text/html' : 'text/css';
+    if (response.ok && !response.redirected && contentType.includes(expectedType)) {
+      if (isHtmlShell) {
+        const url = new URL(request.url);
+        const scopeUrl = new URL(self.registration.scope);
+        const relPath = url.pathname.startsWith(scopeUrl.pathname)
+          ? url.pathname.slice(scopeUrl.pathname.length)
+          : url.pathname;
+        if (relPath === '' || relPath === 'index.html') {
+          await cache.put(absolute('./'), response.clone());
+          await cache.put(absolute('./index.html'), response.clone());
+        } else {
+          await cache.put(request, response.clone());
+        }
+      } else {
+        await cache.put(absolute('./dist/tailwind.css'), response.clone());
+      }
+    }
+    return response;
+  } catch {
+    const cached = isHtmlShell
+      ? (await cache.match(request, { ignoreSearch: true }) || await cache.match(absolute('./index.html')))
+      : (await cache.match(absolute('./dist/tailwind.css'), { ignoreSearch: true }) || await cache.match(request, { ignoreSearch: true }));
+    if (cached && !(request.mode === 'navigate' && cached.redirected)) return cached;
+    return new Response('Filen er ikke tilgjengelig uten nett.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  const pathname = new URL(request.url).pathname;
+  const url = new URL(request.url);
+  const pathname = url.pathname;
   // Authenticated school routes and licensed lesson packs are always network-only.
   // Never let the public offline app cache, replay, or intercept paywall redirects.
   if (pathname === '/school' || pathname.startsWith('/school/') || pathname === '/undervisning' || pathname.startsWith('/undervisning/') || pathname.startsWith('/api/') || pathname.startsWith('/auth/') || pathname.startsWith('/_vercel/')) return;
   if (request.url.startsWith(absolute('audio/diktat/')) || request.url.startsWith(absolute('audio/lyttehistorier/')) || request.url.startsWith(absolute('audio/uttale/refold-v1/'))) {
     event.respondWith(audioResponse(request));
+    return;
+  }
+  const scopeUrl = new URL(self.registration.scope);
+  const relPath = pathname.startsWith(scopeUrl.pathname) ? pathname.slice(scopeUrl.pathname.length) : pathname;
+  const isHtmlShell = request.mode === 'navigate' || relPath === '' || relPath === 'index.html';
+  const isCssShell = relPath === 'dist/tailwind.css';
+  if (isHtmlShell || isCssShell) {
+    event.respondWith(networkFirstShell(request, isHtmlShell));
     return;
   }
   event.respondWith((async () => {
