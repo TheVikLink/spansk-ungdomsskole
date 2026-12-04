@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 const catalogUrl = pathToFileURL(path.resolve('undervisning/index.html')).toString();
@@ -20,7 +21,7 @@ test.describe('QA audit regressions', () => {
   test('uses Kunnskapskart label, keeps Gloser filter clean, hides Vis flere at end, and renders Statistics modal', async ({ page }) => {
     await openStudentApp(page, 'home');
 
-    await expect(page.locator('#navBrainmap')).toContainText('Kunnskapskart');
+    await expect(page.locator('#navBrainmap')).toContainText('Mitt nivå');
 
     // Clicking "Vis flere" repeatedly should eventually hide the button without duplicating cards
     const moreBtn = page.locator('#homeFeedMore');

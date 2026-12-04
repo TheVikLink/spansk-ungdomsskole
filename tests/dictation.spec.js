@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
@@ -119,7 +120,7 @@ test.describe('lyttehistorier og fortellingsbasert diktat', () => {
   test('viser fem historier med lyd og filtrerer på nivå og region', async ({ page }) => {
     await page.goto(appUrl);
     await page.evaluate(() => { localStorage.clear(); studentName = 'Diktat-test'; showMainApp(); });
-    await page.locator('#navDictation').click();
+    await openNavItem(page, '#navDictation');
     await expect(page.locator('#dictationPage')).toBeVisible();
     await expect(page.locator('#dictationStoryList .dictation-story-card')).toHaveCount(5);
     await expect(page.getByRole('heading', { name: 'Biblioteket i Buenos Aires' })).toHaveCount(1);

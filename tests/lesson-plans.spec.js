@@ -17,6 +17,9 @@ test('lærer åpner timekatalogen og eleven bruker riktig glosesett, skriving, l
     await page.goto(server.url + 'index.html');
     await page.locator('#studentNameInput').fill('Tematest');
     await page.locator('.login-btn-primary').click();
+    const teacherLink = page.getByRole('navigation').getByRole('link', { name: 'For lærere', exact: true });
+    await expect(teacherLink).toBeVisible();
+    await teacherLink.click();
     const lessonNavigation = page.getByRole('navigation').getByRole('link', { name: 'Undervisningstimer', exact: true });
     await expect(lessonNavigation).toBeVisible();
     await lessonNavigation.click();

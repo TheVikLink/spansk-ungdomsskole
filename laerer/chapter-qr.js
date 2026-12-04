@@ -13,7 +13,92 @@
   const svgWrap = document.getElementById('chapterQrSvgWrap');
   const statusEl = document.getElementById('chapterQrStatus');
 
+  const ACCENT_MAP = {
+    a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', n: 'ñ',
+    A: 'Á', E: 'É', I: 'Í', O: 'Ó', U: 'Ú', N: 'Ñ',
+    '?': '¿', '!': '¡',
+  };
+
+  function insertCharacter(input, char) {
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    input.setRangeText(char, start, end, 'end');
+    if (input.selectionEnd === input.value.length) {
+      input.scrollLeft = input.scrollWidth;
+      if (input.tagName === 'TEXTAREA') input.scrollTop = input.scrollHeight;
+    }
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function setupAccentInput(inputElement) {
+    if (!inputElement || inputElement.dataset.accentInputReady === 'true') return;
+    inputElement.dataset.accentInputReady = 'true';
+    const longPressTimers = new Map();
+    const canHandle = (e) => !inputElement.disabled && !inputElement.readOnly && !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey;
+
+    inputElement.addEventListener('keypress', (e) => {
+      if (ACCENT_MAP[e.key] && canHandle(e)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+
+    inputElement.addEventListener('keydown', (e) => {
+      const key = e.key;
+      const physicalKey = e.code || key;
+      if (!ACCENT_MAP[key] || !canHandle(e)) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (e.repeat) return;
+
+      if (longPressTimers.has(physicalKey)) {
+        clearTimeout(longPressTimers.get(physicalKey));
+        longPressTimers.delete(physicalKey);
+      }
+
+      const start = inputElement.selectionStart ?? inputElement.value.length;
+      const plainCharacter = e.shiftKey ? key.toUpperCase() : key;
+      insertCharacter(inputElement, plainCharacter);
+      const insertedPosition = start + 1;
+
+      const timer = setTimeout(() => {
+        const value = inputElement.value;
+        const insertedChar = value.charAt(insertedPosition - 1);
+        if ((!e.shiftKey || key === '?' || key === '!') && insertedChar === plainCharacter && !inputElement.disabled && !inputElement.readOnly) {
+          const selectionStart = inputElement.selectionStart;
+          const selectionEnd = inputElement.selectionEnd;
+          inputElement.setRangeText(ACCENT_MAP[key], insertedPosition - 1, insertedPosition, 'preserve');
+          inputElement.selectionStart = selectionStart;
+          inputElement.selectionEnd = selectionEnd;
+          if (inputElement.selectionEnd === inputElement.value.length) {
+            inputElement.scrollLeft = inputElement.scrollWidth;
+            if (inputElement.tagName === 'TEXTAREA') inputElement.scrollTop = inputElement.scrollHeight;
+          }
+          inputElement.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        longPressTimers.delete(physicalKey);
+      }, 400);
+      longPressTimers.set(physicalKey, timer);
+    }, true);
+
+    inputElement.addEventListener('keyup', (e) => {
+      const physicalKey = e.code || e.key;
+      if (!longPressTimers.has(physicalKey)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      clearTimeout(longPressTimers.get(physicalKey));
+      longPressTimers.delete(physicalKey);
+    }, true);
+
+    inputElement.addEventListener('blur', () => {
+      for (const timer of longPressTimers.values()) clearTimeout(timer);
+      longPressTimers.clear();
+    });
+  }
+
   if (!qrLib || !wordsInput || !generateBtn || !outputBox) return;
+  setupAccentInput(wordsInput);
 
   const SAMPLE_TITLE = 'Kapittel 4: Fritid og venner';
   const SAMPLE_WORDS = [

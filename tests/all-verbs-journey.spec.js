@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).href;
 const people = ['yo', 'tú', 'él/ella', 'nosotros', 'ellos'];
@@ -48,9 +49,11 @@ for (const [button, tense] of [
     await page.goto(appUrl);
     await page.locator('#studentNameInput').fill('Verbelev');
     await page.locator('.login-btn-primary').click();
-    await page.locator('#navVerbs').click();
+    await openNavItem(page, '#navVerbs');
 
     const settings = page.locator('#verbSettings');
+    await settings.locator('#verbCustomizeDisclosure > summary').click();
+    await settings.locator('#verbIndividualDisclosure > summary').click();
     const exercise = page.locator('#verbExerciseArea');
     const verbs = await page.evaluate(() => getVisibleVerbEntries().map(([, v]) => v.infinitive));
     expect(verbs.length).toBeGreaterThan(0);

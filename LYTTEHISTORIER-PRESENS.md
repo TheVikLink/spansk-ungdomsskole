@@ -1,10 +1,10 @@
 # Lyttehistorier – Inés og Diego i presens
 
-Oppdatert 15. september 2026. Erstatter fortidsversjonene for disse to historiene. Begge er selvstendige lyttehistorier, ikke diktater.
+Begge historiene er skrevet i presens og fungerer som selvstendige lyttehistorier i [`src/data/listening-stories.json`](src/data/listening-stories.json), adskilt fra diktatene.
 
 Alle bøyde verb står i presens. `quiero ir` og `me gusta ayudar` bruker infinitiv etter et verb i presens; de er ikke nye verbtider. `cerrado` beskriver en stengt heis sammen med `está`.
 
-Nye opptak ble levert 16. september 2026 og er koblet til historiene: `Hola soy Inés.mp3` (Inés, 30,900 sekunder) og `Diego de Cartagena.mp3` (Diego, 32,124 sekunder). Tidligere WAV-filer er bevart, men er ikke koblet til disse manusene; de nye filnavnene hindrer gjenbruk av gamle offline-kopier. Filene er teknisk kontrollert for dekoding og offline-avspilling, men opptakenes manus-samsvar, uttale, lydkvalitet og tempo er ikke lærergodkjent.
+De tilknyttede opptakene er `Hola soy Inés.mp3` (Inés, 44,41 sekunder) og `Diego de Cartagena.mp3` (Diego, 46,47 sekunder). Tidligere WAV-filer ligger i mappen uten kobling til disse oppgavene. Filene er teknisk kontrollert for dekoding og offline-avspilling, mens manussamsvar, uttale, lydkvalitet og tempo kontrolleres av lærer før elevbruk (`spansk-ungdomsskole-4or0`).
 
 Dette innlesingsmanuset er også oppdatert i Google-dokumentet «Lytteforståelse historier» i mappen «Spansk nettside».
 
@@ -46,4 +46,4 @@ Verbformer i presens: me llamo, vivo, es, voy, organiza, lleva, hay, recogemos, 
 
 ## Før elevbruk
 
-Læreren må lytte gjennom begge MP3-filene og kontrollere hele opptaket mot manuset, særlig uttale, pauser og tempo. Inés har 92 ord på 30,900 sekunder og Diego 98 ord på 32,124 sekunder, om lag 179 og 183 ord i minuttet dersom hele manuset er innlest. Det er ikke en godkjent A1-hastighet. Vurder også `ascensor`, `puerto`, `recogemos`, `guantes`, `peligroso` og `tortugas` opp mot klassens ordforråd, og prøv spørsmålene uten tekststøtte før elevbruk.
+Læreren må lytte gjennom begge MP3-filene og kontrollere hele opptaket mot manuset, særlig uttale, pauser og tempo. Inés har 92 ord på 44,41 sekunder (omtrent 124 ord i minuttet) og Diego 98 ord på 46,47 sekunder (omtrent 127 ord i minuttet). Vurder også `ascensor`, `puerto`, `recogemos`, `guantes`, `peligroso` og `tortugas` opp mot klassens ordforråd, og prøv spørsmålene uten tekststøtte før elevbruk.

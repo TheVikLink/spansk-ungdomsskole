@@ -950,6 +950,7 @@ async function openAssignment(item, fromPractice = false) {
       placeholder: 'Skriv svaret på spansk',
       value: typedText,
       disabled: Boolean(pendingSubmission),
+      'aria-describedby': 'schoolHomeworkAccentHint',
     });
     setupAccentInput(textInput);
     textInput.addEventListener('input', () => {
@@ -971,7 +972,7 @@ async function openAssignment(item, fromPractice = false) {
       accentBtn.addEventListener('mousedown', (event) => { event.preventDefault(); });
       accentRow.append(accentBtn);
     }
-    const accentHint = node('p', 'Hold inne a, e, i, o, u, n eller ? og ! på tastaturet for spanske tegn, eller klikk på knappene over.', { className: 'hint' });
+    const accentHint = node('p', 'Hold inne a, e, i, o, u, n eller ? og ! på tastaturet for spanske tegn, eller klikk på knappene over.', { id: 'schoolHomeworkAccentHint', className: 'hint' });
     textWrap.append(field('Skriv svaret på spansk', textInput), accentRow, accentHint);
     textWrap.hidden = !typingMode;
     fieldset.hidden = typingMode;

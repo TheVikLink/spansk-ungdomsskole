@@ -3,6 +3,7 @@ import { readFileSync, mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { startStaticAppServer } from './helpers/static-app-server.js';
+import { openNavItem } from './helpers/nav.js';
 
 const pack = JSON.parse(readFileSync('data/culture-packages.json')).packages[0];
 let server;
@@ -51,7 +52,7 @@ test('optional words stay out of the default category selection after activation
   await page.locator('#studentNameInput').fill('Demo');
   await page.locator('.login-btn-primary').click();
   const originalCount = await page.evaluate(() => cards.length);
-  await page.locator('#navVocab').click();
+  await openNavItem(page, '#navVocab');
   await page.locator('#vocabCategoryDisclosure summary').click();
   const category = page.locator('[data-category="culture:jul-spania-chile"]');
   await expect(category).toHaveAttribute('aria-pressed', 'false');
@@ -61,7 +62,7 @@ test('optional words stay out of the default category selection after activation
   await page.getByRole('button', { name: 'Velg alle', exact: true }).click();
   expect(await page.evaluate(() => getFilteredCards().some(card => card.cultureSetId))).toBe(false);
   await page.reload();
-  await page.locator('#navVocab').click();
+  await openNavItem(page, '#navVocab');
   expect(await page.evaluate(() => getFilteredCards().some(card => card.cultureSetId))).toBe(false);
   expect(await page.evaluate(() => cards.length)).toBe(originalCount + 7);
 });

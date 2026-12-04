@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="c9e395c4ffc18d92">
+    <meta name="app-build" content="95f1d59f3c58e808">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -182,28 +182,28 @@
             </span>
         </div>
         <!-- Navigation Bar -->
-        <nav class="nav-bar">
+        <nav class="nav-bar" aria-label="Hovedmeny">
             <div class="nav-brand">Spansk på 1-2-3</div>
             <div class="nav-links">
-                <button class="nav-link" onclick="showPage('home')" id="navHome">Start</button>
-                <button class="nav-link active" onclick="showPage('vocab')" id="navVocab" aria-current="page">Gloser</button>
-                <button class="nav-link" onclick="showPage('brainmap')" id="navBrainmap">Kunnskapskart</button>
-                <button class="nav-link" onclick="showPage('verbs')" id="navVerbs">Verb</button>
-                <button class="nav-link" onclick="showPage('grammar')" id="navGrammar">Grammatikk</button>
-                <a class="nav-link" id="navExam" href="eksamen/index.html">Eksamen</a>
-                <a class="nav-link" id="navLessons" href="undervisning/index.html">Undervisningstimer</a>
-                <details class="nav-more" open>
-                    <summary>Flere områder <span class="nav-more-hint">Spill og lytteøvelser</span></summary>
-                    <div class="nav-more-links">
-                        <button class="nav-link" onclick="showPage('games')" id="navGames">Spill</button>
+                <button class="nav-link" onclick="showPage('home')" id="navHome">Øv</button>
+                <details class="nav-more" id="navExploreMenu">
+                    <summary id="navExploreSummary">Utforsk <span class="nav-more-hint" id="navExploreHint">Gloser, verb og flere øvelser</span></summary>
+                    <div class="nav-more-links" role="group" aria-label="Utforsk øvingsområder">
+                        <button class="nav-link" onclick="showPage('vocab')" id="navVocab">Gloser</button>
+                        <button class="nav-link" onclick="showPage('verbs')" id="navVerbs">Verb</button>
+                        <button class="nav-link" onclick="showPage('grammar')" id="navGrammar">Grammatikk</button>
                         <button class="nav-link" onclick="showPage('dictation')" id="navDictation">Lytteøvelser</button>
                         <button class="nav-link" onclick="showPage('pronunciation')" id="navPronunciation"><span aria-hidden="true">🔊</span> Uttale</button>
+                        <button class="nav-link" onclick="showPage('games')" id="navGames">Spill</button>
                         <button class="nav-link homework-nav" onclick="showPage('homework')" id="navHomework">Lekse</button>
+                        <a class="nav-link nav-exam-link" id="navExam" href="eksamen/index.html">Eksamen <span class="nav-exam-badge" id="navExamBadge" hidden>Anbefalt for VGS</span></a>
                     </div>
                 </details>
+                <button class="nav-link" onclick="showPage('brainmap')" id="navBrainmap">Mitt nivå</button>
             </div>
             <div class="user-info" id="userInfo">
                 <button type="button" id="practiceLevelPill" class="practice-level-pill" onclick="showSettings('level')" aria-label="Aktivt nivå: Ungdomsskole (A0–A1). Endre nivå">Nivå: Ungdomsskole</button>
+                <a class="nav-teacher-link" id="navTeacher" href="laerer/index.html">For lærere</a>
                 <span class="user-name" id="userName"></span>
                 <button class="logout-btn" onclick="showSettings()" title="Innstillinger" aria-label="Innstillinger">Innstillinger</button>
             </div>
@@ -261,7 +261,7 @@
                             <span class="vocab-mode-icon">🔁</span>
                             <span class="vocab-mode-title">Repetere ord</span>
                             <span class="vocab-mode-text">Øv på alle ord som er klare for repetisjon.</span>
-                            <span class="vocab-mode-recommended">Anbefalt i dag</span>
+                            <span class="vocab-mode-recommended" hidden>Anbefalt i dag</span>
                             <span class="vocab-mode-meta" id="reviewModeMeta">0 ord klare</span>
                         </button>
                         <button type="button" class="vocab-mode-card mixed" data-vocab-mode="mixed" aria-pressed="true" onclick="selectVocabMode('mixed')">
@@ -275,28 +275,31 @@
                             <span class="vocab-mode-icon">✨</span>
                             <span class="vocab-mode-title">Lære nye ord</span>
                             <span class="vocab-mode-text">Start en kort økt med nye ord fra kategoriene du velger.</span>
-                            <span class="vocab-mode-recommended">Anbefalt i dag</span>
+                            <span class="vocab-mode-recommended" hidden>Anbefalt i dag</span>
                             <span class="vocab-mode-meta" id="newModeMeta">10 nye ord</span>
                         </button>
                     </div>
 
-                    <div class="vocab-limits-grid">
-                        <label class="vocab-limit-card">
-                            <span class="setting-label">Nye ord</span>
-                            <span class="setting-hint">For økter med nye ord</span>
-                            <input type="number" id="newCardsLimit" min="0" max="50" value="10">
-                        </label>
-                        <label class="vocab-limit-card">
-                            <span class="setting-label">Maks repetisjoner</span>
-                            <span class="setting-hint">For repetisjonsøkter</span>
-                            <input type="number" id="reviewCardsLimit" min="0" max="200" value="50">
-                        </label>
-                        <label class="vocab-limit-card">
-                            <span class="setting-label">Maks minutter</span>
-                            <span class="setting-hint">0 betyr ingen tidsgrense</span>
-                            <input type="number" id="sessionTimeLimit" min="0" max="60" value="0">
-                        </label>
-                    </div>
+                    <details class="settings-section vocab-customize-disclosure" id="vocabCustomizeDisclosure">
+                        <summary>⚙️ Tilpass økt <span class="customize-summary-hint" id="vocabCustomizeSummary">10 nye ord, maks 50 repetisjoner</span></summary>
+                        <div class="vocab-limits-grid">
+                            <label class="vocab-limit-card">
+                                <span class="setting-label">Nye ord</span>
+                                <span class="setting-hint">For økter med nye ord</span>
+                                <input type="number" id="newCardsLimit" min="0" max="50" value="10">
+                            </label>
+                            <label class="vocab-limit-card">
+                                <span class="setting-label">Maks repetisjoner</span>
+                                <span class="setting-hint">For repetisjonsøkter</span>
+                                <input type="number" id="reviewCardsLimit" min="0" max="200" value="50">
+                            </label>
+                            <label class="vocab-limit-card">
+                                <span class="setting-label">Maks minutter</span>
+                                <span class="setting-hint">0 betyr ingen tidsgrense</span>
+                                <input type="number" id="sessionTimeLimit" min="0" max="60" value="0">
+                            </label>
+                        </div>
+                    </details>
 
                     <details class="settings-section vocab-category-disclosure" id="vocabCategoryDisclosure">
                         <summary>📚 Velg kategori for nye ord</summary>
@@ -458,80 +461,88 @@
                     <button type="button" class="btn btn-primary" id="startRecommendedVerbBtn" onclick="startRecommendedVerbSession()">▶️ Start anbefalt økt</button>
                 </section>
 
-                <div class="settings-section">
-                    <h3>📝 Velg verbtid</h3>
-                    <div class="tense-selector" id="verbTenseSelector">
-                        <button class="tense-btn active" data-tense="presente" data-min-level="A1" onclick="selectTense('presente')" id="tensePresente">Presens</button>
-                        <button class="tense-btn" data-tense="futuro" data-min-level="A1" onclick="selectTense('futuro')" id="tenseFuturo">Fremtid (ir a)</button>
-                        <button class="tense-btn" data-tense="perfecto" data-min-level="A1" onclick="selectTense('perfecto')" id="tensePerfecto">Presens perfektum</button>
-                        <button class="tense-btn" data-tense="gerundio" data-min-level="A1" onclick="selectTense('gerundio')" id="tenseGerundio">Gerundium</button>
-                        <button class="tense-btn" data-tense="indefinido" data-min-level="A2" onclick="selectTense('indefinido')" id="tenseIndefinido" hidden>Preteritum (indefinido)</button>
-                        <button class="tense-btn" data-tense="imperfecto" data-min-level="A2" onclick="selectTense('imperfecto')" id="tenseImperfecto" hidden>Imperfektum (imperfecto)</button>
-                        <button class="tense-btn" data-tense="futuroSimple" data-min-level="B1" onclick="selectTense('futuroSimple')" id="tenseFuturoSimple" hidden>Fremtid (futuro simple)</button>
-                        <button class="tense-btn" data-tense="condicional" data-min-level="B1" onclick="selectTense('condicional')" id="tenseCondicional" hidden>Kondisjonalis</button>
-                        <button class="tense-btn" data-tense="imperativoAfirmativo" data-min-level="B1" onclick="selectTense('imperativoAfirmativo')" id="tenseImperativoAfirmativo" hidden>Imperativ (bekreftende)</button>
-                        <button class="tense-btn" data-tense="imperativoNegativo" data-min-level="B1" onclick="selectTense('imperativoNegativo')" id="tenseImperativoNegativo" hidden>Imperativ (nektende)</button>
-                        <button class="tense-btn" data-tense="subjuntivo" data-min-level="B1" onclick="selectTense('subjuntivo')" id="tenseSubjuntivo" hidden>Presens konjunktiv (subjuntivo)</button>
-                        <button class="tense-btn" data-tense="pluscuamperfecto" data-min-level="B1" onclick="selectTense('pluscuamperfecto')" id="tensePluscuamperfecto" hidden>Pluskvamperfektum</button>
-                    </div>
-                </div>
-
-                <div class="settings-section">
-                    <h3>🔤 Velg verb å øve på</h3>
-                    <div class="verb-focus-grid" aria-label="Velg verbfokus">
-                        <button type="button" class="verb-focus-card active" data-verb-focus="ar" data-min-level="A1" onclick="selectVerbFocus('ar')">
-                            <span class="verb-focus-title">Vanlige -ar-verb</span>
-                            <span class="verb-focus-hint">Anbefalt start: snakke, jobbe, studere</span>
-                        </button>
-                        <button type="button" class="verb-focus-card" data-verb-focus="erir" data-min-level="A1" onclick="selectVerbFocus('erir')">
-                            <span class="verb-focus-title">-er/-ir-verb</span>
-                            <span class="verb-focus-hint">Spise, drikke, bo og skrive</span>
-                        </button>
-                        <button type="button" class="verb-focus-card" data-verb-focus="irregular" data-min-level="A1" onclick="selectVerbFocus('irregular')">
-                            <span class="verb-focus-title">Uregelrette verb</span>
-                            <span class="verb-focus-hint">Ser, estar, tener, ir og flere</span>
-                        </button>
-                        <button type="button" class="verb-focus-card" data-verb-focus="stem-e-ie" data-min-level="A1" onclick="selectVerbFocus('stem-e-ie')">
-                            <span class="verb-focus-title">Stammeendring e→ie</span>
-                            <span class="verb-focus-hint">Querer, preferir, empezar og lignende</span>
-                        </button>
-                        <button type="button" class="verb-focus-card" data-verb-focus="stem-o-ue" data-min-level="A1" onclick="selectVerbFocus('stem-o-ue')">
-                            <span class="verb-focus-title">Stammeendring o→ue</span>
-                            <span class="verb-focus-hint">Poder, dormir og volver</span>
-                        </button>
-                        <button type="button" class="verb-focus-card" data-verb-focus="stem-e-i" data-min-level="A1" onclick="selectVerbFocus('stem-e-i')">
-                            <span class="verb-focus-title">Stammeendring e→i</span>
-                            <span class="verb-focus-hint">Pedir, repetir, servir og decir</span>
-                        </button>
-                        <button type="button" class="verb-focus-card" data-verb-focus="reflexive" data-min-level="A2" onclick="selectVerbFocus('reflexive')" hidden>
-                            <span class="verb-focus-title">Refleksive verb</span>
-                            <span class="verb-focus-hint">Levantarse, ducharse, ponerse og flere</span>
-                        </button>
-                        <button type="button" class="verb-focus-card" data-verb-focus="vgs-b1" data-min-level="B1" onclick="selectVerbFocus('vgs-b1')" hidden>
-                            <span class="verb-focus-title">VGS B1-verb</span>
-                            <span class="verb-focus-hint">Seguir, conseguir, elegir, opinar, proteger</span>
-                        </button>
-                        <button type="button" class="verb-focus-card" data-verb-focus="custom" data-min-level="A1" onclick="selectVerbFocus('custom')">
-                            <span class="verb-focus-title">Velg selv</span>
-                            <span class="verb-focus-hint">Bruk verbkortene under</span>
-                        </button>
-                    </div>
-                    <div class="button-group mb-4">
-                        <button class="btn btn-primary" onclick="startVerbSession()">▶️ Start øving</button>
-                    </div>
-                    <div class="setting-row">
-                        <button class="btn btn-sm btn-outline" onclick="selectAllVerbs()">Velg alle</button>
-                        <button class="btn btn-sm btn-outline" onclick="deselectAllVerbs()">Fjern alle</button>
-                    </div>
-                    <div id="verbSelector" class="verb-selector"></div>
-                    <section class="vgs-verb-shortcut-card" aria-labelledby="vgsVerbShortcutTitle">
-                        <div>
-                            <h3 id="vgsVerbShortcutTitle" class="font-bold">Øver du til VGS eller vil trene på preteritum og imperfektum?</h3>
-                            <p class="text-sm text-gray-700">I Eksamensverkstedet finner du Hurtigtrener for gerundium, preteritum (indefinido) og imperfektum.</p>
+                <details class="settings-section verb-customize-disclosure" id="verbCustomizeDisclosure">
+                    <summary>⚙️ Tilpass økt selv <span class="customize-summary-hint" id="verbCustomizeSummary">Presens, vanlige -ar-verb</span></summary>
+                    <div class="verb-customize-body">
+                        <div class="settings-section">
+                            <h3>📝 Velg verbtid</h3>
+                            <div class="tense-selector" id="verbTenseSelector">
+                                <button class="tense-btn active" data-tense="presente" data-min-level="A1" onclick="selectTense('presente')" id="tensePresente">Presens</button>
+                                <button class="tense-btn" data-tense="futuro" data-min-level="A1" onclick="selectTense('futuro')" id="tenseFuturo">Fremtid (ir a)</button>
+                                <button class="tense-btn" data-tense="perfecto" data-min-level="A1" onclick="selectTense('perfecto')" id="tensePerfecto">Presens perfektum</button>
+                                <button class="tense-btn" data-tense="gerundio" data-min-level="A1" onclick="selectTense('gerundio')" id="tenseGerundio">Gerundium</button>
+                                <button class="tense-btn" data-tense="indefinido" data-min-level="A2" onclick="selectTense('indefinido')" id="tenseIndefinido" hidden>Preteritum (indefinido)</button>
+                                <button class="tense-btn" data-tense="imperfecto" data-min-level="A2" onclick="selectTense('imperfecto')" id="tenseImperfecto" hidden>Imperfektum (imperfecto)</button>
+                                <button class="tense-btn" data-tense="futuroSimple" data-min-level="B1" onclick="selectTense('futuroSimple')" id="tenseFuturoSimple" hidden>Fremtid (futuro simple)</button>
+                                <button class="tense-btn" data-tense="condicional" data-min-level="B1" onclick="selectTense('condicional')" id="tenseCondicional" hidden>Kondisjonalis</button>
+                                <button class="tense-btn" data-tense="imperativoAfirmativo" data-min-level="B1" onclick="selectTense('imperativoAfirmativo')" id="tenseImperativoAfirmativo" hidden>Imperativ (bekreftende)</button>
+                                <button class="tense-btn" data-tense="imperativoNegativo" data-min-level="B1" onclick="selectTense('imperativoNegativo')" id="tenseImperativoNegativo" hidden>Imperativ (nektende)</button>
+                                <button class="tense-btn" data-tense="subjuntivo" data-min-level="B1" onclick="selectTense('subjuntivo')" id="tenseSubjuntivo" hidden>Presens konjunktiv (subjuntivo)</button>
+                                <button class="tense-btn" data-tense="pluscuamperfecto" data-min-level="B1" onclick="selectTense('pluscuamperfecto')" id="tensePluscuamperfecto" hidden>Pluskvamperfektum</button>
+                            </div>
                         </div>
-                        <a class="btn btn-outline btn-sm" href="eksamen/index.html?spor=tider">Åpne Utvidede tider</a>
-                    </section>
-                </div>
+
+                        <div class="settings-section">
+                            <h3>🔤 Velg verb å øve på</h3>
+                            <div class="verb-focus-grid" aria-label="Velg verbfokus">
+                                <button type="button" class="verb-focus-card active" data-verb-focus="ar" data-min-level="A1" onclick="selectVerbFocus('ar')">
+                                    <span class="verb-focus-title">Vanlige -ar-verb</span>
+                                    <span class="verb-focus-hint">Anbefalt start: snakke, jobbe, studere</span>
+                                </button>
+                                <button type="button" class="verb-focus-card" data-verb-focus="erir" data-min-level="A1" onclick="selectVerbFocus('erir')">
+                                    <span class="verb-focus-title">-er/-ir-verb</span>
+                                    <span class="verb-focus-hint">Spise, drikke, bo og skrive</span>
+                                </button>
+                                <button type="button" class="verb-focus-card" data-verb-focus="irregular" data-min-level="A1" onclick="selectVerbFocus('irregular')">
+                                    <span class="verb-focus-title">Uregelrette verb</span>
+                                    <span class="verb-focus-hint">Ser, estar, tener, ir og flere</span>
+                                </button>
+                                <button type="button" class="verb-focus-card" data-verb-focus="stem-e-ie" data-min-level="A1" onclick="selectVerbFocus('stem-e-ie')">
+                                    <span class="verb-focus-title">Stammeendring e→ie</span>
+                                    <span class="verb-focus-hint">Querer, preferir, empezar og lignende</span>
+                                </button>
+                                <button type="button" class="verb-focus-card" data-verb-focus="stem-o-ue" data-min-level="A1" onclick="selectVerbFocus('stem-o-ue')">
+                                    <span class="verb-focus-title">Stammeendring o→ue</span>
+                                    <span class="verb-focus-hint">Poder, dormir og volver</span>
+                                </button>
+                                <button type="button" class="verb-focus-card" data-verb-focus="stem-e-i" data-min-level="A1" onclick="selectVerbFocus('stem-e-i')">
+                                    <span class="verb-focus-title">Stammeendring e→i</span>
+                                    <span class="verb-focus-hint">Pedir, repetir, servir og decir</span>
+                                </button>
+                                <button type="button" class="verb-focus-card" data-verb-focus="reflexive" data-min-level="A2" onclick="selectVerbFocus('reflexive')" hidden>
+                                    <span class="verb-focus-title">Refleksive verb</span>
+                                    <span class="verb-focus-hint">Levantarse, ducharse, ponerse og flere</span>
+                                </button>
+                                <button type="button" class="verb-focus-card" data-verb-focus="vgs-b1" data-min-level="B1" onclick="selectVerbFocus('vgs-b1')" hidden>
+                                    <span class="verb-focus-title">VGS B1-verb</span>
+                                    <span class="verb-focus-hint">Seguir, conseguir, elegir, opinar, proteger</span>
+                                </button>
+                                <button type="button" class="verb-focus-card" data-verb-focus="custom" data-min-level="A1" onclick="selectVerbFocus('custom')">
+                                    <span class="verb-focus-title">Velg selv</span>
+                                    <span class="verb-focus-hint">Bruk verbkortene under</span>
+                                </button>
+                            </div>
+                            <div class="button-group mb-4">
+                                <button class="btn btn-primary" onclick="startVerbSession()">▶️ Start øving</button>
+                            </div>
+                            <details class="verb-picker-disclosure" id="verbIndividualDisclosure">
+                                <summary id="verbIndividualSummary">Velg enkeltverb</summary>
+                                <div class="setting-row">
+                                    <button class="btn btn-sm btn-outline" onclick="selectAllVerbs()">Velg alle</button>
+                                    <button class="btn btn-sm btn-outline" onclick="deselectAllVerbs()">Fjern alle</button>
+                                </div>
+                                <div id="verbSelector" class="verb-selector"></div>
+                            </details>
+                        </div>
+                    </div>
+                </details>
+                <section class="vgs-verb-shortcut-card" aria-labelledby="vgsVerbShortcutTitle">
+                    <div>
+                        <h3 id="vgsVerbShortcutTitle" class="font-bold">Øver du til VGS eller vil trene på preteritum og imperfektum?</h3>
+                        <p class="text-sm text-gray-700">I Eksamensverkstedet finner du Hurtigtrener for gerundium, preteritum (indefinido) og imperfektum.</p>
+                    </div>
+                    <a class="btn btn-outline btn-sm" href="eksamen/index.html?spor=tider">Åpne Utvidede tider</a>
+                </section>
             </div>
 
             <!-- Verb Exercise View -->
@@ -22886,6 +22897,17 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return getCefrRank(cefr) <= getPracticeLevelMeta(level).rank;
         }
 
+        function getPracticeLevelTargetRank(level = getPracticeLevel()) {
+            return getPracticeLevelMeta(level).rank;
+        }
+
+        function getCefrBandDistance(cefr, level = getPracticeLevel()) {
+            const rank = getCefrRank(cefr);
+            const targetRank = getPracticeLevelTargetRank(level);
+            if (rank > targetRank) return Infinity;
+            return targetRank - rank;
+        }
+
         const VGS_VOCAB_CATEGORY_LEVELS = {
             'teknologi-medier': 'A2',
             'helse-livsstil': 'A2',
@@ -22956,6 +22978,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (typeof brainmapFilterState === 'object' && brainmapFilterState.level && brainmapFilterState.level !== 'all' && !isCefrAllowedForLevel(brainmapFilterState.level, level)) {
                 brainmapFilterState.level = 'all';
             }
+            const isVgsLevel = level === 'vgs1' || level === 'vgs2';
+            const navExam = document.getElementById('navExam');
+            const navExamBadge = document.getElementById('navExamBadge');
+            if (navExam) navExam.classList.toggle('nav-exam-featured', isVgsLevel);
+            if (navExamBadge) navExamBadge.hidden = !isVgsLevel;
             const mainApp = document.getElementById('mainApp');
             if (!mainApp || mainApp.classList.contains('hidden')) return;
             if (typeof populateCategories === 'function') populateCategories();
@@ -22963,6 +22990,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (typeof renderVerbSelector === 'function') renderVerbSelector();
             if (typeof renderGrammarTopics === 'function') renderGrammarTopics();
             if (typeof renderListeningOverview === 'function') renderListeningOverview();
+            if (typeof renderMixedQuizLauncher === 'function') renderMixedQuizLauncher();
             if (typeof renderBrainmap === 'function' && currentActivePage === 'brainmap') renderBrainmap();
             if (typeof renderHomePage === 'function' && currentActivePage === 'home' && !activeSessionType) renderHomePage();
         }
@@ -24360,6 +24388,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (result?.reasonCode === 'answer_constraint') {
                 return `Svaret passer, men denne oppgaven ba om et ord som begynner på «${item.answerConstraint.value}».`;
             }
+            if (item?.explanationNb) {
+                return item.explanationNb;
+            }
             const explanations = {
                 indefinite_article_gender: '«Una» betyr «et/en» foran et hunkjønnsord som «casa».',
                 definite_article_gender: '«El» og «la» betyr «den/det». Artikkelen må passe med kjønn og tall.',
@@ -24368,7 +24399,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 formulaic_identity: 'Når du sier hva du heter, bruker du uttrykket «me llamo».',
                 identity_origin: '«Ser de» brukes når du forteller hvor noen er fra.',
                 gustar_plural_agreement: 'I «me gustan los libros» er «los libros» flertall, derfor blir det «gustan».',
-                estar_location: '«Estar» brukes til å fortelle hvor noe eller noen befinner seg.'
+                estar_location: '«Estar» brukes til å fortelle hvor noe eller noen befinner seg.',
+                verb_indefinido: 'Preteritum (indefinido) brukes om avsluttede handlinger i fortid.',
+                verb_imperfecto: 'Imperfektum (imperfecto) brukes om vaner, bakgrunn og beskrivelser i fortid.',
+                verb_futuroSimple: 'Futuro simple dannes vanligvis ved å legge endingen rett på infinitiv.',
+                verb_condicional: 'Kondisjonalis bruker infinitiv pluss endingene -ía, -ías, -ía, -íamos, -íais, -ían.',
+                verb_subjuntivo: 'Presens konjunktiv (subjuntivo) brukes etter uttrykk for ønske, tvil, følelse eller nødvendighet.',
+                verb_pluscuamperfecto: 'Pluskvamperfektum dannes med imperfektum av haber (había …) og perfektum partisipp.'
             };
             return explanations[item.primaryConstruct] || (item.itemType === 'vocabulary'
                 ? 'Øv på denne glosen igjen — se Kunnskapskart for å se hvilke ord du trenger mer på.'
@@ -24884,6 +24921,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 if (!skill || skill.contentStatus === 'planned' || !allowCefr(skill.level || 'A1')) return null;
                 const cell = getMixedQuizCandidateCell({ targetType: 'skill', targetId: skillId }, learningProgress);
                 const questionId = `mixed.grammar.${topic.id}.${index}`;
+                const cefrLevel = skill.level || topic.level || 'A1';
                 return {
                     questionId,
                     targetType: 'skill',
@@ -24891,6 +24929,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     prompt: String(exercise.sentence || '').replace('___', '______'),
                     promptNo: exercise.no || null,
                     instructionNb: exercise.instructionNb || 'Velg riktig svar.',
+                    explanationNb: exercise.explanation || null,
                     responseMode: 'choice',
                     sourceResponseMode: 'choice',
                     acceptedAnswers: [{ answerId: `${questionId}.answer`, value: exercise.answer }],
@@ -24900,6 +24939,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     itemType: 'skill',
                     skillKind: 'grammar',
                     skillStatus: skill.contentStatus || 'ready',
+                    cefrLevel,
+                    cefrRank: typeof getCefrRank === 'function' ? getCefrRank(cefrLevel) : 1,
                     strength: Number(cell.strength) || 0,
                     attempts: Number(cell.attempts) || 0,
                     lapses: Number(cell.lapses) || 0,
@@ -24910,7 +24951,68 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             }).filter(Boolean));
         }
 
-        function buildMixedQuizCandidates({ cards = [], skillsCatalog = learningCatalog, learningProgress, diagnosis }) {
+        function buildFrontierVerbQuizCandidates({ skillsCatalog = learningCatalog, learningProgress = loadLearningProgress(), level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole') } = {}) {
+            if (typeof getPracticeLevelTargetRank === 'function' && getPracticeLevelTargetRank(level) < 2) return [];
+            if (typeof verbDatabase !== 'object' || !verbDatabase || typeof getVisibleVerbEntries !== 'function' || typeof getVerbPracticeSkillId !== 'function' || typeof getVerbAcceptedForms !== 'function') return [];
+            const skillsById = new Map((skillsCatalog.skills || []).map(skill => [skill.id, skill]));
+            const vgsTenses = [
+                ['indefinido', 'A2'],
+                ['imperfecto', 'A2'],
+                ['futuroSimple', 'B1'],
+                ['condicional', 'B1'],
+                ['subjuntivo', 'B1'],
+                ['pluscuamperfecto', 'B1']
+            ].filter(([, cefr]) => isCefrAllowedForLevel(cefr, level));
+            const verbPronouns = [0, 1, 2, 3, 5];
+            const candidates = [];
+            for (const [tense, tenseCefr] of vgsTenses) {
+                const verbs = getVisibleVerbEntries(level)
+                    .map(([, verb]) => verb)
+                    .sort((a, b) => Number((b.level || 'A1') === tenseCefr) - Number((a.level || 'A1') === tenseCefr)
+                        || getCefrRank(b.level || 'A1') - getCefrRank(a.level || 'A1')
+                        || a.infinitive.localeCompare(b.infinitive))
+                    .slice(0, 12);
+                const tenseLabel = (typeof VERB_TENSE_LABELS === 'object' && VERB_TENSE_LABELS[tense]) ? VERB_TENSE_LABELS[tense].toLowerCase() : tense;
+                for (const verb of verbs) {
+                    const skillId = getVerbPracticeSkillId({ verb, tense });
+                    const skill = skillsById.get(skillId);
+                    if (!skill || skill.contentStatus === 'planned') continue;
+                    const cell = getMixedQuizCandidateCell({ targetType: 'skill', targetId: skillId }, learningProgress);
+                    for (const pronounIndex of verbPronouns) {
+                        const forms = getVerbAcceptedForms(verb, tense, pronounIndex);
+                        if (!forms.length) continue;
+                        const questionId = `mixed.verb.${tense}.${verb.infinitive}.${pronounIndex}`;
+                        candidates.push({
+                            questionId,
+                            targetType: 'skill',
+                            targetId: skillId,
+                            prompt: `${pronouns[pronounIndex]} + ${verb.infinitive} (${verb.norwegian})`,
+                            promptNo: null,
+                            instructionNb: `Bøy verbet i ${tenseLabel}.`,
+                            responseMode: 'typed',
+                            sourceResponseMode: 'typed',
+                            acceptedAnswers: forms.map((value, idx) => ({ answerId: `${questionId}.a${idx}`, value })),
+                            primaryConstruct: `verb_${tense}`,
+                            secondaryConstructs: [],
+                            itemType: 'skill',
+                            skillKind: 'verb',
+                            skillStatus: skill.contentStatus || 'ready',
+                            cefrLevel: tenseCefr,
+                            cefrRank: getCefrRank(tenseCefr),
+                            strength: Number(cell.strength) || 0,
+                            attempts: Number(cell.attempts) || 0,
+                            lapses: Number(cell.lapses) || 0,
+                            dueAt: cell.dueAt || null,
+                            lastSeenAt: cell.lastSeenAt || null,
+                            recent: (Number(cell.attempts) || 0) === 0
+                        });
+                    }
+                }
+            }
+            return candidates;
+        }
+
+        function buildMixedQuizCandidates({ cards = [], skillsCatalog = learningCatalog, learningProgress, diagnosis, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole') }) {
             const candidates = [];
             const catalogWordIds = new Set((skillsCatalog.words || []).map(word => word.id));
             const catalogSkillIds = new Set((skillsCatalog.skills || []).map(skill => skill.id));
@@ -24925,6 +25027,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 const diagnosisWeak = (diagnosis.answers || []).some(answer =>
                     answer.targetId === question.targetId && !answer.correct
                 );
+                const cefrLevel = skill?.level || 'A1';
                 candidates.push({
                     ...question,
                     sourceResponseMode: question.responseMode,
@@ -24933,6 +25036,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     itemType: question.targetType === 'word' ? 'vocabulary' : 'skill',
                     skillKind: skill?.group === 'Verb i presens' ? 'verb' : 'grammar',
                     skillStatus: skill?.contentStatus || 'ready',
+                    cefrLevel,
+                    cefrRank: typeof getCefrRank === 'function' ? getCefrRank(cefrLevel) : 1,
                     strength: Number(cell.strength) || 0,
                     attempts: Number(cell.attempts) || 0,
                     lapses: Number(cell.lapses) || 0,
@@ -24942,14 +25047,21 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 });
             });
 
-            buildGrammarSkillCandidates({ skillsCatalog, learningProgress }).forEach(grammarCandidate => {
+            buildGrammarSkillCandidates({ skillsCatalog, learningProgress, level }).forEach(grammarCandidate => {
                 if (!candidates.some(candidate => candidate.questionId === grammarCandidate.questionId)) candidates.push(grammarCandidate);
             });
 
-            const activeLevel = typeof getPracticeLevel === 'function' ? getPracticeLevel() : null;
+            if (typeof buildFrontierVerbQuizCandidates === 'function') {
+                buildFrontierVerbQuizCandidates({ skillsCatalog, learningProgress, level }).forEach(verbCandidate => {
+                    if (!candidates.some(candidate => candidate.questionId === verbCandidate.questionId)) candidates.push(verbCandidate);
+                });
+            }
+
             cards.forEach(card => {
-                if (activeLevel && typeof isCardAllowedForLevel === 'function' && !isCardAllowedForLevel(card, activeLevel)) return;
+                if (level && typeof isCardAllowedForLevel === 'function' && !isCardAllowedForLevel(card, level)) return;
                 const cardId = String(card.id ?? `${card.no || card.norsk}:${card.es || card.spansk}`);
+                const cefrLevel = typeof getVocabCategoryLevel === 'function' ? getVocabCategoryLevel(card.category) : 'A1';
+                const cefrRank = typeof getCefrRank === 'function' ? getCefrRank(cefrLevel) : 1;
                 [['noToEs', 'no-es', card.no || card.norsk, card.es || card.spansk], ['esToNo', 'es-no', card.es || card.spansk, card.no || card.norsk]].forEach(([direction, directionLabel, prompt, answer]) => {
                     if (!prompt || !answer) return;
                     const questionId = `mixed.vocab.${cardId}.${direction}`;
@@ -24966,6 +25078,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         responseMode: 'typed',
                         itemType: 'vocabulary',
                         skillKind: null,
+                        cefrLevel,
+                        cefrRank,
                         strength: Number(cell.strength) || 0,
                         attempts: Number(cell.attempts) || 0,
                         lapses: Number(cell.lapses) || 0,
@@ -24987,10 +25101,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             now = new Date().toISOString(),
             seed = now.slice(0, 10),
             size = 10,
-            excludeIds = new Set()
+            excludeIds = new Set(),
+            level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')
         } = {}) {
             const nowDate = new Date(now);
-            const allCandidates = buildMixedQuizCandidates({ cards, skillsCatalog, learningProgress, diagnosis })
+            const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
+            const allCandidates = buildMixedQuizCandidates({ cards, skillsCatalog, learningProgress, diagnosis, level })
                 .sort((a, b) => compareMixedQuizCandidates(a, b, nowDate, seed));
             const quizDay = getLocalDateString(nowDate);
             const isDueVocabularyRetry = candidate => {
@@ -25019,13 +25135,22 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const canSelect = candidate => !selectedIds.has(candidate.questionId) && !(
                 candidate.targetType === 'word' && selected.some(item => item.targetType === 'word' && item.targetId === candidate.targetId && item.direction === candidate.direction)
             );
-            const pick = (label, count, predicate) => {
+            const pick = (label, count, predicate, { preferDistinctSkill = false, extraSort = null } = {}) => {
                 let picked = 0;
                 const eligible = candidates.filter(predicate);
-                while (picked < count) {
+                while (picked < count && selected.length < size) {
                     const candidate = eligible
                         .filter(item => canSelect(item))
                         .sort((a, b) => {
+                            if (extraSort) {
+                                const diff = extraSort(a, b);
+                                if (diff !== 0) return diff;
+                            }
+                            if (preferDistinctSkill) {
+                                const aUsed = selected.some(item => item.targetType === 'skill' && item.targetId === a.targetId) ? 1 : 0;
+                                const bUsed = selected.some(item => item.targetType === 'skill' && item.targetId === b.targetId) ? 1 : 0;
+                                if (aUsed !== bUsed) return aUsed - bUsed;
+                            }
                             const aDeficit = responseModeTargets[a.responseMode] - selected.filter(item => item.responseMode === a.responseMode).length;
                             const bDeficit = responseModeTargets[b.responseMode] - selected.filter(item => item.responseMode === b.responseMode).length;
                             if (aDeficit !== bDeficit) return bDeficit - aDeficit;
@@ -25038,35 +25163,87 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     picked++;
                 }
                 if (picked < count) fallbackUsed = true;
+                return picked;
             };
 
-            const totalSkillAttempts = candidates
-                .filter(c => c.itemType === 'skill')
-                .reduce((sum, c) => sum + (c.attempts || 0), 0);
-            const skillPredicate = totalSkillAttempts < 6
-                ? candidate => candidate.itemType === 'skill' && candidate.strength < 4
-                : candidate => candidate.itemType === 'skill' && !candidate.recent && candidate.strength < 4;
-            pick('vocabulary', 4 - selected.length, candidate => candidate.itemType === 'vocabulary');
-            pick('skill', 3, skillPredicate);
-            pick('recent', 2, candidate => candidate.recent);
-            pick('confidence', 1, candidate => candidate.strength >= 4 && candidate.attempts > 0);
+            if (targetRank >= 2) {
+                const isFrontier = candidate => (candidate.cefrRank || 1) === targetRank;
+                const isLowerBand = candidate => (candidate.cefrRank || 1) < targetRank;
+                const isWeakLowerBand = candidate => isLowerBand(candidate) && candidate.attempts > 0 && candidate.strength < 3;
+                const preferClosestLowerBand = (a, b) => (b.cefrRank || 1) - (a.cefrRank || 1);
+                const preferFrontier = (a, b) => Number(!isFrontier(a)) - Number(!isFrontier(b)) || (b.cefrRank || 1) - (a.cefrRank || 1);
 
-            if (selected.length < Math.min(size, candidates.length + retries.length)) {
-                fallbackUsed = true;
-                for (const candidate of candidates) {
-                    if (selected.length >= size) break;
-                    if (!canSelect(candidate)) continue;
-                    selected.push({ ...candidate, selectionBucket: 'fallback' });
-                    selectedIds.add(candidate.questionId);
+                pick('vocabulary', Math.max(0, 3 - selected.length), candidate => candidate.itemType === 'vocabulary' && isFrontier(candidate));
+                if (selected.length < 4) {
+                    const pickedLowerVocab = pick('spot-check', 1, candidate => candidate.itemType === 'vocabulary' && isLowerBand(candidate) && (candidate.attempts === 0 || candidate.strength < 3), { extraSort: preferClosestLowerBand })
+                        || pick('spot-check', 1, candidate => candidate.itemType === 'vocabulary' && isLowerBand(candidate), { extraSort: preferClosestLowerBand });
+                    if (!pickedLowerVocab) {
+                        pick('vocabulary', 1, candidate => candidate.itemType === 'vocabulary' && isFrontier(candidate));
+                    }
                 }
-            }
+                pick('skill', 2, candidate => candidate.itemType === 'skill' && candidate.skillKind === 'grammar' && isFrontier(candidate) && candidate.strength < 4, { preferDistinctSkill: true });
+                pick('skill', 1, candidate => candidate.itemType === 'skill' && candidate.skillKind === 'verb' && isFrontier(candidate) && candidate.strength < 4, { preferDistinctSkill: true });
+                pick('recent', 2, candidate => isFrontier(candidate) && candidate.recent, { preferDistinctSkill: true });
+                const pickedWeakSkill = pick('spot-check', 1, candidate => isWeakLowerBand(candidate) && candidate.itemType === 'skill', { preferDistinctSkill: true, extraSort: preferClosestLowerBand });
+                if (!pickedWeakSkill) {
+                    pick('spot-check', 1, candidate => isLowerBand(candidate) && candidate.itemType === 'skill', { preferDistinctSkill: true, extraSort: preferClosestLowerBand });
+                }
+                if (selected.length < size) {
+                    const pickedFrontierConf = pick('confidence', 1, candidate => candidate.strength >= 4 && candidate.attempts > 0 && isFrontier(candidate));
+                    if (!pickedFrontierConf && selected.length < size) {
+                        pick('confidence', 1, candidate => candidate.strength >= 4 && candidate.attempts > 0, { extraSort: preferFrontier });
+                    }
+                }
 
-            if (selected.length < size && fallbackPool.length > 0) {
-                for (const candidate of fallbackPool) {
-                    if (selected.length >= size) break;
-                    if (!canSelect(candidate)) continue;
-                    selected.push({ ...candidate, selectionBucket: 'fallback' });
-                    selectedIds.add(candidate.questionId);
+                if (selected.length < Math.min(size, candidates.length + retries.length)) {
+                    fallbackUsed = true;
+                    const orderedRemaining = candidates.slice().sort((a, b) => preferFrontier(a, b) || compareMixedQuizCandidates(a, b, nowDate, seed));
+                    for (const candidate of orderedRemaining) {
+                        if (selected.length >= size) break;
+                        if (!canSelect(candidate)) continue;
+                        selected.push({ ...candidate, selectionBucket: 'fallback' });
+                        selectedIds.add(candidate.questionId);
+                    }
+                }
+
+                if (selected.length < size && fallbackPool.length > 0) {
+                    const orderedFallback = fallbackPool.slice().sort((a, b) => preferFrontier(a, b) || compareMixedQuizCandidates(a, b, nowDate, seed));
+                    for (const candidate of orderedFallback) {
+                        if (selected.length >= size) break;
+                        if (!canSelect(candidate)) continue;
+                        selected.push({ ...candidate, selectionBucket: 'fallback' });
+                        selectedIds.add(candidate.questionId);
+                    }
+                }
+            } else {
+                const totalSkillAttempts = candidates
+                    .filter(c => c.itemType === 'skill')
+                    .reduce((sum, c) => sum + (c.attempts || 0), 0);
+                const skillPredicate = totalSkillAttempts < 6
+                    ? candidate => candidate.itemType === 'skill' && candidate.strength < 4
+                    : candidate => candidate.itemType === 'skill' && !candidate.recent && candidate.strength < 4;
+                pick('vocabulary', 4 - selected.length, candidate => candidate.itemType === 'vocabulary');
+                pick('skill', 3, skillPredicate);
+                pick('recent', 2, candidate => candidate.recent);
+                pick('confidence', 1, candidate => candidate.strength >= 4 && candidate.attempts > 0);
+
+                if (selected.length < Math.min(size, candidates.length + retries.length)) {
+                    fallbackUsed = true;
+                    for (const candidate of candidates) {
+                        if (selected.length >= size) break;
+                        if (!canSelect(candidate)) continue;
+                        selected.push({ ...candidate, selectionBucket: 'fallback' });
+                        selectedIds.add(candidate.questionId);
+                    }
+                }
+
+                if (selected.length < size && fallbackPool.length > 0) {
+                    for (const candidate of fallbackPool) {
+                        if (selected.length >= size) break;
+                        if (!canSelect(candidate)) continue;
+                        selected.push({ ...candidate, selectionBucket: 'fallback' });
+                        selectedIds.add(candidate.questionId);
+                    }
                 }
             }
 
@@ -25088,7 +25265,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return {
                 status: 'ready',
                 items: selected.slice(0, size),
-                fallbackUsed
+                fallbackUsed,
+                level,
+                targetBand: typeof getPracticeLevelMeta === 'function' ? getPracticeLevelMeta(level).badge : 'A0–A1'
             };
         }
 
@@ -25503,7 +25682,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return [
                 `Spansklekse: ${assignment.assignmentTitle}`,
                 '1. Åpne https://www.spansk123.no. Bruk navn eller elevkode etter avtale med læreren.',
-                '2. Velg «Lekse». Åpne «Flere områder» hvis «Lekse» ikke er synlig. Under «Hent leksepakke fra lærer» åpner du JSON-filen som følger med denne instruksen.',
+                '2. Åpne «Utforsk» og velg «Lekse». Under «Hent leksepakke fra lærer» åpner du JSON-filen som følger med denne instruksen.',
                 `3. Start aktivitetene som er med i leksepakken: ${actions.join(', ')}. Følg instruksen og eventuelle tidsmål i pakken.`,
                 '4. Under «Lekse» velger du «Vis dagens oppsummering» eller «Vis ukens oppsummering». Rapporten kan skrives ut eller lagres som PDF. Del den med læreren slik dere har avtalt. Ingenting sendes automatisk.'
             ].join('\n\n');
@@ -26551,9 +26730,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         // NAVIGATION
         // ============================================
 
-        function getHomeVocabularyReviewPool(cardList = cards) {
+        function getHomeVocabularyReviewPool(cardList = cards, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
             return [...new Map(getDueCards(cardList)
-                .filter(({ card }) => !card.assignmentId)
+                .filter(({ card }) => !card.assignmentId && (typeof isCardAllowedForLevel !== 'function' || isCardAllowedForLevel(card, level)))
                 .map(({ card }) => [card.id, card])).values()].slice(0, 10);
         }
 
@@ -26696,7 +26875,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return result;
         }
 
-        function getHomeVocabularyRecommendations(cardList, progress, today) {
+        function getHomeVocabularyRecommendations(cardList, progress, today, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
             // Greetings, everyday verbs, and short words for joining sentences.
             const starterIds = [
                 'vocab-0064', 'vocab-0065', 'vocab-0066', 'vocab-0412', 'vocab-0417',
@@ -26705,8 +26884,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 'vocab-0068', 'vocab-0069', 'vocab-0418', 'vocab-0419', 'vocab-0422', 'vocab-0425'
             ];
             const priorityTopics = ['skole', 'mat-og-drikke', 'familie', 'verb', 'tidsuttrykk', 'rutiner', 'hjem', 'hobbyer', 'reise'];
+            const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
+            const vgsPriorityTopics = level === 'vgs2'
+                ? ['klima-miljø', 'samfunn-politikk', 'kultur-identitet', 'argumentasjon', 'teknologi-medier', 'helse-livsstil', 'utdanning-arbeid']
+                : ['teknologi-medier', 'helse-livsstil', 'utdanning-arbeid'];
             const starterRank = new Map(starterIds.map((id, index) => [id, index]));
             const topicRank = new Map(priorityTopics.map((topic, index) => [topic, index]));
+            const vgsTopicRank = new Map(vgsPriorityTopics.map((topic, index) => [topic, index]));
             const since = new Date(today);
             since.setDate(since.getDate() - 14);
             const practiced = new Set();
@@ -26714,7 +26898,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const unseen = [];
 
             for (const card of cardList) {
-                if (typeof isCardAllowedForLevel === 'function' && !isCardAllowedForLevel(card)) continue;
+                if (typeof isCardAllowedForLevel === 'function' && !isCardAllowedForLevel(card, level)) continue;
                 const word = normalizeVocabCompareText(card.es);
                 const evidence = progress.wordProgress[card.id];
                 const noToEs = evidence?.noToEs;
@@ -26726,7 +26910,17 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 if (!id) continue;
                 const topic = normalizeCategorySlug(card.category);
                 if (!attempted) {
-                    unseen.push({ card, id, word, topic, starter: starterRank.has(id) });
+                    const cardCefr = typeof getVocabCategoryLevel === 'function' ? getVocabCategoryLevel(card.category) : 'A1';
+                    const bandDistance = typeof getCefrBandDistance === 'function' ? getCefrBandDistance(cardCefr, level) : 0;
+                    unseen.push({
+                        card,
+                        id,
+                        word,
+                        topic,
+                        starter: starterRank.has(id),
+                        bandDistance,
+                        isFrontier: bandDistance === 0
+                    });
                     continue;
                 }
 
@@ -26744,9 +26938,16 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 recentWords.set(word, Math.max(recentWords.get(word) || 0, ...confidentDates));
             }
 
-            unseen.sort((a, b) => (starterRank.get(a.id) ?? starterIds.length) - (starterRank.get(b.id) ?? starterIds.length)
-                || (topicRank.get(a.topic) ?? priorityTopics.length) - (topicRank.get(b.topic) ?? priorityTopics.length)
-                || a.id.localeCompare(b.id));
+            if (targetRank >= 2) {
+                unseen.sort((a, b) => a.bandDistance - b.bandDistance
+                    || (vgsTopicRank.get(a.topic) ?? vgsPriorityTopics.length) - (vgsTopicRank.get(b.topic) ?? vgsPriorityTopics.length)
+                    || (topicRank.get(a.topic) ?? priorityTopics.length) - (topicRank.get(b.topic) ?? priorityTopics.length)
+                    || a.id.localeCompare(b.id));
+            } else {
+                unseen.sort((a, b) => (starterRank.get(a.id) ?? starterIds.length) - (starterRank.get(b.id) ?? starterIds.length)
+                    || (topicRank.get(a.topic) ?? priorityTopics.length) - (topicRank.get(b.topic) ?? priorityTopics.length)
+                    || a.id.localeCompare(b.id));
+            }
             const candidates = [];
             const byTopic = new Map();
             for (const entry of unseen) {
@@ -26757,17 +26958,33 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 byTopic.get(entry.topic).push(entry);
             }
 
+            const hasFrontierUnseen = targetRank >= 2 && candidates.some(entry => entry.isFrontier);
             const focusTopics = new Set([...recentByTopic]
-                .filter(([topic, words]) => words.size >= 2 && byTopic.has(topic))
+                .filter(([topic, words]) => words.size >= 2 && byTopic.has(topic) && (!hasFrontierUnseen || byTopic.get(topic).some(entry => entry.isFrontier)))
                 .sort(([topicA, wordsA], [topicB, wordsB]) => wordsB.size - wordsA.size
                     || Math.max(...wordsB.values()) - Math.max(...wordsA.values())
                     || topicA.localeCompare(topicB, 'nb'))
                 .slice(0, 2).map(([topic]) => topic));
             const focused = interleaveHomeRecommendationTopics([...focusTopics].map(topic => byTopic.get(topic)));
             const generalStarters = candidates.filter(entry => entry.starter && !focusTopics.has(entry.topic));
-            const otherTopics = [...byTopic].filter(([topic]) => !focusTopics.has(topic))
-                .map(([, queue]) => queue.filter(entry => !entry.starter));
-            const varied = [...generalStarters, ...interleaveHomeRecommendationTopics(otherTopics)];
+            let varied;
+            if (targetRank >= 2) {
+                const remainingTopics = [...byTopic].filter(([topic]) => !focusTopics.has(topic));
+                const frontierQueues = remainingTopics
+                    .map(([, queue]) => queue.filter(entry => entry.isFrontier))
+                    .filter(queue => queue.length);
+                const lowerQueues = remainingTopics
+                    .map(([, queue]) => queue.filter(entry => !entry.isFrontier))
+                    .filter(queue => queue.length);
+                varied = [
+                    ...interleaveHomeRecommendationTopics(frontierQueues),
+                    ...interleaveHomeRecommendationTopics(lowerQueues)
+                ].slice(0, homeRecommendationLimit);
+            } else {
+                const otherTopics = [...byTopic].filter(([topic]) => !focusTopics.has(topic))
+                    .map(([, queue]) => queue.filter(entry => !entry.starter));
+                varied = [...generalStarters, ...interleaveHomeRecommendationTopics(otherTopics)];
+            }
 
             return Array.from({ length: Math.min(homeRecommendationLimit, candidates.length) }, (_, index) => {
                 const entry = index % 5 < 3 ? focused.shift() ?? varied.shift() : varied.shift() ?? focused.shift();
@@ -26775,7 +26992,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             });
         }
 
-        function getHomeRecommendationReason(entries) {
+        function getHomeRecommendationReason(entries, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
             if (!entries.length) return 'Du har øvd på alle ordene i anbefalingene. Du kan fortsette med repetisjon eller en egen gloseliste.';
             const recent = entries.filter(entry => entry.fromRecentTheme);
             if (recent.length) {
@@ -26783,6 +27000,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 const themes = new Intl.ListFormat('nb-NO').format(labels);
                 const variation = recent.length < entries.length ? ' og fra andre temaer' : '';
                 return `Du har nylig fått til flere ord i ${themes}. Her får du nye ord derfra${variation}.`;
+            }
+            const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
+            if (targetRank >= 2 && entries.some(entry => entry.isFrontier)) {
+                return level === 'vgs2' ? 'Nye ord på B1-nivå for VGS Spansk II.' : 'Nye ord på A2-nivå for VGS Spansk I.';
             }
             if (entries.every(entry => entry.starter)) return 'Vanlige startord du kan bruke i hverdagen.';
             if (entries.some(entry => entry.starter)) return 'Vanlige startord sammen med nye ord fra ordlista.';
@@ -26824,39 +27045,55 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         let visibleHomeFeedCards = new Set();
         let lastVisibleHomeFeedArea = null;
 
-        function getHomeFeedCards(progress, today, dailyQuizComplete) {
+        function getHomeFeedCards(progress, today, dailyQuizComplete, level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
             const feed = [];
+            const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
 
-            const reviewPool = getHomeVocabularyReviewPool();
+            const reviewPool = getHomeVocabularyReviewPool(cards, level);
             if (reviewPool.length) feed.push({
                 id: 'review', area: 'words', title: `Repeter ${reviewPool.length} ord`,
                 reason: 'Disse ordene er klare for repetisjon.',
                 estimatedSeconds: getDueCards(reviewPool).length * 10,
+                cefrRank: targetRank,
                 start() {
                     if (showPage('vocab', { skipHashUpdate: true }) !== false) startVocabSession('review', reviewPool, { reviewLimit: reviewPool.length * 2 });
                 }
             });
-            const verb = getRecommendedFeedVerbPractice(progress, today);
+            const verb = getRecommendedFeedVerbPractice(progress, today, level);
             if (verb?.exercises.length) feed.push({
                 id: `verbs:${verb.skillId}`, area: 'verbs', title: verb.title,
                 reason: verb.reason, size: verb.exercises.length,
                 estimatedSeconds: verb.exercises.length * 15,
+                cefrRank: verb.cefrRank || targetRank,
+                isGapPatch: Boolean(verb.isGapPatch),
                 start: () => startRecommendedFeedVerbPractice(verb)
             });
 
             for (const topic of Object.values(grammarTopics)) {
                 if (topic.id === 'patterns') continue;
+                if (typeof isCefrAllowedForLevel === 'function' && !isCefrAllowedForLevel(topic.level || 'A1', level)) continue;
                 const candidates = [...new Map(topic.exercises.map(exercise => {
                     const skillId = getGrammarExerciseSkillId(topic.id, exercise);
-                    return [skillId, { ...progress.skillProgress[skillId], targetId: skillId, skillKind: 'grammar' }];
+                    const skill = learningCatalog.skills.find(item => item.id === skillId);
+                    const skillLevel = skill?.level || topic.level || 'A1';
+                    if (typeof isCefrAllowedForLevel === 'function' && !isCefrAllowedForLevel(skillLevel, level)) return [null];
+                    return [skillId, { ...progress.skillProgress[skillId], targetId: skillId, skillKind: 'grammar', skillLevel }];
                 }).filter(([skillId]) => skillId)).values()];
                 const goal = getNextPracticeRecommendation(candidates, today.toISOString());
                 if (!goal?.targetId) continue;
+                const goalSkill = learningCatalog.skills.find(item => item.id === goal.targetId);
+                const goalLevel = goalSkill?.level || topic.level || 'A1';
+                const topicRank = typeof getCefrRank === 'function' ? getCefrRank(goalLevel) : 1;
+                const goalCell = progress.skillProgress?.[goal.targetId] || {};
+                const isDue = Boolean(goalCell.dueAt && new Date(goalCell.dueAt) <= today);
+                const isGapPatch = topicRank < targetRank && (Number(goalCell.attempts) || 0) > 0 && ((Number(goalCell.strength) || 0) < 3 || isDue);
                 const size = Math.min(6, topic.exercises.filter(exercise => getGrammarExerciseSkillId(topic.id, exercise) === goal.targetId).length);
                 feed.push({
                     id: `grammar:${goal.targetId}`, area: 'grammar', title: goal.label,
-                    reason: goal.reason,
+                    reason: isGapPatch ? 'Stikkprøve fra tidligere nivå som trenger litt mer øving.' : goal.reason,
                     size, estimatedSeconds: size * 12,
+                    cefrRank: topicRank,
+                    isGapPatch,
                     start() {
                         if (showPage('grammar', { skipHashUpdate: true }) === false) return;
                         currentGrammarTopic = topic;
@@ -26865,14 +27102,16 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 });
             }
             if (location.protocol === 'file:' || navigator.onLine) {
-                const visibleStories = typeof getVisibleListeningStories === 'function' ? getVisibleListeningStories() : LISTENING_STORIES;
+                const visibleStories = typeof getVisibleListeningStories === 'function' ? getVisibleListeningStories(level) : LISTENING_STORIES;
+                const bandDist = story => (typeof getCefrBandDistance === 'function' ? getCefrBandDistance(story.level || 'A1', level) : 0);
                 const stories = visibleStories.filter(story => story.fullAudio && story.questions.length)
-                    .sort((a, b) => a.level.localeCompare(b.level));
+                    .sort((a, b) => bandDist(a) - bandDist(b) || a.level.localeCompare(b.level));
                 for (const story of stories) {
                     feed.push({
                         id: `listening:${story.id}`, area: 'listening', title: `Lytt til ${story.title}`,
                         reason: 'Lytt etter detaljer og svar på spørsmål.', size: story.questions.length,
                         estimatedSeconds: (Number(story.durationSeconds) || 0) + story.questions.length * 15,
+                        cefrRank: typeof getCefrRank === 'function' ? getCefrRank(story.level || 'A1') : 1,
                         start() { if (showPage('dictation', { skipHashUpdate: true }) !== false) startListeningStory(story.id); }
                     });
                 }
@@ -26883,19 +27122,26 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 id: 'writing:patterns', area: 'writing', title: 'Skriv uttrykk i korte setninger',
                 reason: 'Bruk spansk til å fortelle hva du liker, har eller vil gjøre.', size: writingSize,
                 estimatedSeconds: writingSize * 25,
+                cefrRank: 1,
                 start() {
                     if (showPage('grammar', { skipHashUpdate: true }) !== false) startGrammarExercises({ lessonId: writing.id, limit: writingSize, typed: true });
                 }
             });
-            const newWords = getHomeVocabularyRecommendations(cards, progress, today);
+            const newWords = getHomeVocabularyRecommendations(cards, progress, today, level);
             const topic = newWords[0]?.topic;
             const pool = newWords.filter(entry => entry.topic === topic).slice(0, 5);
-            if (pool.length) feed.push({
-                id: 'newWords', area: 'words', title: `Lær ${pool.length} nye ord`,
-                reason: getHomeRecommendationReason(pool),
-                estimatedSeconds: pool.length * 20,
-                start: () => startHomeVocabulary(pool.map(entry => entry.card))
-            });
+            if (pool.length) {
+                const poolRank = typeof getCefrRank === 'function' && typeof getVocabCategoryLevel === 'function'
+                    ? getCefrRank(getVocabCategoryLevel(pool[0].card.category))
+                    : targetRank;
+                feed.push({
+                    id: 'newWords', area: 'words', title: `Lær ${pool.length} nye ord`,
+                    reason: getHomeRecommendationReason(pool, level),
+                    estimatedSeconds: pool.length * 20,
+                    cefrRank: poolRank,
+                    start: () => startHomeVocabulary(pool.map(entry => entry.card))
+                });
+            }
 
             const lastUsed = card => Math.max(homeFeedStarted.get(card.id) || 0,
                 card.area === 'grammar' ? Date.parse(progress.skillProgress[card.id.slice(8)]?.lastSeenAt) || 0 : 0);
@@ -26909,13 +27155,23 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 }
                 return Math.max(0, ...practiceHistory.filter(entry => entry.activity === activity).map(entry => Date.parse(entry.date) || 0));
             };
+            const frontierPriority = card => (card.id === 'review' || card.isGapPatch)
+                ? 0
+                : Math.max(0, targetRank - (card.cefrRank || 1));
             feed.sort((a, b) => Number(homeFeedStarted.has(a.id)) - Number(homeFeedStarted.has(b.id))
                 || Number(b.id === 'review') - Number(a.id === 'review')
+                || frontierPriority(a) - frontierPriority(b)
+                || Number(Boolean(b.isGapPatch)) - Number(Boolean(a.isGapPatch))
                 || lastAreaUse(a.area) - lastAreaUse(b.area)
                 || lastUsed(a) - lastUsed(b));
+            const quizReason = level === 'vgs2'
+                ? 'Ti spørsmål tilpasset VGS Spansk II (B1), med korte stikkprøver fra A2.'
+                : level === 'vgs1'
+                    ? 'Ti spørsmål tilpasset VGS Spansk I (A2), med korte stikkprøver fra A1.'
+                    : 'Ti korte spørsmål fra ordforråd, grammatikk og verb.';
             const quiz = {
                 id: 'quiz', area: 'quiz', title: dailyQuizComplete ? 'Ta en ny quiz' : 'Dagens quiz',
-                reason: 'Ti korte spørsmål fra ordforråd, grammatikk og verb.',
+                reason: quizReason,
                 estimatedSeconds: dailyQuizSize * 15,
                 label: dailyQuizComplete ? 'Ta en ny quiz' : 'Start dagens quiz',
                 start: startDailyQuizFromHome
@@ -27243,8 +27499,23 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 document.getElementById('navGames').setAttribute('aria-current', 'page');
                 showGamesMenu();
             }
-            if (window.matchMedia('(max-width: 640px)').matches) {
-                document.querySelector('.nav-more')?.removeAttribute('open');
+            const explorePageLabels = {
+                vocab: 'Gloser',
+                verbs: 'Verb',
+                grammar: 'Grammatikk',
+                dictation: 'Lytteøvelser',
+                pronunciation: 'Uttale',
+                games: 'Spill',
+                homework: 'Lekse'
+            };
+            const navMore = document.getElementById('navExploreMenu') || document.querySelector('.nav-more');
+            if (navMore) {
+                navMore.removeAttribute('open');
+                navMore.classList.toggle('has-active-child', Boolean(explorePageLabels[page]));
+            }
+            const navExploreHint = document.getElementById('navExploreHint');
+            if (navExploreHint) {
+                navExploreHint.textContent = explorePageLabels[page] || 'Gloser, verb og flere øvelser';
             }
             currentActivePage = page;
             if (!options.fromHash && !options.skipHashUpdate && PAGE_TO_HASH[page]) {
@@ -35769,7 +36040,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (!launcher || !button || !status) return;
             launcher.classList.remove('mixed-quiz-locked');
             button.disabled = false;
-            status.textContent = '10 spørsmål fra ordforråd, grammatikk og verb.';
+            const level = typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole';
+            status.textContent = level === 'vgs2'
+                ? '10 spørsmål tilpasset VGS Spansk II (B1), med korte stikkprøver fra A2.'
+                : level === 'vgs1'
+                    ? '10 spørsmål tilpasset VGS Spansk I (A2), med korte stikkprøver fra A1.'
+                    : '10 spørsmål fra ordforråd, grammatikk og verb.';
         }
 
         function mixedQuizTypeLabel(item) {
@@ -37211,11 +37487,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const due = getDueCards(currentCultureSetId ? filtered : cards.filter(c => isCardAllowedForLevel(c))).length;
             const newLimit = getLimitValue('newCardsLimit', 10);
             const reviewLimit = getLimitValue('reviewCardsLimit', 50);
+            const timeLimit = getLimitValue('sessionTimeLimit', 0);
             const selectedNewItems = getNewCards(filtered);
             const selectedCategoryCount = selectedCategories.size;
             const newWordCount = Math.min(newLimit, Math.ceil(selectedNewItems.length / 2));
             const dueReviewCount = Math.min(reviewLimit, due);
 
+            setText('vocabCustomizeSummary', `${newLimit} nye ord, maks ${reviewLimit} repetisjoner${timeLimit > 0 ? `, maks ${timeLimit} min` : ''}`);
             setText('statTotal', total);
             setText('statNew', newCards);
             setText('statDue', due);
@@ -37228,7 +37506,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             setText('newModeMeta', `${newWordCount} nye ord fra ${selectedCategoryCount} ${selectedCategoryCount === 1 ? 'kategori' : 'kategorier'}`);
             const recommendedMode = dueReviewCount > 0 ? 'review' : newWordCount > 0 ? 'mixed' : 'new';
             document.querySelectorAll('[data-vocab-mode]').forEach(card => {
-                card.classList.toggle('recommended', card.dataset.vocabMode === recommendedMode);
+                const isRec = card.dataset.vocabMode === recommendedMode;
+                card.classList.toggle('recommended', isRec);
+                const recBadge = card.querySelector('.vocab-mode-recommended');
+                if (recBadge) recBadge.hidden = !isRec;
             });
             renderChapterFocusOptions();
 
@@ -38668,7 +38949,22 @@ Vil du øve på ${pronoun} likevel?`
 
         function selectVerbFocus(focus) {
             applyVerbFocus(focus);
+            if (focus === 'custom') {
+                document.getElementById('verbIndividualDisclosure')?.setAttribute('open', '');
+            }
             renderVerbSelector();
+        }
+
+        function updateVerbCustomizeSummary(visibleCount = getVisibleVerbEntries().length) {
+            const summary = document.getElementById('verbCustomizeSummary');
+            if (summary) {
+                const tenseLabel = VERB_TENSE_LABELS[selectedTense] || 'Presens';
+                summary.textContent = `${tenseLabel}, ${selectedVerbs.size} valgte verb`;
+            }
+            const pickerSummary = document.getElementById('verbIndividualSummary');
+            if (pickerSummary) {
+                pickerSummary.textContent = `Velg enkeltverb (${visibleCount} verb)`;
+            }
         }
 
         function updateVerbFocusButtons() {
@@ -38724,6 +39020,7 @@ Vil du øve på ${pronoun} likevel?`
                     <span class="verb-type-badge">${escapeHtml(formatVerbTypeLabel(verb.type))}</span>
                 </button>
             `).join('');
+            updateVerbCustomizeSummary(visibleEntries.length);
         }
 
         function toggleVerb(key) {
@@ -38754,6 +39051,7 @@ Vil du øve på ${pronoun} likevel?`
             selectedTense = tense;
             document.querySelectorAll('.tense-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            updateVerbCustomizeSummary();
         }
 
         let verbPracticeChallenge = false;
@@ -38861,61 +39159,129 @@ Vil du øve på ${pronoun} likevel?`
             ]
         ];
 
+        const vgsFeedVerbStages = {
+            vgs1: [
+                [
+                    ['a2.verbs.indefinido', 'indefinido', 'Bøy verb i preteritum (indefinido)'],
+                    ['a2.verbs.imperfecto', 'imperfecto', 'Bøy verb i imperfektum (imperfecto)'],
+                    ['a2.verbs.reflexive', 'presente', 'Bøy refleksive verb i presens']
+                ]
+            ],
+            vgs2: [
+                [
+                    ['b1.verbs.subjuntivo', 'subjuntivo', 'Bøy verb i presens konjunktiv'],
+                    ['b1.verbs.futuro_simple', 'futuroSimple', 'Bøy verb i fremtid (futuro simple)'],
+                    ['b1.verbs.condicional', 'condicional', 'Bøy verb i kondisjonalis']
+                ],
+                [
+                    ['b1.verbs.pluscuamperfecto', 'pluscuamperfecto', 'Bøy verb i pluskvamperfektum'],
+                    ['b1.verbs.imperativo_afirmativo', 'imperativoAfirmativo', 'Bruke bekreftende imperativ'],
+                    ['b1.verbs.imperativo_negativo', 'imperativoNegativo', 'Bruke nektende imperativ']
+                ]
+            ]
+        };
+
+        function getFeedVerbStagesForLevel(level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
+            return vgsFeedVerbStages[level] || feedVerbStages;
+        }
+
         function hasFeedVerbRecallCoverage(skillId, forms) {
-            const goal = feedVerbStages.flat().find(([id]) => id === skillId);
+            const allGoals = [...feedVerbStages, ...vgsFeedVerbStages.vgs1, ...vgsFeedVerbStages.vgs2].flat();
+            const goal = allGoals.find(([id]) => id === skillId);
             if (!goal) return false;
             const [, tense] = goal;
+            const isImperative = tense === 'imperativoAfirmativo' || tense === 'imperativoNegativo';
+            const personPattern = isImperative ? /^[1245]$/ : /^[0-5]$/;
             const matches = forms.map(form => form.split(':')).filter(([verb, person]) =>
-                /^[0-5]$/.test(person) && getVerbPracticeSkillId({ verb: verbDatabase[verb], tense }) === skillId);
+                personPattern.test(person) && getVerbPracticeSkillId({ verb: verbDatabase[verb], tense }) === skillId);
             const verbs = new Set(matches.map(([verb]) => verb));
             const people = new Set(matches.map(([, person]) => person));
+            if (isImperative) return people.size >= 3 && matches.length >= 6 && verbs.size >= 2;
             const singleVerbGoal = /^a1\.verbs\.(ser|estar|tener|ir|hacer|saber|salir|ver)\.present$/.test(skillId);
             return people.size >= 5 && matches.length >= (singleVerbGoal ? 5 : 6) && verbs.size >= (singleVerbGoal ? 1 : 2);
         }
 
-        function getRecommendedFeedVerbPractice(progress = loadLearningProgress(), now = new Date()) {
+        function getRecommendedFeedVerbPractice(progress = loadLearningProgress(), now = new Date(), level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole')) {
             const cell = ([id]) => progress.skillProgress?.[id] || {};
-            const isVerified = goal => Boolean(cell(goal).verbRecall?.verifiedAt);
-            const firstUnverified = feedVerbStages.findIndex(stage => stage.some(goal => !isVerified(goal)));
-            let stageIndex = firstUnverified === -1 ? feedVerbStages.length - 1 : firstUnverified;
-            if (firstUnverified > 0 && !feedVerbStages[firstUnverified].some(goal => cell(goal).verbRecall?.firstAt)) {
-                const weakStage = feedVerbStages.slice(0, firstUnverified)
-                    .findIndex(stage => stage.some(goal => cell(goal).strength < 4));
-                if (weakStage !== -1) stageIndex = weakStage;
-            }
-            const available = feedVerbStages.slice(0, stageIndex + 1).flat();
-            const today = getLocalDateString(now);
-            const due = available.filter(goal => isVerified(goal) && cell(goal).dueAt && new Date(cell(goal).dueAt) <= now &&
-                (!cell(goal).lastSeenAt || getLocalDateString(new Date(cell(goal).lastSeenAt)) !== today))
-                .sort((a, b) => String(cell(a).dueAt).localeCompare(cell(b).dueAt));
-            const stage = feedVerbStages[stageIndex];
-            const learning = stage.filter(goal => !isVerified(goal)).sort((a, b) => {
-                const waiting = goal => cell(goal).verbRecall?.firstAt &&
-                    getLocalDateString(new Date(cell(goal).verbRecall.firstAt)) === today &&
-                    hasFeedVerbRecallCoverage(goal[0], cell(goal).verbRecall.forms);
-                return Number(Boolean(waiting(a))) - Number(Boolean(waiting(b)));
+            const targetRank = typeof getPracticeLevelTargetRank === 'function' ? getPracticeLevelTargetRank(level) : 1;
+            const stages = getFeedVerbStagesForLevel(level);
+            const lowerStages = level === 'vgs2'
+                ? [...vgsFeedVerbStages.vgs1, ...feedVerbStages]
+                : level === 'vgs1'
+                    ? feedVerbStages
+                    : [];
+            const lowerWeakGoal = lowerStages.flat().find(goal => {
+                const c = cell(goal);
+                return (Number(c.attempts) || 0) > 0 && (Number(c.strength) || 0) < 2 && c.dueAt && new Date(c.dueAt) <= now;
             });
-            const maintenance = available.toSorted((a, b) =>
-                (Number(cell(a).strength) || 0) - (Number(cell(b).strength) || 0) ||
-                String(cell(a).lastSeenAt || '').localeCompare(cell(b).lastSeenAt || ''));
-            const [skillId, tense, title] = due[0] || learning[0] || maintenance[0];
+
+            let selectedGoal = lowerWeakGoal || null;
+            let isGapPatch = Boolean(lowerWeakGoal);
+            let due = [];
+
+            if (!selectedGoal) {
+                const isVerified = goal => Boolean(cell(goal).verbRecall?.verifiedAt);
+                const firstUnverified = stages.findIndex(stage => stage.some(goal => !isVerified(goal)));
+                let stageIndex = firstUnverified === -1 ? stages.length - 1 : firstUnverified;
+                if (firstUnverified > 0 && !stages[firstUnverified].some(goal => cell(goal).verbRecall?.firstAt)) {
+                    const weakStage = stages.slice(0, firstUnverified)
+                        .findIndex(stage => stage.some(goal => cell(goal).strength < 4));
+                    if (weakStage !== -1) stageIndex = weakStage;
+                }
+                const available = stages.slice(0, stageIndex + 1).flat();
+                const today = getLocalDateString(now);
+                due = available.filter(goal => isVerified(goal) && cell(goal).dueAt && new Date(cell(goal).dueAt) <= now &&
+                    (!cell(goal).lastSeenAt || getLocalDateString(new Date(cell(goal).lastSeenAt)) !== today))
+                    .sort((a, b) => String(cell(a).dueAt).localeCompare(cell(b).dueAt));
+                const stage = stages[stageIndex];
+                const learning = stage.filter(goal => !isVerified(goal)).sort((a, b) => {
+                    const waiting = goal => cell(goal).verbRecall?.firstAt &&
+                        getLocalDateString(new Date(cell(goal).verbRecall.firstAt)) === today &&
+                        hasFeedVerbRecallCoverage(goal[0], cell(goal).verbRecall.forms);
+                    return Number(Boolean(waiting(a))) - Number(Boolean(waiting(b)));
+                });
+                const maintenance = available.toSorted((a, b) =>
+                    (Number(cell(a).strength) || 0) - (Number(cell(b).strength) || 0) ||
+                    String(cell(a).lastSeenAt || '').localeCompare(cell(b).lastSeenAt || ''));
+                selectedGoal = due[0] || learning[0] || maintenance[0];
+            }
+
+            const [skillId, tense, title] = selectedGoal;
             const progressCell = cell([skillId]);
-            const reason = due.length ? 'Hent fram former du har øvd på tidligere.'
-                : tense === 'futuro' ? 'Bruk presens av ir, deretter a og infinitiv.'
-                : tense === 'perfecto' ? 'Bruk presens av haber sammen med partisippet.'
-                : 'Skriv verbformen som passer til personordet.';
-            const verbs = getVisibleVerbEntries().map(([, verb]) => verb).filter(verb => getVerbPracticeSkillId({ verb, tense }) === skillId);
+            const reasonByTense = {
+                futuro: 'Bruk presens av ir, deretter a og infinitiv.',
+                perfecto: 'Bruk presens av haber sammen med partisippet.',
+                indefinido: 'Bruk preteritum (indefinido) for avsluttede handlinger i fortid.',
+                imperfecto: 'Bruk imperfektum (imperfecto) for vaner og beskrivelser i fortid.',
+                futuroSimple: 'Legg endelsen for futuro simple på infinitivsformen.',
+                condicional: 'Bruk kondisjonalis for å si hva noen ville gjort.',
+                subjuntivo: 'Bøy verbet i presens konjunktiv (subjuntivo).',
+                pluscuamperfecto: 'Bruk imperfektum av haber (había …) sammen med partisippet.',
+                imperativoAfirmativo: 'Skriv bekreftende imperativ. Husk å feste refleksive pronomen på slutten.',
+                imperativoNegativo: 'Skriv nektende imperativ med no + konjunktiv.'
+            };
+            const reason = isGapPatch
+                ? 'Hent opp igjen en grunnform som trengte mer øving.'
+                : due.length
+                    ? 'Hent fram former du har øvd på tidligere.'
+                    : skillId === 'a2.verbs.reflexive'
+                        ? 'Husk det refleksive pronomenet (me, te, se, nos, os, se) foran verbet.'
+                        : (reasonByTense[tense] || 'Skriv verbformen som passer til personordet.');
+            const verbs = getVisibleVerbEntries(level).map(([, verb]) => verb).filter(verb => getVerbPracticeSkillId({ verb, tense }) === skillId);
             const attempts = Number(progressCell.attempts) || 0;
-            const people = [0, 1, 2, 3, 5, 4];
+            const isImperative = tense === 'imperativoAfirmativo' || tense === 'imperativoNegativo';
+            const people = isImperative ? [1, 2, 5] : [0, 1, 2, 3, 5, 4];
             const known = new Set(progressCell.verbRecall?.forms || []);
             const pool = verbs.flatMap((_, round) => people.map((pronounIndex, index) => ({
                 verb: verbs[(round + index + Math.floor(attempts / people.length)) % verbs.length],
                 tense,
                 pronounIndex
-            })));
+            }))).filter(exercise => getVerbAcceptedForms(exercise.verb, exercise.tense, exercise.pronounIndex).length > 0);
             const seen = ({ verb, pronounIndex }) => known.has(`${verb.infinitive}:${pronounIndex}`);
             const exercises = [...pool.filter(exercise => !seen(exercise)), ...pool.filter(seen)].slice(0, 6);
-            return { skillId, tense, title, reason, exercises };
+            const goalLevel = skillId.startsWith('b1.') ? 'B1' : skillId.startsWith('a2.') ? 'A2' : 'A1';
+            const cefrRank = typeof getCefrRank === 'function' ? getCefrRank(goalLevel) : targetRank;
+            return { skillId, tense, title, reason, exercises, cefrRank, isGapPatch };
         }
 
         function startRecommendedFeedVerbPractice(recommendation = getRecommendedFeedVerbPractice()) {
@@ -42821,15 +43187,29 @@ Vil du øve på ${pronoun} likevel?`
 
         function syncAdditionalNavigationVisibility() {
             const navMore = document.querySelector('.nav-more');
-            if (!navMore) return;
-            navMore.toggleAttribute('open', !window.matchMedia('(max-width: 640px)').matches);
+            if (navMore) navMore.removeAttribute('open');
         }
 
         syncAdditionalNavigationVisibility();
 
+        document.addEventListener('click', event => {
+            const navMore = document.getElementById('navExploreMenu') || document.querySelector('.nav-more');
+            if (navMore?.open && !navMore.contains(event.target)) {
+                navMore.removeAttribute('open');
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            const navMore = document.getElementById('navExploreMenu') || document.querySelector('.nav-more');
+            if (navMore?.open) {
+                navMore.removeAttribute('open');
+                document.getElementById('navExploreSummary')?.focus();
+            }
+        });
+
         // Handle window resize for game
         window.addEventListener('resize', () => {
-            syncAdditionalNavigationVisibility();
             if (viGameActive) {
                 viEndY = viGetEndY();
             }

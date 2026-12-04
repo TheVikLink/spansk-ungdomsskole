@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
@@ -87,7 +88,7 @@ test('the feed starts new words while Gloser stays available for free choice', a
 
   page.on('dialog', dialog => dialog.accept());
   await page.locator('#navHome').click();
-  await page.locator('#navVocab').click();
+  await openNavItem(page, '#navVocab');
   await expect(page.locator('#vocabSettings')).toBeVisible();
 });
 

@@ -26,6 +26,114 @@ async function loadShuffleHelper() {
   return sandbox.window.EXAM_WORKSHOP_SHUFFLE;
 }
 
+async function loadExamAccentHelper() {
+  const code = await readFile('eksamen/eksamen.js', 'utf8');
+  const timers = new Map();
+  let sequence = 0;
+  const sandbox = {
+    window: {},
+    document: { getElementById: () => null, querySelectorAll: () => [] },
+    URLSearchParams,
+    Event,
+    setTimeout(callback) {
+      timers.set(++sequence, callback);
+      return sequence;
+    },
+    clearTimeout(id) {
+      timers.delete(id);
+    },
+  };
+  vm.runInNewContext(code, sandbox);
+  return { setupAccentInput: sandbox.window.EXAM_WORKSHOP_SETUP_ACCENT_INPUT, timers };
+}
+
+test('eksamen.js setupAccentInput supports long-press accents and inverted punctuation', async () => {
+  const { setupAccentInput, timers } = await loadExamAccentHelper();
+  assert.equal(typeof setupAccentInput, 'function');
+
+  function makeField() {
+    const listeners = new Map();
+    let inputEvents = 0;
+    const field = {
+      value: '',
+      dataset: {},
+      selectionStart: 0,
+      selectionEnd: 0,
+      scrollLeft: 0,
+      scrollWidth: 700,
+      scrollTop: 0,
+      scrollHeight: 400,
+      tagName: 'TEXTAREA',
+      disabled: false,
+      readOnly: false,
+      addEventListener(name, callback) {
+        listeners.set(name, callback);
+      },
+      dispatchEvent(ev) {
+        if (ev?.type === 'input') inputEvents += 1;
+      },
+      setRangeText(value, start, end, mode) {
+        this.value = this.value.slice(0, start) + value + this.value.slice(end);
+        if (mode === 'end') this.selectionStart = this.selectionEnd = start + value.length;
+      },
+    };
+    setupAccentInput(field);
+    return {
+      field,
+      getInputEvents: () => inputEvents,
+      event(type, options = {}) {
+        listeners.get(type)?.({ preventDefault() {}, stopImmediatePropagation() {}, ...options });
+      },
+      hold() {
+        for (const [id, callback] of [...timers]) {
+          timers.delete(id);
+          callback();
+        }
+      },
+    };
+  }
+
+  // Long press for vowels, n, Shift+? and Shift+! dispatches input events
+  const f1 = makeField();
+  for (const [key, code, shiftKey, expected] of [
+    ['a', 'KeyA', false, 'á'],
+    ['n', 'KeyN', false, 'ñ'],
+    ['?', 'Minus', true, '¿'],
+    ['!', 'Digit1', true, '¡'],
+  ]) {
+    f1.event('keydown', { key, code, shiftKey });
+    f1.hold();
+    assert.ok(f1.field.value.endsWith(expected), `expected ${expected}, got ${f1.field.value}`);
+  }
+  assert.equal(f1.field.value, 'áñ¿¡');
+  assert.equal(f1.getInputEvents(), 8);
+
+  // Quick press stays plain and Shift+letter stays uppercase
+  const f2 = makeField();
+  f2.event('keydown', { key: 'e', code: 'KeyE' });
+  f2.event('keyup', { key: 'e', code: 'KeyE' });
+  f2.hold();
+  f2.event('keydown', { key: '?', code: 'Minus', shiftKey: true });
+  f2.event('keyup', { key: 'Shift', code: 'ShiftLeft' });
+  f2.event('keyup', { key: '+', code: 'Minus' });
+  f2.hold();
+  f2.event('keydown', { key: 'E', code: 'KeyE', shiftKey: true });
+  f2.hold();
+  assert.equal(f2.field.value, 'e?E');
+
+  // Blur cancels pending conversion, and modifiers / readOnly are untouched
+  const f3 = makeField();
+  f3.event('keydown', { key: 'a', code: 'KeyA' });
+  f3.event('blur');
+  f3.hold();
+  for (const modifier of ['ctrlKey', 'metaKey', 'altKey', 'isComposing']) {
+    f3.event('keydown', { key: 'e', code: 'KeyE', [modifier]: true });
+  }
+  f3.field.readOnly = true;
+  f3.event('keydown', { key: 'i', code: 'KeyI' });
+  assert.equal(f3.field.value, 'a');
+});
+
 function countWords(text) {
   return String(text || '').trim().split(/\s+/).filter(Boolean).length;
 }
@@ -56,6 +164,42 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
   assert.equal(tenSerialized.includes('indefinido'), false, '10. trinn track must not mention indefinido');
   assert.equal(tenSerialized.includes('imperfektum'), false, '10. trinn track must not mention imperfektum');
   assert.equal(tenSerialized.includes('imperfecto'), false, '10. trinn track must not mention imperfecto');
+
+  // Ensure 10. trinn Svarløft never uses gerundium, accidental subjuntivo, or numeric grade labels
+  for (const task of tenTasks) {
+    assert.deepEqual(
+      Array.from(task.gradeCompass.levels, (l) => l.grade),
+      ['Grunnleggende', 'Sammenhengende', 'Utdypet og selvstendig'],
+      `expected non-numeric Svarløft levels for ${task.id}`,
+    );
+    const compassText = JSON.stringify(task.gradeCompass).toLowerCase();
+    assert.equal(compassText.includes('gerundium'), false, `10. trinn gradeCompass for ${task.id} must not mention gerundium`);
+    assert.equal(
+      /\b(?:jugando|tocando|preparando|pensando|haciendo|estudiando|practicando)\b/i.test(compassText),
+      false,
+      `10. trinn gradeCompass for ${task.id} must not use gerund forms`,
+    );
+    assert.equal(
+      /\b(?:sean|cene)\b/i.test(compassText),
+      false,
+      `10. trinn gradeCompass for ${task.id} must not use subjuntivo`,
+    );
+  }
+  const laererHtml = await readFile('laerer/index.html', 'utf8');
+  const compassSectionMatch = laererHtml.match(/<section class="compass-proof"[\s\S]*?<\/section>/i);
+  assert.ok(compassSectionMatch, 'expected compass-proof section in laerer/index.html');
+  const compassSectionText = compassSectionMatch[0].toLowerCase();
+  assert.equal(compassSectionText.includes('gerundium'), false, 'laerer/index.html compass-proof must not mention gerundium');
+  assert.equal(compassSectionText.includes('jugando'), false, 'laerer/index.html compass-proof must not contain jugando');
+  assert.equal(compassSectionText.includes('tocando'), false, 'laerer/index.html compass-proof must not contain tocando');
+
+  for (const file of ['eksamen/exam-data.js', 'eksamen/eksamen.js', 'eksamen/index.html', 'laerer/index.html']) {
+    const content = await readFile(file, 'utf8');
+    assert.equal(/karakterkompass/i.test(content), false, `${file} must not contain Karakterkompass`);
+    assert.equal(/\bkarakter\s+[1-6]/i.test(content), false, `${file} must not contain numeric grade labels`);
+    assert.equal(content.includes('3 vs. 4'), false, `${file} must not contain "3 vs. 4"`);
+    assert.equal(content.includes('3 til 6'), false, `${file} must not contain "3 til 6"`);
+  }
 
   let listeningTasksCount = 0;
   for (const vgsId of ['vgs-1', 'vgs-2']) {

@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import path from 'node:path';
 import {startStaticAppServer} from './helpers/static-app-server.js';
+import {openNavItem} from './helpers/nav.js';
 let server;
 test.beforeAll(async()=>{server=await startStaticAppServer();});
 test.afterAll(async()=>{await server.close();});
@@ -11,7 +12,7 @@ test('real download and file import in a clean profile preserve activity and ver
   await page.evaluate(()=>{showPage('verbs');selectedVerbs=new Set(['hablar']);selectedTense='presente';startVerbSession();});
   const form=await page.locator('#verbInput').getAttribute('data-expected');
   await page.locator('#verbInput').fill(form);await page.getByRole('button',{name:'✓ Sjekk svar',exact:true}).click();
-  await page.evaluate(()=>endVerbSession());await page.locator('#navHomework').click();
+  await page.evaluate(()=>endVerbSession());await openNavItem(page, '#navHomework');
   await page.locator('#progressBackupDisclosure > summary').click();
   const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'📥 Last ned fremgang',exact:true}).click();
   const download=await downloaded;const file=await download.path();

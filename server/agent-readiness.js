@@ -59,7 +59,7 @@ Grunnappen på [www.spansk123.no](https://www.spansk123.no/) er gratis og kan br
 
 ## Eksamensverkstedet (/eksamen/) og lærerside (/laerer/)
 
-- **Eksamensverkstedet (/eksamen/):** Muntlig eksamenstrening for 10. trinn (presens, presens perfektum, enkel fremtid med ir a og valgfritt gerundium), todelt skriftlig og muntlig trening for VGS Spansk I (A2) og VGS Spansk II (A2–B1), karakterkompass (3 vs. 4 vs. 5–6) og hurtigtrener for utvidede tider (gerundium, preteritum og imperfektum).
+- **Eksamensverkstedet (/eksamen/):** Muntlig eksamenstrening for 10. trinn (presens, presens perfektum og enkel fremtid med ir a), todelt skriftlig og muntlig trening for VGS Spansk I (A2) og VGS Spansk II (A2–B1), svarløft (grunnleggende, sammenhengende og utdypet) og hurtigtrener for utvidede tider (gerundium, preteritum og imperfektum).
 - **Lærerside (/laerer/):** Samlet inngang etter klassetrinn (8., 9., 10. trinn og VGS) og 1-klikks elevforhåndsvisning.
 
 ## Undervisningspakken (/undervisning/)

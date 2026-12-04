@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).href;
 const VGS_VOCAB_CATEGORIES = new Set([
@@ -62,8 +63,11 @@ test('a returning learner masters every standard word in both directions over th
         await page.locator('#studentNameInput').fill('Gloseøveren');
         await page.locator('.login-btn-primary').click();
       }
-      await page.locator('#navVocab').click();
+      await openNavItem(page, '#navVocab');
       await expect(page.locator(round ? '#statDue' : '#statNew')).toHaveText(String(entries.length * (round ? 2 : 1)));
+      if (!(await page.locator('#newCardsLimit').isVisible())) {
+        await page.locator('#vocabCustomizeDisclosure > summary').click();
+      }
       await page.locator('#newCardsLimit').fill('50');
       await page.locator('#reviewCardsLimit').fill('100');
       let answered = 0;
@@ -76,7 +80,7 @@ test('a returning learner masters every standard word in both directions over th
     });
   }
   await page.reload();
-  await page.locator('#navVocab').click();
+  await openNavItem(page, '#navVocab');
   await expect(page.locator('#statMastered')).toHaveText(String(entries.length));
   const masteredIds = await page.evaluate(() => JSON.parse(localStorage.getItem('spansk123Data_v4'))
     .filter(card => card.noEs.repetitions >= 3 && card.esNo.repetitions >= 3)

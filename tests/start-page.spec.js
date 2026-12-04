@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
@@ -57,11 +58,11 @@ test.describe('daily quiz start page', () => {
       showMainApp();
     }, completedDiagnosis);
 
-    await page.locator('#navVocab').click();
+    await openNavItem(page, '#navVocab');
     await expect(page.locator('#vocabPage')).toBeVisible();
     await page.locator('#navBrainmap').click();
     await expect(page.locator('#brainmapPage')).toBeVisible();
-    await page.locator('#navHomework').click();
+    await openNavItem(page, '#navHomework');
     await expect(page.locator('#homeworkPage')).toBeVisible();
   });
 

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { startStaticAppServer } from './helpers/static-app-server.js';
+import { openNavItem } from './helpers/nav.js';
 
 let server;
 test.beforeAll(async () => { server = await startStaticAppServer(); });
@@ -8,7 +9,7 @@ async function openTheme(page, url = server.url) {
   await page.goto(url);
   await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
-  await page.locator('#navVocab').click();
+  await openNavItem(page, '#navVocab');
   await page.locator('#recognitionOpenBtn').click();
 }
 const stored = page => page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
@@ -201,7 +202,7 @@ test('both learning activities remain available from the saved app offline', asy
     await page.evaluate(() => navigator.serviceWorker.ready);
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
     offlineServer.setOffline(true); await context.setOffline(true); await page.reload();
-    await page.locator('#navVocab').click(); await page.locator('#recognitionOpenBtn').click();
+    await openNavItem(page, '#navVocab'); await page.locator('#recognitionOpenBtn').click();
     await page.locator('#recognitionFamiliesBtn').click();
     await page.locator('#recognitionLearningInput').fill('situasjon');
     await page.locator('#recognitionLearningCheckBtn').click();
