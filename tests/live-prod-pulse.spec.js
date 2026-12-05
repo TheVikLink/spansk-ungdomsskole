@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { attachRuntimeGuards, injectHumanChaos } from './helpers/chaos-harness.js';
+import { readFile } from 'node:fs/promises';
+import { assertSingleVisibleMainView, attachRuntimeGuards, injectHumanChaos } from './helpers/chaos-harness.js';
 import { openNavItem } from './helpers/nav.js';
 
 const baseUrl = (process.env.PROD_URL || 'https://www.spansk123.no').replace(/\/$/, '');
@@ -146,5 +147,127 @@ test.describe('Lag 3: Syntetisk produksjonspuls', () => {
     const llmsResp = await page.request.get(`${baseUrl}/llms.txt`);
     expect(llmsResp.status(), '/llms.txt must return HTTP 200').toBe(200);
     expect(analyticsRequests, 'Public route pulse must NEVER trigger /_vercel/insights/ requests').toEqual([]);
+  });
+
+  test('live stikkprøve: Tavlemodus, mobil nivåsjekk/spam-vern, sikkerhetskopi, flertydige gloser og eksamen-nivåarv', async ({ page }) => {
+    test.setTimeout(90000);
+    const analyticsRequests = await attachAnalyticsHygiene(page);
+    const guards = await attachRuntimeGuards(page);
+
+    // 1. Tavlemodus på /undervisning/jul-spania-chile/ (1280×800)
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${baseUrl}/undervisning/jul-spania-chile/`, { waitUntil: 'domcontentloaded' });
+    const openBoardBtn = page.getByRole('button', { name: 'Tavlemodus' });
+    await openBoardBtn.click();
+    const board = page.locator('#boardModeOverlay');
+    await expect(board).toBeVisible();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(board.locator('.board-stage-heading')).toContainText('2. Skriv');
+    const stageTextBefore = await board.locator('.board-stage-body').innerText();
+    expect(stageTextBefore).not.toContain('Mi familia cena junta.');
+    await board.getByRole('button', { name: 'Vis eksempelsvar' }).click();
+    await expect(board.locator('.board-stage-body')).toContainText('Mi familia cena junta.');
+
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.press('ArrowRight');
+    }
+    await expect(board.locator('.board-stage-heading')).toContainText('5. Hent fram');
+    const nextBoardBtn = board.getByRole('button', { name: 'Neste del →' });
+    await expect(nextBoardBtn).toBeDisabled();
+    const disabledOpacity = await nextBoardBtn.evaluate((el) => Number.parseFloat(getComputedStyle(el).opacity));
+    expect(disabledOpacity).toBeLessThan(0.7);
+    await page.keyboard.press('Escape');
+    await expect(board).toBeHidden();
+    await expect(openBoardBtn).toBeFocused();
+    await guards.assertClean('Prod-stikkprøve (Tavlemodus)');
+
+    // 2. Mobil 390×844: skjult footer, tom Svar-validering, spam-klikk på Neste, én hovedvisning og Mitt nivå
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: 'domcontentloaded' });
+
+    await page.locator('#studentNameInput').fill('QA Retest');
+    await page.locator('#welcomeDiagnosisBtn').click();
+    await expect(page.locator('#diagnosisPanel')).toBeVisible();
+    await expect(page.locator('.app-footer')).toBeHidden();
+    await assertSingleVisibleMainView(page, 'Prod-stikkprøve (Nivåsjekk)');
+
+    for (let step = 0; step < 8; step++) {
+      const panel = page.locator('#diagnosisPanel');
+      const mode = await panel.getAttribute('data-response-mode');
+      if (mode === 'typed') {
+        await panel.getByRole('button', { name: 'Svar', exact: true }).click();
+        await expect(page.locator('#diagnosisInputHint')).toBeVisible();
+        await expect(panel.locator('[data-diagnosis-feedback]')).toHaveCount(0);
+        await page.locator('#diagnosisAnswerInput').fill('feil');
+        await page.locator('#diagnosisAnswerInput').press('Enter');
+        break;
+      }
+      await panel.locator('[data-option-id]').first().click();
+      await panel.locator('[data-feedback-next]').click();
+    }
+
+    const diagNext = page.locator('#diagnosisPanel [data-feedback-next]');
+    await expect(diagNext).toBeVisible();
+    const beforeCounter = Number.parseInt(await page.locator('#diagnosisPanel .card-counter').innerText(), 10);
+    const nextBox = await diagNext.boundingBox();
+    expect(nextBox).not.toBeNull();
+    await page.mouse.dblclick(nextBox.x + nextBox.width / 2, nextBox.y + nextBox.height / 2);
+    await page.mouse.dblclick(nextBox.x + nextBox.width / 2, nextBox.y + nextBox.height / 2);
+    expect(new URL(page.url()).pathname).toBe('/');
+    await expect(page.locator('.app-footer')).toBeHidden();
+    const afterCounter = Number.parseInt(await page.locator('#diagnosisPanel .card-counter').innerText(), 10);
+    expect(afterCounter - beforeCounter).toBeLessThanOrEqual(1);
+
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.locator('#diagnosisCancelBtn').click();
+    await expect(page.locator('#homePage')).toBeVisible();
+    await assertSingleVisibleMainView(page, 'Prod-stikkprøve (etter avbrutt Nivåsjekk)');
+
+    await page.locator('#navBrainmap').click();
+    await expect(page.locator('#brainmapPage')).toBeVisible();
+    await guards.assertClean('Prod-stikkprøve (Mitt nivå 390px)');
+
+    // 3. Sikkerhetskopi-nedlasting (Last ned fremgang)
+    await openNavItem(page, '.logout-btn');
+    const modal = page.locator('.settings-modal');
+    await expect(modal).toBeVisible();
+    await modal.locator('details summary:has-text("Sikkerhetskopi")').click();
+    const downloadPromise = page.waitForEvent('download');
+    await modal.getByRole('button', { name: /Last ned fremgang/ }).click();
+    const download = await downloadPromise;
+    expect(await download.failure()).toBeNull();
+    const dlPath = await download.path();
+    expect(dlPath).toBeTruthy();
+    const exported = JSON.parse(await readFile(dlPath, 'utf8'));
+    expect(exported.studentName).toBe('QA Retest');
+
+    // Bytt nivå til VGS Spansk II i samme Innstillinger-modal før neste steg
+    await modal.locator('input[name="settingsPracticeLevel"][value="vgs2"]').check();
+    await modal.getByRole('button', { name: 'Lagre', exact: true }).click();
+    await expect(modal).toBeHidden();
+
+    // 4. Flertydig glose (mañana -> morgen med «Betyr også: i morgen.»)
+    await page.evaluate(() => {
+      showPage('vocab', { skipGuard: true, skipHashUpdate: true });
+      const mananaCard = cards.find((c) => c.es === 'mañana' && c.no === 'i morgen');
+      sessionCards = [{ card: mananaCard, direction: 'es-no', responseMode: 'typed', typed: true }];
+      currentIndex = 0;
+      activeSessionType = 'vocabulary';
+      document.getElementById('vocabSettings').classList.add('hidden');
+      document.getElementById('vocabStudy').classList.remove('hidden');
+      showVocabCard();
+    });
+    await page.locator('#typedVocabInput').fill('morgen');
+    await page.locator('#typedVocabInput').press('Enter');
+    await expect(page.locator('#typedVocabFeedback [data-alt-meaning-note]')).toContainText('Betyr også: i morgen.');
+
+    // 5. Nivåarv til /eksamen/ uten ?spor=
+    await page.goto(`${baseUrl}/eksamen/`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.track-tab[data-track="vgs-2"]')).toHaveAttribute('aria-pressed', 'true');
+    await guards.assertClean('Prod-stikkprøve (/eksamen/ nivåarv)');
+    expect(analyticsRequests, 'Prod spot-check must NEVER trigger /_vercel/insights/ requests').toEqual([]);
   });
 });
