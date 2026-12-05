@@ -288,6 +288,13 @@
     if (spor === '10-trinn' || spor === 'vgs-1' || spor === 'vgs-2' || spor === 'tider') {
       return spor;
     }
+    try {
+      const level = String(localStorage.getItem('spansk123_practiceLevel') || '').trim().toLowerCase();
+      if (level === 'vgs2' || level === 'vgs-2' || level === 'b1') return 'vgs-2';
+      if (level === 'vgs1' || level === 'vgs-1' || level === 'a2') return 'vgs-1';
+    } catch {
+      // Ignore storage access errors in restricted contexts.
+    }
     return '10-trinn';
   }
 

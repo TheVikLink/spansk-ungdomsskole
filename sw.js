@@ -1,5 +1,5 @@
 // Generated build identifier; run npm run build:app after changing app assets.
-const APP_BUILD = 'fe46d3b885ebf5a8';
+const APP_BUILD = '429895b152e4c315';
 const CACHE_NAME = `spansk123-shell-${APP_BUILD}`;
 const AUDIO_CACHE = 'spansk123-audio-v1';
 const APP_SHELL = ['./index.html', './dist/tailwind.css', './manifest.webmanifest'];

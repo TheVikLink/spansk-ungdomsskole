@@ -467,7 +467,7 @@ save('index.html', document('Undervisningstimer i spansk', 'time.css', `<div cla
 <section id="licensePanel" class="license-card" aria-label="Aktiver skolekode"></section>
 <section class="catalog-controls" aria-label="Søk og filtrer undervisningstimer">
 <label for="lessonSearchInput" class="sr-only">Søk i alle 46 undervisningstimer</label>
-<input type="search" id="lessonSearchInput" placeholder="Søk etter tema, for eksempel familie, mat, klokka eller Colombia">
+<input type="search" id="lessonSearchInput" placeholder="Søk etter tema, f.eks. familie eller jul">
 <div class="filter-row" role="group" aria-label="Filtrer timer">
 <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Alle (${themes.length + culture.length})</button>
 <button type="button" class="filter-btn" data-filter="free" aria-pressed="false">Gratis prøvetimer (${freeLessons.length})</button>

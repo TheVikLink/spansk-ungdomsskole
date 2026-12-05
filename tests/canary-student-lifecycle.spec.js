@@ -225,7 +225,7 @@ test.describe('Lag 4: Akselerert 14-dagers Kanari-elev', () => {
     await test.step('Dag 14: Eksamenskladd og bevart hovedapp-progresjon', async () => {
     // ===== DAG 14 (+7 dager): Eksamenskladd og bevart hovedapp-progresjon =====
     await page.clock.setFixedTime(new Date('2026-12-14T09:15:00Z'));
-    await page.goto(`${server.url}/eksamen/index.html`);
+    await page.goto(`${server.url}/eksamen/index.html?spor=10-trinn`);
     const introField = page.locator('textarea[data-draft-field="intro"]');
     await expect(introField).toBeVisible();
     await introField.fill('Me llamo Kanari y estudio español desde hace dos semanas.');

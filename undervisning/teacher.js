@@ -656,9 +656,15 @@ function collectBoardSteps() {
     };
   }).filter((item) => item.es);
   const glossHref = document.querySelector('#steg-1 .lesson-gloss-cta')?.getAttribute('href') || '';
-  const writingPrompts = [...document.querySelectorAll('#steg-2 ol li')].map((li) => li.textContent.trim()).filter(Boolean);
+  const writingPrompts = [...document.querySelectorAll('#steg-2 ol li')]
+    .filter((li) => !li.closest('details'))
+    .map((li) => li.textContent.trim())
+    .filter(Boolean);
   const exampleAnswers = [...document.querySelectorAll('#steg-2 details div[lang="es"] li')].map((li) => li.textContent.trim()).filter(Boolean);
-  const listeningQuestions = [...document.querySelectorAll('#steg-3 ol li')].map((li) => li.textContent.trim()).filter(Boolean);
+  const listeningQuestions = [...document.querySelectorAll('#steg-3 ol li')]
+    .filter((li) => !li.closest('details'))
+    .map((li) => li.textContent.trim())
+    .filter(Boolean);
   const listeningAnswers = [...document.querySelectorAll('details h3 + ol li')].map((li) => li.textContent.trim()).filter(Boolean);
   let boardPhrases = [];
   try {
@@ -1200,6 +1206,22 @@ function openBoardMode() {
     if (e.key === 'Escape') {
       e.preventDefault();
       closeBoard();
+      return;
+    }
+    const target = e.target;
+    const isInteractiveField = target instanceof HTMLElement && (
+      target.tagName === 'INPUT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.tagName === 'SELECT' ||
+      target.isContentEditable
+    );
+    if (isInteractiveField) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (activeStep < steps.length - 1) selectStep(activeStep + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (activeStep > 0) selectStep(activeStep - 1);
     }
   };
   document.addEventListener('keydown', onKeyDown);

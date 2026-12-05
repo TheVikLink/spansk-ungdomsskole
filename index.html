@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="fe46d3b885ebf5a8">
+    <meta name="app-build" content="429895b152e4c315">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -244,7 +244,7 @@
         <!-- ==================== -->
         <!-- VOCABULARY PAGE -->
         <!-- ==================== -->
-        <div id="vocabPage" class="panel">
+        <div id="vocabPage" class="panel hidden">
             <section id="recognitionThemePanel" class="hidden recognition-theme" aria-label="Spansk du kjenner igjen"></section>
             <section id="cultureVocabularyContext" class="mb-4 rounded-xl border border-gray-200 p-4" hidden aria-live="polite"></section>
             <!-- Settings View -->
@@ -24334,8 +24334,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const a = document.createElement('a');
             a.href = url;
             a.download = `spansk-tilbakemeldinger-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
             a.click();
-            URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
         }
 
         function showFeedbackDialog(feedbackContext) {
@@ -25624,6 +25626,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return diagnosisQuestionCatalog.find(question => question.id === nextId) || null;
         }
 
+        function isDiagnosisRapidRepeatClick(event) {
+            return Boolean(event && event.type === 'click' && event.detail > 1);
+        }
+
         function renderDiagnosisPanel() {
             const panel = document.getElementById('diagnosisPanel');
             if (!panel) return;
@@ -25638,11 +25644,14 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 if (!currentActivePage || currentActivePage === 'home') {
                     document.getElementById('homePage')?.classList.remove('hidden');
                 }
+                if (typeof syncPracticeSessionBodyClass === 'function') syncPracticeSessionBodyClass();
                 return;
             }
 
             activeSessionType = 'diagnosis';
-            document.getElementById('homePage')?.classList.add('hidden');
+            for (const panelId of ['homePage', 'vocabPage', 'brainmapPage', 'verbPage', 'grammarPage', 'grammarLessonPage', 'homeworkPage', 'gamesPage', 'dictationPage', 'pronunciationPage']) {
+                document.getElementById(panelId)?.classList.add('hidden');
+            }
             const totalCount = state.questionIds.length || 4;
             const answeredCount = state.answers.length;
             const currentQuestionNumber = Math.min(answeredCount + (diagnosisFeedback ? 0 : 1), totalCount);
@@ -25689,10 +25698,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         <div class="homework-summary diagnosis-feedback ${diagnosisFeedback.correct ? 'correct' : 'incorrect'}" data-diagnosis-feedback>
                             ${renderDiagnosisPrompt(feedbackQuestion)}
                             <p class="font-semibold">${feedbackText}</p>
-                            <button type="button" data-feedback-next class="btn btn-primary mt-4" onclick="advanceDiagnosisFeedback()">${isLastQuestion ? 'Se resultat og start øving' : 'Neste'}</button>
+                            <button type="button" data-feedback-next class="btn btn-primary mt-4" onclick="advanceDiagnosisFeedback(event)">${isLastQuestion ? 'Se resultat og start øving' : 'Neste'}</button>
                         </div>
                     `;
-                    panel.querySelector('button[onclick="advanceDiagnosisFeedback()"]')?.focus();
+                    panel.querySelector('[data-feedback-next]')?.focus();
+                    if (typeof syncPracticeSessionBodyClass === 'function') syncPracticeSessionBodyClass();
                     return;
                 }
                 diagnosisFeedback = null;
@@ -25714,20 +25724,21 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const diagnosisOptions = getDiagnosisOptions(question);
             const expectsSpanish = question.direction !== 'es-no' && question.direction !== 'esToNo';
             const stageLabel = stageLabels[question.stage] || 'Nivåsjekk';
-            const skipButton = `<button type="button" class="btn btn-outline btn-sm" id="diagnosisSkipBtn" onclick="submitDiagnosisAnswer('')">Vet ikke / hopp over</button>`;
+            const skipButton = `<button type="button" class="btn btn-outline btn-sm" id="diagnosisSkipBtn" onclick="submitDiagnosisAnswer('', event)">Vet ikke / hopp over</button>`;
             const answerControls = question.responseMode === 'typed'
                 ? `
-                    <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" ${expectsSpanish ? 'aria-describedby="diagnosisAnswerAccentHint"' : ''} onkeydown="if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) submitDiagnosisTypedAnswer(); }">
+                    <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" ${expectsSpanish ? 'aria-describedby="diagnosisAnswerAccentHint"' : ''} onkeydown="if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) submitDiagnosisTypedAnswer(event); }">
+                    <p id="diagnosisInputHint" class="text-sm font-semibold text-amber-800 mt-2 hidden" role="alert"></p>
                     ${expectsSpanish ? renderAccentHint('diagnosisAnswerAccentHint', '', { targetId: 'diagnosisAnswerInput' }) : ''}
                     <div class="button-group mt-3">
-                        <button type="button" class="btn btn-primary" onclick="submitDiagnosisTypedAnswer()">Svar</button>
+                        <button type="button" class="btn btn-primary" onclick="submitDiagnosisTypedAnswer(event)">Svar</button>
                         ${skipButton}
                     </div>
                 `
                 : `
                     <div class="button-group">
                         ${diagnosisOptions.map(option => `
-                            <button type="button" class="btn btn-outline" data-option-id="${escapeHtml(option.optionId)}" onclick="submitDiagnosisChoiceAnswer('${escapeHtml(option.label)}')">${escapeHtml(option.label)}</button>
+                            <button type="button" class="btn btn-outline" data-option-id="${escapeHtml(option.optionId)}" onclick="submitDiagnosisChoiceAnswer('${escapeHtml(option.label)}', event)">${escapeHtml(option.label)}</button>
                         `).join('')}
                     </div>
                     <div class="mt-3">${skipButton}</div>
@@ -25746,6 +25757,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const diagnosisInput = document.getElementById('diagnosisAnswerInput');
             if (diagnosisInput) setupAccentInput(diagnosisInput);
             document.getElementById('diagnosisAnswerInput')?.focus();
+            if (typeof syncPracticeSessionBodyClass === 'function') syncPracticeSessionBodyClass();
         }
 
         function renderDiagnosisPrompt(question) {
@@ -25785,14 +25797,20 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 sessionId: null,
                 processedResponseIds: []
             });
-            document.getElementById('homePage')?.classList.remove('hidden');
+            if (typeof showPage === 'function') {
+                showPage('home', { skipGuard: true, skipHashUpdate: true });
+            } else {
+                document.getElementById('homePage')?.classList.remove('hidden');
+                renderHomePage();
+            }
             renderDiagnosisPanel();
-            renderHomePage();
             return true;
         }
 
-        function submitDiagnosisAnswer(answer) {
-            if (diagnosisFeedback) return;
+        function submitDiagnosisAnswer(answer, event = null) {
+            if (diagnosisFeedback || isDiagnosisRapidRepeatClick(event)) return;
+            const triggerBtn = event?.currentTarget instanceof HTMLButtonElement ? event.currentTarget : null;
+            if (triggerBtn) triggerBtn.disabled = true;
             const question = getNextDiagnosisQuestion();
             if (!question) return;
             answerDiagnosisQuestion(question.id, answer);
@@ -25809,8 +25827,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             renderDiagnosisPanel();
         }
 
-        function advanceDiagnosisFeedback() {
-            if (!diagnosisFeedback) return;
+        function advanceDiagnosisFeedback(event = null) {
+            if (!diagnosisFeedback || isDiagnosisRapidRepeatClick(event)) return;
+            const triggerBtn = event?.currentTarget instanceof HTMLButtonElement ? event.currentTarget : null;
+            if (triggerBtn) triggerBtn.disabled = true;
             diagnosisFeedback = null;
             const state = loadDiagnosisState();
             if (state.answers.length >= state.questionIds.length) {
@@ -25829,12 +25849,24 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             renderDiagnosisPanel();
         }
 
-        function submitDiagnosisTypedAnswer() {
-            submitDiagnosisAnswer(document.getElementById('diagnosisAnswerInput')?.value || '');
+        function submitDiagnosisTypedAnswer(event = null) {
+            if (isDiagnosisRapidRepeatClick(event)) return;
+            const inputEl = document.getElementById('diagnosisAnswerInput');
+            const rawValue = inputEl?.value || '';
+            if (!rawValue.trim()) {
+                const hintEl = document.getElementById('diagnosisInputHint');
+                if (hintEl) {
+                    hintEl.textContent = 'Skriv inn et svar før du sjekker, eller trykk «Vet ikke / hopp over».';
+                    hintEl.classList.remove('hidden');
+                }
+                inputEl?.focus();
+                return;
+            }
+            submitDiagnosisAnswer(rawValue, event);
         }
 
-        function submitDiagnosisChoiceAnswer(answer) {
-            submitDiagnosisAnswer(answer);
+        function submitDiagnosisChoiceAnswer(answer, event = null) {
+            submitDiagnosisAnswer(answer, event);
         }
 
         function getMixedQuizCandidateCell(candidate, learningProgress) {
@@ -26852,7 +26884,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
-                URL.revokeObjectURL(url);
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
 
                 statusEl.textContent = 'Leksepakke laget med ' + assignment.vocabulary.length + ' gloser. Ord eleven allerede har, hoppes over som nye kort, men brukes fortsatt i lekseøkten. Del JSON-filen med elevene.';
                 statusEl.className = 'homework-hint text-emerald-700';
@@ -27608,7 +27640,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
             if (warnings.length) {
                 const message = 'Annen fremgang er lastet ned. Uttaleøving er utelatt fra denne kopien. ' + warnings.join(' ');
                 showToast(message, 'warning');
@@ -28799,6 +28831,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 }
             }
             const active = Boolean(document.querySelector(
+                '#diagnosisPanel:not(.hidden), ' +
                 '#vocabPage:not(.hidden) #vocabStudy:not(.hidden):not(.is-session-complete), ' +
                 '#vocabPage:not(.hidden) #mixedQuizStudy:not(.hidden):not(.is-session-complete), ' +
                 '#vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionAnswerInput, ' +
@@ -39786,8 +39819,8 @@ Vil du øve på ${pronoun} likevel?`
                 progressEl.max = 100;
                 progressEl.value = Math.round(progress);
             }
-            const limitText = sessionTimeLimitMinutes > 0 ? ` • maks ${sessionTimeLimitMinutes} min` : '';
-            document.getElementById('sessionStats').textContent = `${sessionStats.reviewed} repetert • ${sessionStats.correct} riktig${limitText}`;
+            const limitText = sessionTimeLimitMinutes > 0 ? `, maks ${sessionTimeLimitMinutes} min` : '';
+            document.getElementById('sessionStats').textContent = `${sessionStats.reviewed} repetert, ${sessionStats.correct} riktig${limitText}`;
             document.getElementById('cardCounter').textContent = `${currentIndex + 1} / ${sessionCards.length}`;
         }
 
@@ -43169,8 +43202,9 @@ Vil du øve på ${pronoun} likevel?`
             return `<div class="grammar-lesson-links" aria-label="Lær mer"><h3>Lær mer</h3>${lessons.map(lesson => `<button type="button" class="btn btn-outline grammar-lesson-link" data-lesson-id="${escapeHtml(lesson.id)}" aria-label="Lær mer: ${escapeHtml(lesson.title)}" onclick="openGrammarLesson('${escapeHtml(lesson.id)}', this)">📚 Lær mer om dette</button>`).join('')}</div>`;
         }
 
-        function renderGrammarResultTheoryAction(answeredItems = [], topicId = '') {
+        function renderGrammarResultTheoryAction(answeredItems = [], topicId = '', options = {}) {
             if (getRelevantGrammarLessons(answeredItems).length) return renderGrammarLessonLinks(answeredItems);
+            if (options.suppressFallback) return '';
             return `<div class="grammar-lesson-links" aria-label="Teori"><h3>Vil du se forklaringen?</h3><button type="button" class="btn btn-outline" onclick="showGrammarTheory()">📚 Se teori igjen</button></div>`;
         }
 
@@ -43845,7 +43879,7 @@ Vil du øve på ${pronoun} likevel?`
                         ${getPracticeResultMessage(displayCorrect, displayTotal, resultSnapshot.plannedCount)}
                         ${!displayTotal ? '' : needsMorePractice ? '💡 Tips: Se gjennom teorien og prøv igjen!' : 'Repeter senere for å huske regelen.'}
                     </p>
-                    ${renderGrammarResultTheoryAction(resultSnapshot.answers, resultSnapshot.topicId)}
+                    ${renderGrammarResultTheoryAction(resultSnapshot.answers, resultSnapshot.topicId, { suppressFallback: needsMorePractice })}
                     ${renderHomeFeedResult('grammar')}
                     ${renderSessionSkillDeltas(grammarSkillDeltas)}
                     ${renderQuizStarAwards(resultSnapshot.newStars)}

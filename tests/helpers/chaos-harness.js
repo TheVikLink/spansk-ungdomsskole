@@ -98,12 +98,23 @@ export async function attachRuntimeGuards(
         const innerWidth = window.innerWidth || 0;
         const bodyText = document.body ? document.body.innerText : '';
         const hasMiddleDot = verifyTypography ? /\u00b7/.test(bodyText) : false;
+        const hasInlineDotSeparator = verifyTypography
+          ? /\S[^\S\r\n]+[\u2022\u2023\u2219\u22c5][^\S\r\n]+\S/.test(bodyText)
+          : false;
+        const levelNoticesWithSpaceBeforePunct = verifyTypography
+          ? Array.from(document.querySelectorAll('.practice-level-notice'))
+              .filter((el) => el.offsetParent !== null)
+              .map((el) => (el.innerText || '').trim())
+              .filter((text) => /\s+[.,!?;:]/.test(text))
+          : [];
         return {
           ttsCalls,
           scrollWidth,
           innerWidth,
           overflow: scrollWidth > innerWidth + 1,
           hasMiddleDot,
+          hasInlineDotSeparator,
+          levelNoticesWithSpaceBeforePunct,
         };
       }, checkTypography);
 
@@ -114,9 +125,35 @@ export async function attachRuntimeGuards(
       ).toBe(false);
       if (checkTypography) {
         expect(domCheck.hasMiddleDot, `${contextLabel}: U+00B7 middle dot found in UI`).toBe(false);
+        expect(
+          domCheck.hasInlineDotSeparator,
+          `${contextLabel}: inline bullet separator found in UI`,
+        ).toBe(false);
+        expect(
+          domCheck.levelNoticesWithSpaceBeforePunct,
+          `${contextLabel}: .practice-level-notice has space before punctuation`,
+        ).toEqual([]);
       }
     },
   };
+}
+
+export async function assertSingleVisibleMainView(page, contextLabel = 'mainContent') {
+  const visibleIds = await page.evaluate(() => {
+    const main = document.getElementById('mainContent');
+    if (!main) return [];
+    return Array.from(main.children)
+      .filter((el) => {
+        if (el.classList.contains('hidden') || el.hidden) return false;
+        const style = window.getComputedStyle(el);
+        return style.display !== 'none' && style.visibility !== 'hidden' && el.getBoundingClientRect().height > 0;
+      })
+      .map((el) => el.id || el.tagName);
+  });
+  expect(
+    visibleIds.length,
+    `${contextLabel}: expected at most 1 visible top-level view in #mainContent, found: ${visibleIds.join(', ')}`,
+  ).toBeLessThanOrEqual(1);
 }
 
 export async function dispatchRepeatKey(page, selector, key = 'Enter', count = 4) {
