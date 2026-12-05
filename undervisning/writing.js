@@ -35,7 +35,13 @@ if (isTeacherPreview) {
     const banner = document.createElement('p');
     banner.className = 'teacher-preview-banner';
     banner.setAttribute('role', 'note');
-    banner.textContent = 'Lærerforhåndsvisning: Lenken tilbake til lærersiden vises bare for deg. Ikke kopier adressefeltet herfra til elevene – bruk «Kopier elevlenke (uten fasit)» på lærersiden.';
+    const previewBadge = document.createElement('strong');
+    previewBadge.className = 'preview-badge';
+    previewBadge.textContent = 'Lærerforhåndsvisning';
+    banner.append(
+      previewBadge,
+      document.createTextNode(' Du ser elevsiden slik eleven får den (uten fasit). Lenken tilbake til lærersiden vises bare for deg. Ikke kopier adressefeltet herfra til elevene – bruk «Kopier elevlenke (uten fasit)» på lærersiden.'),
+    );
     mainNav.after(banner);
   }
 }
@@ -245,10 +251,21 @@ if (accentBar && allTextareas.length) {
 const audio = document.querySelector('audio');
 const speedGroup = document.querySelector('[data-audio-speed]');
 if (audio && speedGroup) {
+  const syncStoredRate = () => {
+    const storedRate = Number(audio.dataset.selectedRate);
+    if (Number.isFinite(storedRate) && storedRate > 0 && audio.playbackRate !== storedRate) {
+      audio.playbackRate = storedRate;
+      audio.defaultPlaybackRate = storedRate;
+    }
+  };
+  audio.addEventListener('loadedmetadata', syncStoredRate);
+  audio.addEventListener('play', syncStoredRate);
+
   const speedButtons = [...speedGroup.querySelectorAll('button[data-rate]')];
   for (const btn of speedButtons) {
     btn.addEventListener('click', () => {
       const rate = Number(btn.dataset.rate) || 1;
+      audio.dataset.selectedRate = String(rate);
       audio.playbackRate = rate;
       audio.defaultPlaybackRate = rate;
       for (const candidate of speedButtons) {
@@ -267,6 +284,7 @@ if (audio && speedGroup) {
   if (restartBtn) {
     restartBtn.addEventListener('click', () => {
       audio.currentTime = 0;
+      syncStoredRate();
       audio.play?.().catch(() => {});
     });
   }

@@ -97,18 +97,96 @@ nav.top-nav a[aria-current="page"] {
 }
 
 .teacher-preview-banner {
-  margin: -0.75rem 0 1.25rem;
-  padding: 0.55rem 0.85rem;
-  background: var(--surface);
-  border-left: 3px solid var(--accent);
+  margin: -0.5rem 0 1.25rem;
+  padding: 0.75rem 0.95rem;
+  background: #fff4ed;
+  border: 2px solid var(--accent);
+  border-left-width: 6px;
+  border-radius: 0.65rem;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.preview-badge {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.14rem 0.5rem;
   border-radius: 0.35rem;
-  font-size: 0.92rem;
-  color: var(--ink-muted);
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
 }
 
 header {
   border-bottom: 3px solid var(--accent);
   padding-bottom: 0.75rem;
+}
+
+.role-header {
+  padding: 0.95rem 1.15rem;
+  border-radius: 0.75rem;
+}
+
+.role-header-teacher {
+  background: #fdf5ee;
+  border: 1px solid #e6c6b3;
+  border-left: 6px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
+}
+
+.role-header-student {
+  background: #eef7f2;
+  border: 1px solid #b9d7c7;
+  border-left: 6px solid #005c48;
+  border-bottom: 3px solid #005c48;
+}
+
+.role-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  margin-bottom: 0.35rem;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.35rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.role-badge-teacher {
+  background: var(--accent);
+}
+
+.role-badge-student {
+  background: #14532d;
+}
+
+.role-meta {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.lesson-goal {
+  margin: 0.25rem 0 0;
+}
+
+.role-hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-dark);
 }
 
 h1, h2 {
@@ -665,6 +743,21 @@ audio {
   font-weight: 600;
 }
 
+.vocab-nb-hint {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.lesson-vocab-actions {
+  margin-top: 0.65rem;
+}
+
+.btn-compact {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.92rem;
+}
+
 .lesson-gloss-row {
   display: flex;
   flex-wrap: wrap;
@@ -876,13 +969,56 @@ body.board-mode-open {
 }
 
 .board-vocab-grid li {
+  margin: 0;
+  padding: 0;
+}
+
+.board-vocab-card {
+  width: 100%;
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
   padding: 0.85rem 1rem;
   background: var(--surface);
   border: 1.5px solid var(--line);
   border-radius: 0.75rem;
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1.25rem, 2.3vw, 1.85rem);
   font-weight: 700;
   text-align: center;
+  cursor: pointer;
+}
+
+.board-vocab-card:hover {
+  border-color: var(--accent);
+}
+
+.board-vocab-card[aria-pressed="true"] {
+  background: var(--free-bg);
+  border-color: #166534;
+}
+
+.board-vocab-nb {
+  display: block;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  color: var(--free-ink);
+}
+
+.board-vocab-nb[hidden] {
+  display: none;
+}
+
+.board-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
 }
 
 .board-numbered-list {
@@ -904,6 +1040,76 @@ body.board-mode-open {
 
 .board-audio-bar {
   margin-top: 1.25rem;
+}
+
+.board-audio-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.board-audio-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 11ch;
+}
+
+.board-audio-range {
+  flex: 1 1 14rem;
+  min-width: 8rem;
+  min-height: 2.75rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.board-audio-status {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.board-phrases-box {
+  margin-top: 1.1rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.65rem;
+}
+
+.board-phrases-box strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+.board-phrases-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.3rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  line-height: 1.4;
+}
+
+.board-retrieval-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.board-retrieval-chips li {
+  padding: 0.55rem 0.9rem;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 0.65rem;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 700;
 }
 
 .board-bottom-nav {
@@ -1177,6 +1383,8 @@ body.board-mode-open {
   .portal-footer,
   .teacher-toolbar,
   .teacher-preview-banner,
+  .role-hint,
+  .lesson-vocab-actions,
   .accent-bar,
   .audio-speed,
   .lesson-steps-nav,

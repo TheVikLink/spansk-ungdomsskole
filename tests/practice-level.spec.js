@@ -970,39 +970,50 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
     });
   });
 
-  test('generates focus-only QR on /laerer/, routes student to pinned focus on Øv, and shows Lag 3 Exam card for VGS', async ({ page }) => {
+  test('generates pure focus QR and near-370-byte glossary+grammar QR on /laerer/, opens directly on mobile, pins Lag 1 Fra læreren, and dismisses in one click', async ({ page }) => {
     const server = await startStaticAppServer();
     const errors = [];
     page.on('pageerror', err => errors.push(err.message));
 
     try {
-      await page.setViewportSize({ width: 390, height: 844 });
+      // Flow (a): pure wordless focus QR (VGS I + indefinido + sofia-bilbao-a2) on big screen -> mobile
+      await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(`${server.url}laerer/index.html`);
 
-      await page.locator('#chapterQrTitle').fill('Uke 43: Fortid');
+      await page.locator('#chapterQrTitle').fill('Uke 43: Fortid og Bilbao');
       await page.locator('#chapterQrFocusDetails > summary').click();
       await page.locator('#chapterQrLevel').selectOption('vgs1');
-      await page.locator('#chapterQrGrammar').selectOption('pastContrast');
       await page.locator('#chapterQrVerbTense').selectOption('indefinido');
+      await page.locator('#chapterQrListening').selectOption('sofia-bilbao-a2');
       await page.locator('#chapterQrGenerateBtn').click();
 
       await expect(page.locator('#chapterQrSvgWrap svg')).toBeVisible();
       await expect(page.locator('#chapterQrStatus')).toContainText('Lærerfokus pakket i lenke og QR-kode');
+      await expect(page.locator('#chapterQrFullscreenBtn')).toBeVisible();
+
+      await page.locator('#chapterQrFullscreenBtn').click();
+      await expect(page.locator('#chapterQrStageDialog')).toBeVisible();
+      const stageBoxA = await page.locator('#chapterQrStageSvgWrap svg').boundingBox();
+      expect(stageBoxA?.width).toBeGreaterThanOrEqual(400);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#chapterQrStageDialog')).toBeHidden();
+
       const focusUrl = await page.locator('#chapterQrLinkInput').inputValue();
       expect(focusUrl).toContain('#kapittel=');
 
-      // Clean student opens focus-only QR URL on narrow mobile viewport
+      // Clean student opens pure focus QR URL on mobile viewport without intermediate welcome screen
+      await page.setViewportSize({ width: 390, height: 844 });
       await page.evaluate(() => localStorage.clear());
       await page.goto(focusUrl);
-      await expect(page.locator('#cultureWelcomeContext')).toContainText('Uke 43: Fortid');
-      await page.locator('#studentNameInput').fill('QR Elev');
-      await page.locator('#welcomeScreen').getByRole('button', { name: /Start|Begynn|Kom i gang/ }).click();
-
+      await expect(page.locator('#welcomeScreen')).toBeHidden();
+      await expect(page.locator('#mainApp')).toBeVisible();
       await expect(page.locator('#homePage')).toBeVisible();
       await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS I');
       await expect(page.locator('#homeTeacherFocus')).toBeVisible();
       await expect(page.locator('#homeTeacherFocus')).toContainText('Fra læreren');
-      await expect(page.locator('#homeTeacherFocus')).toContainText('Uke 43: Fortid');
+      await expect(page.locator('#homeTeacherFocus')).toContainText('Uke 43: Fortid og Bilbao');
+      await expect(page.locator('#homeTeacherFocus [data-teacher-focus-action="verb"]')).toContainText('Preteritum (indefinido)');
+      await expect(page.locator('#homeTeacherFocus [data-teacher-focus-action="listening"]')).toContainText('Sofía velger fremtiden i Bilbao');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
       // Verify #homePrimaryContent still has strictly 2 top-level sections
@@ -1043,9 +1054,83 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
         title: 'Eksamensverkstedet for VGS II'
       });
 
-      // Clicking the pinned teacher grammar CTA launches pastContrast exercises directly
+      // Verb CTA launches verbExercise, then back to Øv and listening CTA launches listeningExercise
+      await page.locator('#homeTeacherFocus [data-teacher-focus-action="verb"]').click();
+      await expect(page.locator('#verbExercise')).toBeVisible();
+      await page.evaluate(() => {
+        if (activeSessionType) abandonActiveSession();
+        showPage('home');
+      });
+      await page.locator('#homeTeacherFocus [data-teacher-focus-action="listening"]').click();
+      await expect(page.locator('#listeningExercise')).toBeVisible();
+      await page.evaluate(() => {
+        if (activeSessionType) abandonActiveSession();
+        showPage('home');
+      });
+
+      // One-click dismiss removes Fra læreren card permanently (even across reload)
+      await page.locator('#homeTeacherFocus [data-teacher-focus-dismiss="true"]').click();
+      await expect(page.locator('#homeTeacherFocus')).toBeHidden();
+      await page.reload();
+      await expect(page.locator('#homeTeacherFocus')).toBeHidden();
+
+      // Flow (b): chapter glossary + grammar focus near 370-byte QR v12 ceiling
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(`${server.url}laerer/index.html`);
+      await page.locator('#chapterQrTitle').fill('Kap 4: Fortid');
+      await page.locator('#chapterQrWords').fill([
+        'el tiempo libre - fritiden',
+        'quedar con amigos - møte venner',
+        'tocar la guitarra - spille gitar',
+        'leer un libro - lese en bok',
+        'el fin de semana - helgen',
+        'ayer por la tarde - i går ettermiddag',
+        'de repente - plutselig',
+      ].join('\n'));
+      await page.locator('#chapterQrFocusDetails > summary').click();
+      await page.locator('#chapterQrLevel').selectOption('vgs1');
+      await page.locator('#chapterQrGrammar').selectOption('pastContrast');
+      await page.locator('#chapterQrGenerateBtn').click();
+
+      await expect(page.locator('#chapterQrSvgWrap svg')).toBeVisible();
+      await expect(page.locator('#chapterQrStatus')).toContainText('Vis på storskjerm');
+      const combinedUrl = await page.locator('#chapterQrLinkInput').inputValue();
+      const combinedBytes = await page.evaluate((u) => new TextEncoder().encode(u).length, combinedUrl);
+      expect(combinedBytes).toBeGreaterThanOrEqual(330);
+      expect(combinedBytes).toBeLessThanOrEqual(367);
+
+      await page.locator('#chapterQrFullscreenBtn').click();
+      await expect(page.locator('#chapterQrStageDialog')).toBeVisible();
+      const stageBoxB = await page.locator('#chapterQrStageSvgWrap svg').boundingBox();
+      expect(stageBoxB?.width).toBeGreaterThanOrEqual(400);
+      await page.locator('#chapterQrStageCloseBtn').click();
+
+      // Open near-370-byte QR URL on clean mobile viewport -> direct entry into vocabStudy + Øv Lag 1
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => localStorage.clear());
+      await page.goto(combinedUrl);
+      await expect(page.locator('#welcomeScreen')).toBeHidden();
+      await expect(page.locator('#vocabStudy')).toBeVisible();
+      await expect(page.locator('#cultureVocabularyContext')).toContainText('Kap 4: Fortid');
+
+      await page.locator('[data-kapittel-go-home="true"]').click();
+      await expect(page.locator('#homePage')).toBeVisible();
+      await expect(page.locator('#homeTeacherFocus')).toBeVisible();
+      await expect(page.locator('#homeTeacherFocus')).toContainText('Fra læreren');
+      await expect(page.locator('#homeTeacherFocus [data-teacher-focus-action="words"]')).toContainText('Øv på 7 gloser');
+      await expect(page.locator('#homeTeacherFocus [data-teacher-focus-action="grammar"]')).toContainText('Preteritum vs. Imperfektum');
+
       await page.locator('#homeTeacherFocus [data-teacher-focus-action="grammar"]').click();
       await expect(page.locator('#grammarExercise')).toBeVisible();
+      await page.evaluate(() => {
+        if (activeSessionType) abandonActiveSession();
+        showPage('home');
+      });
+
+      await page.locator('#homeTeacherFocus [data-teacher-focus-dismiss="true"]').click();
+      await expect(page.locator('#homeTeacherFocus')).toBeHidden();
+      await page.reload();
+      await expect(page.locator('#homeTeacherFocus')).toBeHidden();
 
       expect(errors).toEqual([]);
     } finally {

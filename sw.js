@@ -1,5 +1,5 @@
 // Generated build identifier; run npm run build:app after changing app assets.
-const APP_BUILD = 'd6e6c1ae3b17cb6a';
+const APP_BUILD = 'd2eb979e03e05c41';
 const CACHE_NAME = `spansk123-shell-${APP_BUILD}`;
 const AUDIO_CACHE = 'spansk123-audio-v1';
 const APP_SHELL = ['./index.html', './dist/tailwind.css', './manifest.webmanifest'];
@@ -111,7 +111,7 @@ self.addEventListener('fetch', event => {
   // Authenticated school routes and licensed lesson packs are always network-only.
   // Never let the public offline app cache, replay, or intercept paywall redirects.
   if (pathname === '/school' || pathname.startsWith('/school/') || pathname === '/undervisning' || pathname.startsWith('/undervisning/') || pathname.startsWith('/api/') || pathname.startsWith('/auth/') || pathname.startsWith('/_vercel/')) return;
-  if (request.url.startsWith(absolute('audio/diktat/')) || request.url.startsWith(absolute('audio/lyttehistorier/')) || request.url.startsWith(absolute('audio/uttale/refold-v1/'))) {
+  if (request.url.startsWith(absolute('audio/diktat/')) || request.url.startsWith(absolute('audio/lyttehistorier/')) || request.url.startsWith(absolute('audio/uttale/refold-v1/')) || request.url.startsWith(absolute('audio/ord/'))) {
     event.respondWith(audioResponse(request));
     return;
   }

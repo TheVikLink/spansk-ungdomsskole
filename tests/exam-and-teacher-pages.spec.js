@@ -165,6 +165,12 @@ for (const viewport of [
 
       await page.getByRole('button', { name: 'Fyll inn eksempel' }).click();
       await expect(page.locator('#chapterQrSvgWrap svg')).toBeVisible();
+      await expect(page.locator('#chapterQrFullscreenBtn')).toBeVisible();
+      await page.locator('#chapterQrFullscreenBtn').click();
+      await expect(page.locator('#chapterQrStageDialog')).toBeVisible();
+      await expect(page.locator('#chapterQrStageSvgWrap svg')).toBeVisible();
+      await page.locator('#chapterQrStageCloseBtn').click();
+      await expect(page.locator('#chapterQrStageDialog')).toBeHidden();
       const sharedUrl = await page.locator('#chapterQrLinkInput').inputValue();
       expect(sharedUrl).toContain('#kapittel=');
 
@@ -187,11 +193,11 @@ for (const viewport of [
       await openNavItem(page, '#navVerbs');
       await expect(page.getByRole('link', { name: 'Åpne Utvidede tider' })).toHaveAttribute('href', 'eksamen/index.html?spor=tider');
 
-      // 6. Open shared #kapittel= URL from /laerer/ and verify zero-upload practice session
+      // 6. Open shared #kapittel= URL from /laerer/ and verify direct entry without intermediate welcome screen
       await page.evaluate(() => localStorage.clear());
       await page.goto(sharedUrl);
-      await expect(page.locator('#cultureWelcomeContext')).toContainText('Kapittel 4: Fritid og venner');
-      await page.locator('#welcomeScreen').getByRole('button', { name: /Start/ }).click();
+      await expect(page.locator('#welcomeScreen')).toBeHidden();
+      await expect(page.locator('#mainApp')).toBeVisible();
       await expect(page.locator('#vocabStudy')).toBeVisible();
       await expect(page.locator('#cultureVocabularyContext')).toContainText('Kapittel 4: Fritid og venner');
 

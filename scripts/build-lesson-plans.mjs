@@ -32,11 +32,12 @@ function slug(name) {
 
 const FAVICON_LINK = '<meta name="theme-color" content="#dc2626"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 192 192\'%3E%3Crect width=\'192\' height=\'192\' rx=\'36\' fill=\'%23dc2626\'/%3E%3Ctext x=\'96\' y=\'122\' text-anchor=\'middle\' font-size=\'96\'%3E%F0%9F%87%AA%F0%9F%87%B8%3C/text%3E%3C/svg%3E">';
 
-function document(title, css, body) {
+function document(title, css, body, bodyClass = '') {
+  const bodyAttr = bodyClass ? ` class="${escape(bodyClass)}"` : '';
   return `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${FAVICON_LINK}
 <title>${escape(title)}</title><link rel="stylesheet" href="${css}"></head>
-<body><main>${body}</main></body></html>
+<body${bodyAttr}><main>${body}</main></body></html>
 `;
 }
 
@@ -324,15 +325,16 @@ ${script}
   const teacherGlossHref = lesson.pack
     ? `../../index.html?fra=undervisning#${escape(route)}`
     : `../../index.html?fra=undervisning&amp;time=${encodeURIComponent(id)}#${escape(route)}`;
-  const vocabChips = `<div class="lesson-vocab-box"><ul class="lesson-vocab-chips" lang="es">${vocabulary.map(word => `<li>${escape(word)}</li>`).join('')}</ul></div>`;
+  const studentVocabChips = `<div class="lesson-vocab-box"><ul class="lesson-vocab-chips" lang="es">${vocabulary.map(word => `<li>${escape(word)}</li>`).join('')}</ul></div>`;
+  const teacherVocabChips = `<div class="lesson-vocab-box"><ul class="lesson-vocab-chips" lang="es">${vocabularyPairs.map(({ es, nb }) => `<li data-nb="${escape(nb)}">${escape(es)}</li>`).join('')}</ul><div class="lesson-vocab-actions no-print"><button type="button" class="btn-secondary btn-compact" data-toggle-teacher-nb aria-pressed="false">Vis norsk betydning</button></div></div>`;
   const examplesList = list(lesson.writing.map(([, example]) => example));
   const studentWriting = lesson.writing.map(([prompt], i) => `<label>${escape(prompt)}<textarea rows="2" lang="es" autocomplete="off" data-draft-key="write-${i}"></textarea></label>`).join('\n');
   const studentListening = lesson.questions.map(([question], i) => `<label>${i + 1}. ${escape(question)}<textarea rows="2" autocomplete="off" data-draft-key="listen-${i}"></textarea></label>`).join('\n');
 
   const studentBody = `<nav><a href="../../index.html">Til øvingsappen</a></nav>
-<header><p>Elevside / Spansk A1 / 45 minutter</p><h1>${title}</h1><p>${goal}</p></header>
+<header class="role-header role-header-student"><div class="role-strip"><span class="role-badge role-badge-student">Elevside</span><span class="role-meta">Spansk A1, 45 minutter, uten fasit</span></div><h1>${title}</h1><p class="lesson-goal">${goal}</p></header>
 <section id="steg-1"><h2>1. Øv på glosene (10 min)</h2>
-${vocabChips}
+${studentVocabChips}
 <p class="lesson-gloss-row"><a class="btn-primary lesson-gloss-cta" target="_blank" rel="noopener" href="${studentGlossHref}">Åpne glosene</a> <span>Åpnes i ny fane. Prøv å si svaret før du snur kortet, og gå tilbake hit når økten er ferdig.</span></p></section>
 <section id="steg-2" data-writing data-lesson-id="${id}"><h2>2. Skriv på spansk (8 min)</h2><p>Skriv et svar i alle tre feltene under – da dukker eksempelsvarene opp slik at du kan sammenligne.</p>
 <p class="accent-hint">Tips: Hold inne a, e, i, o, u, n eller ? og ! på tastaturet for spanske tegn, eller klikk på knappene under.</p>
@@ -350,13 +352,13 @@ ${studentListening}
 <section id="steg-5"><h2>5. Hent fram ordene igjen (5 min)</h2><p>Legg bort kortene. Si én ny setning med to av ordene. La partneren stille et spørsmål. Neste spansktime kan du åpne spansk123.no i samme nettleser og bruke «Repeter gloser» på Start – fremgangen lagres automatisk lokalt på enheten, uten konto.</p></section>
 <script src="../writing.js" defer></script>
 <script src="../analytics.js" defer></script>`;
-  save(id + '/elev.html', document(`${lesson.title} (Elevside)`, '../time.css', studentBody));
+  save(id + '/elev.html', document(`${lesson.title} (Elevside)`, '../time.css', studentBody, 'role-student'));
 
   const schoolActivityId = lesson.category ? `vocabulary.${id}.v1` : 'vocabulary.all.v1';
   const teacherNav = '<nav><a href="../index.html">Alle undervisningstimer</a><a href="elev.html?laerer=1">Åpne elevsiden</a></nav>';
   const stepJumpNav = '<nav class="lesson-steps-nav no-print" aria-label="Hopp til del i timen"><a href="#steg-1">1. Gloser (10 min)</a><a href="#steg-2">2. Skriv (8 min)</a><a href="#steg-3">3. Lytt (7 min)</a><a href="#steg-4">4. Snakk i par (15 min)</a><a href="#steg-5">5. Hent fram (5 min)</a></nav>';
   const teacherBody = `${teacherNav}
-<header><p>Lærerside / Spansk A1 / 45 minutter</p><h1>${title}</h1><p>${goal}</p></header>
+<header class="role-header role-header-teacher"><div class="role-strip"><span class="role-badge role-badge-teacher">Lærerside</span><span class="role-meta">Spansk A1, 45 minutter</span></div><h1>${title}</h1><p class="lesson-goal">${goal}</p><p class="role-hint">Inneholder fasit, lyttemanus og utskrifter. Bruk Tavlemodus eller del elevlenken når klassen ser på skjermen.</p></header>
 ${stepJumpNav}
 <section class="teacher-toolbar" aria-labelledby="teacherToolsTitle">
 <h2 id="teacherToolsTitle">Del og skriv ut til klassen</h2>
@@ -377,7 +379,7 @@ ${stepJumpNav}
 <p class="toolbar-status" role="status" data-student-link-status></p>
 </section>
 <section id="steg-1" data-step-minutes="10"><h2>1. Øv på glosene (10 min)</h2>
-${vocabChips}
+${teacherVocabChips}
 <p class="lesson-gloss-row"><a class="btn-primary lesson-gloss-cta" target="_blank" rel="noopener" href="${teacherGlossHref}">Åpne glosene</a> <span>Åpnes i ny fane. Elevene prøver å si svaret før de snur kortet.</span></p></section>
 <section id="steg-2" data-step-minutes="8"><h2>2. Skriv på spansk (8 min)</h2><p>Elevene skriver svarene i skriveboksene på elevsiden eller på utskrevet elevark før de sammenligner med eksemplene.</p>
 ${list(lesson.writing.map(([prompt]) => prompt))}
@@ -387,7 +389,7 @@ ${list(lesson.questions.map(([question]) => question))}
 <audio controls preload="metadata" aria-label="Lytt til samtalen" src="${audio}" onerror="this.hidden=true;this.nextElementSibling.textContent='Opptaket kan ikke spilles av. Les lyttemanuset høyt to ganger.'"></audio>
 <p role="status">Klar for avspilling i klasserommet.</p>
 ${audioSpeedControls}</section>
-<section id="steg-4" data-step-minutes="15"><h2>4. Snakk i par (15 min)</h2><p><a href="partnerkort.pdf">Skriv ut partnerkortene (A4)</a> for papirbruk (ett ark per par, klipp mellom A og B), eller del digitale enkeltkort i Classroom: <a href="partnerkort-a.pdf">Samtalekort A (PDF)</a> og <a href="partnerkort-b.pdf">Samtalekort B (PDF)</a> (<a href="partnerkort.html">vis begge i nettleseren</a>).</p></section>
+<section id="steg-4" data-step-minutes="15" data-board-phrases="${escape(JSON.stringify(lesson.infoGap.phrases))}"><h2>4. Snakk i par (15 min)</h2><p><a href="partnerkort.pdf">Skriv ut partnerkortene (A4)</a> for papirbruk (ett ark per par, klipp mellom A og B), eller del digitale enkeltkort i Classroom: <a href="partnerkort-a.pdf">Samtalekort A (PDF)</a> og <a href="partnerkort-b.pdf">Samtalekort B (PDF)</a> (<a href="partnerkort.html">vis begge i nettleseren</a>).</p></section>
 <section id="steg-5" data-step-minutes="5"><h2>5. Hent fram ordene igjen (5 min)</h2><p>Legg bort kortene. Elevene sier én ny setning med to av ordene og lar partneren stille et spørsmål. Neste spansktime kan elevene åpne spansk123.no i samme nettleser og bruke «Repeter gloser» på Start – fremgangen lagres lokalt på elevens enhet, uten konto.</p></section>
 <details><summary>For læreren: manus, fasit og forberedelse</summary><p>Skriv ut partnerkortene før timen (og elevarket hvis klassen jobber på papir). Elevsiden inneholder ikke denne seksjonen, ikke lyttemanuset og ikke partnerkortene.</p>
 <details class="transcript-details"><summary>Vis lyttemanus her</summary><pre class="transcript-box" lang="es">${escape(script)}</pre><p><a href="lyttemanus.txt" target="_blank" rel="noopener">Åpne lyttemanus som ren tekstfil (ny fane)</a></p></details>
@@ -397,7 +399,7 @@ ${list(lesson.questions.map(([, answer]) => answer))}
 <p>Lytt etter om begge kan stille et spørsmål, forstå partnerens svar og bruke opplysningen til å løse oppgaven.</p></details>
 <script src="../teacher.js" defer></script>
 <script src="../analytics.js" defer></script>`;
-  save(id + '/index.html', document(lesson.title, '../time.css', teacherBody));
+  save(id + '/index.html', document(`${lesson.title} (Lærerside)`, '../time.css', teacherBody, 'role-teacher'));
 
   const topic = formatTopicLabel(lesson.category || packs.get(lesson.pack)?.title || recognition.title);
   const group = lesson.pack ? 'culture' : 'theme';

@@ -56,8 +56,28 @@ if (copyBtn && statusEl) {
   });
 }
 
-function bindAudioControls(audio, rootEl) {
+function applySelectedAudioRate(audio, rate) {
+  const validRate = Number.isFinite(rate) && rate > 0 ? rate : 1;
+  audio.dataset.selectedRate = String(validRate);
+  audio.playbackRate = validRate;
+  audio.defaultPlaybackRate = validRate;
+}
+
+function bindAudioControls(audio, rootEl, signal) {
   if (!audio || !rootEl) return;
+  if (audio.dataset.ratePersistenceBound !== 'true') {
+    audio.dataset.ratePersistenceBound = 'true';
+    const syncRateFromDataset = () => {
+      const storedRate = Number(audio.dataset.selectedRate);
+      if (Number.isFinite(storedRate) && storedRate > 0 && audio.playbackRate !== storedRate) {
+        audio.playbackRate = storedRate;
+        audio.defaultPlaybackRate = storedRate;
+      }
+    };
+    audio.addEventListener('loadedmetadata', syncRateFromDataset);
+    audio.addEventListener('play', syncRateFromDataset);
+  }
+  const listenerOpts = signal ? { signal } : undefined;
   const speedButtons = [...rootEl.querySelectorAll('button[data-rate]')];
   const syncPressed = (rate) => {
     for (const candidate of speedButtons) {
@@ -67,33 +87,61 @@ function bindAudioControls(audio, rootEl) {
   for (const btn of speedButtons) {
     btn.addEventListener('click', () => {
       const rate = Number(btn.dataset.rate) || 1;
-      audio.playbackRate = rate;
-      audio.defaultPlaybackRate = rate;
+      applySelectedAudioRate(audio, rate);
       syncPressed(rate);
       document.querySelectorAll('[data-audio-speed] button[data-rate]').forEach((el) => {
         el.setAttribute('aria-pressed', Number(el.dataset.rate) === rate ? 'true' : 'false');
       });
-    });
+    }, listenerOpts);
   }
   const backBtn = rootEl.querySelector('[data-audio-back]');
   if (backBtn) {
     backBtn.addEventListener('click', () => {
       const delta = Number(backBtn.dataset.audioBack) || -5;
       audio.currentTime = Math.max(0, (audio.currentTime || 0) + delta);
-    });
+    }, listenerOpts);
   }
   const restartBtn = rootEl.querySelector('[data-audio-restart]');
   if (restartBtn) {
     restartBtn.addEventListener('click', () => {
       audio.currentTime = 0;
+      const storedRate = Number(audio.dataset.selectedRate);
+      if (Number.isFinite(storedRate) && storedRate > 0) {
+        audio.playbackRate = storedRate;
+        audio.defaultPlaybackRate = storedRate;
+      }
       audio.play?.().catch(() => {});
-    });
+    }, listenerOpts);
   }
 }
 
 const pageAudio = document.querySelector('audio');
 const pageSpeedGroup = document.querySelector('[data-audio-speed]');
 bindAudioControls(pageAudio, pageSpeedGroup);
+
+const toggleTeacherNbBtn = document.querySelector('[data-toggle-teacher-nb]');
+if (toggleTeacherNbBtn) {
+  toggleTeacherNbBtn.addEventListener('click', () => {
+    const showing = toggleTeacherNbBtn.getAttribute('aria-pressed') === 'true';
+    const nextShowing = !showing;
+    document.querySelectorAll('#steg-1 .lesson-vocab-chips li[data-nb]').forEach((li) => {
+      let hint = li.querySelector('.vocab-nb-hint');
+      if (nextShowing) {
+        if (!hint) {
+          hint = document.createElement('span');
+          hint.className = 'vocab-nb-hint';
+          hint.lang = 'nb';
+          hint.textContent = ` – ${li.dataset.nb}`;
+          li.append(hint);
+        }
+      } else {
+        hint?.remove();
+      }
+    });
+    toggleTeacherNbBtn.setAttribute('aria-pressed', nextShowing ? 'true' : 'false');
+    toggleTeacherNbBtn.textContent = nextShowing ? 'Skjul norsk betydning' : 'Vis norsk betydning';
+  });
+}
 
 // ============================================
 // LOCAL SVG QR CODE GENERATOR (Versions 1-12, ECC L, Byte mode)
@@ -595,14 +643,28 @@ if (qrBtn) {
 // ============================================
 
 function collectBoardSteps() {
-  const title = document.querySelector('header h1')?.textContent?.trim() || 'Undervisningstime';
-  const goal = document.querySelector('header p:last-of-type')?.textContent?.trim() || '';
+  const goal = document.querySelector('header .lesson-goal')?.textContent?.trim()
+    || document.querySelector('header p:last-of-type')?.textContent?.trim()
+    || '';
 
-  const vocabItems = [...document.querySelectorAll('#steg-1 .lesson-vocab-chips li')].map((li) => li.textContent.trim()).filter(Boolean);
+  const vocabItems = [...document.querySelectorAll('#steg-1 .lesson-vocab-chips li')].map((li) => {
+    const clone = li.cloneNode(true);
+    clone.querySelectorAll('.vocab-nb-hint').forEach((el) => el.remove());
+    return {
+      es: clone.textContent.trim(),
+      nb: li.dataset.nb?.trim() || '',
+    };
+  }).filter((item) => item.es);
+  const glossHref = document.querySelector('#steg-1 .lesson-gloss-cta')?.getAttribute('href') || '';
   const writingPrompts = [...document.querySelectorAll('#steg-2 ol li')].map((li) => li.textContent.trim()).filter(Boolean);
   const exampleAnswers = [...document.querySelectorAll('#steg-2 details div[lang="es"] li')].map((li) => li.textContent.trim()).filter(Boolean);
   const listeningQuestions = [...document.querySelectorAll('#steg-3 ol li')].map((li) => li.textContent.trim()).filter(Boolean);
-  const retrievalText = document.querySelector('#steg-5 p')?.textContent?.trim() || 'Legg bort kortene og si én ny setning med to av ordene.';
+  const listeningAnswers = [...document.querySelectorAll('details h3 + ol li')].map((li) => li.textContent.trim()).filter(Boolean);
+  let boardPhrases = [];
+  try {
+    const parsed = JSON.parse(document.getElementById('steg-4')?.dataset.boardPhrases || '[]');
+    if (Array.isArray(parsed)) boardPhrases = parsed.filter((item) => typeof item === 'string' && item.trim());
+  } catch {}
 
   const minutesFor = (id, fallback) => {
     const raw = Number(document.getElementById(id)?.dataset.stepMinutes);
@@ -620,16 +682,62 @@ function collectBoardSteps() {
         intro.textContent = goal;
         const chips = document.createElement('ul');
         chips.className = 'board-vocab-grid';
-        chips.lang = 'es';
-        for (const word of vocabItems) {
+        const cardButtons = [];
+        for (const item of vocabItems) {
           const li = document.createElement('li');
-          li.textContent = word;
+          const cardBtn = document.createElement('button');
+          cardBtn.type = 'button';
+          cardBtn.className = 'board-vocab-card';
+          cardBtn.setAttribute('aria-pressed', 'false');
+          const esSpan = document.createElement('span');
+          esSpan.lang = 'es';
+          esSpan.textContent = item.es;
+          const nbSpan = document.createElement('span');
+          nbSpan.className = 'board-vocab-nb';
+          nbSpan.lang = 'nb';
+          nbSpan.textContent = item.nb;
+          nbSpan.hidden = true;
+          cardBtn.append(esSpan, nbSpan);
+          cardBtn.addEventListener('click', () => {
+            const nextPressed = cardBtn.getAttribute('aria-pressed') !== 'true';
+            cardBtn.setAttribute('aria-pressed', nextPressed ? 'true' : 'false');
+            nbSpan.hidden = !nextPressed;
+          });
+          li.append(cardBtn);
           chips.append(li);
+          cardButtons.push({ cardBtn, nbSpan });
+        }
+        const actions = document.createElement('div');
+        actions.className = 'board-stage-actions';
+        if (vocabItems.some((item) => item.nb)) {
+          const toggleAllBtn = document.createElement('button');
+          toggleAllBtn.type = 'button';
+          toggleAllBtn.className = 'btn-secondary';
+          toggleAllBtn.textContent = 'Vis alle oversettelser';
+          toggleAllBtn.addEventListener('click', () => {
+            const allOpen = cardButtons.every(({ cardBtn }) => cardBtn.getAttribute('aria-pressed') === 'true');
+            const nextOpen = !allOpen;
+            for (const { cardBtn, nbSpan } of cardButtons) {
+              cardBtn.setAttribute('aria-pressed', nextOpen ? 'true' : 'false');
+              nbSpan.hidden = !nextOpen;
+            }
+            toggleAllBtn.textContent = nextOpen ? 'Skjul alle oversettelser' : 'Vis alle oversettelser';
+          });
+          actions.append(toggleAllBtn);
+        }
+        if (glossHref) {
+          const glossLink = document.createElement('a');
+          glossLink.className = 'btn-primary';
+          glossLink.href = glossHref;
+          glossLink.target = '_blank';
+          glossLink.rel = 'noopener';
+          glossLink.textContent = 'Åpne glosene (ny fane)';
+          actions.append(glossLink);
         }
         const tip = document.createElement('p');
         tip.className = 'board-note';
-        tip.textContent = 'Prøv å si hva hvert ord betyr på norsk før læreren eller du snur kortet.';
-        bodyEl.append(intro, chips, tip);
+        tip.textContent = 'Prøv å si hva hvert ord betyr på norsk, og trykk på kortet for å sjekke.';
+        bodyEl.append(intro, chips, actions, tip);
       },
     },
     {
@@ -676,7 +784,7 @@ function collectBoardSteps() {
       id: 'steg-3',
       label: '3. Lytt',
       minutes: minutesFor('steg-3', 7),
-      render(bodyEl) {
+      render(bodyEl, stepSignal) {
         const intro = document.createElement('p');
         intro.className = 'board-note';
         intro.textContent = 'Lytt to ganger etter hva samtalen handler om, og svar på spørsmålene:';
@@ -703,15 +811,23 @@ function collectBoardSteps() {
           };
           updatePlayLabel();
           playBtn.addEventListener('click', () => {
-            if (pageAudio.paused) pageAudio.play?.().catch(() => {});
-            else pageAudio.pause?.();
+            if (pageAudio.paused) {
+              const storedRate = Number(pageAudio.dataset.selectedRate);
+              if (Number.isFinite(storedRate) && storedRate > 0) {
+                pageAudio.playbackRate = storedRate;
+                pageAudio.defaultPlaybackRate = storedRate;
+              }
+              pageAudio.play?.().catch(() => {});
+            } else {
+              pageAudio.pause?.();
+            }
           });
-          pageAudio.addEventListener('play', updatePlayLabel);
-          pageAudio.addEventListener('pause', updatePlayLabel);
-          pageAudio.addEventListener('ended', updatePlayLabel);
+          pageAudio.addEventListener('play', updatePlayLabel, { signal: stepSignal });
+          pageAudio.addEventListener('pause', updatePlayLabel, { signal: stepSignal });
+          pageAudio.addEventListener('ended', updatePlayLabel, { signal: stepSignal });
 
           audioBar.append(playBtn);
-          const currentRate = pageAudio.playbackRate || 1;
+          const currentRate = Number(pageAudio.dataset.selectedRate) || pageAudio.playbackRate || 1;
           for (const [rate, label] of [[1, '1x'], [0.75, '0,75x'], [0.5, '0,5x']]) {
             const rBtn = document.createElement('button');
             rBtn.type = 'button';
@@ -733,8 +849,92 @@ function collectBoardSteps() {
           restartBtn.textContent = '⏮ Fra start';
           audioBar.append(backBtn, restartBtn);
 
-          bindAudioControls(pageAudio, audioBar);
-          bodyEl.append(audioBar);
+          bindAudioControls(pageAudio, audioBar, stepSignal);
+
+          const progressRow = document.createElement('div');
+          progressRow.className = 'board-audio-progress';
+          const timeReadout = document.createElement('span');
+          timeReadout.className = 'board-audio-time';
+          const seekRange = document.createElement('input');
+          seekRange.type = 'range';
+          seekRange.className = 'board-audio-range';
+          seekRange.min = '0';
+          seekRange.max = '100';
+          seekRange.value = '0';
+          seekRange.setAttribute('aria-label', 'Tidslinje for samtale');
+          const statusLine = document.createElement('p');
+          statusLine.className = 'board-audio-status';
+          statusLine.setAttribute('role', 'status');
+
+          const syncAudioProgress = () => {
+            const duration = Number.isFinite(pageAudio.duration) && pageAudio.duration > 0 ? pageAudio.duration : 0;
+            const current = Number.isFinite(pageAudio.currentTime) ? pageAudio.currentTime : 0;
+            timeReadout.textContent = duration > 0
+              ? `${formatClock(current)} / ${formatClock(duration)}`
+              : `${formatClock(current)} / 00:00`;
+            seekRange.disabled = duration <= 0;
+            if (duration > 0) {
+              seekRange.value = String(Math.round((current / duration) * 100));
+            } else {
+              seekRange.value = '0';
+            }
+            if (pageAudio.error) {
+              statusLine.textContent = 'Opptaket kan ikke spilles av. Bruk lyttemanus under for å lese høyt.';
+            } else if (statusLine.textContent) {
+              statusLine.textContent = '';
+            }
+          };
+
+          seekRange.addEventListener('input', () => {
+            const duration = Number.isFinite(pageAudio.duration) && pageAudio.duration > 0 ? pageAudio.duration : 0;
+            if (duration > 0) {
+              pageAudio.currentTime = (Number(seekRange.value) / 100) * duration;
+              syncAudioProgress();
+            }
+          });
+          pageAudio.addEventListener('loadedmetadata', syncAudioProgress, { signal: stepSignal });
+          pageAudio.addEventListener('timeupdate', syncAudioProgress, { signal: stepSignal });
+          pageAudio.addEventListener('error', syncAudioProgress, { signal: stepSignal });
+          syncAudioProgress();
+
+          progressRow.append(timeReadout, seekRange);
+          bodyEl.append(audioBar, progressRow, statusLine);
+        }
+
+        if (listeningAnswers.length) {
+          const actions = document.createElement('div');
+          actions.className = 'board-stage-actions';
+          const answerToggleBtn = document.createElement('button');
+          answerToggleBtn.type = 'button';
+          answerToggleBtn.className = 'btn-secondary';
+          answerToggleBtn.textContent = 'Vis svar etter gjennomgang';
+          answerToggleBtn.setAttribute('aria-expanded', 'false');
+          actions.append(answerToggleBtn);
+          bodyEl.append(actions);
+
+          let answerBox = null;
+          answerToggleBtn.addEventListener('click', () => {
+            if (answerBox) {
+              answerBox.remove();
+              answerBox = null;
+              answerToggleBtn.setAttribute('aria-expanded', 'false');
+              answerToggleBtn.textContent = 'Vis svar etter gjennomgang';
+              return;
+            }
+            answerBox = document.createElement('div');
+            answerBox.className = 'board-examples-box';
+            const ansList = document.createElement('ol');
+            ansList.className = 'board-numbered-list';
+            for (const ans of listeningAnswers) {
+              const li = document.createElement('li');
+              li.textContent = ans;
+              ansList.append(li);
+            }
+            answerBox.append(ansList);
+            bodyEl.append(answerBox);
+            answerToggleBtn.setAttribute('aria-expanded', 'true');
+            answerToggleBtn.textContent = 'Skjul svar';
+          });
         }
       },
     },
@@ -750,6 +950,23 @@ function collectBoardSteps() {
         detail.className = 'board-note';
         detail.textContent = 'Hold kortet skjult for partneren din, still spørsmål på spansk og fyll inn opplysningene du mangler. Bytt roller når dere er ferdige.';
         bodyEl.append(prompt, detail);
+
+        if (boardPhrases.length) {
+          const phrasesBox = document.createElement('div');
+          phrasesBox.className = 'board-phrases-box';
+          const heading = document.createElement('strong');
+          heading.textContent = 'Hjelp på spansk:';
+          const list = document.createElement('ul');
+          list.className = 'board-phrases-list';
+          list.lang = 'es';
+          for (const phrase of boardPhrases) {
+            const li = document.createElement('li');
+            li.textContent = phrase;
+            list.append(li);
+          }
+          phrasesBox.append(heading, list);
+          bodyEl.append(phrasesBox);
+        }
       },
     },
     {
@@ -759,8 +976,25 @@ function collectBoardSteps() {
       render(bodyEl) {
         const prompt = document.createElement('p');
         prompt.className = 'board-lead';
-        prompt.textContent = retrievalText;
+        prompt.textContent = 'Legg bort kortene. Si én ny setning med to av ordene under, og la partneren stille et spørsmål.';
         bodyEl.append(prompt);
+
+        if (vocabItems.length) {
+          const chips = document.createElement('ul');
+          chips.className = 'board-retrieval-chips';
+          chips.lang = 'es';
+          for (const item of vocabItems) {
+            const li = document.createElement('li');
+            li.textContent = item.es;
+            chips.append(li);
+          }
+          bodyEl.append(chips);
+        }
+
+        const note = document.createElement('p');
+        note.className = 'board-note';
+        note.textContent = 'Neste spansktime kan dere bruke «Repeter gloser» på Start på spansk123.no i samme nettleser, uten konto.';
+        bodyEl.append(note);
       },
     },
   ];
@@ -783,6 +1017,7 @@ function openBoardMode() {
   let remainingSeconds = steps[0].minutes * 60;
   let timerRunning = false;
   let timerInterval = null;
+  let stepAbort = null;
 
   const overlay = document.createElement('div');
   overlay.id = 'boardModeOverlay';
@@ -913,18 +1148,21 @@ function openBoardMode() {
   });
 
   const selectStep = (index) => {
+    stepAbort?.abort();
+    stepAbort = new AbortController();
     activeStep = Math.max(0, Math.min(steps.length - 1, index));
     stopTimer();
     remainingSeconds = steps[activeStep].minutes * 60;
     syncTimerUi();
 
+    kicker.textContent = `Tavlemodus, del ${activeStep + 1} av ${steps.length} (45 min)`;
     [...stepTabs.children].forEach((tab, idx) => {
       tab.setAttribute('aria-selected', idx === activeStep ? 'true' : 'false');
     });
     const current = steps[activeStep];
     stageHeading.textContent = `${current.label} (${current.minutes} min)`;
     stageBody.replaceChildren();
-    current.render(stageBody);
+    current.render(stageBody, stepAbort.signal);
     prevBtn.disabled = activeStep === 0;
     nextBtn.disabled = activeStep === steps.length - 1;
   };
@@ -947,6 +1185,7 @@ function openBoardMode() {
 
   const closeBoard = () => {
     stopTimer();
+    stepAbort?.abort();
     document.removeEventListener('keydown', onKeyDown);
     document.body.classList.remove('board-mode-open');
     if (document.fullscreenElement === overlay) {

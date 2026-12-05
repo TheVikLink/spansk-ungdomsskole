@@ -91,16 +91,32 @@
     return (value << polyShift) | rem;
   }
 
-  function encodeQrCodewords(bytes) {
-    let version = -1;
+  const MAX_QR_BYTES = 367;
+
+  function resolveQrVersionForByteLength(byteLength) {
     for (let v = 1; v < QR_SPECS_L.length; v++) {
       const countBits = v <= 9 ? 8 : 16;
       const totalBits = QR_SPECS_L[v][0] * 8;
-      if (4 + countBits + bytes.length * 8 <= totalBits) {
-        version = v;
-        break;
+      if (4 + countBits + byteLength * 8 <= totalBits) {
+        return v;
       }
     }
+    return -1;
+  }
+
+  function getQrInfo(text) {
+    const bytes = new TextEncoder().encode(String(text || '')).length;
+    const version = resolveQrVersionForByteLength(bytes);
+    return {
+      bytes,
+      maxBytes: MAX_QR_BYTES,
+      version: version > 0 ? version : null,
+      modules: version > 0 ? version * 4 + 17 : null,
+    };
+  }
+
+  function encodeQrCodewords(bytes) {
+    const version = resolveQrVersionForByteLength(bytes.length);
     if (version < 0) return null;
 
     const [totalDataBytes, blockGroups] = QR_SPECS_L[version];
@@ -369,7 +385,7 @@
     }
     const pathEl = document.createElementNS(svgNs, 'path');
     pathEl.setAttribute('d', d);
-    pathEl.setAttribute('fill', '#173a32');
+    pathEl.setAttribute('fill', '#000000');
     svg.append(pathEl);
     return svg;
   }
@@ -509,6 +525,8 @@
   }
 
   root.SpanskQrSvg = {
+    MAX_QR_BYTES,
+    getQrInfo,
     createQrSvgElement,
     encodeChapterPayload,
     decodeChapterPayload,

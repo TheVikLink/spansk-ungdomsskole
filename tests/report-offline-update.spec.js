@@ -157,7 +157,8 @@ test('CSS self-healing reloads once on stale CSS, clears guard on recovery, and 
   stripCssVersion = true;
   loadEvents = 0;
   await page.goto(server.url);
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('spansk123_cssHealAttempt'))).toBe('1');
+  await expect.poll(() => loadEvents).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('spansk123_cssHealAttempt')).catch(() => null)).toBe('1');
   await page.waitForTimeout(300);
   expect(loadEvents).toBeLessThanOrEqual(2);
 });

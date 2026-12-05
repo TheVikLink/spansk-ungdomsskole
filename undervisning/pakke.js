@@ -13,6 +13,7 @@ const lockedNotice = document.getElementById('lockedNotice');
 let activeFilter = 'all';
 let activeGradeFilter = resolveInitialGradeFilter();
 let activeTopicFilter = 'all';
+let pendingLockedLesson = '';
 
 function resolveInitialGradeFilter() {
   const trinn = new URLSearchParams(window.location.search).get('trinn');
@@ -270,6 +271,21 @@ function renderLicensePanel(state, initialMessage = '', isError = false) {
     title.textContent = `Aktiv skolelisens: ${state.school}`;
     const info = document.createElement('p');
     info.textContent = `Alle 46 undervisningstimer, 46 lytteøvelser, elevark og utskrivbare A/B-kort er låst opp på denne enheten til og med ${state.expiresAt}.`;
+    const actions = document.createElement('div');
+    actions.className = 'package-actions';
+    const unlockedMatch = pendingLockedLesson
+      ? catalogItems.find((li) => li.dataset.lessonId === pendingLockedLesson)
+      : null;
+    if (unlockedMatch) {
+      const topic = unlockedMatch.querySelector('small')?.textContent?.trim() || '';
+      const lessonTitle = unlockedMatch.querySelector('strong')?.textContent?.trim() || pendingLockedLesson;
+      const fullLabel = topic && topic !== lessonTitle ? `${topic} – ${lessonTitle}` : lessonTitle;
+      const openLessonLink = document.createElement('a');
+      openLessonLink.className = 'btn-primary';
+      openLessonLink.href = `${pendingLockedLesson}/index.html`;
+      openLessonLink.textContent = `Åpne «${fullLabel}» nå`;
+      actions.append(openLessonLink);
+    }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn-secondary';
@@ -277,11 +293,13 @@ function renderLicensePanel(state, initialMessage = '', isError = false) {
     btn.addEventListener('click', async () => {
       btn.disabled = true;
       await fetch('/api/license/deactivate', { method: 'POST', credentials: 'same-origin' });
+      pendingLockedLesson = '';
       updateCardBadges(false);
       renderLicensePanel({ active: false, enforcePaywall: state.enforcePaywall }, 'Skolekoden er fjernet fra denne nettleseren.');
     });
+    actions.append(btn);
     licensePanel.className = 'license-card license-active';
-    licensePanel.append(title, info, btn);
+    licensePanel.append(title, info, actions);
     return;
   }
 
@@ -359,6 +377,7 @@ async function initLicensePortal() {
   const params = new URLSearchParams(window.location.search);
   const queryCode = params.get('kode');
   const lockedLesson = params.get('las');
+  pendingLockedLesson = lockedLesson || '';
 
   if (queryCode) {
     params.delete('kode');

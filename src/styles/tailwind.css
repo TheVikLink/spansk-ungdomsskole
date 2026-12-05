@@ -1634,6 +1634,17 @@ textarea:focus-visible,
     background: var(--primary-dark);
 }
 
+#homeSchoolPriority:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+#homeSchoolPriority > .btn {
+    align-self: flex-start;
+}
+
 #homeTeacherFocus:not([hidden]) {
     margin-bottom: 14px;
 }

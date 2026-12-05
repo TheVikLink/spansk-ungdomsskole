@@ -203,11 +203,23 @@
             <input type="text" id="chapterQrLinkInput" class="field-input" readonly>
           </label>
           <div class="cta-row">
+            <button type="button" class="btn-primary" id="chapterQrFullscreenBtn" hidden>Vis på storskjerm</button>
             <button type="button" class="btn-secondary" id="chapterQrCopyBtn">Kopier lenke</button>
             <a class="btn-accent" id="chapterQrOpenLink" href="../index.html">Test elevøkten</a>
           </div>
         </div>
       </div>
+      <dialog id="chapterQrStageDialog" class="qr-stage-dialog" aria-labelledby="chapterQrStageTitle">
+        <div class="qr-stage-inner">
+          <div class="qr-stage-header">
+            <h2 id="chapterQrStageTitle" class="qr-stage-title"></h2>
+            <button type="button" class="btn-secondary" id="chapterQrStageCloseBtn">Lukk storskjerm</button>
+          </div>
+          <p id="chapterQrStageSummary" class="qr-stage-summary"></p>
+          <div id="chapterQrStageSvgWrap" class="qr-stage-svg-wrap"></div>
+          <p class="qr-stage-hint">Pek mobilkameraet mot QR-koden for å åpne økten direkte (ingen innlogging).</p>
+        </div>
+      </dialog>
     </section>
 
     <section aria-labelledby="packagesTitle">

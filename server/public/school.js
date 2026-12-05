@@ -11,7 +11,35 @@ const pendingHomeworkSubmissions = new Map();
 const teacherIdleLimitMs = 30 * 60 * 1000;
 const schoolAssignmentsHref = '/school?view=assignments';
 const practiceHref = '/?school=start';
+const PENDING_LESSON_ASSIGN_KEY = 'spansk123_pendingLessonAssign_v1';
 let priorityMount = null;
+
+function savePendingLessonAssign(params) {
+  const activity = String(params.get('activity') || '').trim().slice(0, 100);
+  const title = String(params.get('title') || '').trim().slice(0, 120);
+  if (!activity && !title) return;
+  try { sessionStorage.setItem(PENDING_LESSON_ASSIGN_KEY, JSON.stringify({ activity, title })); } catch {}
+}
+
+function consumePendingLessonAssign() {
+  try {
+    const raw = sessionStorage.getItem(PENDING_LESSON_ASSIGN_KEY);
+    sessionStorage.removeItem(PENDING_LESSON_ASSIGN_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    return {
+      activity: typeof parsed.activity === 'string' ? parsed.activity.trim().slice(0, 100) : '',
+      title: typeof parsed.title === 'string' ? parsed.title.trim().slice(0, 120) : '',
+    };
+  } catch {
+    return null;
+  }
+}
+
+function clearPendingLessonAssign() {
+  try { sessionStorage.removeItem(PENDING_LESSON_ASSIGN_KEY); } catch {}
+}
 
 const ACCENT_MAP = {
   a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', n: 'ñ',
@@ -137,7 +165,11 @@ export function mountSchoolFeedPriority(container, options = {}) {
 
   async function refresh() {
     if (!container.isConnected) { priorityMount?.dispose(); return; }
-    if (pendingRefresh || document.hidden || !navigator.onLine || container.parentElement.closest('.hidden, [hidden]')) return;
+    if (!navigator.onLine) {
+      show([], false);
+      return;
+    }
+    if (pendingRefresh || document.hidden || container.parentElement.closest('.hidden, [hidden]')) return;
     const request = new AbortController();
     pendingRefresh = request;
     window.clearTimeout(refreshTimer);
@@ -446,6 +478,9 @@ async function loadTeacher() {
   page.append(node('h1', 'Læreroversikt'), node('p', 'Lag en klasse, inviter elever og gi dem digitale lekser. Følg gjennomføring og øving i fire fagområder.', { className: 'lead' }));
 
   const urlParams = new URLSearchParams(location.search);
+  const pendingLessonAssign = consumePendingLessonAssign();
+  const preselectedActivity = urlParams.get('activity') || pendingLessonAssign?.activity || '';
+  const preselectedTitle = urlParams.get('title') || pendingLessonAssign?.title || '';
   const classJoinCard = node('section', null, { className: 'card' });
   classJoinCard.append(node('h2', 'Bli med som medlærer'), node('p', 'Skriv inn engangskoden du fikk fra en lærer i klassen. Du får tilgang når læreren har godkjent forespørselen.', { className: 'muted' }));
   const classJoinCode = node('input', null, { minlength: '20', maxlength: '100', autocomplete: 'off', value: urlParams.get('joinCode') || '' });
@@ -513,17 +548,17 @@ async function loadTeacher() {
   const classSelect = node('select', null, { required: true });
   for (const item of classData.classes) classSelect.append(node('option', `${item.name}, ${item.studentCount} elever`, { value: item.id }));
   const activitySelect = node('select', null, { required: true });
-  const preselectedActivity = urlParams.get('activity');
   for (const item of activityData.activities) {
     activitySelect.append(node('option', `${item.label} – ${item.title} (${item.questionCount} oppgaver)`, {
       value: item.id,
       ...(preselectedActivity === item.id ? { selected: 'selected' } : {}),
     }));
   }
-  if (preselectedActivity && activityData.activities.some((item) => item.id === preselectedActivity)) {
+  const hasPreselectedActivity = Boolean(preselectedActivity && activityData.activities.some((item) => item.id === preselectedActivity));
+  if (hasPreselectedActivity) {
     activitySelect.value = preselectedActivity;
   }
-  const title = node('input', null, { required: true, maxlength: '120', placeholder: 'For eksempel Verb i presens', value: urlParams.get('title') || '' });
+  const title = node('input', null, { required: true, maxlength: '120', placeholder: 'For eksempel Verb i presens', value: preselectedTitle });
   const count = node('input', null, { type: 'number', required: true, min: '1', max: '50', value: '5' });
   const due = node('input', null, { type: 'date' });
   form.append(field('Klasse', classSelect), field('Øvingsområde og tema', activitySelect), field('Tittel på lekse', title), field('Antall oppgaver', count), field('Frist (valgfritt)', due));
@@ -537,12 +572,23 @@ async function loadTeacher() {
   });
   form.append(publish);
   assignmentCard.append(form);
+  const hasPreselectedLesson = hasPreselectedActivity || Boolean(preselectedTitle);
+  if (hasPreselectedLesson) {
+    const preselectLabel = preselectedTitle || activityData.activities.find((item) => item.id === preselectedActivity)?.title || preselectedActivity;
+    message(assignmentCard, `Forhåndsvalgt fra undervisningstimen: «${preselectLabel}». Velg klasse og publiser leksen.`, 'banner');
+  }
 
   const currentWork = node('section', null, { className: 'card' });
   currentWork.append(node('h2', 'Publiserte lekser'));
   await loadTeacherAssignments(currentWork);
   page.append(classCard, assignmentCard, currentWork);
   root.replaceChildren(page);
+  if (hasPreselectedLesson) {
+    if (!urlParams.get('joinCode') && (urlParams.has('activity') || urlParams.has('lesson') || urlParams.has('title'))) {
+      try { history.replaceState(null, '', '/school'); } catch {}
+    }
+    assignmentCard.scrollIntoView?.({ block: 'start' });
+  }
 }
 
 function localPinDate(date) {
@@ -807,6 +853,9 @@ async function showClassRequests(classInfo, target) {
 async function loadStudent(assignmentId = null) {
   addLogout();
   const urlParams = new URLSearchParams(location.search);
+  const pendingLessonAssign = consumePendingLessonAssign();
+  const preselectedActivity = urlParams.get('activity') || pendingLessonAssign?.activity || '';
+  const preselectedTitle = urlParams.get('title') || pendingLessonAssign?.title || '';
   const page = node('div');
   page.append(node('h1', 'Mine lekser'), node('p', 'Svarene lagres på serveren når du får kvitteringen «Lagret». Fri øving uten konto blir ikke delt med læreren.', { className: 'lead' }));
   page.append(node('a', 'Til anbefalt øving', { className: 'button secondary', href: practiceHref }));
@@ -906,6 +955,7 @@ async function openAssignment(item, fromPractice = false) {
   card.append(interaction);
   root.replaceChildren(card);
 
+  let preferTypingMode = false;
   const render = (newAttempt = false) => {
     interaction.replaceChildren();
     if (position >= exercise.questions.length) {
@@ -934,7 +984,7 @@ async function openAssignment(item, fromPractice = false) {
     const fieldset = node('fieldset', null, { className: 'answer-list' });
     fieldset.append(node('legend', 'Velg ett svar'));
     let selected = '';
-    let typingMode = Boolean(pendingSubmission?.textAnswer);
+    let typingMode = Boolean(pendingSubmission?.textAnswer) || (newAttempt && preferTypingMode);
     let typedText = pendingSubmission?.textAnswer || '';
     for (const option of question.options) {
       const radio = node('input', null, { type: 'radio', name: 'answer', value: option.id });
@@ -962,6 +1012,9 @@ async function openAssignment(item, fromPractice = false) {
       submit.disabled = !typedText.trim();
     });
     const accentRow = node('div', null, { className: 'accent-row' });
+    const setAccentButtonsDisabled = (disabled) => {
+      accentRow.querySelectorAll('button').forEach((btn) => { btn.disabled = Boolean(disabled); });
+    };
     for (const ch of ['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡']) {
       const accentBtn = button(ch, () => {
         if (textInput.disabled) return;
@@ -973,6 +1026,7 @@ async function openAssignment(item, fromPractice = false) {
         textInput.setSelectionRange(start + ch.length, start + ch.length);
         submit.disabled = !typedText.trim();
       }, 'secondary');
+      accentBtn.disabled = Boolean(pendingSubmission);
       accentBtn.addEventListener('mousedown', (event) => { event.preventDefault(); });
       accentRow.append(accentBtn);
     }
@@ -986,6 +1040,7 @@ async function openAssignment(item, fromPractice = false) {
       modeToggle = button(typingMode ? 'Velg blant alternativer' : 'Skriv svaret selv', () => {
         if (pendingSubmission) return;
         typingMode = !typingMode;
+        preferTypingMode = typingMode;
         fieldset.hidden = typingMode;
         textWrap.hidden = !typingMode;
         modeToggle.textContent = typingMode ? 'Velg blant alternativer' : 'Skriv svaret selv';
@@ -998,11 +1053,12 @@ async function openAssignment(item, fromPractice = false) {
     const feedback = node('div');
     const actions = node('div', null, { className: 'homework-actions' });
     const nextLabel = position + 1 < exercise.questions.length ? 'Neste oppgave' : 'Se resultat';
-    const goForward = () => { position += 1; render(); };
+    const goForward = () => { preferTypingMode = false; position += 1; render(); };
     const showReceipt = (outcome, explanation) => {
       const correct = outcome === 'correct';
       fieldset.disabled = true;
       textInput.disabled = true;
+      setAccentButtonsDisabled(true);
       if (modeToggle) modeToggle.disabled = true;
       feedback.replaceChildren();
       const receipt = message(feedback, `${correct ? 'Riktig.' : 'Ikke helt.'} ${explanation}`.trim(), correct ? 'success' : 'banner');
@@ -1032,6 +1088,7 @@ async function openAssignment(item, fromPractice = false) {
       pendingHomeworkSubmissions.set(pendingKey, submission);
       fieldset.disabled = true;
       textInput.disabled = true;
+      setAccentButtonsDisabled(true);
       if (modeToggle) modeToggle.disabled = true;
       try {
         const result = await api(`/api/assignments/${assignment.id}/answers`, { method: 'POST', body: submitAnswerPayload(submission) });
@@ -1084,7 +1141,8 @@ async function openAssignment(item, fromPractice = false) {
     if (oldAnswer && !newAttempt && !pendingSubmission) {
       showReceipt(oldAnswer.outcome, '');
     } else if (newAttempt) {
-      fieldset.querySelector('input').focus();
+      if (typingMode) textInput.focus();
+      else fieldset.querySelector('input').focus();
     } else {
       heading.focus();
     }
@@ -1100,6 +1158,9 @@ async function load() {
     if (logoutState === 'local') logoutNotice = 'Den lokale økten er avsluttet. Feide-utloggingen kunne ikke bekreftes.';
     if (timedOut) logoutNotice = 'Økten eller skoletilgangen ble avsluttet. Logg inn på nytt eller kontakt skolens administrator.';
     if (logoutState || timedOut) history.replaceState(null, '', '/school');
+    if (location.pathname === '/school') {
+      savePendingLessonAssign(new URLSearchParams(location.search));
+    }
     const response = await fetch('/api/session', { credentials: 'same-origin', cache: 'no-store' });
     if (response.status === 401) return loginView(mode.localOidcTest);
     if (response.status === 403) {
@@ -1109,10 +1170,17 @@ async function load() {
     const data = await response.json();
     currentSession = data;
     armSessionWarning();
-    if (data.role === 'pending') return pendingView();
-    if (data.role === 'select_school') return chooseSchoolView();
+    if (data.role === 'pending') {
+      clearPendingLessonAssign();
+      return pendingView();
+    }
+    if (data.role === 'select_school') {
+      clearPendingLessonAssign();
+      return chooseSchoolView();
+    }
     if (data.role === 'teacher') return loadTeacher();
     if (data.role === 'student') {
+      clearPendingLessonAssign();
       const params = new URLSearchParams(location.search);
       const assignmentId = params.get('assignment');
       if (location.pathname === '/school' && !assignmentId && !params.get('joinCode') && params.get('view') !== 'assignments') {
@@ -1121,7 +1189,10 @@ async function load() {
       }
       return loadStudent(assignmentId);
     }
-    if (data.role === 'school_admin') return loadSchoolAdmin();
+    if (data.role === 'school_admin') {
+      clearPendingLessonAssign();
+      return loadSchoolAdmin();
+    }
     return loginView(mode.localOidcTest);
   } catch (error) {
     const card = node('section', null, { className: 'card' });

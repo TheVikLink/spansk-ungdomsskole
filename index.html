@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="d6e6c1ae3b17cb6a">
+    <meta name="app-build" content="d2eb979e03e05c41">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -5199,6 +5199,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function retryDictationAudio() {
             if (dictationState && navigator.onLine) dictationState.offlineUnavailable = false;
+            document.getElementById('dictationAudioError')?.classList.add('hidden');
+            const status = document.getElementById('dictationAudioStatus');
+            if (status) status.textContent = 'Laster lyd …';
             document.querySelector('#dictationExercise audio')?.load();
         }
 
@@ -23929,7 +23932,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             };
             const onFailure = () => {
                 if (token !== correctAnswerAudioToken) return;
-                setStatus('Lydopptaket kunne ikke spilles av akkurat nå.', true);
+                setStatus(
+                    navigator.onLine === false
+                        ? 'Lydopptaket kunne ikke spilles av akkurat nå. Du er uten nett, og dette opptaket er ikke lastet ned.'
+                        : 'Lydopptaket kunne ikke spilles av akkurat nå.',
+                    true
+                );
             };
             audio.onplaying = () => {
                 if (token !== correctAnswerAudioToken) return;
@@ -24052,9 +24060,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             refreshPracticeLevelViews();
             loadPracticeHistory();
             renderDiagnosisPanel();
-            const initialHashPage = getPageFromLocationHash();
-            showPage(initialHashPage || 'home', initialHashPage ? { fromHash: true } : { skipHashUpdate: true });
-            handleCultureVocabularyRoute();
+            const isKapittelRoute = location.hash.startsWith('#kapittel=');
+            if (!(isKapittelRoute && handleCultureVocabularyRoute())) {
+                const initialHashPage = getPageFromLocationHash();
+                showPage(initialHashPage || 'home', initialHashPage ? { fromHash: true } : { skipHashUpdate: true });
+                if (!isKapittelRoute) handleCultureVocabularyRoute();
+            }
             Pronunciation.route();
         }
 
@@ -28510,6 +28521,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 const dismissBtn = document.createElement('button');
                 dismissBtn.type = 'button';
                 dismissBtn.className = 'btn btn-sm btn-secondary';
+                dismissBtn.dataset.teacherFocusDismiss = 'true';
+                dismissBtn.setAttribute('aria-label', 'Fjern fokus fra læreren');
                 dismissBtn.textContent = 'Fjern';
                 dismissBtn.addEventListener('click', () => {
                     clearTeacherFocus();
@@ -28549,7 +28562,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const clearBtn = document.createElement('button');
             clearBtn.type = 'button';
             clearBtn.className = 'btn btn-secondary btn-sm';
-            clearBtn.textContent = 'Skjul';
+            clearBtn.dataset.teacherFocusDismiss = 'true';
+            clearBtn.setAttribute('aria-label', 'Fjern fokus fra læreren');
+            clearBtn.textContent = 'Fjern';
             clearBtn.addEventListener('click', () => {
                 clearTeacherFocus();
                 renderHomePage();
@@ -38545,6 +38560,18 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return getLessonBackLinkFromQuery(set);
         }
 
+        function hasValidKapittelHash(hash = location.hash) {
+            const raw = String(hash || '');
+            if (!raw.startsWith('#kapittel=') || !window.SpanskQrSvg) return false;
+            const payload = window.SpanskQrSvg.decodeChapterPayload(raw.slice('#kapittel='.length));
+            if (!payload) return false;
+            const hasWords = Array.isArray(payload.words) && payload.words.length > 0;
+            const hasFocus = Boolean(payload.focus && (
+                payload.focus.level || payload.focus.grammarTopicId || payload.focus.verbTense || payload.focus.listeningStoryId
+            ));
+            return hasWords || hasFocus;
+        }
+
         function renderCultureWelcomeContext() {
             const context = document.getElementById('cultureWelcomeContext');
             const secondarySection = document.getElementById('welcomeSecondarySection');
@@ -38725,7 +38752,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
             if (!hasWords) {
                 if (typeof refreshPracticeLevelViews === 'function') refreshPracticeLevelViews();
-                if (showPage('home') === false) return false;
+                if (showPage('home', { skipHashUpdate: true }) === false) return false;
+                try {
+                    history.replaceState(null, '', location.pathname + location.search + '#start');
+                } catch {}
                 showToast('Ukas fokus fra læreren er festet på Øv.', 'success');
                 return true;
             }
@@ -38754,7 +38784,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 updateStats();
             }
             if (typeof refreshPracticeLevelViews === 'function') refreshPracticeLevelViews();
-            if (showPage('vocab') === false) return false;
+            if (showPage('vocab', { skipHashUpdate: true }) === false) return false;
+            try {
+                history.replaceState(null, '', location.pathname + location.search + '#gloser');
+            } catch {}
             startVocabSession('custom-kapittel', pool, { newLimit: pool.length, reviewLimit: pool.length * 2 });
             const context = document.getElementById('cultureVocabularyContext');
             if (context) {
@@ -38763,8 +38796,24 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 heading.className = 'font-semibold';
                 heading.textContent = `Kapitteløkt: ${payload.title}`;
                 const sub = document.createElement('p');
-                sub.textContent = `${pool.length} gloser fra lærerens delte økt (lagres bare lokalt).`;
+                sub.textContent = hasFocus
+                    ? `${pool.length} gloser fra lærerens delte økt (lagres bare lokalt). Hele opplegget ligger festet øverst på Øv.`
+                    : `${pool.length} gloser fra lærerens delte økt (lagres bare lokalt).`;
                 context.replaceChildren(heading, sub);
+                if (hasFocus) {
+                    const goHomeBtn = document.createElement('button');
+                    goHomeBtn.type = 'button';
+                    goHomeBtn.className = 'btn btn-outline btn-sm mt-2';
+                    goHomeBtn.dataset.kapittelGoHome = 'true';
+                    goHomeBtn.textContent = 'Se hele opplegget på Øv';
+                    goHomeBtn.addEventListener('click', () => {
+                        if (activeSessionType === 'vocabulary' && (!sessionStats || sessionStats.reviewed === 0)) {
+                            abandonActiveSession();
+                        }
+                        showPage('home');
+                    });
+                    context.append(goHomeBtn);
+                }
             }
             return true;
         }
@@ -39252,7 +39301,7 @@ Vil du øve på ${pronoun} likevel?`
             } else {
                 sessionCards = shuffleArray([...dueCards, ...filteredNewCards]);
             }
-            if (mode.startsWith('time/') && !sessionCards.length) {
+            if ((mode.startsWith('time/') || mode === 'custom-kapittel') && !sessionCards.length) {
                 sessionCards = getCustomStudyCards(availableCards, availableCards.length * 2);
                 isCustomStudySession = true;
             }
@@ -45272,7 +45321,9 @@ Vil du øve på ${pronoun} likevel?`
             return Boolean(link && link.sheet);
         }
         function isLoadedCssStale() {
-            if (!isTailwindStylesheetLoaded()) return false;
+            const link = document.querySelector('link[rel="stylesheet"][href*="tailwind.css"]');
+            if (!link) return false;
+            if (!link.sheet) return true;
             const raw = getComputedStyle(document.documentElement).getPropertyValue('--app-css-version') || '';
             const actual = raw.trim().replace(/^["']|["']$/g, '');
             return actual !== EXPECTED_CSS_VERSION;
@@ -45282,11 +45333,22 @@ Vil du øve på ${pronoun} likevel?`
             try {
                 const keys = await caches.keys();
                 const keepName = keepBuild ? `spansk123-shell-${keepBuild}` : '';
-                await Promise.all(
-                    keys
+                await Promise.all([
+                    ...keys
                         .filter(key => key.startsWith('spansk123-shell-') && key !== keepName)
-                        .map(key => caches.delete(key))
-                );
+                        .map(key => caches.delete(key)),
+                    ...keys
+                        .filter(key => /^spansk123-v\d+$/.test(key))
+                        .map(async key => {
+                            const legacyCache = await caches.open(key);
+                            const requests = await legacyCache.keys();
+                            await Promise.all(
+                                requests
+                                    .filter(req => !new URL(req.url).pathname.includes('/audio/'))
+                                    .map(req => legacyCache.delete(req))
+                            );
+                        })
+                ]);
             } catch {}
         }
         async function healStaleStylesheet(registration = null) {
@@ -45302,12 +45364,38 @@ Vil du øve på ${pronoun} likevel?`
                 return false;
             }
             await pruneStaleShellCaches('');
-            if (registration) {
-                try { await registration.update(); } catch {}
-            } else if ('serviceWorker' in navigator) {
+            const reg = registration || ('serviceWorker' in navigator
+                ? await navigator.serviceWorker.getRegistration('./sw.js').catch(() => null)
+                : null);
+            if (reg) {
+                try { await reg.update(); } catch {}
+                const pendingWorker = reg.installing || reg.waiting;
+                if (pendingWorker && pendingWorker.state !== 'activated' && pendingWorker.state !== 'redundant') {
+                    await new Promise(resolve => {
+                        let settled = false;
+                        const finish = () => {
+                            if (settled) return;
+                            settled = true;
+                            clearTimeout(timer);
+                            navigator.serviceWorker.removeEventListener('controllerchange', finish);
+                            pendingWorker.removeEventListener('statechange', onStateChange);
+                            resolve();
+                        };
+                        const onStateChange = () => {
+                            if (pendingWorker.state === 'activated' || pendingWorker.state === 'redundant') finish();
+                        };
+                        const timer = setTimeout(finish, 1500);
+                        navigator.serviceWorker.addEventListener('controllerchange', finish);
+                        pendingWorker.addEventListener('statechange', onStateChange);
+                    });
+                }
+            }
+            if (!navigator.serviceWorker?.controller) {
                 try {
-                    const existing = await navigator.serviceWorker.getRegistration('./sw.js');
-                    if (existing) await existing.update();
+                    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+                    const timer = controller ? setTimeout(() => controller.abort(), 1200) : null;
+                    await fetch('./dist/tailwind.css', { cache: 'reload', ...(controller ? { signal: controller.signal } : {}) });
+                    if (timer) clearTimeout(timer);
                 } catch {}
             }
             location.reload();
@@ -45401,6 +45489,15 @@ Vil du øve på ${pronoun} likevel?`
                 }
                 suppressNextHashChangeTarget = null;
                 if (document.getElementById('mainApp').classList.contains('hidden')) {
+                    if (hasValidKapittelHash()) {
+                        if (!localStorage.getItem('spansk123_studentName')) {
+                            studentName = 'Elev';
+                            try { localStorage.setItem('spansk123_studentName', studentName); } catch {}
+                            document.getElementById('studentNameInput').value = studentName;
+                        }
+                        showMainApp();
+                        return;
+                    }
                     renderCultureWelcomeContext();
                     return;
                 }
@@ -45421,6 +45518,7 @@ Vil du øve på ${pronoun} likevel?`
             });
 
             const isTeacherDemo = new URLSearchParams(location.search).get('demo') === 'laerer';
+            const isDirectKapittelEntry = hasValidKapittelHash();
             if (savedName) {
                 // User has been here before - auto-login
                 studentName = savedName;
@@ -45428,6 +45526,11 @@ Vil du øve på ${pronoun} likevel?`
                 showMainApp();
             } else if (isTeacherDemo) {
                 studentName = 'Lærer (forhåndsvisning)';
+                document.getElementById('studentNameInput').value = studentName;
+                showMainApp();
+            } else if (isDirectKapittelEntry) {
+                studentName = 'Elev';
+                try { localStorage.setItem('spansk123_studentName', studentName); } catch {}
                 document.getElementById('studentNameInput').value = studentName;
                 showMainApp();
             } else {
