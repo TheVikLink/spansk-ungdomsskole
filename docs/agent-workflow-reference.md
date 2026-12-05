@@ -47,6 +47,20 @@ Students can flag items they believe were unfairly marked wrong via a «Jeg mene
 - Reading/pronunciation: microphone permission must be explicit and contextual. Transient self-recording permission does not authorize speech recognition, transcription or scoring, even on-device. Any new reading-feedback processing requires separate owner authorization and a documented privacy model; if authorized, prefer on-device processing where practical and formative feedback rather than grading. Never persist raw audio under the current permission.
 - Dictation: provide predictable replay controls. Accept punctuation/accent variants only when pedagogically intended; keep exact-match modes available for word-for-word listening.
 
+## Adversarial QA og regelen «Bug til klasse»
+
+Testsystemet for Spansk på 1-2-3 er delt i fire lag for å fange både tekniske kontraktsbrudd, UX-glipper, miljødrift og langtidstilstand:
+
+1. **Lag 1 (Kontrakt- og kaos-E2E):** `npm run test:chaos` (`tests/adversarial-contracts-and-chaos.spec.js` + `tests/helpers/chaos-harness.js`) kjører over ekte HTTP med CSP uten `showMainApp()`-snarveier, og sjekker tastatur-, repeat-key-, fokus-, autolyd-av-, dirty-storage-, `visibilitychange`-, reload- og `goBack()`-invarianter samt seeded tilfeldig nivåsjekk. Kjøres i `npm run test:all` og nattlig med `SPANSK123_CHAOS_SEED=random` i `.github/workflows/nightly-chaos.yml`.
+2. **Lag 2 (Uavhengig Adversarial QA):** Før sammenslåing av større brukerflyt-PR-er og før produksjonsendringer kjøres en uavhengig nettleseragent med målene i [`docs/qa/adversarial-qa-playbook.md`](qa/adversarial-qa-playbook.md) uten tilgang til kildekoden.
+3. **Lag 3 (Syntetisk produksjonspuls):** `npm run test:prod-pulse` (`tests/live-prod-pulse.spec.js`) kjøres hver 6. time mot `https://www.spansk123.no` via `.github/workflows/prod-pulse.yml` med streng analyse-hygiene (`DNT: 1`, `Sec-GPC: 1`, null kall til `/_vercel/insights/`), og sjekker `sw.js`/`dist/tailwind.css`-versjonsmatch, kjerneflyt, godkjent ordlyd og offentlige ruter.
+4. **Lag 4 (Akselerert Kanari-elev):** `npm run test:canary` (`tests/canary-student-lifecycle.spec.js`) simulerer 14 dager i samme nettleserprofil via ekte UI, `page.clock` og full JSON eksport/nullstilling/import.
+
+**Regel ved manuelt funnede feil (2-minutters post-mortem før rettelsen slås sammen):**
+
+1. **Hvorfor slapp feilen gjennom?** (Ble den bare testet over `file://`, med `page.evaluate`-snarveier, med ren `localStorage`, med museklikk i stedet for `Enter`/holdt tast, eller bare som punkttest?)
+2. **Hvilken generell invariant eller kaos-regel fanger hele feilklassen?** Legg regelen inn i `tests/adversarial-contracts-and-chaos.spec.js` eller [`docs/qa/adversarial-qa-playbook.md`](qa/adversarial-qa-playbook.md) i samme endring som feilrettingen.
+
 ## Beads command reference
 
 ```bash

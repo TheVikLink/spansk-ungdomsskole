@@ -181,6 +181,31 @@ test.describe('cumulative practice level selector', () => {
 
     await page.evaluate(() => selectCategoryAndStudy('klima-miljø'));
     await page.locator('#flashcardArea .flashcard[role="button"]').click();
+    await expect(page.locator('#flashcardArea [data-approved-audio-path]')).toBeVisible();
+    await expect(page.locator('#flashcardArea [data-approved-audio-auto-toggle]')).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#buttonArea .rating-good').waitFor({ state: 'visible' });
+    await page.waitForTimeout(20);
+    await expect(page.locator('#buttonArea .rating-good')).toBeFocused();
+    expect(await page.evaluate(() => window.__ttsCalls)).toBe(0);
+
+    // Calm missing-audio notice without stealing focus for an unrecorded custom word
+    await page.evaluate(() => {
+      const customCard = {
+        ...cards[0],
+        id: 999999,
+        es: 'palabra inexistente xyz',
+        no: 'ukjent testord',
+        category: 'egne',
+        isCustom: true,
+      };
+      startVocabSession('mixed', [customCard], { newLimit: 1 });
+      sessionCards = [{ card: customCard, direction: 'no-es', responseMode: 'flip', typed: false }];
+      currentIndex = 0;
+      showingAnswer = false;
+      currentCardRated = false;
+      showVocabCard();
+    });
+    await page.locator('#flashcardArea .flashcard[role="button"]').click();
     await expect(page.locator('#flashcardArea .correct-audio-missing')).toContainText('Lydopptak for dette ordet er ikke lagt inn ennå.');
     await page.locator('#buttonArea .rating-good').waitFor({ state: 'visible' });
     await page.waitForTimeout(20);

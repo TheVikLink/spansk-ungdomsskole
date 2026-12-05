@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="3645a8d2c6cdd23d">
+    <meta name="app-build" content="fe46d3b885ebf5a8">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -5156,7 +5156,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         function submitListeningStoryAnswer(){ const state=listeningState, question=state?.story?.questions[state.questionIndex]; if(!question||!state.selectedOptionId||state.submitted)return; state.submitted=true; state.answers[state.questionIndex]=state.selectedOptionId; const correct=state.selectedOptionId===question.correctOptionId, answer=question.options.find(option=>option.id===question.correctOptionId); const feedback=document.getElementById('listeningStoryFeedback'); feedback.innerHTML=`<strong>${correct?'Riktig':'Ikke helt'}</strong><p>Riktig svar: ${escapeHtml(answer.text)}</p><p>${escapeHtml(question.explanation)}</p>`; feedback.classList.remove('hidden'); document.querySelectorAll('input[name="listeningStoryAnswer"]').forEach(input=>input.disabled=true); const button=document.getElementById('listeningStoryCheckBtn'); button.textContent=state.questionIndex===state.story.questions.length-1?'Se resultatet':'Neste spørsmål'; button.onclick=nextListeningStoryQuestion; button.removeAttribute('disabled'); }
         function nextListeningStoryQuestion(){ if(!listeningState?.submitted)return; document.querySelector('#listeningExercise audio')?.pause(); if(listeningState.questionIndex<listeningState.story.questions.length-1){ listeningState.questionIndex++; listeningState.selectedOptionId=''; renderListeningStoryQuestion(); } else renderListeningStoryCompletion(); }
         function renderListeningStoryCompletion(){ const state=listeningState, correct=state.answers.filter((answer,index)=>answer===state.story.questions[index].correctOptionId).length; homeFeedStarted.set(`listening:${state.story.id}`, Date.now()); if (activeHomeFeedCard && activeHomeFeedCard.session === practiceSessions.listening) checkpointPracticeSession('listening', state.answers.length, correct, null, true, false, state.story.questions.length); if (activeSessionType === 'listening') activeSessionType = null; document.getElementById('listeningExercise').innerHTML=`<div class="completion-screen mx-auto max-w-5xl px-4 py-8 sm:px-8"><div class="study-header"><button class="btn btn-outline btn-sm" onclick="endListeningStory()">✕ Tilbake</button></div><h2>Lytteforståelsen er ferdig!</h2><p id="listeningStoryResult" aria-live="polite">Du fikk ${correct} av ${state.story.questions.length} riktige.</p>${renderHomeFeedResult('listening')}<details id="listeningStoryTextSupport"><summary>Vis tekststøtte og oversettelse</summary><div class="completion-reading"><section><h3>Spansk tekst</h3><p>${escapeHtml(state.story.transcript)}</p></section><section><h3>Norsk oversettelse</h3><p>${escapeHtml(state.story.translation)}</p></section></div></details></div>`; syncPracticeSessionBodyClass(); }
-        function endListeningStory(){ if (activeHomeFeedCard?.area === 'listening') activeHomeFeedCard = null; document.querySelector('#listeningExercise audio')?.pause(); listeningState=null; if(activeSessionType==='listening') activeSessionType=null; document.getElementById('listeningExercise').replaceChildren(); document.getElementById('listeningExercise').classList.add('hidden'); document.getElementById('listeningOverview').classList.remove('hidden'); document.getElementById('dictationOverview').classList.remove('hidden'); renderListeningOverview(); }
+        function endListeningStory(){ if (activeHomeFeedCard?.area === 'listening') activeHomeFeedCard = null; document.querySelector('#listeningExercise audio')?.pause(); listeningState=null; if(activeSessionType==='listening') activeSessionType=null; document.getElementById('listeningExercise').replaceChildren(); document.getElementById('listeningExercise').classList.add('hidden'); document.getElementById('listeningOverview').classList.remove('hidden'); document.getElementById('dictationOverview').classList.remove('hidden'); renderListeningOverview(); syncPracticeSessionBodyClass(); }
         function dictationAudioErrorMarkup() {
             return '<p id="dictationAudioError" class="hidden" role="alert">Lyden er ikke tilgjengelig. Koble til internett og prøv igjen, eller velg en historie du har lastet ned. <button class="btn btn-outline btn-sm" onclick="retryDictationAudio()">Prøv lyden igjen</button></p>';
         }
@@ -5377,6 +5377,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             document.getElementById('dictationOverview').classList.remove('hidden');
             document.getElementById('listeningOverview')?.classList.remove('hidden');
             renderDictationOverview();
+            syncPracticeSessionBodyClass();
         }
 
         const DICTATION_AUDIO_CACHE = 'spansk123-audio-v1';
@@ -25688,7 +25689,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         <div class="homework-summary diagnosis-feedback ${diagnosisFeedback.correct ? 'correct' : 'incorrect'}" data-diagnosis-feedback>
                             ${renderDiagnosisPrompt(feedbackQuestion)}
                             <p class="font-semibold">${feedbackText}</p>
-                            <button type="button" class="btn btn-primary mt-4" onclick="advanceDiagnosisFeedback()">${isLastQuestion ? 'Se resultat og start øving' : 'Neste'}</button>
+                            <button type="button" data-feedback-next class="btn btn-primary mt-4" onclick="advanceDiagnosisFeedback()">${isLastQuestion ? 'Se resultat og start øving' : 'Neste'}</button>
                         </div>
                     `;
                     panel.querySelector('button[onclick="advanceDiagnosisFeedback()"]')?.focus();
@@ -25716,7 +25717,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const skipButton = `<button type="button" class="btn btn-outline btn-sm" id="diagnosisSkipBtn" onclick="submitDiagnosisAnswer('')">Vet ikke / hopp over</button>`;
             const answerControls = question.responseMode === 'typed'
                 ? `
-                    <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" ${expectsSpanish ? 'aria-describedby="diagnosisAnswerAccentHint"' : ''} onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitDiagnosisTypedAnswer(); }">
+                    <input id="diagnosisAnswerInput" class="add-word-input" autocomplete="off" placeholder="Skriv svaret" ${expectsSpanish ? 'aria-describedby="diagnosisAnswerAccentHint"' : ''} onkeydown="if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (!event.repeat) submitDiagnosisTypedAnswer(); }">
                     ${expectsSpanish ? renderAccentHint('diagnosisAnswerAccentHint', '', { targetId: 'diagnosisAnswerInput' }) : ''}
                     <div class="button-group mt-3">
                         <button type="button" class="btn btn-primary" onclick="submitDiagnosisTypedAnswer()">Svar</button>
@@ -45585,7 +45586,7 @@ Vil du øve på ${pronoun} likevel?`
             syncWelcomeTrackSelection();
             renderWelcomeMadrigalPreview();
             const savedName = localStorage.getItem('spansk123_studentName');
-            window.addEventListener('hashchange', () => {
+            const handleLocationRouteChange = () => {
                 if (suppressNextHashChangeTarget && location.hash.toLowerCase() === suppressNextHashChangeTarget) {
                     suppressNextHashChangeTarget = null;
                     return;
@@ -45612,11 +45613,17 @@ Vil du øve på ${pronoun} likevel?`
                     Pronunciation.route();
                     return;
                 }
-                const targetPage = getPageFromLocationHash();
+                const targetPage = getPageFromLocationHash() || (!location.hash ? 'home' : null);
                 if (targetPage && targetPage !== currentActivePage) {
                     if (showPage(targetPage, { fromHash: true }) === false && PAGE_TO_HASH[currentActivePage]) {
                         pushPageHash(PAGE_TO_HASH[currentActivePage]);
                     }
+                }
+            };
+            window.addEventListener('hashchange', handleLocationRouteChange);
+            window.addEventListener('popstate', () => {
+                if (!location.hash || getPageFromLocationHash()) {
+                    handleLocationRouteChange();
                 }
             });
 
