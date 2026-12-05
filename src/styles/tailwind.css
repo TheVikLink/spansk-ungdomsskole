@@ -1322,14 +1322,14 @@ textarea:focus-visible,
 
     body.in-practice-session .nav-bar,
     body:has(
-        #vocabPage:not(.hidden) #vocabStudy:not(.hidden),
-        #vocabPage:not(.hidden) #mixedQuizStudy:not(.hidden),
+        #vocabPage:not(.hidden) #vocabStudy:not(.hidden):not(.is-session-complete),
+        #vocabPage:not(.hidden) #mixedQuizStudy:not(.hidden):not(.is-session-complete),
         #vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionAnswerInput,
         #vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionLearningInput,
-        #verbPage:not(.hidden) #verbExercise:not(.hidden),
-        #grammarPage:not(.hidden) #grammarExercise:not(.hidden),
-        #dictationPage:not(.hidden) #dictationExercise:not(.hidden),
-        #dictationPage:not(.hidden) #listeningExercise:not(.hidden)
+        #verbPage:not(.hidden) #verbExercise:not(.hidden):not(.is-session-complete),
+        #grammarPage:not(.hidden) #grammarExercise:not(.hidden):not(.is-session-complete),
+        #dictationPage:not(.hidden) #dictationExercise:not(.hidden):not(.is-session-complete),
+        #dictationPage:not(.hidden) #listeningExercise:not(.hidden):not(.is-session-complete)
     ) .nav-bar {
         display: none;
     }
@@ -3172,7 +3172,7 @@ progress.session-progress-bar::-moz-progress-bar {
     min-height: 280px;
     background: var(--gray-50);
     border-radius: 16px;
-    padding: 32px;
+    padding: 44px 32px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3294,9 +3294,8 @@ progress.session-progress-bar::-moz-progress-bar {
 }
 
 .card-category {
-    position: absolute;
-    bottom: 16px;
-    left: 16px;
+    align-self: flex-start;
+    margin-top: 16px;
     font-size: 11px;
     color: var(--gray-500);
 }
@@ -6070,7 +6069,7 @@ body.modal-open {
     }
 
     .flashcard {
-        padding: 20px 16px;
+        padding: 44px 16px 20px;
         min-height: 210px;
     }
 

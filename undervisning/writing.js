@@ -98,7 +98,7 @@ function setupAccentInput(inputElement) {
     const timer = setTimeout(() => {
       const value = inputElement.value;
       const insertedChar = value.charAt(insertedPosition - 1);
-      if ((!e.shiftKey || key === '?' || key === '!') && insertedChar === plainCharacter && !inputElement.disabled && !inputElement.readOnly) {
+      if (insertedChar === plainCharacter && !inputElement.disabled && !inputElement.readOnly) {
         const selectionStart = inputElement.selectionStart;
         const selectionEnd = inputElement.selectionEnd;
         inputElement.setRangeText(accentMap[key], insertedPosition - 1, insertedPosition, 'preserve');

@@ -108,7 +108,7 @@ test('eksamen.js setupAccentInput supports long-press accents and inverted punct
   assert.equal(f1.field.value, 'áñ¿¡');
   assert.equal(f1.getInputEvents(), 8);
 
-  // Quick press stays plain and Shift+letter stays uppercase
+  // Quick press stays plain and held Shift+letter produces uppercase accented letter
   const f2 = makeField();
   f2.event('keydown', { key: 'e', code: 'KeyE' });
   f2.event('keyup', { key: 'e', code: 'KeyE' });
@@ -119,7 +119,7 @@ test('eksamen.js setupAccentInput supports long-press accents and inverted punct
   f2.hold();
   f2.event('keydown', { key: 'E', code: 'KeyE', shiftKey: true });
   f2.hold();
-  assert.equal(f2.field.value, 'e?E');
+  assert.equal(f2.field.value, 'e?É');
 
   // Blur cancels pending conversion, and modifiers / readOnly are untouched
   const f3 = makeField();

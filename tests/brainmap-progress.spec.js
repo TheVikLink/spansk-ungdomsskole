@@ -70,7 +70,48 @@ test.describe('brainmap v1 progress model', () => {
     }));
     const group = model.groups.find(node => node.id === 'A0::Setninger og uttrykk');
 
-    expect(group).toMatchObject({ status: 'red' });
+    expect(group).toMatchObject({ status: 'yellow', statusLabel: 'På vei' });
+  });
+
+  test('keeps a group at yellow when one child is 2/5 and hides planned skills in active Mitt nivå', async ({ page }) => {
+    await page.goto(appUrl);
+
+    const model = await page.evaluate(() => {
+      localStorage.clear();
+      studentName = 'Elev 9–10';
+      setPracticeLevel('ungdomsskole', { persist: true, refresh: false, starterBand: 'A1' });
+      const nowIso = new Date().toISOString();
+      const lp = loadLearningProgress(nowIso);
+      lp.placementBaseline = {
+        band: 'A1',
+        practiceLevel: 'ungdomsskole',
+        starterBand: 'A1',
+        assumedMasteredThroughRank: 0,
+        assumedMasteredThroughFineRank: 0,
+        completedAt: nowIso
+      };
+      lp.skillProgress['a0.identity.me_llamo'] = { strength: 2, attempts: 1, correct: 1, lapses: 0, dueAt: null, lastSeenAt: nowIso };
+      lp.skillProgress['a1.gustar.basic'] = { strength: 2, attempts: 1, correct: 1, lapses: 0, dueAt: null, lastSeenAt: nowIso };
+      saveLearningProgress(lp);
+      showMainApp();
+      showPage('brainmap');
+      const fullModel = buildBrainmapModel(lp);
+      const filtered = filterBrainmapModel(fullModel, { level: 'A0-A1', category: 'all' }, 'ungdomsskole');
+      return {
+        a0Group: filtered.groups.find(g => g.id === 'A0::Setninger og uttrykk'),
+        a1Group: filtered.groups.find(g => g.id === 'A1::Setninger og uttrykk'),
+        filteredPlannedCount: filtered.skills.filter(s => s.contentStatus === 'planned').length,
+        filteredCount: filtered.skills.length
+      };
+    });
+
+    expect(model.a0Group).toMatchObject({ status: 'yellow', statusLabel: 'På vei' });
+    expect(model.a1Group).toMatchObject({ status: 'yellow', statusLabel: 'På vei' });
+    expect(model.filteredPlannedCount).toBe(0);
+    expect(model.filteredCount).toBe(38);
+    await expect(page.locator('#brainmapBandSummary')).toContainText('0 av 38 ferdigheter mestret');
+    await expect(page.locator('[data-brainmap-skill-action]')).toHaveCount(38);
+    await expect(page.locator('#brainmapMicroskills')).not.toContainText('Innhold kommer snart');
   });
 
   test('renders microskills without removing legacy category practice buttons', async ({ page }) => {

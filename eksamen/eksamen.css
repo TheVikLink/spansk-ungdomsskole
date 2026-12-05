@@ -418,10 +418,17 @@ h3 {
 }
 
 .timer-display {
+  display: block;
   font-variant-numeric: tabular-nums;
   font-size: 1.65rem;
   font-weight: 800;
+  line-height: 1.2;
   color: var(--ink);
+}
+
+.timer-box .status-note {
+  display: block;
+  margin-top: 0.25rem;
 }
 
 .checklist {
@@ -734,6 +741,69 @@ h3 {
   background: var(--surface);
   border: 1px solid var(--line);
   font-size: 0.84rem;
+}
+
+.examiner-self-record {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.examiner-self-record > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.pron-record {
+  margin-top: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.pron-record h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.pron-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.65rem 0 0.45rem;
+}
+
+.pron-actions .btn {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pron-actions .btn:hover {
+  border-color: var(--ink);
+}
+
+.pron-actions .btn:focus-visible,
+.examiner-self-record > summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.pron-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
 }
 
 .print-mirror,

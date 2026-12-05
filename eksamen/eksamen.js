@@ -96,7 +96,7 @@
       const timer = setTimeout(() => {
         const value = inputElement.value;
         const insertedChar = value.charAt(insertedPosition - 1);
-        if ((!e.shiftKey || key === '?' || key === '!') && insertedChar === plainCharacter && !inputElement.disabled && !inputElement.readOnly) {
+        if (insertedChar === plainCharacter && !inputElement.disabled && !inputElement.readOnly) {
           const selectionStart = inputElement.selectionStart;
           const selectionEnd = inputElement.selectionEnd;
           inputElement.setRangeText(ACCENT_MAP[key], insertedPosition - 1, insertedPosition, 'preserve');
@@ -197,6 +197,7 @@
     audioPlayback.playing = false;
     audioPlayback.errorText = '';
     notifyAudioListeners();
+    window.PronunciationRecording?.clear?.();
   }
 
   if (examAudio) {
@@ -251,6 +252,7 @@
       audioPlayback.playCounts[src] = usedPlays + 1;
     }
 
+    window.PronunciationRecording?.pause?.();
     const p = examAudio.play();
     if (p && typeof p.catch === 'function') {
       p.catch(() => {
@@ -374,24 +376,35 @@
   }
 
   function createAccentBar(defaultTextareaGetter) {
-    const bar = el('div', { className: 'accent-bar no-print', role: 'group', 'aria-label': 'Spanske spesialtegn' });
-    for (const ch of DATA.accentChars) {
-      bar.append(
-        el('button', {
-          type: 'button',
-          className: 'accent-btn',
-          textContent: ch,
-          'aria-label': `Sett inn ${ch}`,
-          onMousedown: (e) => e.preventDefault(),
-          onClick: () => {
-            const target = activeTextarea && document.body.contains(activeTextarea)
-              ? activeTextarea
-              : defaultTextareaGetter();
-            insertTextAtCursor(target, ch);
-          },
-        }),
-      );
-    }
+    const bar = el('div', { className: 'accent-bar no-print', role: 'toolbar', 'aria-label': 'Spanske spesialtegn' });
+    const buttons = DATA.accentChars.map((ch, idx) =>
+      el('button', {
+        type: 'button',
+        className: 'accent-btn',
+        tabindex: idx === 0 ? '0' : '-1',
+        textContent: ch,
+        'aria-label': `Sett inn ${ch}`,
+        onMousedown: (e) => e.preventDefault(),
+        onKeydown: (e) => {
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % buttons.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + buttons.length) % buttons.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = buttons.length - 1;
+          if (nextIdx === -1) return;
+          e.preventDefault();
+          buttons.forEach((b, i) => b.setAttribute('tabindex', i === nextIdx ? '0' : '-1'));
+          buttons[nextIdx].focus();
+        },
+        onClick: () => {
+          const target = activeTextarea && document.body.contains(activeTextarea)
+            ? activeTextarea
+            : defaultTextareaGetter();
+          insertTextAtCursor(target, ch);
+        },
+      }),
+    );
+    bar.append(...buttons);
     return bar;
   }
 
@@ -722,6 +735,38 @@
         },
       });
 
+      const recordHost = el('div', { className: 'examiner-self-record-host' });
+      const mountSelfRecord = () => {
+        window.PronunciationRecording?.mount?.(recordHost, {
+          beforeStart: () => {
+            if (examAudio) {
+              try {
+                examAudio.pause();
+                examAudio.currentTime = 0;
+              } catch {}
+            }
+            audioPlayback.playing = false;
+            audioPlayback.errorText = '';
+            notifyAudioListeners();
+          },
+        });
+      };
+      const selfRecordDetails = el(
+        'details',
+        {
+          className: 'examiner-self-record',
+          onToggle: () => {
+            if (selfRecordDetails.open) {
+              mountSelfRecord();
+            } else {
+              window.PronunciationRecording?.clear?.();
+            }
+          },
+        },
+        el('summary', { textContent: 'Øv på å svare høyt: midlertidig selvinspilling (valgfritt, maks 15 sek)' }),
+        recordHost,
+      );
+
       box.replaceChildren(
         badge,
         esQuestionEl,
@@ -729,6 +774,7 @@
         helpBox,
         tipBox,
         el('div', { className: 'toolbar-row mt-md mb-0' }, toggleEsBtn, helpBtn, tipBtn, prevBtn, nextBtn),
+        selfRecordDetails,
       );
 
       if (focusAction === 'prev' && !prevBtn.disabled) prevBtn.focus();
@@ -1632,6 +1678,15 @@
       root.replaceChildren(renderTenseTrainerTrack());
     }
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      window.PronunciationRecording?.clear?.();
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    window.PronunciationRecording?.clear?.();
+  });
 
   for (const tab of trackTabs) {
     tab.addEventListener('click', () => switchTrack(tab.dataset.track));

@@ -469,4 +469,122 @@ test.describe('progress import/export compatibility', () => {
     expect(result.first.find(card => card.es === 'Mañana voy a visitar a mi abuela')).toMatchObject({ id: 8, noEs: 2, esNo: 5, reviews: 5, correct: 4 });
     expect(result.first).toEqual(expect.arrayContaining([expect.objectContaining({ id: 900, no: 'egen glose', es: 'palabra propia' })]));
   });
+
+  test('restores both pre-Dec 4 legacy backup and full new backup after clearAllLocalAppData (Journey 9)', async ({ page }) => {
+    await page.goto(appUrl);
+
+    // 1. Pre-Dec 4 backup without starterBand, placementBaseline, or teacherFocus
+    const preDec4Result = await page.evaluate(() => {
+      localStorage.clear();
+      const legacyPayload = {
+        version: 'spansk123_export_v1',
+        studentName: 'Elev Gammel',
+        practiceLevel: 'vgs1',
+        vocabData: [{ id: 1, no: '1', es: 'uno', noEs: { repetitions: 3, interval: 6, easeFactor: 2.5 }, esNo: { repetitions: 2, interval: 4, easeFactor: 2.5 }, reviews: 5, correct: 5 }],
+        grammarData: { progress: { porPara: { total: 4, correct: 3 } } },
+        practiceHistory: [{ date: '2026-12-01', words: 10, correct: 8, sessions: 1, activity: 'vocab' }],
+        learningProgress: {
+          schemaVersion: 1,
+          createdAt: '2026-11-20T10:00:00.000Z',
+          updatedAt: '2026-12-01T10:00:00.000Z',
+          wordProgress: { 'core.hola': { noToEs: { strength: 4, attempts: 3 }, esToNo: { strength: 4, attempts: 3 } } },
+          skillProgress: { 'a2.prepositions.por_para': { strength: 3, attempts: 2, correct: 2 } }
+        }
+      };
+      const imported = importProgressData(legacyPayload);
+      return imported;
+    });
+
+    expect(preDec4Result).toEqual({ imported: true, format: 'spansk123_export_v1', message: 'Fremgang importert' });
+    await page.reload();
+    const reloadedPreDec4 = await page.evaluate(() => ({
+      level: getPracticeLevel(),
+      starterBand: getStarterBand(),
+      learning: loadLearningProgress(),
+      teacherFocus: loadTeacherFocus(),
+      unoReviews: cards.find(c => c.es === 'uno')?.reviews || 0
+    }));
+    expect(reloadedPreDec4.level).toBe('vgs1');
+    expect(reloadedPreDec4.starterBand).toBe('A2');
+    expect(reloadedPreDec4.learning.skillProgress['a2.prepositions.por_para']).toMatchObject({ strength: 3, attempts: 2 });
+    expect(reloadedPreDec4.teacherFocus).toBeNull();
+    expect(reloadedPreDec4.unoReviews).toBe(5);
+
+    // 2. Full current backup with practiceLevel, starterBand, placementBaseline, teacherFocus, SM-2, and Brainmap -> clearAllLocalAppData -> re-import
+    const roundtrip = await page.evaluate(() => {
+      const nowIso = new Date().toISOString();
+      const futureIso = new Date(Date.now() + 5 * 24 * 3600 * 1000).toISOString();
+      setPracticeLevel('vgs1', { persist: true, refresh: false, starterBand: 'A2' });
+      const lp = loadLearningProgress(nowIso);
+      lp.placementBaseline = {
+        band: 'A2',
+        practiceLevel: 'vgs1',
+        starterBand: 'A2',
+        assumedMasteredThroughRank: 1,
+        assumedMasteredThroughFineRank: 1,
+        completedAt: nowIso
+      };
+      lp.skillProgress['a2.prepositions.por_para'] = { strength: 4, attempts: 4, correct: 4, lapses: 0, dueAt: null, lastSeenAt: nowIso };
+      saveLearningProgress(lp);
+      saveTeacherFocus({
+        title: 'Kap 4: Fortid',
+        level: 'vgs1',
+        grammarTopicId: 'pastContrast',
+        setAt: nowIso,
+        expiresAt: futureIso
+      });
+      const exported = buildProgressExportData();
+
+      clearAllLocalAppData();
+      const clearedSnapshot = {
+        keys: Object.keys(localStorage).filter(k => k.startsWith('spansk')),
+        teacherFocus: loadTeacherFocus(),
+        starterBand: localStorage.getItem('spansk123_starterBand'),
+        learningRaw: localStorage.getItem('spansk123_learningProgress_v1')
+      };
+
+      const reimported = importProgressData(exported);
+      const restoredLp = loadLearningProgress();
+      return {
+        exportedHasNewKeys: {
+          practiceLevel: exported.practiceLevel,
+          starterBand: exported.starterBand,
+          hasPlacementBaseline: Boolean(exported.learningProgress?.placementBaseline),
+          hasTeacherFocus: Boolean(exported.teacherFocus)
+        },
+        clearedSnapshot,
+        reimported,
+        restored: {
+          studentName: localStorage.getItem('spansk123_studentName'),
+          level: getPracticeLevel(),
+          starterBand: getStarterBand(),
+          placementBaseline: restoredLp.placementBaseline,
+          porParaStrength: restoredLp.skillProgress['a2.prepositions.por_para']?.strength,
+          teacherFocus: loadTeacherFocus(),
+          unoReviews: cards.find(c => c.es === 'uno')?.reviews || 0
+        }
+      };
+    });
+
+    expect(roundtrip.exportedHasNewKeys).toEqual({
+      practiceLevel: 'vgs1',
+      starterBand: 'A2',
+      hasPlacementBaseline: true,
+      hasTeacherFocus: true
+    });
+    expect(roundtrip.clearedSnapshot).toEqual({
+      keys: [],
+      teacherFocus: null,
+      starterBand: null,
+      learningRaw: null
+    });
+    expect(roundtrip.reimported.imported).toBe(true);
+    expect(roundtrip.restored.studentName).toBe('Elev Gammel');
+    expect(roundtrip.restored.level).toBe('vgs1');
+    expect(roundtrip.restored.starterBand).toBe('A2');
+    expect(roundtrip.restored.placementBaseline).toMatchObject({ band: 'A2', practiceLevel: 'vgs1', assumedMasteredThroughRank: 1 });
+    expect(roundtrip.restored.porParaStrength).toBe(4);
+    expect(roundtrip.restored.teacherFocus).toMatchObject({ title: 'Kap 4: Fortid', level: 'vgs1', grammarTopicId: 'pastContrast' });
+    expect(roundtrip.restored.unoReviews).toBe(5);
+  });
 });

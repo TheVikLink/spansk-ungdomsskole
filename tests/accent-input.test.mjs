@@ -90,11 +90,11 @@ test('blur cancels a pending conversion and modifiers/read-only fields are untou
   assert.equal(f.input.value, '?');
 });
 
-test('holding a shifted letter preserves normal uppercase and editing in the middle retains its caret', () => {
+test('holding a shifted letter produces its uppercase accented form and editing in the middle retains its caret', () => {
   const f = field();
   f.event('keydown', { key: 'E', code: 'KeyE', shiftKey: true });
   f.hold();
-  assert.equal(f.input.value, 'E');
+  assert.equal(f.input.value, 'É');
   f.input.value = 'dos palabras';
   f.input.selectionStart = f.input.selectionEnd = 3;
   f.input.scrollLeft = 0;

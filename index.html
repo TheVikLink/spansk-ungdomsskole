@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="d2eb979e03e05c41">
+    <meta name="app-build" content="ba1869982f975d49">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -222,7 +222,7 @@
                         <button class="nav-link" onclick="showPage('pronunciation')" id="navPronunciation"><span aria-hidden="true">🔊</span> Uttale</button>
                         <button class="nav-link" onclick="showPage('games')" id="navGames">Spill</button>
                         <button class="nav-link homework-nav" onclick="showPage('homework')" id="navHomework">Lekse</button>
-                        <a class="nav-link nav-exam-link" id="navExam" href="eksamen/index.html">Eksamen <span class="nav-exam-badge" id="navExamBadge" hidden>Anbefalt for VGS</span></a>
+                        <a class="nav-link nav-exam-link" id="navExam" href="eksamen/index.html">Eksamensverkstedet <span class="nav-exam-badge" id="navExamBadge" hidden>Anbefalt for VGS</span></a>
                     </div>
                 </details>
                 <button class="nav-link" onclick="showPage('brainmap')" id="navBrainmap">Mitt nivå</button>
@@ -476,7 +476,7 @@
             <div id="verbSettings">
                 <div class="page-header">
                     <h2>🏃 Verbbøying</h2>
-                    <p>Øv på å bøye verb i presens, fremtid og presens perfektum</p>
+                    <p id="verbPageSubtitle">Øv på å bøye verb i presens, fremtid og presens perfektum</p>
                     <p class="practice-level-notice" data-practice-level-status>Viser innhold for <strong>Ungdomsskole (A0–A1)</strong>. <button type="button" class="btn-link-inline" onclick="showSettings('level')">Endre nivå</button></p>
                 </div>
 
@@ -5002,7 +5002,16 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         // to share a media buffer. Keep file:// playback outside the CORS fetch path.
         function listeningAudioUrl(story) { return story.fullAudio ? `audio/lyttehistorier/${encodeURIComponent(story.fullAudio.normalize('NFC')).replaceAll('%20',' ')}` : null; }
         function getVisibleListeningStories(level = typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole') {
-            return LISTENING_STORIES.filter(story => typeof isCefrAllowedForLevel === 'function' ? isCefrAllowedForLevel(story.level || 'A1', level) : true);
+            const starterBand = typeof getStarterBand === 'function' ? getStarterBand(level) : 'A0';
+            const isA1Starter = level === 'ungdomsskole' && starterBand === 'A1';
+            const targetFineRank = typeof getFineCefrRank === 'function' ? getFineCefrRank(starterBand) : 1;
+            const bandDist = story => (typeof getCefrBandDistance === 'function' ? getCefrBandDistance(story.level || 'A1', level) : 0);
+            const fineStoryDist = story => isA1Starter
+                ? Math.max(0, targetFineRank - (typeof getFineCefrRank === 'function' ? getFineCefrRank(story.level || 'A1') : 1))
+                : 0;
+            return LISTENING_STORIES
+                .filter(story => typeof isCefrAllowedForLevel === 'function' ? isCefrAllowedForLevel(story.level || 'A1', level) : true)
+                .toSorted((a, b) => bandDist(a) - bandDist(b) || fineStoryDist(a) - fineStoryDist(b));
         }
         function renderListeningOverview() {
             const list = document.getElementById('listeningStoryList');
@@ -5020,7 +5029,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const {story} = listeningState;
             const canDownload = location.protocol.startsWith('http') && window.isSecureContext && 'caches' in window && 'serviceWorker' in navigator;
             document.getElementById('listeningExercise').innerHTML = `<div class="study-header"><button class="btn btn-outline btn-sm" onclick="endListeningStory()">✕ Tilbake</button></div>
-                <h2>Lytteforståelse: ${escapeHtml(story.title)}</h2>
+                <h2 tabindex="-1">Lytteforståelse: ${escapeHtml(story.title)}</h2>
                 <p>Lytt til hele historien uten å se teksten. Start deretter spørsmålene. Du kan spille historien flere ganger før du svarer.</p>
                 <audio id="listeningStoryAudio" controls preload="metadata" ${location.protocol.startsWith('http') ? 'crossorigin="anonymous"' : ''} src="${listeningAudioUrl(story)}" aria-label="Hør hele historien" onloadedmetadata="listeningStoryAudioReady()" onplaying="markListeningStoryPlayed()" onerror="showListeningStoryAudioError()"></audio>
                 <p id="listeningStoryAudioStatus" role="status">Laster lyd …</p>
@@ -5031,6 +5040,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 </div>
                 ${canDownload ? '<p id="listeningDownloadStatus" role="status">Last ned hele historien før du kobler fra nettet.</p>' : '<p>For å laste ned lyd i nettleseren må du åpne appen via HTTPS eller localhost. Åpner du HTML-filen direkte, må lydmappen følge med.</p>'}`;
             updateListeningDownloadStatus();
+            document.querySelector('#listeningExercise h2')?.focus({ preventScroll: true });
+            syncPracticeSessionBodyClass();
         }
         function listeningStoryAudioReady() {
             if (!listeningState) return;
@@ -5144,7 +5155,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         }
         function submitListeningStoryAnswer(){ const state=listeningState, question=state?.story?.questions[state.questionIndex]; if(!question||!state.selectedOptionId||state.submitted)return; state.submitted=true; state.answers[state.questionIndex]=state.selectedOptionId; const correct=state.selectedOptionId===question.correctOptionId, answer=question.options.find(option=>option.id===question.correctOptionId); const feedback=document.getElementById('listeningStoryFeedback'); feedback.innerHTML=`<strong>${correct?'Riktig':'Ikke helt'}</strong><p>Riktig svar: ${escapeHtml(answer.text)}</p><p>${escapeHtml(question.explanation)}</p>`; feedback.classList.remove('hidden'); document.querySelectorAll('input[name="listeningStoryAnswer"]').forEach(input=>input.disabled=true); const button=document.getElementById('listeningStoryCheckBtn'); button.textContent=state.questionIndex===state.story.questions.length-1?'Se resultatet':'Neste spørsmål'; button.onclick=nextListeningStoryQuestion; button.removeAttribute('disabled'); }
         function nextListeningStoryQuestion(){ if(!listeningState?.submitted)return; document.querySelector('#listeningExercise audio')?.pause(); if(listeningState.questionIndex<listeningState.story.questions.length-1){ listeningState.questionIndex++; listeningState.selectedOptionId=''; renderListeningStoryQuestion(); } else renderListeningStoryCompletion(); }
-        function renderListeningStoryCompletion(){ const state=listeningState, correct=state.answers.filter((answer,index)=>answer===state.story.questions[index].correctOptionId).length; homeFeedStarted.set(`listening:${state.story.id}`, Date.now()); if (activeHomeFeedCard && activeHomeFeedCard.session === practiceSessions.listening) checkpointPracticeSession('listening', state.answers.length, correct, null, true, false, state.story.questions.length); document.getElementById('listeningExercise').innerHTML=`<div class="completion-screen mx-auto max-w-5xl px-4 py-8 sm:px-8"><div class="study-header"><button class="btn btn-outline btn-sm" onclick="endListeningStory()">✕ Tilbake</button></div><h2>Lytteforståelsen er ferdig!</h2><p id="listeningStoryResult" aria-live="polite">Du fikk ${correct} av ${state.story.questions.length} riktige.</p>${renderHomeFeedResult('listening')}<details id="listeningStoryTextSupport"><summary>Vis tekststøtte og oversettelse</summary><div class="completion-reading"><section><h3>Spansk tekst</h3><p>${escapeHtml(state.story.transcript)}</p></section><section><h3>Norsk oversettelse</h3><p>${escapeHtml(state.story.translation)}</p></section></div></details></div>`; }
+        function renderListeningStoryCompletion(){ const state=listeningState, correct=state.answers.filter((answer,index)=>answer===state.story.questions[index].correctOptionId).length; homeFeedStarted.set(`listening:${state.story.id}`, Date.now()); if (activeHomeFeedCard && activeHomeFeedCard.session === practiceSessions.listening) checkpointPracticeSession('listening', state.answers.length, correct, null, true, false, state.story.questions.length); if (activeSessionType === 'listening') activeSessionType = null; document.getElementById('listeningExercise').innerHTML=`<div class="completion-screen mx-auto max-w-5xl px-4 py-8 sm:px-8"><div class="study-header"><button class="btn btn-outline btn-sm" onclick="endListeningStory()">✕ Tilbake</button></div><h2>Lytteforståelsen er ferdig!</h2><p id="listeningStoryResult" aria-live="polite">Du fikk ${correct} av ${state.story.questions.length} riktige.</p>${renderHomeFeedResult('listening')}<details id="listeningStoryTextSupport"><summary>Vis tekststøtte og oversettelse</summary><div class="completion-reading"><section><h3>Spansk tekst</h3><p>${escapeHtml(state.story.transcript)}</p></section><section><h3>Norsk oversettelse</h3><p>${escapeHtml(state.story.translation)}</p></section></div></details></div>`; syncPracticeSessionBodyClass(); }
         function endListeningStory(){ if (activeHomeFeedCard?.area === 'listening') activeHomeFeedCard = null; document.querySelector('#listeningExercise audio')?.pause(); listeningState=null; if(activeSessionType==='listening') activeSessionType=null; document.getElementById('listeningExercise').replaceChildren(); document.getElementById('listeningExercise').classList.add('hidden'); document.getElementById('listeningOverview').classList.remove('hidden'); document.getElementById('dictationOverview').classList.remove('hidden'); renderListeningOverview(); }
         function dictationAudioErrorMarkup() {
             return '<p id="dictationAudioError" class="hidden" role="alert">Lyden er ikke tilgjengelig. Koble til internett og prøv igjen, eller velg en historie du har lastet ned. <button class="btn btn-outline btn-sm" onclick="retryDictationAudio()">Prøv lyden igjen</button></p>';
@@ -5162,6 +5173,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 <button id="dictationStartBtn" class="btn btn-primary" disabled onclick="beginDictationExercise()">Start øvelsen</button>
                 ${location.protocol.startsWith('http') ? '<button id="dictationDownloadBtn" class="btn btn-outline" onclick="downloadDictationAudio()">Last ned lyd til bruk uten nett</button><p id="dictationDownloadStatus" role="status">Appen og lyden lagres hver for seg. Last ned denne historien før du kobler fra nettet.</p>' : ''}`;
             updateDictationDownloadStatus();
+            syncPracticeSessionBodyClass();
         }
 
         const DICTATION_SPEED_KEY = 'spansk123_dictationSpeed_v1';
@@ -5351,6 +5363,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const solution = dictationState.story.segments.map(segment => escapeHtml(segment[0])).join('<br>');
             const skippedSummary = skippedSegments > 0 ? ` (${skippedSegments} hoppet over)` : '';
             document.getElementById('dictationExercise').innerHTML = `<div class="completion-screen mx-auto max-w-5xl px-4 py-8 sm:px-8"><p class="mb-2 text-sm font-bold uppercase tracking-widest text-indigo-600">${attempted === totalSegments ? 'Alle deler forsøkt' : 'Historien er gjennomgått'}</p><h2 class="mb-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Historien er ferdig!</h2><p class="mb-8 text-base font-semibold text-slate-500">${escapeHtml(dictationState.story.theme)} – ${escapeHtml(dictationState.story.place)}</p><p>${attempted} av ${totalSegments} deler besvart${skippedSummary}. ${correct} svar stemte med fasiten. ${attempted === 0 ? 'Ingen diktat er registrert som fullført.' : 'Sammenlign teksten din med fasiten.'}</p>${dictationXp ? `<p class="home-feed-xp-result">+${dictationXp} XP</p>` : ''}<h3 class="mb-3 text-lg font-extrabold text-slate-900">Det du skrev</h3><p class="completion-answer mb-8 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 leading-7 text-slate-700">${ownText}</p><div class="completion-reading grid gap-5 md:grid-cols-2"><section class="rounded-2xl border border-indigo-100 border-t-4 border-t-indigo-500 bg-white p-5 shadow-sm"><h3 class="mb-3 text-lg font-extrabold text-slate-900">Spansk fasit</h3><p class="leading-7 text-slate-700">${solution}</p></section><section class="rounded-2xl border border-amber-100 border-t-4 border-t-amber-500 bg-white p-5 shadow-sm"><h3 class="mb-3 text-lg font-extrabold text-slate-900">Norsk oversettelse</h3><p class="leading-7 text-slate-700">${translation}</p></section></div><button class="btn btn-primary mt-6" onclick="endDictation()">Tilbake til historiene</button></div>`;
+            if (activeSessionType === 'dictation') activeSessionType = null;
+            syncPracticeSessionBodyClass();
         }
 
         function endDictation() {
@@ -23802,6 +23816,14 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const navExamBadge = document.getElementById('navExamBadge');
             if (navExam) navExam.classList.toggle('nav-exam-featured', isVgsLevel);
             if (navExamBadge) navExamBadge.hidden = !isVgsLevel;
+            const verbSubtitle = document.getElementById('verbPageSubtitle');
+            if (verbSubtitle) {
+                verbSubtitle.textContent = level === 'vgs2'
+                    ? 'Øv på verb i fortid, fremtid, kondisjonalis, imperativ, konjunktiv og pluskvamperfektum'
+                    : level === 'vgs1'
+                        ? 'Øv på å bøye verb i presens, fortid (preteritum og imperfektum) og fremtid'
+                        : 'Øv på å bøye verb i presens, fremtid og presens perfektum';
+            }
             const mainApp = document.getElementById('mainApp');
             if (!mainApp || mainApp.classList.contains('hidden')) return;
             if (typeof populateCategories === 'function') populateCategories();
@@ -25942,6 +25964,21 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             }).filter(Boolean));
         }
 
+        const VERB_TENSE_RECALL_CUES = {
+            presente: 'Cada día',
+            futuro: 'Mañana',
+            perfecto: 'Esta semana',
+            gerundio: 'Ahora mismo',
+            indefinido: 'Ayer',
+            imperfecto: 'En aquella época',
+            futuroSimple: 'El próximo año',
+            condicional: 'Con más tiempo',
+            imperativoAfirmativo: '',
+            imperativoNegativo: '',
+            subjuntivo: 'Es importante que',
+            pluscuamperfecto: 'Antes de eso'
+        };
+
         function buildFrontierVerbQuizCandidates({ skillsCatalog = learningCatalog, learningProgress = loadLearningProgress(), level = (typeof getPracticeLevel === 'function' ? getPracticeLevel() : 'ungdomsskole') } = {}) {
             if (typeof getPracticeLevelTargetRank === 'function' && getPracticeLevelTargetRank(level) < 2) return [];
             if (typeof verbDatabase !== 'object' || !verbDatabase || typeof getVisibleVerbEntries !== 'function' || typeof getVerbPracticeSkillId !== 'function' || typeof getVerbAcceptedForms !== 'function') return [];
@@ -25974,13 +26011,15 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         if (!forms.length) continue;
                         const questionId = `mixed.verb.${tense}.${verb.infinitive}.${pronounIndex}`;
                         const verbTranslation = verb.translation || verb.norwegian || '';
+                        const recallCue = VERB_TENSE_RECALL_CUES[tense] || '';
+                        const basePrompt = verbTranslation
+                            ? `${pronouns[pronounIndex]} + ${verb.infinitive} (${verbTranslation})`
+                            : `${pronouns[pronounIndex]} + ${verb.infinitive}`;
                         candidates.push({
                             questionId,
                             targetType: 'skill',
                             targetId: skillId,
-                            prompt: verbTranslation
-                                ? `${pronouns[pronounIndex]} + ${verb.infinitive} (${verbTranslation})`
-                                : `${pronouns[pronounIndex]} + ${verb.infinitive}`,
+                            prompt: recallCue ? `${recallCue}: ${basePrompt}` : basePrompt,
                             promptNo: null,
                             instructionNb: `Bøy verbet i ${tenseLabel}.`,
                             responseMode: 'typed',
@@ -28143,6 +28182,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const targetFineRank = typeof getFineCefrRank === 'function'
                 ? getFineCefrRank(level === 'vgs2' ? 'B1' : level === 'vgs1' ? 'A2' : starterBand)
                 : 1;
+            const diagnosisState = typeof loadDiagnosisState === 'function' ? loadDiagnosisState() : null;
+            const diagnosisGapIds = new Set(diagnosisState?.status === 'complete' ? (diagnosisState.recommendedSkillIds || []) : []);
 
             const reviewPool = getHomeVocabularyReviewPool(cards, level);
             if (reviewPool.length) feed.push({
@@ -28156,15 +28197,22 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 }
             });
             const verb = getRecommendedFeedVerbPractice(progress, today, level);
-            if (verb?.exercises.length) feed.push({
-                id: `verbs:${verb.skillId}`, area: 'verbs', title: verb.title,
-                reason: verb.reason, size: verb.exercises.length,
-                estimatedSeconds: verb.exercises.length * 15,
-                cefrRank: verb.cefrRank || targetRank,
-                fineCefrRank: verb.cefrRank ? Math.max(1, verb.cefrRank) : targetFineRank,
-                isGapPatch: Boolean(verb.isGapPatch),
-                start: () => startRecommendedFeedVerbPractice(verb)
-            });
+            if (verb?.exercises.length) {
+                const verbCell = progress.skillProgress?.[verb.skillId] || {};
+                const verbDue = Boolean(verbCell.dueAt && new Date(verbCell.dueAt) <= today);
+                const isVerbDiagnosisGap = diagnosisGapIds.has(verb.skillId) && ((Number(verbCell.strength) || 0) < 3 || verbDue);
+                const isVerbGapPatch = Boolean(verb.isGapPatch) || isVerbDiagnosisGap;
+                feed.push({
+                    id: `verbs:${verb.skillId}`, area: 'verbs', title: verb.title,
+                    reason: isVerbDiagnosisGap && !verb.isGapPatch ? 'Fra nivåsjekken: trenger litt ekstra øving.' : verb.reason,
+                    size: verb.exercises.length,
+                    estimatedSeconds: verb.exercises.length * 15,
+                    cefrRank: verb.cefrRank || targetRank,
+                    fineCefrRank: verb.cefrRank ? Math.max(1, verb.cefrRank) : targetFineRank,
+                    isGapPatch: isVerbGapPatch,
+                    start: () => startRecommendedFeedVerbPractice(verb)
+                });
+            }
 
             for (const topic of Object.values(grammarTopics)) {
                 if (topic.id === 'patterns') continue;
@@ -28176,7 +28224,16 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     if (typeof isCefrAllowedForLevel === 'function' && !isCefrAllowedForLevel(skillLevel, level)) return [null];
                     return [skillId, { ...progress.skillProgress[skillId], targetId: skillId, skillKind: 'grammar', skillLevel }];
                 }).filter(([skillId]) => skillId)).values()];
-                const goal = getNextPracticeRecommendation(candidates, today.toISOString());
+                const diagnosisGoal = candidates.find(candidate => {
+                    if (!diagnosisGapIds.has(candidate.targetId)) return false;
+                    const cell = progress.skillProgress?.[candidate.targetId] || {};
+                    const due = Boolean(cell.dueAt && new Date(cell.dueAt) <= today);
+                    return (Number(cell.strength) || 0) < 3 || due;
+                });
+                const isDiagnosisGap = Boolean(diagnosisGoal);
+                const goal = diagnosisGoal
+                    ? { ...getNextPracticeRecommendation([diagnosisGoal], today.toISOString()), targetId: diagnosisGoal.targetId }
+                    : getNextPracticeRecommendation(candidates, today.toISOString());
                 if (!goal?.targetId) continue;
                 const goalSkill = learningCatalog.skills.find(item => item.id === goal.targetId);
                 const goalLevel = goalSkill?.level || topic.level || 'A1';
@@ -28185,11 +28242,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 const goalCell = progress.skillProgress?.[goal.targetId] || {};
                 const isDue = Boolean(goalCell.dueAt && new Date(goalCell.dueAt) <= today);
                 const isLowerBand = topicRank < targetRank || (isA1Starter && topicFineRank < targetFineRank);
-                const isGapPatch = isLowerBand && (Number(goalCell.attempts) || 0) > 0 && ((Number(goalCell.strength) || 0) < 3 || isDue);
+                const isGapPatch = isDiagnosisGap || (isLowerBand && (Number(goalCell.attempts) || 0) > 0 && ((Number(goalCell.strength) || 0) < 3 || isDue));
                 const size = Math.min(6, topic.exercises.filter(exercise => getGrammarExerciseSkillId(topic.id, exercise) === goal.targetId).length);
                 feed.push({
                     id: `grammar:${goal.targetId}`, area: 'grammar', title: goal.label,
-                    reason: isGapPatch ? 'Stikkprøve fra tidligere nivå som trenger litt mer øving.' : goal.reason,
+                    reason: isDiagnosisGap && !isLowerBand
+                        ? 'Fra nivåsjekken: trenger litt ekstra øving.'
+                        : (isGapPatch ? 'Stikkprøve fra tidligere nivå som trenger litt mer øving.' : goal.reason),
                     size, estimatedSeconds: size * 12,
                     cefrRank: topicRank,
                     fineCefrRank: topicFineRank,
@@ -28313,6 +28372,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             };
             if (dailyQuizComplete) feed.splice(2, 0, quiz);
             else feed.unshift(quiz);
+            const examIdx = feed.findIndex(card => card.id === 'exam:vgs');
+            if (examIdx > 3) {
+                const [examCard] = feed.splice(examIdx, 1);
+                feed.splice(Math.min(3, feed.length), 0, examCard);
+            }
             return feed.map(card => ({
                 ...card,
                 maxXp: Math.max(PRACTICE_XP_BONUS + 1, Math.min(MAX_PRACTICE_XP, Math.round(card.estimatedSeconds / 15)))
@@ -28727,15 +28791,21 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         }
 
         function syncPracticeSessionBodyClass() {
+            for (const id of ['vocabStudy', 'mixedQuizStudy', 'verbExercise', 'grammarExercise', 'dictationExercise', 'listeningExercise']) {
+                const container = document.getElementById(id);
+                if (container) {
+                    container.classList.toggle('is-session-complete', Boolean(container.querySelector('.session-complete, .completion-screen')));
+                }
+            }
             const active = Boolean(document.querySelector(
-                '#vocabPage:not(.hidden) #vocabStudy:not(.hidden), ' +
-                '#vocabPage:not(.hidden) #mixedQuizStudy:not(.hidden), ' +
+                '#vocabPage:not(.hidden) #vocabStudy:not(.hidden):not(.is-session-complete), ' +
+                '#vocabPage:not(.hidden) #mixedQuizStudy:not(.hidden):not(.is-session-complete), ' +
                 '#vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionAnswerInput, ' +
                 '#vocabPage:not(.hidden) #recognitionThemePanel:not(.hidden) #recognitionLearningInput, ' +
-                '#verbPage:not(.hidden) #verbExercise:not(.hidden), ' +
-                '#grammarPage:not(.hidden) #grammarExercise:not(.hidden), ' +
-                '#dictationPage:not(.hidden) #dictationExercise:not(.hidden), ' +
-                '#dictationPage:not(.hidden) #listeningExercise:not(.hidden)'
+                '#verbPage:not(.hidden) #verbExercise:not(.hidden):not(.is-session-complete), ' +
+                '#grammarPage:not(.hidden) #grammarExercise:not(.hidden):not(.is-session-complete), ' +
+                '#dictationPage:not(.hidden) #dictationExercise:not(.hidden):not(.is-session-complete), ' +
+                '#dictationPage:not(.hidden) #listeningExercise:not(.hidden):not(.is-session-complete)'
             ));
             document.body?.classList.toggle('in-practice-session', active);
         }
@@ -37478,8 +37548,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             container.querySelectorAll('[data-mixed-answer]').forEach(button => {
                 button.addEventListener('click', () => submitMixedQuizAnswer(button.dataset.mixedAnswer));
             });
-            document.getElementById('mixedQuizAnswerInput')?.focus();
-            document.getElementById('mixedQuizSelect')?.focus();
+            const inputEl = document.getElementById('mixedQuizAnswerInput');
+            const selectEl = document.getElementById('mixedQuizSelect');
+            if (inputEl) inputEl.focus();
+            else if (selectEl) selectEl.focus();
+            else container.querySelector('[data-mixed-answer]')?.focus({ preventScroll: true });
+            syncPracticeSessionBodyClass();
         }
 
         function submitMixedQuizSelectAnswer() {
@@ -37616,6 +37690,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             document.querySelector('#mixedQuizQuestion > .mixed-quiz-question > .button-group')?.setAttribute('hidden', '');
             setTimeout(() => { if (!document.querySelector('.settings-modal')) (feedback?.querySelector('[data-feedback-next]') || feedback?.querySelector('button'))?.focus({ preventScroll: true }); }, 0);
             updateMixedQuizProgress();
+            syncPracticeSessionBodyClass();
         }
 
         function advanceMixedQuizQuestion() {
@@ -37713,6 +37788,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 container.scrollIntoView({ block: 'start' });
             }
             updateMixedQuizProgress();
+            syncPracticeSessionBodyClass();
         }
 
         function isInPracticeWeek(date, today) {
@@ -39508,6 +39584,7 @@ Vil du øve på ${pronoun} likevel?`
             if (!document.querySelector('.settings-modal')) {
                 document.querySelector('#flashcardArea .flashcard')?.focus({ preventScroll: true });
             }
+            syncPracticeSessionBodyClass();
         }
 
         function flipCard() {
@@ -39541,7 +39618,7 @@ Vil du øve på ${pronoun} likevel?`
                 </div>
             `;
             if (flipAudioMatch) {
-                mountApprovedAudioControl(document.getElementById('flashcardArea'), flipAudioMatch, { autoPlay: false });
+                mountApprovedAudioControl(document.getElementById('flashcardArea'), flipAudioMatch, { autoPlay: isCorrectAnswerAudioEnabled() });
             }
             document.getElementById('buttonArea').innerHTML = `
                 <div class="rating-buttons">
@@ -39764,6 +39841,7 @@ Vil du øve på ${pronoun} likevel?`
             `;
 
             updateStats();
+            syncPracticeSessionBodyClass();
         }
 
         // ============================================
@@ -40243,6 +40321,32 @@ Vil du øve på ${pronoun} likevel?`
             });
         }
 
+        function computeBrainmapGroupMetrics(children) {
+            const readyChildren = children.filter(child => child.contentStatus !== 'planned');
+            const attemptedReady = readyChildren.filter(child => child.attempts > 0);
+            if (attemptedReady.length === 0) {
+                const allReadyAssumed = readyChildren.length > 0 && readyChildren.every(child => child.assumedBaseline);
+                return {
+                    strength: 0,
+                    attempts: 0,
+                    status: allReadyAssumed ? 'assumed' : 'gray',
+                    statusLabel: allReadyAssumed ? 'Antatt grunnlag' : 'Ikke startet'
+                };
+            }
+            const strength = attemptedReady.reduce((sum, child) => sum + child.strength, 0) / attemptedReady.length;
+            const attempts = attemptedReady.reduce((sum, child) => sum + child.attempts, 0);
+            const status = getBrainmapStatus({ strength, attempts });
+            const hasAttemptedRedChild = attemptedReady.some(child => child.status === 'red');
+            const hasUnstartedReadyChild = readyChildren.some(child => child.attempts === 0 && !child.assumedBaseline);
+            const cappedYellow = (hasAttemptedRedChild || hasUnstartedReadyChild) && ['green', 'dark-green'].includes(status.key);
+            return {
+                strength,
+                attempts,
+                status: cappedYellow ? 'yellow' : status.key,
+                statusLabel: cappedYellow ? 'På vei' : status.label
+            };
+        }
+
         function buildBrainmapModel(progress = loadLearningProgress()) {
             const skills = buildBrainmapSkillNodes(progress);
             const vocabularyAreas = buildBrainmapVocabularyAreas(cards).map(area => {
@@ -40289,21 +40393,16 @@ Vil du øve på ${pronoun} likevel?`
             const groups = Array.from(new Set(learningCatalog.skills.map(skill => `${skill.level}::${skill.group}`))).map(groupKey => {
                 const [level, group] = groupKey.split('::');
                 const children = skills.filter(skill => skill.level === level && skill.group === group);
-                const strength = children.reduce((sum, child) => sum + child.strength, 0) / Math.max(1, children.length);
-                const attempts = children.reduce((sum, child) => sum + child.attempts, 0);
-                const status = getBrainmapStatus({ strength, attempts });
-                const hasAttemptedRedChild = children.some(child => child.attempts > 0 && child.status === 'red');
-                const readyChildren = children.filter(child => child.contentStatus !== 'planned');
-                const allReadyAssumed = attempts === 0 && readyChildren.length > 0 && readyChildren.every(child => child.assumedBaseline);
+                const metrics = computeBrainmapGroupMetrics(children);
                 return {
                     id: groupKey,
                     level,
                     label: `${level} – ${group}`,
                     nodeType: 'group',
-                    strength,
-                    attempts,
-                    status: allReadyAssumed ? 'assumed' : (hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'yellow' : status.key),
-                    statusLabel: allReadyAssumed ? 'Antatt grunnlag' : (hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'På vei' : status.label),
+                    strength: metrics.strength,
+                    attempts: metrics.attempts,
+                    status: metrics.status,
+                    statusLabel: metrics.statusLabel,
                     childIds: children.map(child => child.id)
                 };
             });
@@ -40314,24 +40413,21 @@ Vil du øve på ${pronoun} likevel?`
         function filterBrainmapModel(model, filter = {}, practiceLevel = getPracticeLevel()) {
             const resolvedLevel = resolveBrainmapLevelFilter(filter.level || 'all', practiceLevel);
             const category = filter.category || 'all';
+            const includePlanned = filter.includePlanned === true;
             const skills = model.skills.filter(skill =>
+                (includePlanned || skill.contentStatus !== 'planned') &&
                 matchesBrainmapLevelFilter(skill.level, resolvedLevel, practiceLevel) &&
                 (category === 'all' || skill.group === category)
             );
             const groups = model.groups.map(group => {
                 const children = skills.filter(skill => group.childIds.includes(skill.id));
-                const strength = children.reduce((sum, child) => sum + child.strength, 0) / Math.max(1, children.length);
-                const attempts = children.reduce((sum, child) => sum + child.attempts, 0);
-                const status = getBrainmapStatus({ strength, attempts });
-                const hasAttemptedRedChild = children.some(child => child.attempts > 0 && child.status === 'red');
-                const readyChildren = children.filter(child => child.contentStatus !== 'planned');
-                const allReadyAssumed = attempts === 0 && readyChildren.length > 0 && readyChildren.every(child => child.assumedBaseline);
+                const metrics = computeBrainmapGroupMetrics(children);
                 return {
                     ...group,
-                    strength,
-                    attempts,
-                    status: allReadyAssumed ? 'assumed' : (hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'yellow' : status.key),
-                    statusLabel: allReadyAssumed ? 'Antatt grunnlag' : (hasAttemptedRedChild && ['green', 'dark-green'].includes(status.key) ? 'På vei' : status.label),
+                    strength: metrics.strength,
+                    attempts: metrics.attempts,
+                    status: metrics.status,
+                    statusLabel: metrics.statusLabel,
                     childIds: children.map(child => child.id)
                 };
             }).filter(group => group.childIds.length > 0);
@@ -40357,7 +40453,7 @@ Vil du øve på ${pronoun} likevel?`
             const summaryBand = ['A0-A1', 'A2', 'B1'].includes(resolvedLevel) ? resolvedLevel : activeBand;
             const bandSummary = getBandMasterySummary(summaryBand, progress);
             const baseModel = buildBrainmapModel(progress);
-            const bandSkillsForCategories = baseModel.skills.filter(skill => matchesBrainmapLevelFilter(skill.level, resolvedLevel, practiceLevel));
+            const bandSkillsForCategories = baseModel.skills.filter(skill => skill.contentStatus !== 'planned' && matchesBrainmapLevelFilter(skill.level, resolvedLevel, practiceLevel));
             const skillCategories = [...new Set(bandSkillsForCategories.map(skill => skill.group))].sort((a, b) => a.localeCompare(b, 'no'));
             const effectiveCategory = brainmapFilterState.category !== 'all' && !skillCategories.includes(brainmapFilterState.category)
                 ? 'all'
@@ -40399,7 +40495,7 @@ Vil du øve på ${pronoun} likevel?`
                             <div class="brainmap-band-progress-track" role="progressbar" aria-label="${escapeHtml(`${bandSummary.label}: ${bandSummary.masteredCount} av ${bandSummary.totalReady} ferdigheter mestret`)}" aria-valuenow="${bandSummary.masteredCount}" aria-valuemin="0" aria-valuemax="${bandSummary.totalReady}">
                                 <div class="brainmap-band-progress-fill" style="width: ${bandSummary.percent}%"></div>
                             </div>
-                            ${bandSummary.assumedCount > 0 ? `<p class="brainmap-band-submeta">${bandSummary.assumedCount} ferdigheter regnes som antatt grunnlag fra nivåsjekken.</p>` : ''}
+                            ${bandSummary.assumedCount > 0 ? `<p class="brainmap-band-submeta">${bandSummary.assumedCount} ferdigheter regnes som antatt grunnlag fra nivåsjekken (vises i blått og teller først som mestret når du øver på dem).</p>` : ''}
                         </div>
                         <div id="brainmapLevelUpgrade" hidden></div>
                         <div class="brainmap-band-switcher" id="brainmapBandSwitcher" role="group" aria-label="Velg CEFR-bånd">
@@ -41177,21 +41273,7 @@ Vil du øve på ${pronoun} likevel?`
                         : `Refleksivt verb: husk pronomenet «${REFLEXIVE_PRONOUNS[pronounIndex]}».`)
                 : (exercise.tense === 'imperativoNegativo' ? 'Nektende imperativ: no + konjunktiv.' : '');
 
-            const VERB_FEED_RECALL_CUES = {
-                presente: 'Cada día',
-                futuro: 'Mañana',
-                perfecto: 'Esta semana',
-                gerundio: 'Ahora mismo',
-                indefinido: 'Ayer',
-                imperfecto: 'En aquella época',
-                futuroSimple: 'El próximo año',
-                condicional: 'Con más tiempo',
-                imperativoAfirmativo: '',
-                imperativoNegativo: '',
-                subjuntivo: 'Es importante que',
-                pluscuamperfecto: 'Antes de eso'
-            };
-            const feedRecallCue = verbFeedRecall ? (VERB_FEED_RECALL_CUES[exercise.tense] || '') : '';
+            const feedRecallCue = VERB_TENSE_RECALL_CUES[exercise.tense] || '';
 
             document.getElementById('verbExerciseArea').innerHTML = `
                 <div class="conjugation-exercise">
@@ -41243,6 +41325,7 @@ Vil du øve på ${pronoun} likevel?`
             verbInput.dataset.expected = expectedAnswer;
             verbInput.dataset.accepted = JSON.stringify(acceptedAnswers);
             setupAccentInput(verbInput);
+            syncPracticeSessionBodyClass();
         }
 
         function checkVerbAnswer() {
@@ -41416,6 +41499,7 @@ Vil du øve på ${pronoun} likevel?`
                     <button class="btn btn-secondary" onclick="showPage('verbs')">← Tilbake</button>
                 </div>
             `;
+            syncPracticeSessionBodyClass();
             document.querySelectorAll('[data-brainmap-group]').forEach(group => {
                 const summary = group.querySelector('summary');
                 const sync = () => summary?.setAttribute('aria-expanded', String(group.open));
@@ -42047,7 +42131,7 @@ Vil du øve på ${pronoun} likevel?`
             const showButtons = options?.buttons !== false && Boolean(targetId);
             const chars = ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'];
             const bar = showButtons
-                ? `<div class="app-accent-bar" role="group" aria-label="Spanske tegn">${chars.map(ch => `<button type="button" tabindex="-1" class="app-accent-btn" data-accent-char="${ch}" data-accent-target="${escapeHtml(targetId)}" aria-label="Sett inn ${ch}">${ch}</button>`).join('')}</div>`
+                ? `<div class="app-accent-bar" role="toolbar" aria-label="Spanske tegn">${chars.map((ch, idx) => `<button type="button" tabindex="${idx === 0 ? '0' : '-1'}" class="app-accent-btn" data-accent-char="${ch}" data-accent-target="${escapeHtml(targetId)}" aria-label="Sett inn ${ch}">${ch}</button>`).join('')}</div>`
                 : '';
             const tip = showButtons
                 ? `Hold inne en vokal, n, ? eller ! på tastaturet (a → á, n → ñ) eller trykk på et tegn.${extra ? ` ${extra}` : ''}`
@@ -42060,6 +42144,23 @@ Vil du øve på ${pronoun} likevel?`
             document.addEventListener('mousedown', (event) => {
                 const btn = event.target instanceof Element ? event.target.closest('[data-accent-char][data-accent-target]') : null;
                 if (btn) event.preventDefault();
+            });
+            document.addEventListener('keydown', (event) => {
+                const btn = event.target instanceof Element ? event.target.closest('.app-accent-bar [data-accent-char][data-accent-target]') : null;
+                if (!btn) return;
+                const bar = btn.closest('.app-accent-bar');
+                const buttons = bar ? [...bar.querySelectorAll('[data-accent-char][data-accent-target]')] : [];
+                if (!buttons.length) return;
+                const idx = buttons.indexOf(btn);
+                let nextIdx = -1;
+                if (event.key === 'ArrowRight') nextIdx = (idx + 1) % buttons.length;
+                else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + buttons.length) % buttons.length;
+                else if (event.key === 'Home') nextIdx = 0;
+                else if (event.key === 'End') nextIdx = buttons.length - 1;
+                if (nextIdx === -1) return;
+                event.preventDefault();
+                buttons.forEach((el, i) => el.setAttribute('tabindex', i === nextIdx ? '0' : '-1'));
+                buttons[nextIdx].focus();
             });
             document.addEventListener('click', (event) => {
                 const btn = event.target instanceof Element ? event.target.closest('[data-accent-char][data-accent-target]') : null;
@@ -42114,7 +42215,7 @@ Vil du øve på ${pronoun} likevel?`
                 const timer = setTimeout(() => {
                     const value = inputElement.value;
                     const insertedChar = value.charAt(insertedPosition - 1);
-                    if ((!e.shiftKey || key === '?' || key === '!') && insertedChar === plainCharacter && !inputElement.disabled && !inputElement.readOnly) {
+                    if (insertedChar === plainCharacter && !inputElement.disabled && !inputElement.readOnly) {
                         // Keep the current caret if the pupil already typed another letter.
                         const selectionStart = inputElement.selectionStart;
                         const selectionEnd = inputElement.selectionEnd;
@@ -43546,6 +43647,7 @@ Vil du øve på ${pronoun} likevel?`
             if (!document.querySelector('.settings-modal')) {
                 (grammarInput || document.getElementById('grammarSelect') || document.querySelector('#grammarExerciseArea .grammar-option'))?.focus({ preventScroll: true });
             }
+            syncPracticeSessionBodyClass();
         }
 
         function selectGrammarAnswer(answer, buttonElement) {
@@ -43755,6 +43857,7 @@ Vil du øve på ${pronoun} likevel?`
                     <button class="btn btn-secondary" onclick="showPage('grammar')">← Velg tema</button>
                 </div>
             `;
+            syncPracticeSessionBodyClass();
         }
 
         function returnToGrammarTopics() {

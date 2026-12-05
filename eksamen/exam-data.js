@@ -3,7 +3,7 @@
 
   const EXAM_WORKSHOP_DATA = {
     version: 1,
-    accentChars: ['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'],
+    accentChars: ['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ', '¿', '¡'],
     tracks: {
       '10-trinn': {
         id: '10-trinn',
@@ -14,7 +14,7 @@
           'Komplett forberedelse og sensorsimulering for 10. trinn. Bygg disposisjon, øv på uforberedte oppfølgingsspørsmål og se hvordan du løfter et enkelt svar til et mer utdypet og selvstendig svar.',
         tensesRuleTitle: 'Tidsformer for 10. trinn',
         tensesRuleBody:
-          'På ungdomsskolen holder det å mestre presens, presens perfektum (he + participio) for fortid og enkel fremtid (ir a + infinitiv). Gerundium er ikke nødvendig for å få høy karakter.',
+          'På ungdomsskolen holder det å mestre presens, presens perfektum (he + participio) for fortid og enkel fremtid (ir a + infinitiv). Gerundium er ikke nødvendig for å levere et godt og selvstendig muntlig svar.',
         tasks: [
           {
             id: 'hverdag-fritid',
