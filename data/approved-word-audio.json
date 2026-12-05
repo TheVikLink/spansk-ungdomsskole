@@ -4154,6 +4154,1623 @@
       "path": "audio/ord/famoso.mp3",
       "source": "luvvoice-es-es",
       "vocabId": "vocab-0591"
+    },
+    {
+      "word": "la tecnología",
+      "normalized": "tecnología",
+      "path": "audio/ord/la-tecnologia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0592"
+    },
+    {
+      "word": "internet",
+      "normalized": "internet",
+      "path": "audio/ord/internet.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0593"
+    },
+    {
+      "word": "las redes sociales",
+      "normalized": "redes sociales",
+      "path": "audio/ord/las-redes-sociales.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0594"
+    },
+    {
+      "word": "el teléfono inteligente",
+      "normalized": "teléfono inteligente",
+      "path": "audio/ord/el-telefono-inteligente.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0595"
+    },
+    {
+      "word": "la tableta",
+      "normalized": "tableta",
+      "path": "audio/ord/la-tableta.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0596"
+    },
+    {
+      "word": "la pantalla",
+      "normalized": "pantalla",
+      "path": "audio/ord/la-pantalla.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0597"
+    },
+    {
+      "word": "la aplicación",
+      "normalized": "aplicación",
+      "path": "audio/ord/la-aplicacion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0598"
+    },
+    {
+      "word": "el mensaje",
+      "normalized": "mensaje",
+      "path": "audio/ord/el-mensaje.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0599"
+    },
+    {
+      "word": "la contraseña",
+      "normalized": "contraseña",
+      "path": "audio/ord/la-contrasena.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0600"
+    },
+    {
+      "word": "el usuario",
+      "normalized": "usuario",
+      "path": "audio/ord/el-usuario.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0601"
+    },
+    {
+      "word": "el enlace",
+      "normalized": "enlace",
+      "path": "audio/ord/el-enlace.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0602"
+    },
+    {
+      "word": "la página web",
+      "normalized": "página web",
+      "path": "audio/ord/la-pagina-web.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0603"
+    },
+    {
+      "word": "la noticia",
+      "normalized": "noticia",
+      "path": "audio/ord/la-noticia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0604"
+    },
+    {
+      "word": "el periódico",
+      "normalized": "periódico",
+      "path": "audio/ord/el-periodico.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0605"
+    },
+    {
+      "word": "la publicidad",
+      "normalized": "publicidad",
+      "path": "audio/ord/la-publicidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0606"
+    },
+    {
+      "word": "la inteligencia artificial",
+      "normalized": "inteligencia artificial",
+      "path": "audio/ord/la-inteligencia-artificial.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0607"
+    },
+    {
+      "word": "la privacidad",
+      "normalized": "privacidad",
+      "path": "audio/ord/la-privacidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0608"
+    },
+    {
+      "word": "los datos",
+      "normalized": "datos",
+      "path": "audio/ord/los-datos.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0609"
+    },
+    {
+      "word": "la cámara",
+      "normalized": "cámara",
+      "path": "audio/ord/la-camara.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0610"
+    },
+    {
+      "word": "el vídeo",
+      "normalized": "vídeo",
+      "path": "audio/ord/el-video.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0611"
+    },
+    {
+      "word": "el pódcast",
+      "normalized": "pódcast",
+      "path": "audio/ord/el-podcast.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0612"
+    },
+    {
+      "word": "compartir",
+      "normalized": "compartir",
+      "path": "audio/ord/compartir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0613"
+    },
+    {
+      "word": "descargar",
+      "normalized": "descargar",
+      "path": "audio/ord/descargar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0614"
+    },
+    {
+      "word": "buscar",
+      "normalized": "buscar",
+      "path": "audio/ord/buscar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0615"
+    },
+    {
+      "word": "publicar",
+      "normalized": "publicar",
+      "path": "audio/ord/publicar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0616"
+    },
+    {
+      "word": "comentar",
+      "normalized": "comentar",
+      "path": "audio/ord/comentar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0617"
+    },
+    {
+      "word": "seguir",
+      "normalized": "seguir",
+      "path": "audio/ord/seguir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0618"
+    },
+    {
+      "word": "conectar",
+      "normalized": "conectar",
+      "path": "audio/ord/conectar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0619"
+    },
+    {
+      "word": "enviar",
+      "normalized": "enviar",
+      "path": "audio/ord/enviar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0620"
+    },
+    {
+      "word": "digital",
+      "normalized": "digital",
+      "path": "audio/ord/digital.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0621"
+    },
+    {
+      "word": "en línea",
+      "normalized": "en línea",
+      "path": "audio/ord/en-linea.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0622"
+    },
+    {
+      "word": "el tiempo de pantalla",
+      "normalized": "tiempo de pantalla",
+      "path": "audio/ord/el-tiempo-de-pantalla.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0623"
+    },
+    {
+      "word": "las noticias falsas",
+      "normalized": "noticias falsas",
+      "path": "audio/ord/las-noticias-falsas.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0624"
+    },
+    {
+      "word": "la salud",
+      "normalized": "salud",
+      "path": "audio/ord/la-salud.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0625"
+    },
+    {
+      "word": "el estilo de vida",
+      "normalized": "estilo de vida",
+      "path": "audio/ord/el-estilo-de-vida.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0626"
+    },
+    {
+      "word": "el ejercicio",
+      "normalized": "ejercicio",
+      "path": "audio/ord/el-ejercicio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0627"
+    },
+    {
+      "word": "la dieta",
+      "normalized": "dieta",
+      "path": "audio/ord/la-dieta.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0628"
+    },
+    {
+      "word": "el sueño",
+      "normalized": "sueño",
+      "path": "audio/ord/el-sueno.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0629"
+    },
+    {
+      "word": "el estrés",
+      "normalized": "estrés",
+      "path": "audio/ord/el-estres.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0630"
+    },
+    {
+      "word": "la energía",
+      "normalized": "energía",
+      "path": "audio/ord/la-energia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0631"
+    },
+    {
+      "word": "la enfermedad",
+      "normalized": "enfermedad",
+      "path": "audio/ord/la-enfermedad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0632"
+    },
+    {
+      "word": "la fiebre",
+      "normalized": "fiebre",
+      "path": "audio/ord/la-fiebre.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0633"
+    },
+    {
+      "word": "el dolor de cabeza",
+      "normalized": "dolor de cabeza",
+      "path": "audio/ord/el-dolor-de-cabeza.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0634"
+    },
+    {
+      "word": "el resfriado",
+      "normalized": "resfriado",
+      "path": "audio/ord/el-resfriado.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0635"
+    },
+    {
+      "word": "la medicina",
+      "normalized": "medicina",
+      "path": "audio/ord/la-medicina.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0636"
+    },
+    {
+      "word": "la farmacia",
+      "normalized": "farmacia",
+      "path": "audio/ord/la-farmacia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0637"
+    },
+    {
+      "word": "la salud mental",
+      "normalized": "salud mental",
+      "path": "audio/ord/la-salud-mental.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0639"
+    },
+    {
+      "word": "el bienestar",
+      "normalized": "bienestar",
+      "path": "audio/ord/el-bienestar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0640"
+    },
+    {
+      "word": "el hábito",
+      "normalized": "hábito",
+      "path": "audio/ord/el-habito.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0641"
+    },
+    {
+      "word": "el equilibrio",
+      "normalized": "equilibrio",
+      "path": "audio/ord/el-equilibrio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0642"
+    },
+    {
+      "word": "la actividad de ocio",
+      "normalized": "actividad de ocio",
+      "path": "audio/ord/la-actividad-de-ocio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0643"
+    },
+    {
+      "word": "hacer ejercicio",
+      "normalized": "hacer ejercicio",
+      "path": "audio/ord/hacer-ejercicio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0644"
+    },
+    {
+      "word": "descansar",
+      "normalized": "descansar",
+      "path": "audio/ord/descansar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0645"
+    },
+    {
+      "word": "sentirse",
+      "normalized": "sentirse",
+      "path": "audio/ord/sentirse.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0646"
+    },
+    {
+      "word": "preocuparse",
+      "normalized": "preocuparse",
+      "path": "audio/ord/preocuparse.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0647"
+    },
+    {
+      "word": "cuidar",
+      "normalized": "cuidar",
+      "path": "audio/ord/cuidar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0648"
+    },
+    {
+      "word": "evitar",
+      "normalized": "evitar",
+      "path": "audio/ord/evitar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0649"
+    },
+    {
+      "word": "sano",
+      "normalized": "sano",
+      "path": "audio/ord/sano.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0650"
+    },
+    {
+      "word": "poco saludable",
+      "normalized": "poco saludable",
+      "path": "audio/ord/poco-saludable.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0651"
+    },
+    {
+      "word": "cansado",
+      "normalized": "cansado",
+      "path": "audio/ord/cansado.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0652"
+    },
+    {
+      "word": "activo",
+      "normalized": "activo",
+      "path": "audio/ord/activo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0653"
+    },
+    {
+      "word": "equilibrado",
+      "normalized": "equilibrado",
+      "path": "audio/ord/equilibrado.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0654"
+    },
+    {
+      "word": "enfermo",
+      "normalized": "enfermo",
+      "path": "audio/ord/enfermo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0655"
+    },
+    {
+      "word": "saludable",
+      "normalized": "saludable",
+      "path": "audio/ord/saludable.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0656"
+    },
+    {
+      "word": "la educación",
+      "normalized": "educación",
+      "path": "audio/ord/la-educacion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0657"
+    },
+    {
+      "word": "el trabajo",
+      "normalized": "trabajo",
+      "path": "audio/ord/el-trabajo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0658"
+    },
+    {
+      "word": "la carrera",
+      "normalized": "carrera",
+      "path": "audio/ord/la-carrera.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0659"
+    },
+    {
+      "word": "el futuro",
+      "normalized": "futuro",
+      "path": "audio/ord/el-futuro.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0660"
+    },
+    {
+      "word": "el examen",
+      "normalized": "examen",
+      "path": "audio/ord/el-examen.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0661"
+    },
+    {
+      "word": "la nota",
+      "normalized": "nota",
+      "path": "audio/ord/la-nota.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0662"
+    },
+    {
+      "word": "la asignatura",
+      "normalized": "asignatura",
+      "path": "audio/ord/la-asignatura.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0663"
+    },
+    {
+      "word": "los deberes",
+      "normalized": "deberes",
+      "path": "audio/ord/los-deberes.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0664"
+    },
+    {
+      "word": "el proyecto",
+      "normalized": "proyecto",
+      "path": "audio/ord/el-proyecto.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0665"
+    },
+    {
+      "word": "la presentación",
+      "normalized": "presentación",
+      "path": "audio/ord/la-presentacion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0666"
+    },
+    {
+      "word": "la experiencia",
+      "normalized": "experiencia",
+      "path": "audio/ord/la-experiencia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0667"
+    },
+    {
+      "word": "la habilidad",
+      "normalized": "habilidad",
+      "path": "audio/ord/la-habilidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0668"
+    },
+    {
+      "word": "el conocimiento",
+      "normalized": "conocimiento",
+      "path": "audio/ord/el-conocimiento.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0669"
+    },
+    {
+      "word": "el salario",
+      "normalized": "salario",
+      "path": "audio/ord/el-salario.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0670"
+    },
+    {
+      "word": "la oficina",
+      "normalized": "oficina",
+      "path": "audio/ord/la-oficina.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0671"
+    },
+    {
+      "word": "la empresa",
+      "normalized": "empresa",
+      "path": "audio/ord/la-empresa.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0672"
+    },
+    {
+      "word": "el jefe",
+      "normalized": "jefe",
+      "path": "audio/ord/el-jefe.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0673"
+    },
+    {
+      "word": "el compañero de trabajo",
+      "normalized": "compañero de trabajo",
+      "path": "audio/ord/el-companero-de-trabajo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0674"
+    },
+    {
+      "word": "la entrevista",
+      "normalized": "entrevista",
+      "path": "audio/ord/la-entrevista.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0675"
+    },
+    {
+      "word": "la solicitud",
+      "normalized": "solicitud",
+      "path": "audio/ord/la-solicitud.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0676"
+    },
+    {
+      "word": "el currículum",
+      "normalized": "currículum",
+      "path": "audio/ord/el-curriculum.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0677"
+    },
+    {
+      "word": "a tiempo parcial",
+      "normalized": "a tiempo parcial",
+      "path": "audio/ord/a-tiempo-parcial.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0678"
+    },
+    {
+      "word": "a tiempo completo",
+      "normalized": "a tiempo completo",
+      "path": "audio/ord/a-tiempo-completo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0679"
+    },
+    {
+      "word": "el intercambio",
+      "normalized": "intercambio",
+      "path": "audio/ord/el-intercambio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0680"
+    },
+    {
+      "word": "la beca",
+      "normalized": "beca",
+      "path": "audio/ord/la-beca.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0681"
+    },
+    {
+      "word": "solicitar un trabajo",
+      "normalized": "solicitar un trabajo",
+      "path": "audio/ord/solicitar-un-trabajo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0682"
+    },
+    {
+      "word": "elegir",
+      "normalized": "elegir",
+      "path": "audio/ord/elegir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0683"
+    },
+    {
+      "word": "decidir",
+      "normalized": "decidir",
+      "path": "audio/ord/decidir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0684"
+    },
+    {
+      "word": "conseguir",
+      "normalized": "conseguir",
+      "path": "audio/ord/conseguir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0685"
+    },
+    {
+      "word": "mejorar",
+      "normalized": "mejorar",
+      "path": "audio/ord/mejorar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0686"
+    },
+    {
+      "word": "la responsabilidad",
+      "normalized": "responsabilidad",
+      "path": "audio/ord/la-responsabilidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0687"
+    },
+    {
+      "word": "la oportunidad",
+      "normalized": "oportunidad",
+      "path": "audio/ord/la-oportunidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0688"
+    },
+    {
+      "word": "el medio ambiente",
+      "normalized": "medio ambiente",
+      "path": "audio/ord/el-medio-ambiente.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0689"
+    },
+    {
+      "word": "el clima",
+      "normalized": "clima",
+      "path": "audio/ord/el-clima.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0690"
+    },
+    {
+      "word": "el cambio climático",
+      "normalized": "cambio climático",
+      "path": "audio/ord/el-cambio-climatico.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0691"
+    },
+    {
+      "word": "el calentamiento global",
+      "normalized": "calentamiento global",
+      "path": "audio/ord/el-calentamiento-global.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0692"
+    },
+    {
+      "word": "la contaminación",
+      "normalized": "contaminación",
+      "path": "audio/ord/la-contaminacion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0693"
+    },
+    {
+      "word": "las emisiones",
+      "normalized": "emisiones",
+      "path": "audio/ord/las-emisiones.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0694"
+    },
+    {
+      "word": "la sostenibilidad",
+      "normalized": "sostenibilidad",
+      "path": "audio/ord/la-sostenibilidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0695"
+    },
+    {
+      "word": "sostenible",
+      "normalized": "sostenible",
+      "path": "audio/ord/sostenible.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0696"
+    },
+    {
+      "word": "la energía renovable",
+      "normalized": "energía renovable",
+      "path": "audio/ord/la-energia-renovable.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0697"
+    },
+    {
+      "word": "la energía solar",
+      "normalized": "energía solar",
+      "path": "audio/ord/la-energia-solar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0698"
+    },
+    {
+      "word": "la energía eólica",
+      "normalized": "energía eólica",
+      "path": "audio/ord/la-energia-eolica.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0699"
+    },
+    {
+      "word": "el reciclaje",
+      "normalized": "reciclaje",
+      "path": "audio/ord/el-reciclaje.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0700"
+    },
+    {
+      "word": "los residuos",
+      "normalized": "residuos",
+      "path": "audio/ord/los-residuos.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0701"
+    },
+    {
+      "word": "el plástico",
+      "normalized": "plástico",
+      "path": "audio/ord/el-plastico.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0702"
+    },
+    {
+      "word": "la naturaleza",
+      "normalized": "naturaleza",
+      "path": "audio/ord/la-naturaleza.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0703"
+    },
+    {
+      "word": "el bosque",
+      "normalized": "bosque",
+      "path": "audio/ord/el-bosque.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0704"
+    },
+    {
+      "word": "el mar",
+      "normalized": "mar",
+      "path": "audio/ord/el-mar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0705"
+    },
+    {
+      "word": "el río",
+      "normalized": "río",
+      "path": "audio/ord/el-rio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0706"
+    },
+    {
+      "word": "el glaciar",
+      "normalized": "glaciar",
+      "path": "audio/ord/el-glaciar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0707"
+    },
+    {
+      "word": "la sequía",
+      "normalized": "sequía",
+      "path": "audio/ord/la-sequia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0708"
+    },
+    {
+      "word": "la inundación",
+      "normalized": "inundación",
+      "path": "audio/ord/la-inundacion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0709"
+    },
+    {
+      "word": "la especie amenazada",
+      "normalized": "especie amenazada",
+      "path": "audio/ord/la-especie-amenazada.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0710"
+    },
+    {
+      "word": "el transporte público",
+      "normalized": "transporte público",
+      "path": "audio/ord/el-transporte-publico.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0711"
+    },
+    {
+      "word": "el coche eléctrico",
+      "normalized": "coche eléctrico",
+      "path": "audio/ord/el-coche-electrico.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0712"
+    },
+    {
+      "word": "el consumo",
+      "normalized": "consumo",
+      "path": "audio/ord/el-consumo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0713"
+    },
+    {
+      "word": "la ecología",
+      "normalized": "ecología",
+      "path": "audio/ord/la-ecologia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0714"
+    },
+    {
+      "word": "ecológico",
+      "normalized": "ecológico",
+      "path": "audio/ord/ecologico.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0715"
+    },
+    {
+      "word": "reciclar",
+      "normalized": "reciclar",
+      "path": "audio/ord/reciclar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0716"
+    },
+    {
+      "word": "proteger",
+      "normalized": "proteger",
+      "path": "audio/ord/proteger.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0717"
+    },
+    {
+      "word": "contaminar",
+      "normalized": "contaminar",
+      "path": "audio/ord/contaminar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0718"
+    },
+    {
+      "word": "reducir",
+      "normalized": "reducir",
+      "path": "audio/ord/reducir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0719"
+    },
+    {
+      "word": "ahorrar",
+      "normalized": "ahorrar",
+      "path": "audio/ord/ahorrar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0720"
+    },
+    {
+      "word": "reutilizar",
+      "normalized": "reutilizar",
+      "path": "audio/ord/reutilizar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0721"
+    },
+    {
+      "word": "destruir",
+      "normalized": "destruir",
+      "path": "audio/ord/destruir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0722"
+    },
+    {
+      "word": "respetuoso con el medio ambiente",
+      "normalized": "respetuoso con el medio ambiente",
+      "path": "audio/ord/respetuoso-con-el-medio-ambiente.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0723"
+    },
+    {
+      "word": "la sociedad",
+      "normalized": "sociedad",
+      "path": "audio/ord/la-sociedad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0724"
+    },
+    {
+      "word": "la política",
+      "normalized": "política",
+      "path": "audio/ord/la-politica.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0725"
+    },
+    {
+      "word": "la democracia",
+      "normalized": "democracia",
+      "path": "audio/ord/la-democracia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0726"
+    },
+    {
+      "word": "el gobierno",
+      "normalized": "gobierno",
+      "path": "audio/ord/el-gobierno.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0727"
+    },
+    {
+      "word": "las elecciones",
+      "normalized": "elecciones",
+      "path": "audio/ord/las-elecciones.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0728"
+    },
+    {
+      "word": "la ley",
+      "normalized": "ley",
+      "path": "audio/ord/la-ley.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0729"
+    },
+    {
+      "word": "el derecho",
+      "normalized": "derecho",
+      "path": "audio/ord/el-derecho.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0730"
+    },
+    {
+      "word": "los derechos humanos",
+      "normalized": "derechos humanos",
+      "path": "audio/ord/los-derechos-humanos.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0731"
+    },
+    {
+      "word": "la igualdad",
+      "normalized": "igualdad",
+      "path": "audio/ord/la-igualdad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0732"
+    },
+    {
+      "word": "la libertad",
+      "normalized": "libertad",
+      "path": "audio/ord/la-libertad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0733"
+    },
+    {
+      "word": "la libertad de expresión",
+      "normalized": "libertad de expresión",
+      "path": "audio/ord/la-libertad-de-expresion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0734"
+    },
+    {
+      "word": "el ciudadano",
+      "normalized": "ciudadano",
+      "path": "audio/ord/el-ciudadano.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0735"
+    },
+    {
+      "word": "la población",
+      "normalized": "población",
+      "path": "audio/ord/la-poblacion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0736"
+    },
+    {
+      "word": "la economía",
+      "normalized": "economía",
+      "path": "audio/ord/la-economia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0737"
+    },
+    {
+      "word": "la pobreza",
+      "normalized": "pobreza",
+      "path": "audio/ord/la-pobreza.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0738"
+    },
+    {
+      "word": "el desempleo",
+      "normalized": "desempleo",
+      "path": "audio/ord/el-desempleo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0739"
+    },
+    {
+      "word": "la inmigración",
+      "normalized": "inmigración",
+      "path": "audio/ord/la-inmigracion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0740"
+    },
+    {
+      "word": "la integración",
+      "normalized": "integración",
+      "path": "audio/ord/la-integracion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0741"
+    },
+    {
+      "word": "la solidaridad",
+      "normalized": "solidaridad",
+      "path": "audio/ord/la-solidaridad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0742"
+    },
+    {
+      "word": "la justicia",
+      "normalized": "justicia",
+      "path": "audio/ord/la-justicia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0743"
+    },
+    {
+      "word": "la paz",
+      "normalized": "paz",
+      "path": "audio/ord/la-paz.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0744"
+    },
+    {
+      "word": "el conflicto",
+      "normalized": "conflicto",
+      "path": "audio/ord/el-conflicto.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0745"
+    },
+    {
+      "word": "la discriminación",
+      "normalized": "discriminación",
+      "path": "audio/ord/la-discriminacion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0746"
+    },
+    {
+      "word": "el voluntariado",
+      "normalized": "voluntariado",
+      "path": "audio/ord/el-voluntariado.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0747"
+    },
+    {
+      "word": "la comunidad",
+      "normalized": "comunidad",
+      "path": "audio/ord/la-comunidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0748"
+    },
+    {
+      "word": "el desafío",
+      "normalized": "desafío",
+      "path": "audio/ord/el-desafio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0749"
+    },
+    {
+      "word": "la solución",
+      "normalized": "solución",
+      "path": "audio/ord/la-solucion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0750"
+    },
+    {
+      "word": "votar",
+      "normalized": "votar",
+      "path": "audio/ord/votar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0751"
+    },
+    {
+      "word": "participar",
+      "normalized": "participar",
+      "path": "audio/ord/participar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0752"
+    },
+    {
+      "word": "apoyar",
+      "normalized": "apoyar",
+      "path": "audio/ord/apoyar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0753"
+    },
+    {
+      "word": "defender",
+      "normalized": "defender",
+      "path": "audio/ord/defender.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0754"
+    },
+    {
+      "word": "exigir",
+      "normalized": "exigir",
+      "path": "audio/ord/exigir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0755"
+    },
+    {
+      "word": "respetar",
+      "normalized": "respetar",
+      "path": "audio/ord/respetar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0756"
+    },
+    {
+      "word": "desarrollar",
+      "normalized": "desarrollar",
+      "path": "audio/ord/desarrollar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0757"
+    },
+    {
+      "word": "público",
+      "normalized": "público",
+      "path": "audio/ord/publico.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0758"
+    },
+    {
+      "word": "la identidad",
+      "normalized": "identidad",
+      "path": "audio/ord/la-identidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0759"
+    },
+    {
+      "word": "el patrimonio cultural",
+      "normalized": "patrimonio cultural",
+      "path": "audio/ord/el-patrimonio-cultural.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0760"
+    },
+    {
+      "word": "la escultura",
+      "normalized": "escultura",
+      "path": "audio/ord/la-escultura.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0761"
+    },
+    {
+      "word": "la exposición",
+      "normalized": "exposición",
+      "path": "audio/ord/la-exposicion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0762"
+    },
+    {
+      "word": "la costumbre",
+      "normalized": "costumbre",
+      "path": "audio/ord/la-costumbre.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0763"
+    },
+    {
+      "word": "el idioma",
+      "normalized": "idioma",
+      "path": "audio/ord/el-idioma.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0764"
+    },
+    {
+      "word": "la lengua materna",
+      "normalized": "lengua materna",
+      "path": "audio/ord/la-lengua-materna.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0765"
+    },
+    {
+      "word": "plurilingüe",
+      "normalized": "plurilingüe",
+      "path": "audio/ord/plurilingue.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0766"
+    },
+    {
+      "word": "la diversidad",
+      "normalized": "diversidad",
+      "path": "audio/ord/la-diversidad.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0767"
+    },
+    {
+      "word": "el arte",
+      "normalized": "arte",
+      "path": "audio/ord/el-arte.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0768"
+    },
+    {
+      "word": "la literatura",
+      "normalized": "literatura",
+      "path": "audio/ord/la-literatura.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0769"
+    },
+    {
+      "word": "el autor",
+      "normalized": "autor",
+      "path": "audio/ord/el-autor.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0770"
+    },
+    {
+      "word": "la novela",
+      "normalized": "novela",
+      "path": "audio/ord/la-novela.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0771"
+    },
+    {
+      "word": "el poema",
+      "normalized": "poema",
+      "path": "audio/ord/el-poema.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0772"
+    },
+    {
+      "word": "la pintura",
+      "normalized": "pintura",
+      "path": "audio/ord/la-pintura.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0773"
+    },
+    {
+      "word": "la arquitectura",
+      "normalized": "arquitectura",
+      "path": "audio/ord/la-arquitectura.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0774"
+    },
+    {
+      "word": "el pasado",
+      "normalized": "pasado",
+      "path": "audio/ord/el-pasado.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0775"
+    },
+    {
+      "word": "la capital",
+      "normalized": "capital",
+      "path": "audio/ord/la-capital.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0776"
+    },
+    {
+      "word": "la región",
+      "normalized": "región",
+      "path": "audio/ord/la-region.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0777"
+    },
+    {
+      "word": "el turismo",
+      "normalized": "turismo",
+      "path": "audio/ord/el-turismo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0778"
+    },
+    {
+      "word": "el turismo de masas",
+      "normalized": "turismo de masas",
+      "path": "audio/ord/el-turismo-de-masas.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0779"
+    },
+    {
+      "word": "la comunidad local",
+      "normalized": "comunidad local",
+      "path": "audio/ord/la-comunidad-local.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0780"
+    },
+    {
+      "word": "el origen",
+      "normalized": "origen",
+      "path": "audio/ord/el-origen.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0781"
+    },
+    {
+      "word": "la pertenencia",
+      "normalized": "pertenencia",
+      "path": "audio/ord/la-pertenencia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0782"
+    },
+    {
+      "word": "el valor",
+      "normalized": "valor",
+      "path": "audio/ord/el-valor.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0783"
+    },
+    {
+      "word": "el prejuicio",
+      "normalized": "prejuicio",
+      "path": "audio/ord/el-prejuicio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0784"
+    },
+    {
+      "word": "la tolerancia",
+      "normalized": "tolerancia",
+      "path": "audio/ord/la-tolerancia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0785"
+    },
+    {
+      "word": "celebrar",
+      "normalized": "celebrar",
+      "path": "audio/ord/celebrar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0786"
+    },
+    {
+      "word": "conservar",
+      "normalized": "conservar",
+      "path": "audio/ord/conservar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0787"
+    },
+    {
+      "word": "descubrir",
+      "normalized": "descubrir",
+      "path": "audio/ord/descubrir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0788"
+    },
+    {
+      "word": "expresar",
+      "normalized": "expresar",
+      "path": "audio/ord/expresar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0789"
+    },
+    {
+      "word": "multicultural",
+      "normalized": "multicultural",
+      "path": "audio/ord/multicultural.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0790"
+    },
+    {
+      "word": "la opinión",
+      "normalized": "opinión",
+      "path": "audio/ord/la-opinion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0791"
+    },
+    {
+      "word": "el argumento",
+      "normalized": "argumento",
+      "path": "audio/ord/el-argumento.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0792"
+    },
+    {
+      "word": "la causa",
+      "normalized": "causa",
+      "path": "audio/ord/la-causa.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0793"
+    },
+    {
+      "word": "la consecuencia",
+      "normalized": "consecuencia",
+      "path": "audio/ord/la-consecuencia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0794"
+    },
+    {
+      "word": "la ventaja",
+      "normalized": "ventaja",
+      "path": "audio/ord/la-ventaja.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0795"
+    },
+    {
+      "word": "la desventaja",
+      "normalized": "desventaja",
+      "path": "audio/ord/la-desventaja.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0796"
+    },
+    {
+      "word": "la diferencia",
+      "normalized": "diferencia",
+      "path": "audio/ord/la-diferencia.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0797"
+    },
+    {
+      "word": "la comparación",
+      "normalized": "comparación",
+      "path": "audio/ord/la-comparacion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0798"
+    },
+    {
+      "word": "el ejemplo",
+      "normalized": "ejemplo",
+      "path": "audio/ord/el-ejemplo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0799"
+    },
+    {
+      "word": "la conclusión",
+      "normalized": "conclusión",
+      "path": "audio/ord/la-conclusion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0800"
+    },
+    {
+      "word": "en mi opinión",
+      "normalized": "en mi opinión",
+      "path": "audio/ord/en-mi-opinion.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0801"
+    },
+    {
+      "word": "opino que",
+      "normalized": "opino que",
+      "path": "audio/ord/opino-que.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0802"
+    },
+    {
+      "word": "creo que",
+      "normalized": "creo que",
+      "path": "audio/ord/creo-que.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0803"
+    },
+    {
+      "word": "estoy de acuerdo",
+      "normalized": "estoy de acuerdo",
+      "path": "audio/ord/estoy-de-acuerdo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0804"
+    },
+    {
+      "word": "no estoy de acuerdo",
+      "normalized": "no estoy de acuerdo",
+      "path": "audio/ord/no-estoy-de-acuerdo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0805"
+    },
+    {
+      "word": "según",
+      "normalized": "según",
+      "path": "audio/ord/segun.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0806"
+    },
+    {
+      "word": "por ejemplo",
+      "normalized": "por ejemplo",
+      "path": "audio/ord/por-ejemplo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0807"
+    },
+    {
+      "word": "a pesar de",
+      "normalized": "a pesar de",
+      "path": "audio/ord/a-pesar-de.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0808"
+    },
+    {
+      "word": "por lo tanto",
+      "normalized": "por lo tanto",
+      "path": "audio/ord/por-lo-tanto.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0809"
+    },
+    {
+      "word": "en cambio",
+      "normalized": "en cambio",
+      "path": "audio/ord/en-cambio.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0810"
+    },
+    {
+      "word": "no obstante",
+      "normalized": "no obstante",
+      "path": "audio/ord/no-obstante.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0811"
+    },
+    {
+      "word": "a causa de",
+      "normalized": "a causa de",
+      "path": "audio/ord/a-causa-de.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0812"
+    },
+    {
+      "word": "en primer lugar",
+      "normalized": "en primer lugar",
+      "path": "audio/ord/en-primer-lugar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0813"
+    },
+    {
+      "word": "en segundo lugar",
+      "normalized": "en segundo lugar",
+      "path": "audio/ord/en-segundo-lugar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0814"
+    },
+    {
+      "word": "por último",
+      "normalized": "por último",
+      "path": "audio/ord/por-ultimo.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0815"
+    },
+    {
+      "word": "en resumen",
+      "normalized": "en resumen",
+      "path": "audio/ord/en-resumen.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0816"
+    },
+    {
+      "word": "para concluir",
+      "normalized": "para concluir",
+      "path": "audio/ord/para-concluir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0817"
+    },
+    {
+      "word": "es importante que",
+      "normalized": "es importante que",
+      "path": "audio/ord/es-importante-que.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0818"
+    },
+    {
+      "word": "es necesario que",
+      "normalized": "es necesario que",
+      "path": "audio/ord/es-necesario-que.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0819"
+    },
+    {
+      "word": "espero que",
+      "normalized": "espero que",
+      "path": "audio/ord/espero-que.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0820"
+    },
+    {
+      "word": "argumentar",
+      "normalized": "argumentar",
+      "path": "audio/ord/argumentar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0821"
+    },
+    {
+      "word": "debatir",
+      "normalized": "debatir",
+      "path": "audio/ord/debatir.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0822"
+    },
+    {
+      "word": "explicar",
+      "normalized": "explicar",
+      "path": "audio/ord/explicar.mp3",
+      "source": "google-ai-studio-es-es",
+      "vocabId": "vocab-0823"
     }
   ]
 }

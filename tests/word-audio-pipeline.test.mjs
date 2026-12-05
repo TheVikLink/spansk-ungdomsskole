@@ -134,3 +134,60 @@ test('parseSilenceDetect and computeSpeechSegments clamp segment boundaries clea
     { start: 1.1, end: 2.0 },
   ]);
 });
+
+test('splitBatchAudio splits 24 kHz mono WAV segments past halfway point accurately and preserves sourceName', () => {
+  const dir = mkdtempSync(join(os.tmpdir(), 'word-audio-wav-'));
+  try {
+    const sampleWav = join(dir, 'bolk-synth.wav');
+    // 0.4s pip + 1.6s stillhet + 0.5s pip + 0.3s stillhet = 2.8s; andre segment starter ved 2.0s (> 1.4s halvveis).
+    execFileSync('ffmpeg', [
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=24000:duration=0.4',
+      '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=1.6',
+      '-f', 'lavfi', '-i', 'sine=frequency=523:sample_rate=24000:duration=0.5',
+      '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=0.3',
+      '-filter_complex', '[0:a][1:a][2:a][3:a]concat=n=4:v=0:a=1',
+      '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', sampleWav,
+    ]);
+
+    const manifestPath = join(dir, 'manifest.json');
+    writeFileSync(manifestPath, JSON.stringify({
+      schemaVersion: 1,
+      batches: [{
+        batchId: 'bolk-wav',
+        items: [
+          { vocabId: 'vocab-0592', spansk: 'la tecnología', targetPath: 'audio/ord/la-tecnologia.mp3' },
+          { vocabId: 'vocab-0604', spansk: 'el periódico', targetPath: 'audio/ord/el-periodico.mp3' },
+        ],
+      }],
+    }));
+
+    const approvedPath = join(dir, 'approved-word-audio.json');
+    writeFileSync(approvedPath, JSON.stringify({ schemaVersion: 1, entries: [] }));
+    const htmlPath = join(dir, 'index.html');
+    writeFileSync(htmlPath, 'const APPROVED_WORD_AUDIO_OVERRIDES = /* GENERATED APPROVED WORD AUDIO START */{}/* GENERATED APPROVED WORD AUDIO END */;');
+
+    const result = splitBatchAudio({
+      inputPath: sampleWav,
+      batchId: 'bolk-wav',
+      manifestPath,
+      approvedPath,
+      htmlPath,
+      audioRootPrefix: dir,
+      syncHtml: true,
+      sourceName: 'google-ai-studio-es-es',
+    });
+
+    assert.equal(result.wordCount, 2);
+    assert.ok(probeDurationSec(join(dir, 'audio/ord/la-tecnologia.mp3')) > 0.35);
+    assert.ok(probeDurationSec(join(dir, 'audio/ord/el-periodico.mp3')) > 0.35);
+
+    const updated = JSON.parse(readFileSync(approvedPath, 'utf8'));
+    assert.equal(updated.entries.length, 2);
+    assert.equal(updated.entries[1].source, 'google-ai-studio-es-es');
+    const syncedHtml = readFileSync(htmlPath, 'utf8');
+    assert.match(syncedHtml, /"el periódico":\{"word":"el periódico","path":"audio\/ord\/el-periodico\.mp3","source":"google-ai-studio-es-es"\}/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

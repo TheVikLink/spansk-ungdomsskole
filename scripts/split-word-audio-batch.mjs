@@ -140,15 +140,19 @@ export function splitBatchAudio({
       '-y',
       '-hide_banner',
       '-loglevel', 'error',
+      '-i', inputPath,
       '-ss', String(seg.start),
       '-to', String(seg.end),
-      '-i', inputPath,
     ];
     if (!skipLoudnorm) {
       args.push('-af', 'loudnorm=I=-16:TP=-1.5:LRA=11');
     }
     args.push('-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-q:a', '4', outFile);
     execFileSync('ffmpeg', args, { stdio: 'inherit' });
+    const writtenDur = probeDurationSec(outFile);
+    if (writtenDur < 0.2) {
+      throw new Error(`Tom eller avkortet lydfil generert: ${outFile} (${writtenDur}s)`);
+    }
 
     written.push({
       word: item.spansk,
@@ -193,6 +197,8 @@ function parseArgs(argv) {
     else if (arg === '--min-silence' && argv[i + 1]) opts.minSilenceSec = Number(argv[++i]);
     else if (arg.startsWith('--pad=')) opts.padSec = Number(arg.split('=')[1]);
     else if (arg === '--pad' && argv[i + 1]) opts.padSec = Number(argv[++i]);
+    else if (arg.startsWith('--source=')) opts.sourceName = arg.split('=')[1];
+    else if (arg === '--source' && argv[i + 1]) opts.sourceName = argv[++i];
   }
   return opts;
 }
