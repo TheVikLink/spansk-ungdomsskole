@@ -3220,7 +3220,10 @@
       "kategori": "klær",
       "svar": {
         "es-no": [
-          "tøfler"
+          "tøfler",
+          "tøflene",
+          "joggesko",
+          "joggeskoene"
         ],
         "no-es": [
           "las zapatillas",
@@ -3344,7 +3347,12 @@
       "svar": {
         "es-no": [
           "håndveske",
-          "håndvesken"
+          "håndvesken",
+          "veske",
+          "vesken",
+          "veska",
+          "bag",
+          "bagen"
         ],
         "no-es": [
           "el bolso",
@@ -4663,7 +4671,9 @@
       "kategori": "tidsuttrykk",
       "svar": {
         "es-no": [
-          "i morgen"
+          "i morgen",
+          "morgen",
+          "morgenen"
         ],
         "no-es": [
           "mañana"
@@ -4862,7 +4872,9 @@
           "skoleklasse",
           "skoletime",
           "skoleklassen",
-          "skoletimen"
+          "skoletimen",
+          "klasse",
+          "klassen"
         ],
         "no-es": [
           "la clase",
@@ -5103,7 +5115,9 @@
       "svar": {
         "es-no": [
           "linjal",
-          "linjalen"
+          "linjalen",
+          "regel",
+          "regelen"
         ],
         "no-es": [
           "la regla",
@@ -5280,7 +5294,10 @@
       "svar": {
         "es-no": [
           "rom",
-          "rommet"
+          "rommet",
+          "kvart",
+          "fjerdedel",
+          "fjerdedelen"
         ],
         "no-es": [
           "el cuarto",
@@ -6473,7 +6490,11 @@
       "svar": {
         "es-no": [
           "å høre",
-          "høre"
+          "høre",
+          "å lytte",
+          "lytte",
+          "å høre på",
+          "høre på"
         ],
         "no-es": [
           "escuchar"
@@ -6518,7 +6539,9 @@
       "svar": {
         "es-no": [
           "å vinne",
-          "vinne"
+          "vinne",
+          "å tjene",
+          "tjene"
         ],
         "no-es": [
           "ganar"
@@ -6578,7 +6601,9 @@
       "svar": {
         "es-no": [
           "å vente",
-          "vente"
+          "vente",
+          "å håpe",
+          "håpe"
         ],
         "no-es": [
           "esperar"
@@ -6910,7 +6935,11 @@
       "kategori": "bindeord",
       "svar": {
         "es-no": [
-          "selvfølgelig"
+          "selvfølgelig",
+          "klar",
+          "klart",
+          "lys",
+          "lyst"
         ],
         "no-es": [
           "claro"
@@ -7612,7 +7641,10 @@
       "svar": {
         "es-no": [
           "bakverk",
-          "bakverket"
+          "bakverket",
+          "kake",
+          "kaken",
+          "kaka"
         ],
         "no-es": [
           "el pastel",
@@ -7763,7 +7795,9 @@
       "svar": {
         "es-no": [
           "behøve",
-          "å behøve"
+          "å behøve",
+          "trenge",
+          "å trenge"
         ],
         "no-es": [
           "necesitar"
@@ -8275,7 +8309,11 @@
       "svar": {
         "es-no": [
           "kaffe",
-          "kaffen"
+          "kaffen",
+          "kafé",
+          "kafe",
+          "kaféen",
+          "kafeen"
         ],
         "no-es": [
           "el café",
@@ -8358,7 +8396,10 @@
           "t-bane",
           "metro",
           "T-banen",
-          "t-banen"
+          "t-banen",
+          "meter",
+          "meteren",
+          "metroen"
         ],
         "no-es": [
           "el metro",
@@ -9459,7 +9500,12 @@
       "kategori": "teknologi-medier",
       "svar": {
         "es-no": [
-          "å søke"
+          "å søke",
+          "søke",
+          "å lete",
+          "lete",
+          "å lete etter",
+          "lete etter"
         ],
         "no-es": [
           "buscar"
@@ -9501,7 +9547,10 @@
       "kategori": "teknologi-medier",
       "svar": {
         "es-no": [
-          "å følge"
+          "å følge",
+          "følge",
+          "å fortsette",
+          "fortsette"
         ],
         "no-es": [
           "seguir"
@@ -9633,7 +9682,11 @@
         "es-no": [
           "trening",
           "treningen",
-          "treninga"
+          "treninga",
+          "øvelse",
+          "øvelsen",
+          "oppgave",
+          "oppgaven"
         ],
         "no-es": [
           "el ejercicio"
@@ -9663,7 +9716,9 @@
       "svar": {
         "es-no": [
           "søvn",
-          "søvnen"
+          "søvnen",
+          "drøm",
+          "drømmen"
         ],
         "no-es": [
           "el sueño"
@@ -10110,7 +10165,11 @@
       "svar": {
         "es-no": [
           "karriere",
-          "karrieren"
+          "karrieren",
+          "løp",
+          "løpet",
+          "studium",
+          "studiet"
         ],
         "no-es": [
           "la carrera"
@@ -10157,7 +10216,11 @@
         "es-no": [
           "karakter (på skolen)",
           "karakter",
-          "karakteren"
+          "karakteren",
+          "notat",
+          "notatet",
+          "note",
+          "noten"
         ],
         "no-es": [
           "la nota"
@@ -10189,7 +10252,11 @@
         "es-no": [
           "lekse",
           "leksen",
-          "leksa"
+          "leksa",
+          "lekser",
+          "leksene",
+          "plikter",
+          "pliktene"
         ],
         "no-es": [
           "los deberes"
@@ -11170,7 +11237,9 @@
         "es-no": [
           "rettighet",
           "rettigheten",
-          "rettigheter"
+          "rettigheter",
+          "rett",
+          "retten"
         ],
         "no-es": [
           "el derecho"
@@ -11642,7 +11711,11 @@
       "svar": {
         "es-no": [
           "utstilling",
-          "utstillingen"
+          "utstillingen",
+          "presentasjon",
+          "presentasjonen",
+          "fremføring",
+          "fremføringen"
         ],
         "no-es": [
           "la exposición"
@@ -11808,7 +11881,10 @@
         "es-no": [
           "maleri (kunstverk)",
           "maleri",
-          "maleriet"
+          "maleriet",
+          "maling",
+          "malingen",
+          "malinga"
         ],
         "no-es": [
           "la pintura"
@@ -11959,7 +12035,9 @@
       "svar": {
         "es-no": [
           "verdi",
-          "verdien"
+          "verdien",
+          "mot",
+          "motet"
         ],
         "no-es": [
           "el valor"

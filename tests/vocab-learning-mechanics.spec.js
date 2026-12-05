@@ -562,4 +562,82 @@ test('keeps a held accent key alive while typing the next letter', async ({ page
 
     expect(order).toEqual([2, 1]);
   });
+
+  test('accepts secondary Norwegian meanings for polysemous words and shows "Betyr også" note without flagging trivial inflections', async ({ page }) => {
+    await page.goto(appUrl);
+
+    const evaluated = await page.evaluate(() => {
+      const check = (card, direction, studentAnswer) => {
+        const expected = direction === 'no-es' ? card.es : card.no;
+        const accepted = getVocabularyAcceptedAnswers(card, direction, expected).map(item => item.value);
+        const evalRes = isTypedVocabAnswerCorrect(studentAnswer, expected, accepted);
+        const noteHtml = renderAlternativeMeaningNoteHtml(studentAnswer, expected, direction);
+        return { accepted, correct: evalRes.correct, noteHtml };
+      };
+
+      const manana = { no: 'i morgen', es: 'mañana' };
+      const regla = { no: 'linjal', es: 'la regla' };
+      const esperar = { no: 'å vente', es: 'esperar' };
+      const sueno = { no: 'søvn', es: 'el sueño' };
+
+      return {
+        mananaMorgen: check(manana, 'es-no', 'morgen'),
+        mananaMorgenen: check(manana, 'es-no', 'morgenen'),
+        mananaPrimary: check(manana, 'es-no', 'i morgen'),
+        mananaNoEsCorrect: check(manana, 'no-es', 'mañana'),
+        mananaNoEsWrong: check(manana, 'no-es', 'morgen'),
+        reglaRegel: check(regla, 'es-no', 'regel'),
+        reglaLinjalen: check(regla, 'es-no', 'linjalen'),
+        esperarAhape: check(esperar, 'es-no', 'å håpe'),
+        esperarHape: check(esperar, 'es-no', 'håpe'),
+        esperarVente: check(esperar, 'es-no', 'vente'),
+        suenoDromEsToNo: renderAlternativeMeaningNoteHtml('drøm', sueno.no, 'esToNo')
+      };
+    });
+
+    expect(evaluated.mananaMorgen.correct).toBe(true);
+    expect(evaluated.mananaMorgen.noteHtml).toContain('Betyr også:');
+    expect(evaluated.mananaMorgen.noteHtml).toContain('i morgen');
+    expect(evaluated.mananaMorgenen.correct).toBe(true);
+    expect(evaluated.mananaMorgenen.noteHtml).toContain('i morgen');
+    expect(evaluated.mananaPrimary.correct).toBe(true);
+    expect(evaluated.mananaPrimary.noteHtml).toBe('');
+
+    expect(evaluated.mananaNoEsCorrect.correct).toBe(true);
+    expect(evaluated.mananaNoEsCorrect.noteHtml).toBe('');
+    expect(evaluated.mananaNoEsWrong.correct).toBe(false);
+
+    expect(evaluated.reglaRegel.correct).toBe(true);
+    expect(evaluated.reglaRegel.noteHtml).toContain('linjal');
+    expect(evaluated.reglaLinjalen.correct).toBe(true);
+    expect(evaluated.reglaLinjalen.noteHtml).toBe('');
+
+    expect(evaluated.esperarAhape.correct).toBe(true);
+    expect(evaluated.esperarAhape.noteHtml).toContain('å vente');
+    expect(evaluated.esperarHape.correct).toBe(true);
+    expect(evaluated.esperarHape.noteHtml).toContain('å vente');
+    expect(evaluated.esperarVente.correct).toBe(true);
+    expect(evaluated.esperarVente.noteHtml).toBe('');
+
+    expect(evaluated.suenoDromEsToNo).toContain('Betyr også:');
+    expect(evaluated.suenoDromEsToNo).toContain('søvn');
+
+    // Verifiser også selve DOM-visningen i skriftlig gloseøving
+    await page.evaluate(() => {
+      localStorage.clear();
+      localStorage.setItem('spansk123_studentName', 'Test');
+      showMainApp();
+      showPage('vocab', { skipGuard: true, skipHashUpdate: true });
+      const mananaCard = cards.find(c => c.es === 'mañana' && c.no === 'i morgen');
+      sessionCards = [{ card: mananaCard, direction: 'es-no', responseMode: 'typed', typed: true }];
+      currentIndex = 0;
+      activeSessionType = 'vocabulary';
+      document.getElementById('vocabSettings').classList.add('hidden');
+      document.getElementById('vocabStudy').classList.remove('hidden');
+      showVocabCard();
+    });
+    await page.locator('#typedVocabInput').fill('morgen');
+    await page.locator('#typedVocabInput').press('Enter');
+    await expect(page.locator('#typedVocabFeedback [data-alt-meaning-note]')).toContainText('Betyr også: i morgen.');
+  });
 });
