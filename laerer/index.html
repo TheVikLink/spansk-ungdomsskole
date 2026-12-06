@@ -33,6 +33,77 @@
       <p class="hero-sublink">Vil du se elevvisningen først? <a href="../index.html?demo=laerer">Test øvingsappen som elev (1 klikk)</a>.</p>
     </section>
 
+    <section class="memory-proof" id="smart-repetisjon" aria-labelledby="smartRepetitionTitle">
+      <span class="badge">Pedagogikken bak øvingsappen</span>
+      <h2 id="smartRepetitionTitle" class="mt-sm">Hvorfor elevene husker ordene i april, ikke bare til fredagsprøven</h2>
+      <p class="lead">Mange elever får full pott på gloseprøven på fredag og har glemt ordene to uker senere. Det skyldes ikke latskap, men glemselskurven: hjernen sorterer bort gloser som bare pugges én gang. Spansk på 1-2-3 planlegger automatisk korte repetisjoner for hver enkelt elev akkurat før ordene er i ferd med å falme (SM-2), lokalt i nettleseren og uten innlogging.</p>
+      <!-- Plassholder for 90-sekunders lærervideo når opptaket er klart:
+      <video controls width="800" height="450" poster="spansk123-laerervideo-poster.webp">
+        <source src="spansk123-laerervideo.mp4" type="video/mp4">
+        <track src="spansk123-laerervideo.vtt" kind="captions" srclang="nb" label="Norsk bokmål" default>
+      </video>
+      -->
+      <figure class="memory-figure">
+        <svg id="forgettingCurveSvg" class="memory-chart" role="img" viewBox="0 0 640 280" aria-labelledby="forgettingCurveTitle forgettingCurveDesc">
+          <title id="forgettingCurveTitle">Sammenligning av vanlig pugging og smart repetisjon over 30 dager</title>
+          <desc id="forgettingCurveDesc">Stiplet rustbrun kurve viser vanlig pugging kvelden før prøve: huskegraden faller bratt i løpet av de første dagene. Heltrukken mørkegrønn kurve viser smart repetisjon i Spansk på 1-2-3 med korte påminnelser dag 1, dag 3, dag 7 og dag 21, som løfter huskegraden opp igjen før ordene glemmes.</desc>
+          <line x1="76" y1="42" x2="608" y2="42" class="memory-grid" />
+          <line x1="76" y1="136" x2="608" y2="136" class="memory-grid" />
+          <line x1="76" y1="230" x2="608" y2="230" class="memory-axis" />
+          <line x1="76" y1="32" x2="76" y2="230" class="memory-axis" />
+
+          <text x="12" y="48" class="memory-axis-label">Husker mye</text>
+          <text x="12" y="230" class="memory-axis-label">Glemt</text>
+
+          <text x="92" y="256" text-anchor="middle" class="memory-axis-label">Dag 1</text>
+          <text x="214" y="256" text-anchor="middle" class="memory-axis-label">Dag 3</text>
+          <text x="340" y="256" text-anchor="middle" class="memory-axis-label">Dag 7</text>
+          <text x="484" y="256" text-anchor="middle" class="memory-axis-label">Dag 21</text>
+          <text x="596" y="256" text-anchor="middle" class="memory-axis-label">Dag 30</text>
+
+          <path d="M 92 46 C 148 56, 168 152, 214 182 C 258 210, 304 218, 340 222 C 418 226, 514 227, 596 228" class="memory-curve-cram" />
+          <path d="M 92 46 Q 152 76 214 86 L 214 46 Q 278 68 340 74 L 340 44 Q 412 60 484 64 L 484 42 Q 542 48 596 52" class="memory-curve-sm2" />
+
+          <circle cx="92" cy="46" r="5" class="memory-node" />
+          <circle cx="214" cy="46" r="5" class="memory-node" />
+          <circle cx="340" cy="44" r="5" class="memory-node" />
+          <circle cx="484" cy="42" r="5" class="memory-node" />
+
+          <text x="344" y="25" class="memory-curve-label memory-label-sm2">Smart repetisjon (SM-2)</text>
+          <text x="236" y="164" class="memory-curve-label memory-label-cram">Pugging til fredagsprøve</text>
+        </svg>
+        <ul class="memory-legend" aria-label="Tegnforklaring">
+          <li><span class="legend-swatch legend-swatch-sm2" aria-hidden="true"></span>Smart repetisjon (SM-2): korte påminnelser dag 1, 3, 7 og 21</li>
+          <li><span class="legend-swatch legend-swatch-cram" aria-hidden="true"></span>Vanlig pugging kvelden før prøve</li>
+        </ul>
+        <figcaption class="memory-caption">Illustrasjon av prinsippet bak glemselskurven og fordelt repetisjon: korte, tidsstyrte repetisjoner løfter hukommelsen før ordet forsvinner. Appen beregner neste repetisjonsdato individuelt for hvert ord.</figcaption>
+      </figure>
+      <div class="grid-3 mt-sm">
+        <article class="card card-surface">
+          <div>
+            <h3>Aktiv fremhenting begge veier</h3>
+            <p>Elevene må hente frem og skrive svaret selv (spansk til norsk og norsk til spansk), med støtte for spanske tegn og flertydige godkjente svar. Ikke ren gjetting på fire knapper.</p>
+          </div>
+        </article>
+        <article class="card card-surface">
+          <div>
+            <h3>Ekte innspilt spansk, null robotstemme</h3>
+            <p>827 godkjente enkeltordopptak (A0 til B1), 62 uttaleopptak og 9 lyttehistorier. Autolyd etter svar er av som standard i klasserommet og kan slås på med ett klikk.</p>
+          </div>
+        </article>
+        <article class="card card-surface">
+          <div>
+            <h3>Passer rett inn i dine egne kapitler</h3>
+            <p>Bruk de 823 standardglosene, eller lim inn ukas ord fra ¡Qué bien!, Gente, ¡Vale!, Pasos eller NDLA i QR-verktøyet under, så får elevene smart repetisjon på dine egne kapittelord.</p>
+          </div>
+        </article>
+      </div>
+      <div class="cta-row mt-sm">
+        <a class="btn-primary" href="../index.html?demo=laerer">Prøv gloseøkten som elev</a>
+        <a class="btn-secondary" href="#kapittel-qr">Lag QR til eget kapittel</a>
+      </div>
+    </section>
+
     <section class="compass-proof" aria-labelledby="compassProofTitle">
       <span class="badge">Konkret eksempel fra Eksamensverkstedet</span>
       <h2 id="compassProofTitle" class="mt-sm">Svarløft: Slik viser du eleven hvordan man bygger ut et svar</h2>

@@ -149,6 +149,9 @@ for (const viewport of [
       // 4. Lærersiden (/laerer/)
       await page.goto(`${server.url}/laerer/`);
       await expect(page.getByRole('heading', { name: /Eksamensverksted og ferdige spansktimer/ })).toBeVisible();
+      await expect(page.locator('#smartRepetitionTitle')).toBeVisible();
+      await expect(page.locator('#forgettingCurveSvg')).toBeVisible();
+      await expect(page.locator('#forgettingCurveSvg')).toHaveAttribute('role', 'img');
       await expect(page.locator('#compassProofTitle')).toBeVisible();
       await expect(page.locator('#adminTitle')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
