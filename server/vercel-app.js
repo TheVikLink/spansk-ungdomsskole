@@ -116,18 +116,18 @@ function renderSchoolInfoHtml(query) {
     </div>
     <header>
       <h1>Skolepakke med Feide</h1>
-      <p>Digital leksetildeling, læreroversikt og 46 ferdige 45-minutters undervisningstimer (8.–10. trinn og VGS Spansk I).</p>
+      <p>Feide-innlogging, digital leksetildeling («Fra læreren»), minimert læreroversikt og 46 ferdige 45-minutters undervisningstimer (8.–10. trinn og VGS Spansk I) inkludert i én skolelisens.</p>
     </header>${selectedBanner}
     <section class="package-hero" aria-labelledby="schoolPackageTitle">
       <h2 id="schoolPackageTitle">Aktivering for skoler og kommuner</h2>
       <p>Feide-innlogging og læreroversikt aktiveres per skole eller kommune etter gjennomgang og signert skole- og databehandleravtale (DBA). Vi leverer ferdig DBA (bilag A til D), elevdataflyt og teknisk DPIA-underlag.</p>
       <ul class="package-highlights">
         <li>Feide-innlogging med klasseinvitasjon og lærergodkjenning</li>
-        <li>1-klikks leksetildeling fra alle 46 undervisningstimer</li>
-        <li>Læreroversikt over ordforråd, grammatikk, verb og lytting</li>
-        <li>Minimal datainnsamling: skrivesvar rettes i minnet og lagres aldri</li>
+        <li>Digital leksetildeling («Fra læreren») og læreroversikt i ordforråd, grammatikk, verb og lytting</li>
+        <li>Alle 46 ferdige 45-minutters undervisningstimer med lyd, elevark og A/B-samtalekort (PDF) inkludert (låses opp med skolens skolekode)</li>
+        <li>Minimal datainnsamling: skrivesvar rettes i minnet og lagres aldri; lokal smart repetisjon på forsiden lagres bare på enheten med JSON-sikkerhetskopi</li>
       </ul>
-      <p><strong>Pris: 4 995 kr første år</strong> (introduksjonspris per skole, deretter 7 900 kr per år; ingen mva. tilkommer da Oversikt AS ikke er mva-registrert). Kommune- eller fylkespakke: <strong>19 900 kr per år</strong> for inntil 5 skoler. Vil dere starte i dag uten Feide og uten elevdata? Se <a href="/undervisning/">Undervisningspakken (3 490 kr per skole per år)</a>.</p>
+      <p><strong>Pris: 4 995 kr første år</strong> (introduksjonspris per skole, deretter 7 900 kr per år; ingen mva. tilkommer da Oversikt AS ikke er mva-registrert). Kommune- eller fylkespakke: <strong>19 900 kr per år</strong> for inntil 5 skoler. Vil du prøve gratis uten innlogging først? Se <a href="/laerer/">lærersiden</a> for smart repetisjon, Kapittel-QR og Eksamensverkstedet.</p>
       <div class="package-actions">
         <a class="btn-primary" href="${mailtoHref}">Bestill 15-minutters demo eller DBA-pakke</a>
         <a class="btn-secondary" href="/undervisning/">Prøv 4 gratis undervisningstimer</a>

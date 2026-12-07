@@ -8,11 +8,11 @@ Se også [prosjektstatus](docs/STATUS.md), [arkitekturoversikt](ARCHITECTURE.md)
 
 ## Produktflater
 
-- **Øvingsappen (`/`):** Gratis lokal-først klasseromsapp uten innlogging med læringsfeed, 591 gloser (SM-2), godkjent enkeltordlyd, 34 verb, grammatikk, Brainmap, 5 lyttehistorier, 5 diktater, Refold-uttaleskole, spill og lokal ukeslekse. Fungerer både på nett og offline via service worker.
-- **Eksamensverkstedet (`/eksamen/`):** Gratis eksamensforberedelse uten innlogging for 10. trinn muntlig (LK20), VGS Spansk I (A2), VGS Spansk II (A2–B1) og utvidede verbtider, med 30 innspilte eksamenslydspor, Karakterkompasset og lokal kladdelagring.
-- **For spansklærere (`/laerer/`):** Trinnvis oversikt for 8.–10. trinn og VGS, 1-klikks elevforhåndsvisning (`/?demo=laerer`), budsjett- og EHF-grunnlag, og **Kapittel-QR (`#kapittel-qr`)** for å lage delbare gloselenker og skannbare QR-koder direkte i nettleseren.
-- **Undervisningspakken (`/undervisning/`):** 46 ferdige 45-minutters undervisningstimer (39 glosetemaer og 7 kultur- og hverdagslivstimer) med separat lærerside og elevside, autentiske lyttedialoger i tre hastigheter, tospråklige elevark (PDF) og utskrivbare A/B-samtalekort (PDF). Fire prøvetimer er åpne for alle, og de øvrige 42 låses opp med tilstandsløs skolekode uten elevdata i skyen.
-- **Skolepakke med Feide (`/school`):** Digital leksetildeling fra alle 46 undervisningstimer, klasseinvitasjon med lærergodkjenning, «Fra læreren»-prioritet i læringsfeeden og minimert læreroversikt i ordforråd, grammatikk, verb og lytting. Aktiveres per skole eller kommune etter signert skole- og databehandleravtale (DBA).
+- **Øvingsappen (`/`):** Gratis lokal-først klasseromsapp uten innlogging bygget rundt smart repetisjon (SM-2) på tvers av kapitler og trinn, med læringsfeed, 823 gloser (591 A0–A1, 232 A2–B1), 827 godkjente enkeltordopptak, 50 verb i 12 tider, 20 grammatikktemaer, 8 innføringsleksjoner, Kunnskapskartet (86 ferdigheter), 9 lyttehistorier, 5 diktater, Refold-uttaleskole, spill og lokal ukeslekse. Fungerer både på nett og offline via service worker.
+- **Eksamensverkstedet (`/eksamen/`):** Gratis eksamensforberedelse uten innlogging for 10. trinn muntlig (LK20), VGS Spansk I (A2), VGS Spansk II (A2–B1) og utvidede verbtider, med 30 innspilte eksamenslydspor, Svarløft og lokal kladdelagring.
+- **For spansklærere (`/laerer/`):** Viser smart repetisjon (glemselskurven), trinnvis oversikt for 8.–10. trinn og VGS, 1-klikks elevforhåndsvisning (`/?demo=laerer`), budsjett- og EHF-grunnlag, og **Kapittel-QR (`#kapittel-qr`)** for å lage delbare gloselenker og skannbare QR-koder direkte i nettleseren.
+- **46 undervisningstimer (`/undervisning/`):** 46 ferdige 45-minutters undervisningstimer (39 glosetemaer og 7 kultur- og hverdagslivstimer) med separat lærerside og elevside, autentiske lyttedialoger i tre hastigheter, tospråklige elevark (PDF) og utskrivbare A/B-samtalekort (PDF). Fire prøvetimer er åpne for alle, og de øvrige 42 inngår i Skolepakke med Feide (låst opp med tilstandsløs skolekode uten elevdata i skyen).
+- **Skolepakke med Feide (`/school`):** Digital leksetildeling, klasseinvitasjon med lærergodkjenning, «Fra læreren»-prioritet i læringsfeeden, minimert læreroversikt i ordforråd, grammatikk, verb og lytting, samt alle 46 undervisningstimer (via skolekode). Aktiveres per skole eller kommune etter signert skole- og databehandleravtale (DBA).
 
 ---
 
@@ -107,7 +107,7 @@ Alle 30 eksamenslydfiler registreres i [`eksamen/exam-audio-manifest.json`](eksa
 
 ---
 
-## 📚 Undervisningspakken (`/undervisning/`) og kulturpakker (`docs/kultur/`)
+## 📚 46 undervisningstimer (`/undervisning/`) og kulturpakker (`docs/kultur/`)
 
 - **46 ferdige 45-minutters undervisningstimer** (39 glosetemaer fra [`data/lesson-themes.json`](data/lesson-themes.json) og 7 kultur- og hverdagslivstimer fra [`data/lesson-culture.json`](data/lesson-culture.json)), filtrerbare på trinn (`?trinn=8`, `?trinn=9`, `?trinn=10-vgs1`).
 - **Komplett timeoppsett:** Hver time har separat lærerside (`index.html`), elevside (`elev.html`), gloseøkt koblet til standardglosene, skriveøving med spansk aksentlinje og langt trykk, lyttedialog med avspilling i `1x`, `0.75x` og `0.5x`, tospråklig 1-sides elevark (`arbeidsark.pdf`) og utskrivbare A4-samtalekort med informasjonskløft (`partnerkort.pdf`, `partnerkort-a.pdf`, `partnerkort-b.pdf`).
@@ -127,9 +127,8 @@ Skolemodusen i `server/` gir Feide/OIDC-innlogging, klasseinvitasjon med lærerg
 
 | Pakke | Pris | Innhold og personvern |
 | --- | --- | --- |
-| **Øvingsapp, Eksamensverksted og Kapittel-QR** | **0 kr** | Åpen bruk uten innlogging; all lagring skjer lokalt i nettleseren |
-| **Undervisningspakken (`/undervisning/`)** | **3 490 kr** per skole per år | Alle 46 timer med lyd, elevark og A/B-kort; én skolekode, null elevdata i skyen, ingen DBA |
-| **Skolepakke med Feide (`/school`)** | **4 995 kr** første år (deretter **7 900 kr**/år) | Alt i Undervisningspakken pluss Feide-innlogging, digital lekseflyt, læreroversikt og DBA/DPIA-pakke |
+| **Øvingsapp (smart repetisjon), Eksamensverksted, Kapittel-QR og 4 prøvetimer** | **0 kr** | Åpen bruk uten innlogging; all lagring skjer lokalt i nettleseren med JSON-sikkerhetskopi |
+| **Skolepakke med Feide (`/school`)** | **4 995 kr** første år (deretter **7 900 kr**/år) | Feide-innlogging, digital lekseflyt, minimert læreroversikt, alle 46 undervisningstimer (via skolekode) og komplett DBA/DPIA-pakke |
 | **Kommune- eller fylkespakke** | **19 900 kr** per år | Felles lisens for inntil 5 skoler |
 
 ---
@@ -196,9 +195,9 @@ Prosjektet krever **Node.js `>=22.12 <23`**.
   - `npm run export:exam-audio-batches` eksporterer manus for 10. trinn og VGS til `output/exam-audio-batches/`.
   - `npm run process:exam-audio -- --input <fil> --batch <batchId>` (opsjoner: `--mode split|whole`, `--min-silence`, `--silence-db`, `--skip-loudnorm`, `--dry-run`) kutter eller konverterer eksamensopptak og oppdaterer `eksamen/exam-data.js` og `eksamen/exam-audio-manifest.json`.
 
-### Undervisningspakken, skolekoder og lokal skolemodus
+### Undervisningstimer, skolekoder og lokal skolemodus
 
-- **Forhåndsvisning av Undervisningspakken:** `npm run preview:undervisning` starter lokal Express-server på `http://127.0.0.1:4173` med aktiv paywall og skriver ut en ferdig testkode og 1-klikks opplåsingslenke. Miljøvariabler: `PORT`, `PREVIEW_SCHOOL`, `PREVIEW_EXPIRES`, `LICENSE_SIGNING_SECRET`.
+- **Forhåndsvisning av undervisningstimene:** `npm run preview:undervisning` starter lokal Express-server på `http://127.0.0.1:4173` med aktiv paywall og skriver ut en ferdig testkode og 1-klikks opplåsingslenke. Miljøvariabler: `PORT`, `PREVIEW_SCHOOL`, `PREVIEW_EXPIRES`, `LICENSE_SIGNING_SECRET`.
 - **Generere skolekoder:**
   ```bash
   npm run license:create -- --school="Eksempel ungdomsskole" --expires=2027-08-31 [--plan=undervisningspakke|skolepakke|kommunepakke] [--id=skole-01] [--origin=https://www.spansk123.no]
@@ -322,7 +321,7 @@ Arkiverte ord-ID-er fra tidligere standardordlister beholdes i lagringsarrayen o
 A: I gratismodus uten innlogging må eleven eksportere fremgang til JSON fra gammel enhet og importere filen på den nye.
 
 **Q: Kan eleven bruke appen på mobil?**
-A: Ja. Appen, Eksamensverkstedet og elevsidene i Undervisningspakken fungerer på mobil, og fremgang lagres per nettleser.
+A: Ja. Appen, Eksamensverkstedet og elevsidene i undervisningstimene fungerer på mobil, og fremgang lagres per nettleser.
 
 **Q: Hva hvis eleven sletter nettleserdata?**
 A: Lokal fremgang og lokale eksamensnotater forsvinner. Oppfordre til jevnlig eksport av fremgangsfilen.
@@ -333,7 +332,7 @@ Pull requests er velkomne. For større endringer, åpne gjerne en issue først.
 
 ## 📄 Lisens
 
-MIT License — fri bruk i undervisning for den åpne kildekoden og standardøvingsappen. Kommersielle skolelisenser (Undervisningspakken og Skolepakke med Feide) forvaltes av Oversikt AS.
+MIT License — fri bruk i undervisning for den åpne kildekoden og standardøvingsappen. Kommersielle skolelisenser (Skolepakke med Feide) forvaltes av Oversikt AS.
 
 ## 🙏 Kreditt
 

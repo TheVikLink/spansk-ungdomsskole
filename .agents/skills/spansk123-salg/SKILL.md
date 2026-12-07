@@ -10,8 +10,8 @@ description: >-
 
 ## Faste tekst- og produktregler (eiervedtak)
 
-- **Presenter begge deler av løsningen:** Løft frem både den gratis, adaptive øvingsappen (`https://www.spansk123.no`) og de 46 ferdige 45-minutters undervisningstimene (`https://www.spansk123.no/undervisning/`).
-- **Tre tydelige alternativer:** Gratis (`spansk123.no` + 3 prøvetimer), Undervisningspakken (`3 490 kr per skole per år`, ingen elevkonto/Feide/DBA), Komplett Skolepakke med Feide (`4 995 kr første år`, inkluderer alt over + Feide, lekser, læreroversikt og DBA/DPIA).
+- **Hovedproduktet er smart repetisjon (SM-2):** Løft frem den gratis øvingsappen med automatisk repetisjon på tvers av kapitler og trinn (`https://www.spansk123.no`), Kapittel-QR til egen lærebok (`https://www.spansk123.no/laerer/#kapittel-qr`), Eksamensverkstedet (`https://www.spansk123.no/eksamen/`) og de 46 ferdige 45-minutters undervisningstimene (`https://www.spansk123.no/undervisning/`) som en inkludert funksjon, ikke som et separat produkt.
+- **To tydelige alternativer (oppdatert 7. desember 2026):** Gratis i klasserommet (`spansk123.no`, Kapittel-QR, Eksamensverkstedet + 4 prøvetimer uten innlogging; smart repetisjon i øvingsappen kjører lokalt på enheten med JSON-sikkerhetskopi) og **Skolepakke med Feide** (`4 995 kr første år`, deretter `7 900 kr per skole per år`, eller kommune-/fylkespakke `19 900 kr per år` for inntil 5 skoler; inkluderer Feide-innlogging, digital leksetildeling, minimert læreroversikt, alle 46 undervisningstimer låst opp via skolekode og komplett DBA/DPIA). Undervisningspakken (`3 490 kr`) selges ikke lenger som eget produkt.
 - **Forbudte formuleringer (legg inn automatisk sjekk i skript):**
   - Aldri midtpunkt (`U+00B7`).
   - Aldri nevn «robotstemmer» eller «helt uten robotstemmer» (lyden er KI-generert; beskriv konkret som naturlige lyttedialoger / innspilt lyd).

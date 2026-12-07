@@ -153,7 +153,7 @@ function updateCardBadges(active) {
       badge.textContent = 'Åpen med skolekode';
       badge.className = 'lesson-badge badge-active';
     } else {
-      badge.textContent = 'Undervisningspakken';
+      badge.textContent = 'Skolelisens';
       badge.className = 'lesson-badge badge-paid';
     }
   }
@@ -178,7 +178,7 @@ function showLockedLessonBanner(lessonId) {
   badge.className = 'locked-preview-badge';
   badge.textContent = `Smakebit, 45 min (${level})`;
   const heading = document.createElement('strong');
-  heading.textContent = `«${fullLabel}» inngår i Undervisningspakken.`;
+  heading.textContent = `«${fullLabel}» inngår i Skolepakke med Feide.`;
   headingWrap.append(badge, heading);
 
   const closeBtn = document.createElement('button');
@@ -218,7 +218,7 @@ function showLockedLessonBanner(lessonId) {
   }
 
   const copy = document.createElement('p');
-  copy.textContent = 'Med skolekode låser du opp komplett lærerside og elevside, lyttedialog med 1x, 0,75x og 0,5x hastighet, utskrivbart elevark (PDF) og A4-samtalekort med informasjonskløft.';
+  copy.textContent = 'Med aktiv skolelisens eller prøvekode låser du opp komplett lærerside og elevside, lyttedialog med 1x, 0,75x og 0,5x hastighet, utskrivbart elevark (PDF) og A4-samtalekort med informasjonskløft.';
   lockedNotice.append(copy);
 
   const actions = document.createElement('div');
@@ -243,10 +243,10 @@ function showLockedLessonBanner(lessonId) {
 
   const orderLink = document.createElement('a');
   orderLink.className = 'btn-secondary';
-  const subject = encodeURIComponent(`Bestilling eller demo: Undervisningspakken (${fullLabel})`);
-  const body = encodeURIComponent(`Hei Ole Henrik,\n\nSkolen vår vil gjerne bestille eller se demo av Undervisningspakken (så på timen «${fullLabel}»).\n\nSkolenavn:\nKontaktperson:`);
+  const subject = encodeURIComponent(`Skolepakke med Feide eller prøvekode (${fullLabel})`);
+  const body = encodeURIComponent(`Hei Ole Henrik,\n\nSkolen vår ønsker informasjon om Skolepakke med Feide eller en prøvekode (så på timen «${fullLabel}»).\n\nSkolenavn:\nKontaktperson:`);
   orderLink.href = `mailto:ole@spansk123.no?subject=${subject}&body=${body}`;
-  orderLink.textContent = 'Bestill skolekode';
+  orderLink.textContent = 'Be om skolelisens eller prøvekode';
 
   actions.append(codeBtn, sampleLink, orderLink);
   lockedNotice.append(actions);
@@ -305,7 +305,7 @@ function renderLicensePanel(state, initialMessage = '', isError = false) {
 
   licensePanel.className = 'license-card';
   const title = document.createElement('h2');
-  title.textContent = 'Har skolen allerede kjøpt Undervisningspakken?';
+  title.textContent = 'Har skolen skolekode eller prøvekode?';
   const desc = document.createElement('p');
   desc.textContent = 'Skriv inn skolekode eller demokode for å låse opp alle 46 timer, elevark, lytteøvelser og A/B-kort. Ingen elevkontoer eller persondata kreves.';
   const form = document.createElement('form');

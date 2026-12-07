@@ -431,7 +431,7 @@ const renderCatalogSection = (heading, entries, listClass = 'catalog') => {
   entries.sort((a, b) => a.topic.localeCompare(b.topic, 'nb'));
   const links = entries.map(({ id, title, topic, group: groupKind, topicGroup, free, goal, vocabPreview, vocabCount, level, grade }) => {
     const badgeClass = free ? 'lesson-badge badge-free' : 'lesson-badge badge-paid';
-    const badgeLabel = free ? 'Gratis prøve' : 'Undervisningspakken';
+    const badgeLabel = free ? 'Gratis prøve' : 'Skolelisens';
     const gradeLabel = GRADE_LABELS[grade];
     return `<li data-lesson-id="${id}" data-group="${groupKind}" data-topic-group="${topicGroup}" data-grade="${grade}" data-free="${free ? 'true' : 'false'}" data-goal="${escape(goal)}" data-vocab-preview="${escape(vocabPreview)}" data-vocab-count="${vocabCount}" data-level="${escape(level)}"><a href="${id}/index.html"><span class="card-top"><small>${escape(topic)}</small><span class="${badgeClass}">${badgeLabel}</span></span><strong>${title}</strong><span class="card-goal-snippet">${escape(goal)}</span><span class="card-meta">45 min, ${escape(gradeLabel)}, ${escape(level)} (${vocabCount} gloser)</span></a></li>`;
   }).join('\n');
@@ -444,23 +444,23 @@ const sections = [
   renderCatalogSection('Kultur og hverdagsliv', paidCulture),
 ];
 
-const orderSubject = encodeURIComponent('Bestilling eller demo: Undervisningspakken i Spansk på 1-2-3');
-const orderBody = encodeURIComponent('Hei Ole Henrik,\n\nSkolen vår vil gjerne bestille eller se en kort demo av Undervisningspakken (3 490 kr per skole per år).\n\nSkolenavn:\nKontaktperson:\nAntall spanskgrupper:');
+const orderSubject = encodeURIComponent('Demo eller prøvekode: Spansk på 1-2-3 (Skolepakke med Feide)');
+const orderBody = encodeURIComponent('Hei Ole Henrik,\n\nSkolen vår ønsker en kort demo eller prøvekode for de 46 undervisningstimene og Skolepakke med Feide.\n\nSkolenavn:\nKontaktperson:\nAntall spanskgrupper:');
 save('index.html', document('Undervisningstimer i spansk', 'time.css', `<div class="brand-topbar"><a class="brand-wordmark" href="../index.html">Spansk på 1-2-3</a><nav class="top-nav" aria-label="Hovednavigasjon"><a href="../index.html">Øvingsapp</a><a href="../laerer/index.html">For lærere</a><a href="../eksamen/index.html">Eksamensverkstedet</a><a href="index.html" aria-current="page">Undervisningstimer</a><a href="../school">Skolepakke med Feide</a></nav></div>
 <header class="portal-header"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg med gloseøkt, skriving, lytteøvelse, utskrivbart elevark og A4-samtalekort med informasjonskløft. Dekker 8., 9. og 10. trinn samt VGS Spansk I (A0–A1).</p></header>
 <section class="package-hero" aria-labelledby="packageTitle">
-<h2 id="packageTitle">Undervisningspakken – klar til bruk uten elevkontoer</h2>
+<h2 id="packageTitle">46 ferdige undervisningstimer – inkludert i Skolepakke med Feide</h2>
 <ul class="package-highlights">
-<li>46 komplette 45-minutters timer (lærer- og elevside)</li>
+<li>46 komplette 45-minutters timer (lærer- og elevside, 8.–10. trinn og VGS I)</li>
 <li>46 lyttedialoger med 1x, 0,75x og 0,5x hastighet</li>
-<li>46 utskrivbare elevark og A4-samtalekort (PDF)</li>
-<li>Null elevdata i skyen og rask aktivering</li>
+<li>46 utskrivbare elevark og A4-samtalekort (PDF) med Tavlemodus</li>
+<li>Koblet direkte til smart repetisjon og digital leksetildeling i Spansk på 1-2-3</li>
 </ul>
-<p class="package-price"><strong>Pris: 3 490 kr per skole per år</strong> (ingen mva. tilkommer). Trenger skolen Feide-lekser? Se <a href="../school">Skolepakke med Feide (4 995 kr første år, deretter 7 900 kr per år)</a>. Skal klassen øve til eksamen på ungdomsskolen eller VGS I/II? Åpne <a href="../eksamen/index.html">Eksamensverkstedet</a>.</p>
+<p class="package-price"><strong>Fire prøvetimer er åpne for alle.</strong> Alle 46 undervisningstimer inngår i <a href="../school">Skolepakke med Feide (4 995 kr første år, deretter 7 900 kr per år, ingen mva. tilkommer)</a>. De 42 låste timene låses opp med skolens skolekode (eller prøvekode) i feltet nedenfor, uten elevkontoer.</p>
 <div class="package-actions">
 <a class="btn-primary" href="wordkeys-recognizable/index.html">Prøv gratis time nå</a>
-<a class="btn-secondary" href="../eksamen/index.html">Åpne Eksamensverkstedet</a>
-<a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Bestill skolekode til din skole</a>
+<a class="btn-secondary" href="../school">Se Skolepakke med Feide</a>
+<a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Be om demo eller prøvekode</a>
 </div>
 </section>
 <div id="lockedNotice" class="notice-banner" role="status" hidden></div>

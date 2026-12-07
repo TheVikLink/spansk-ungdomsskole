@@ -308,6 +308,9 @@ test('Vercel Express adapter serves Norwegian Feide school info page on GET /sch
       assert.match(html, /mailto:ole@spansk123\.no/u);
       assert.equal(html.includes('\u00b7'), false, 'school info HTML must not contain middle dot U+00B7');
       assert.equal(html.includes('<script>'), false, 'query parameters must never be reflected into HTML');
+      assert.equal(html.includes('Undervisningspakken'), false, '/school must not contain Undervisningspakken');
+      assert.equal(html.includes('3 490'), false, '/school must not contain 3 490');
+      assert.equal(html.includes('på tvers av enheter og skoleår'), false, '/school must not claim cross-device SM-2 sync');
     }
 
     const health = await fetch(`${origin}/healthz`);
@@ -408,6 +411,9 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       assert.match(mdBody, /^# Spansk på 1-2-3/u);
       assert.match(mdBody, /\/llms\.txt/u);
       assert.equal(mdBody.includes('\u00b7'), false);
+      assert.equal(mdBody.includes('Undervisningspakken'), false, 'HOME_MARKDOWN must not contain Undervisningspakken');
+      assert.equal(mdBody.includes('3 490'), false, 'HOME_MARKDOWN must not contain 3 490');
+      assert.equal(mdBody.includes('på tvers av enheter og skoleår'), false, 'HOME_MARKDOWN must not claim cross-device SM-2 sync');
 
       const htmlRes = await fetch(`${origin}${target}`, { headers: { Accept: 'text/html' } });
       assert.equal(htmlRes.status, 200);
@@ -426,6 +432,8 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       assert.equal(org?.address?.['@type'], 'PostalAddress');
       assert.equal(org?.address?.postalCode, '5151');
       assert.equal(softApp?.name, 'Spansk på 1-2-3');
+      assert.deepEqual(softApp?.offers?.map((offer) => offer.price), ['0', '4995']);
+      assert.equal(JSON.stringify(softApp?.offers || []).includes('Undervisningspakken'), false);
     }
 
     // 2. Discovery & media endpoints without initializing school runtime
@@ -436,6 +444,9 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
     assert.match(llmsBody, /https:\/\/www\.spansk123\.no/u);
     assert.match(llmsBody, /ole@spansk123\.no/u);
     assert.equal(llmsBody.includes('\u00b7'), false);
+    assert.equal(llmsBody.includes('Undervisningspakken'), false, '/llms.txt must not contain Undervisningspakken');
+    assert.equal(llmsBody.includes('3,490'), false, '/llms.txt must not contain 3,490');
+    assert.equal(llmsBody.includes('cross-device/cross-grade SM-2'), false, '/llms.txt must not claim cross-device SM-2 sync');
 
     const sitemapRes = await fetch(`${origin}/sitemap.xml`);
     assert.equal(sitemapRes.status, 200);
@@ -475,6 +486,9 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       assert.match(htmlRes.headers.get('vary') || '', /\bAccept\b/i);
       const html = await htmlRes.text();
       assert.equal(html.includes('\u00b7'), false);
+      assert.equal(html.includes('Undervisningspakken'), false, `${trustPath} must not contain Undervisningspakken`);
+      assert.equal(html.includes('3 490'), false, `${trustPath} must not contain 3 490`);
+      assert.equal(html.includes('på tvers av enheter og skoleår'), false, `${trustPath} must not claim cross-device SM-2 sync`);
       const stripped = html.replace(/<[^>]+>/gu, ' ').replace(/\s+/gu, ' ').trim();
       assert.ok(stripped.length >= 500, `expected >= 500 chars on ${trustPath}, got ${stripped.length}`);
 

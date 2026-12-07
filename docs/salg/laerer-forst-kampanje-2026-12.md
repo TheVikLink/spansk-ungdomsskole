@@ -1,6 +1,6 @@
 # Lærer-først kampanje og 14-dagers traksjonstest (desember 2026)
 
-Dato: 3. desember 2026
+Dato: 3. desember 2026 (oppdatert 7. desember 2026)
 Leverandør: Oversikt AS (org.nr. 930 687 758)
 Avsender: Ole Henrik Vik (`ole@spansk123.no`)
 
@@ -10,10 +10,11 @@ Tilbakemeldingene fra november/desember viste to klare mønstre:
 1. Kald e-post til rektorer med tre prisnivåer og DBA-prat gir nesten ingen svar. Rektorer kjøper ikke et fagverktøy før egne spansklærere ber om det.
 2. Flere videregående skoler svarte at de ikke har Spansk nivå I (bare Spansk II), og tidligere hadde plattformen et A1-tak.
 
-Nå har vi tre konkrete verktøy å vise frem på fem sekunder:
+Hovedideen er **smart repetisjon (SM-2)** på tvers av kapitler og trinn, støttet av fire konkrete verktøy å vise frem på fem sekunder:
+- **Øvingsappen (`/` og `/?demo=laerer`):** Gratis øvingsbank med 823 gloser (591 A0–A1, 232 A2–B1), 50 verb i 12 tider, 20 grammatikktemaer, 8 innføringsleksjoner og Kunnskapskartet (86 ferdigheter) med adaptiv hulltetting og smart repetisjon lokalt på enheten.
 - **Eksamensverkstedet (`/eksamen/`):** Egen muntlig eksamenstrener for **10. trinn** (presens, presens perfektum og `ir a`), samt todelt skriftlig og muntlig trening for **VGS Spansk I og II** med preteritum, imperfektum, fullengde 220–320-ords mønstertekster og svarløft (grunnleggende, sammenhengende og utdypet).
-- **Lærerside (`/laerer/`):** Oversikt sortert etter klassetrinn (8., 9., 10. trinn og VGS), synlig Svarløft-utdrag, gratis QR-verktøy for ukas kapittelgloser, samt tydelig «Til avdelingsleder»-seksjon.
-- **46 undervisningstimer (`/undervisning/`):** Kategorisert etter trinn og læreboktema for **8.–10. trinn og VGS Spansk I (A0–A1)**, med utskrivbare A/B-samtalekort.
+- **Lærerside (`/laerer/`):** Løfter frem smart repetisjon (#smart-repetisjon), oversikt sortert etter klassetrinn (8., 9., 10. trinn og VGS), synlig Svarløft-utdrag, gratis QR-verktøy for ukas kapittelgloser, samt tydelig «Til avdelingsleder»-seksjon.
+- **46 undervisningstimer (`/undervisning/`):** Kategorisert etter trinn og læreboktema for **8.–10. trinn og VGS Spansk I (A0–A1)**, med utskrivbare A/B-samtalekort; inngår i Skolepakke med Feide (låses opp med skolekode) og selges ikke lenger som eget produkt.
 
 **Hovedregel for all ny kontakt:** Send direkte til navngitte **spansklærere** eller fagansvarlige for fremmedspråk. Hold e-posten under 90 ord, gi bort én konkret lenke og avslutt med ett tydelig spørsmål. Ikke legg inn prisliste, DBA-detaljer eller mva-uttrykk i første e-post.
 
@@ -80,7 +81,7 @@ ole@spansk123.no
 Kjør denne testen før det brukes mer tid på nye funksjoner eller større salgspuljer:
 
 1. **Dag 1–3:** Finn direkte e-postadresser til **20 navngitte spansklærere** (10 ungdomsskole, 10 VGS med Spansk II) fra skolers offentlige ansattsider, og legg inn én post i *Spansklærere i Norge*.
-2. **Dag 4–10:** Følg opp svar personlig. Tilby 15-minutters skjermdeling eller 30 dagers gratis testkode for hele fagseksjonen. Når en lærer liker verktøyet, spør om skolen vil bestille lisens (Undervisningspakken `3 490 kr per skole per år` uten DBA, eller Skolepakke med Feide `4 995 kr første år`, deretter `7 900 kr per år`).
+2. **Dag 4–10:** Følg opp svar personlig. Tilby 15-minutters skjermdeling eller prøvekode for hele fagseksjonen. Når en lærer liker verktøyet, spør om skolen vil bestille lisens: Skolepakke med Feide (`4 995 kr første år`, deretter `7 900 kr per skole per år`, inkludert alle 46 undervisningstimer).
 3. **Dag 14 (evaluering):**
    - **Gå videre:** Minst 4–5 aktive lærersvar, minst 2 lærere som tester med klasse/elever, og minst 1 konkret kjøpsprosess startet.
    - **Stopp eller pivot:** Hvis færre enn 2 av 20 direkte lærerhenvendelser (pluss Facebook-post) gir respons eller testbruk etter forbedret forside, lærerside og Eksamensverksted, er det et sterkt datapunkt på at betalingsviljen i dette segmentet ikke bærer videre arbeid.

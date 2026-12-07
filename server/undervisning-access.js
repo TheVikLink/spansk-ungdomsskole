@@ -255,7 +255,7 @@ export function createUndervisningRouter({
         return res.redirect(302, `/undervisning/?las=${encodeURIComponent(segment)}`);
       }
       return res.status(402).type('text/plain; charset=utf-8').send(
-        'Denne ressursen inngår i Undervisningspakken. Åpne /undervisning/ for å legge inn skolekode eller bestille.',
+        'Denne ressursen krever aktiv skolelisens. Åpne /undervisning/ for å legge inn skolekode eller se Skolepakke med Feide på /school.',
       );
     }
 

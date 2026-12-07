@@ -148,7 +148,11 @@ for (const viewport of [
 
       // 4. Lærersiden (/laerer/)
       await page.goto(`${server.url}/laerer/`);
-      await expect(page.getByRole('heading', { name: /Eksamensverksted og ferdige spansktimer/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Smart repetisjon i spansk/ })).toBeVisible();
+      await expect(page.locator('#packagesTitle')).toContainText('To enkle valg');
+      await expect(page.locator('main')).toContainText('Skolepakke med Feide');
+      await expect(page.locator('main')).not.toContainText('Undervisningspakken');
+      await expect(page.locator('main')).not.toContainText('3 490');
       await expect(page.locator('#smartRepetitionTitle')).toBeVisible();
       await expect(page.locator('#forgettingCurveSvg')).toBeVisible();
       await expect(page.locator('#forgettingCurveSvg')).toHaveAttribute('role', 'img');
