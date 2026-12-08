@@ -605,6 +605,68 @@ h3 {
   border-color: #86efac;
 }
 
+.word-counter-bar.over-range {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-color: #d97706;
+}
+
+.exam-context-note {
+  margin: 0.35rem 0 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface);
+  border-left: 3px solid var(--ink);
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.cloze-passage-body {
+  line-height: 1.95;
+}
+
+.cloze-blank-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  margin: 0.1rem 0.18rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 0.45rem;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  vertical-align: baseline;
+  max-width: 100%;
+}
+
+.cloze-blank-btn:hover {
+  border-color: var(--accent);
+  background: #fff8f3;
+}
+
+.cloze-blank-btn.is-correct {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 2px solid #15803d;
+}
+
+.cloze-blank-btn.is-wrong {
+  background: var(--err-bg);
+  color: var(--err-ink);
+  border: 2px dashed #b91c1c;
+}
+
+.udir-checklist {
+  margin: 0.45rem 0 0.75rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
 .portal-footer {
   margin-top: 2rem;
   padding-top: 1rem;
@@ -804,6 +866,29 @@ h3 {
   margin: 0;
   font-size: 0.86rem;
   color: var(--ink-muted);
+}
+
+.teacher-bridge {
+  margin-top: 1.5rem;
+  border-left: 4px solid var(--accent);
+  background: #ffffff;
+}
+
+.teacher-bridge h2 {
+  margin-top: 0.15rem;
+}
+
+.teacher-bridge-feide {
+  margin: 0.65rem 0 0.9rem;
+  color: var(--ink);
+}
+
+.teacher-bridge .toolbar-row {
+  margin-bottom: 0;
+}
+
+.teacher-bridge a {
+  max-width: 100%;
 }
 
 .print-mirror,

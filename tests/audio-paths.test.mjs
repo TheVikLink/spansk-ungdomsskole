@@ -49,7 +49,7 @@ test('every listening, dictation, approved word, and active exam audio URL match
       }
     }
   }
-  for (const vgsId of ['vgs-1', 'vgs-2']) {
+  for (const vgsId of ['vgs-1', 'vgs-2', 'vgs-3']) {
     for (const set of examData?.tracks?.[vgsId]?.sets || []) {
       const lt = set.listeningTask;
       if (lt?.audioSrc) {

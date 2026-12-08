@@ -137,6 +137,7 @@
   let selectedVgsSetByTrack = {
     'vgs-1': DATA.tracks['vgs-1'].sets[0].id,
     'vgs-2': DATA.tracks['vgs-2'].sets[0].id,
+    'vgs-3': DATA.tracks['vgs-3'].sets[0].id,
   };
   let selectedTenseCategoryId = DATA.tenseTrainer.categories[0].id;
   let activeTextarea = null;
@@ -235,7 +236,7 @@
 
     const isFreshPlay = audioPlayback.activeSrc !== src || examAudio.currentTime === 0 || examAudio.ended;
     if (examMode && isFreshPlay && usedPlays >= 2) {
-      audioPlayback.errorText = 'Eksamensmodus: Du har brukt begge avspillingene (2 av 2).';
+      audioPlayback.errorText = 'Prøvemodus: Du har brukt begge avspillingene (2 av 2).';
       notifyAudioListeners();
       return;
     }
@@ -285,7 +286,7 @@
   function resolveInitialTrack() {
     const params = new URLSearchParams(window.location.search);
     const spor = params.get('spor');
-    if (spor === '10-trinn' || spor === 'vgs-1' || spor === 'vgs-2' || spor === 'tider') {
+    if (spor === '10-trinn' || spor === 'vgs-1' || spor === 'vgs-2' || spor === 'vgs-3' || spor === 'tider') {
       return spor;
     }
     try {
@@ -561,7 +562,7 @@
           variantLabel ? el('span', { className: 'variant-pill', textContent: variantLabel }) : null,
           playCounterBadge,
           allowExamMode
-            ? el('label', { className: 'exam-mode-toggle' }, examCheckbox, el('span', { textContent: 'Eksamensmodus (maks 2 avspillinger)' }))
+            ? el('label', { className: 'exam-mode-toggle' }, examCheckbox, el('span', { textContent: 'Prøvemodus (maks 2 avspillinger)' }))
             : null,
         ),
       );
@@ -1163,6 +1164,7 @@
 
     sectionEl.append(
       el('h3', { textContent: sectionData.title }),
+      sectionData.examNote ? el('p', { className: 'exam-context-note', textContent: sectionData.examNote }) : null,
       el('p', { className: 'status-note', textContent: sectionData.instruction }),
     );
 
@@ -1301,6 +1303,190 @@
     return trimmed.split(/\s+/u).length;
   }
 
+  function renderClozeLanguageSection(sectionKeyPrefix, sectionData, { sectionId = '', extraClass = '' } = {}) {
+    const questions = sectionData.questions || [];
+    const sectionEl = el('section', {
+      className: `card ${extraClass}`.trim(),
+      id: sectionId || null,
+    });
+
+    sectionEl.append(
+      el('h3', { textContent: sectionData.title }),
+      sectionData.examNote ? el('p', { className: 'exam-context-note', textContent: sectionData.examNote }) : null,
+      el('p', { className: 'status-note', textContent: sectionData.instruction }),
+    );
+
+    const shuffledQuestions = questions.map((q, qIdx) => {
+      const answerKey = `${sectionKeyPrefix}:${qIdx}`;
+      return {
+        q,
+        qIdx,
+        answerKey,
+        shuffled: getShuffledOptions(answerKey, q.options, q.correctIndex),
+      };
+    });
+
+    const blankButtonsByIndex = new Map();
+    const firstOptionByIndex = new Map();
+    const cardElsByIndex = new Map();
+
+    const passageParagraph = el('p', { lang: 'es', className: 'mb-0 cloze-passage-body' });
+    const parts = String(sectionData.clozeText || '').split(/(\[\[\d+\]\])/g);
+    for (const part of parts) {
+      const match = part.match(/^\[\[(\d+)\]\]$/);
+      if (match) {
+        const blankNumber = Number(match[1]);
+        const qIdx = blankNumber - 1;
+        const blankBtn = el('button', {
+          type: 'button',
+          className: 'cloze-blank-btn',
+          lang: 'es',
+          dataset: { clozeBlank: String(blankNumber) },
+          textContent: `[${blankNumber}] ___`,
+          'aria-label': `Luke ${blankNumber}: ubesvart. Gå til oppgave ${blankNumber}`,
+          onClick: () => {
+            const cardEl = cardElsByIndex.get(qIdx);
+            if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+              cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            const firstOpt = firstOptionByIndex.get(qIdx);
+            if (firstOpt) firstOpt.focus();
+          },
+        });
+        blankButtonsByIndex.set(qIdx, blankBtn);
+        passageParagraph.append(blankBtn);
+      } else if (part) {
+        passageParagraph.append(document.createTextNode(part));
+      }
+    }
+
+    sectionEl.append(
+      el(
+        'article',
+        { className: 'reading-passage cloze-passage' },
+        sectionData.clozeTitle ? el('h4', { lang: 'es', className: 'mt-0', textContent: sectionData.clozeTitle }) : null,
+        passageParagraph,
+      ),
+    );
+
+    const scoreEl = el('p', {
+      className: 'status-note font-bold hidden',
+      role: 'status',
+      'aria-live': 'polite',
+    });
+
+    const updateScore = () => {
+      let answeredCount = 0;
+      let correctCount = 0;
+      for (const item of shuffledQuestions) {
+        const chosen = quizAnswers[item.answerKey];
+        if (typeof chosen === 'number') {
+          answeredCount += 1;
+          if (chosen === item.shuffled.correctIndex) correctCount += 1;
+        }
+      }
+      if (answeredCount > 0) {
+        scoreEl.classList.remove('hidden');
+        scoreEl.textContent = `Resultat så langt: ${correctCount} av ${questions.length} riktige (${answeredCount} besvart).`;
+      } else {
+        scoreEl.classList.add('hidden');
+        scoreEl.textContent = '';
+      }
+    };
+
+    const syncBlankButton = (qIdx, shuffled) => {
+      const blankBtn = blankButtonsByIndex.get(qIdx);
+      if (!blankBtn) return;
+      const blankNumber = qIdx + 1;
+      const chosen = quizAnswers[`${sectionKeyPrefix}:${qIdx}`];
+      blankBtn.classList.remove('is-correct', 'is-wrong');
+      if (typeof chosen !== 'number') {
+        blankBtn.textContent = `[${blankNumber}] ___`;
+        blankBtn.setAttribute('aria-label', `Luke ${blankNumber}: ubesvart. Gå til oppgave ${blankNumber}`);
+        return;
+      }
+      const chosenWord = shuffled.options[chosen];
+      const isRight = chosen === shuffled.correctIndex;
+      if (isRight) {
+        blankBtn.classList.add('is-correct');
+        blankBtn.textContent = `[${blankNumber}] ✓ ${chosenWord}`;
+        blankBtn.setAttribute('aria-label', `Luke ${blankNumber}: riktig, ${chosenWord}`);
+      } else {
+        blankBtn.classList.add('is-wrong');
+        blankBtn.textContent = `[${blankNumber}] ✗ ${chosenWord}`;
+        blankBtn.setAttribute('aria-label', `Luke ${blankNumber}: feil, valgte ${chosenWord}`);
+      }
+    };
+
+    shuffledQuestions.forEach(({ q, qIdx, answerKey, shuffled }) => {
+      const qBox = el('div', { className: 'quiz-question', dataset: { clozeQuestion: String(qIdx + 1) } });
+      cardElsByIndex.set(qIdx, qBox);
+      const hintMatch = String(q.prompt || '').match(/^(.*?)\s+(\([^)]+\))$/);
+      const spanishPrompt = hintMatch ? hintMatch[1] : q.prompt;
+      const norwegianHint = hintMatch ? ` ${hintMatch[2]}` : '';
+      qBox.append(
+        el(
+          'strong',
+          null,
+          document.createTextNode(`Luke ${qIdx + 1}: `),
+          el('span', { lang: 'es', textContent: spanishPrompt }),
+          norwegianHint ? document.createTextNode(norwegianHint) : null,
+        ),
+      );
+
+      const optsEl = el('div', { className: 'quiz-options' });
+      const feedbackEl = el('div', { className: 'quiz-feedback hidden', role: 'status', 'aria-live': 'polite' });
+      const optionButtons = [];
+
+      const paintQuestion = () => {
+        const chosen = quizAnswers[answerKey];
+        const hasChosen = typeof chosen === 'number';
+        optionButtons.forEach((btn, oIdx) => {
+          btn.className = 'quiz-option-btn';
+          if (hasChosen && chosen === oIdx) {
+            btn.classList.add(oIdx === shuffled.correctIndex ? 'selected-correct' : 'selected-wrong');
+          }
+        });
+        if (hasChosen) {
+          const isRight = chosen === shuffled.correctIndex;
+          const tagPrefix = q.grammarTag ? `[${q.grammarTag}] ` : '';
+          feedbackEl.className = `quiz-feedback ${isRight ? 'ok' : 'wrong'}`;
+          feedbackEl.textContent = `${tagPrefix}${isRight ? 'Riktig!' : `Ikke helt. Riktig svar: ${shuffled.options[shuffled.correctIndex]}.`} ${q.explanation}`;
+        } else {
+          feedbackEl.className = 'quiz-feedback hidden';
+          feedbackEl.textContent = '';
+        }
+        syncBlankButton(qIdx, shuffled);
+      };
+
+      shuffled.options.forEach((optText, oIdx) => {
+        const btn = el('button', {
+          type: 'button',
+          className: 'quiz-option-btn',
+          lang: 'es',
+          textContent: optText,
+          onClick: () => {
+            quizAnswers[answerKey] = oIdx;
+            paintQuestion();
+            updateScore();
+            btn.focus();
+          },
+        });
+        if (oIdx === 0) firstOptionByIndex.set(qIdx, btn);
+        optionButtons.push(btn);
+        optsEl.append(btn);
+      });
+
+      paintQuestion();
+      qBox.append(optsEl, feedbackEl);
+      sectionEl.append(qBox);
+    });
+
+    updateScore();
+    sectionEl.append(scoreEl);
+    return sectionEl;
+  }
+
   function renderVgsTrack(trackId) {
     const track = DATA.tracks[trackId];
     const sets = track.sets;
@@ -1311,14 +1497,29 @@
 
     const container = el('div');
 
-    const jumpLinks = [];
-    if (activeSet.listeningTask) jumpLinks.push({ id: 'section-lytting', label: 'Del 1A: Lytting' });
-    jumpLinks.push(
+    const jumpLinks = [
       { id: 'section-lesing', label: 'Del 1A: Lesing' },
       { id: 'section-sprak', label: 'Del 1B: Språk' },
       { id: 'section-skriving', label: 'Del 2: Skriving' },
-    );
+    ];
+    if (activeSet.listeningTask) jumpLinks.push({ id: 'section-lytting', label: 'Ekstra: Lytting' });
     if (activeSet.oralTask) jumpLinks.push({ id: 'section-muntlig', label: 'Muntlig' });
+
+    const tenseCtaByTrack = {
+      'vgs-1': {
+        label: 'Åpne Hurtigtrener for gerundium og preteritum',
+        categoryId: 'gerundio',
+      },
+      'vgs-2': {
+        label: 'Åpne Hurtigtrener for preteritum og imperfektum',
+        categoryId: 'kontrast',
+      },
+      'vgs-3': {
+        label: 'Åpne Hurtigtrener for pluskvamperfektum og konjunktiv',
+        categoryId: 'pluskvamperfektum-subjuntivo',
+      },
+    };
+    const tenseCta = tenseCtaByTrack[trackId] || tenseCtaByTrack['vgs-2'];
 
     container.append(
       renderSectionJumpNav(jumpLinks),
@@ -1333,8 +1534,11 @@
           el('button', {
             type: 'button',
             className: 'btn-secondary',
-            textContent: 'Åpne Hurtigtrener for preteritum og imperfektum',
-            onClick: () => switchTrack('tider'),
+            textContent: tenseCta.label,
+            onClick: () => {
+              selectedTenseCategoryId = tenseCta.categoryId;
+              switchTrack('tider');
+            },
           }),
         ),
       ),
@@ -1369,15 +1573,6 @@
       ),
     );
 
-    if (activeSet.listeningTask) {
-      container.append(
-        renderQuizSection(`${trackId}:${activeSet.id}:listen`, activeSet.listeningTask, {
-          sectionId: 'section-lytting',
-          extraClass: 'no-print',
-        }),
-      );
-    }
-
     container.append(
       renderQuizSection(`${trackId}:${activeSet.id}:read`, activeSet.readingTask, {
         sectionId: 'section-lesing',
@@ -1385,10 +1580,15 @@
       }),
     );
     container.append(
-      renderQuizSection(`${trackId}:${activeSet.id}:lang`, activeSet.languageTask, {
-        sectionId: 'section-sprak',
-        extraClass: 'no-print',
-      }),
+      activeSet.languageTask?.clozeText
+        ? renderClozeLanguageSection(`${trackId}:${activeSet.id}:lang`, activeSet.languageTask, {
+            sectionId: 'section-sprak',
+            extraClass: 'no-print',
+          })
+        : renderQuizSection(`${trackId}:${activeSet.id}:lang`, activeSet.languageTask, {
+            sectionId: 'section-sprak',
+            extraClass: 'no-print',
+          }),
     );
 
     const wt = activeSet.writingTask;
@@ -1416,11 +1616,16 @@
     const wordCounterBar = el('div', { className: 'word-counter-bar', id: 'vgsWordCounterBar' });
     const updateWordCounter = () => {
       const words = countWords(writingTextarea.value);
-      const meetsMin = words >= wt.targetMin;
-      wordCounterBar.className = `word-counter-bar ${meetsMin ? 'in-range' : ''}`;
-      wordCounterBar.textContent = meetsMin
-        ? `Antall ord: ${words} (god lengde, veiledende mål: ${wt.targetMin} til ${wt.targetMax} ord)`
-        : `Antall ord: ${words} (mål: ${wt.targetMin} til ${wt.targetMax} ord)`;
+      if (words > wt.targetMax) {
+        wordCounterBar.className = 'word-counter-bar over-range';
+        wordCounterBar.textContent = `Antall ord: ${words} (over veiledende grense på ${wt.targetMax} ord, vurder å stramme inn teksten)`;
+      } else if (words >= wt.targetMin) {
+        wordCounterBar.className = 'word-counter-bar in-range';
+        wordCounterBar.textContent = `Antall ord: ${words} (god lengde, veiledende mål: ${wt.targetMin} til ${wt.targetMax} ord)`;
+      } else {
+        wordCounterBar.className = 'word-counter-bar';
+        wordCounterBar.textContent = `Antall ord: ${words} (mål: ${wt.targetMin} til ${wt.targetMax} ord)`;
+      }
     };
     updateWordCounter();
 
@@ -1478,8 +1683,17 @@
           onClick: () => window.print(),
         }),
       ),
-      el('h4', { className: 'my-md no-print', textContent: 'Sjekkliste før innlevering' }),
-      el('ul', { className: 'no-print' }, wt.checklist.map((c) => el('li', { textContent: c }))),
+      el('h4', { className: 'my-md no-print', textContent: 'Egenvurdering etter UDIRs vurderingskriterier' }),
+      el(
+        'ul',
+        { className: 'udir-checklist no-print' },
+        wt.checklist.map((c) => {
+          if (c && typeof c === 'object' && c.criterion) {
+            return el('li', null, el('strong', { textContent: `${c.criterion}: ` }), document.createTextNode(c.detail || ''));
+          }
+          return el('li', { textContent: String(c) });
+        }),
+      ),
       el(
         'details',
         { className: 'no-print mt-md' },
@@ -1509,6 +1723,15 @@
       ),
     );
     container.append(writingCard);
+
+    if (activeSet.listeningTask) {
+      container.append(
+        renderQuizSection(`${trackId}:${activeSet.id}:listen`, activeSet.listeningTask, {
+          sectionId: 'section-lytting',
+          extraClass: 'no-print',
+        }),
+      );
+    }
 
     if (activeSet.oralTask) {
       container.append(
@@ -1679,7 +1902,7 @@
     audioPlayback.listeners.clear();
     if (activeTrack === '10-trinn') {
       root.replaceChildren(renderTenTrinnTrack());
-    } else if (activeTrack === 'vgs-1' || activeTrack === 'vgs-2') {
+    } else if (activeTrack === 'vgs-1' || activeTrack === 'vgs-2' || activeTrack === 'vgs-3') {
       root.replaceChildren(renderVgsTrack(activeTrack));
     } else {
       root.replaceChildren(renderTenseTrainerTrack());

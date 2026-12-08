@@ -48,7 +48,7 @@ export function collectExamAudioItems(data) {
   }
 
   const vgsItems = [];
-  for (const trackId of ['vgs-1', 'vgs-2']) {
+  for (const trackId of ['vgs-1', 'vgs-2', 'vgs-3']) {
     for (const set of data?.tracks?.[trackId]?.sets || []) {
       const lt = set.listeningTask;
       if (!lt) continue;

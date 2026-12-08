@@ -202,12 +202,19 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
   }
 
   let listeningTasksCount = 0;
-  for (const vgsId of ['vgs-1', 'vgs-2']) {
+  let vgs1ListeningCount = 0;
+  let vgs2ListeningCount = 0;
+  let vgs3ListeningCount = 0;
+
+  for (const vgsId of ['vgs-1', 'vgs-2', 'vgs-3']) {
     const sets = data.tracks[vgsId]?.sets;
     assert.equal(sets.length, 3, `expected 3 exam sets for ${vgsId}`);
     for (const set of sets) {
       if (set.listeningTask) {
         listeningTasksCount += 1;
+        if (vgsId === 'vgs-1') vgs1ListeningCount += 1;
+        if (vgsId === 'vgs-2') vgs2ListeningCount += 1;
+        if (vgsId === 'vgs-3') vgs3ListeningCount += 1;
         assert.match(set.listeningTask.variantLabel, /\(es-(?:ES|MX|CO)\)/);
         assert.ok(set.listeningTask.questions.length >= 4);
         assert.match(set.listeningTask.expectedAudioPath, /^audio\/eksamen\/vgs\/[a-z0-9-]+\.mp3$/);
@@ -218,24 +225,86 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
       }
       assert.equal(set.readingTask.questions.length, 5);
       assert.ok(set.languageTask.questions.length >= 5);
+
+      if (vgsId === 'vgs-2' || vgsId === 'vgs-3') {
+        const clozeMatches = String(set.languageTask.clozeText || '').match(/\[\[\d+\]\]/g) || [];
+        assert.ok(clozeMatches.length >= 8, `expected >= 8 cloze gaps in ${vgsId}:${set.id}`);
+        assert.equal(
+          clozeMatches.length,
+          set.languageTask.questions.length,
+          `cloze gap count must match questions length in ${vgsId}:${set.id}`,
+        );
+        for (let idx = 0; idx < clozeMatches.length; idx += 1) {
+          assert.equal(clozeMatches[idx], `[[${idx + 1}]]`, `expected sequential token [[${idx + 1}]] in ${vgsId}:${set.id}`);
+        }
+        for (const q of set.languageTask.questions) {
+          assert.ok(typeof q.grammarTag === 'string' && q.grammarTag.length > 0, `expected grammarTag in ${vgsId}:${set.id}`);
+        }
+      }
+
       assert.ok(set.writingTask.targetMin < set.writingTask.targetMax);
+      assert.equal(set.writingTask.checklist.length, 4, `expected 4 UDIR criteria in ${vgsId}:${set.id}`);
+      for (const item of set.writingTask.checklist) {
+        assert.ok(item && typeof item.criterion === 'string' && item.criterion.length > 0);
+        assert.ok(item && typeof item.detail === 'string' && item.detail.length > 0);
+      }
+
       assert.ok(set.writingTask.models.length >= 2);
+      for (const m of set.writingTask.models) {
+        const commentWordMatch = String(m.comment || '').match(/(\d+)\s+ord\b/);
+        if (commentWordMatch) {
+          assert.equal(
+            countWords(m.text),
+            Number(commentWordMatch[1]),
+            `expected ${vgsId}:${set.id} model comment word count (${commentWordMatch[1]}) to match actual (${countWords(m.text)})`,
+          );
+        }
+      }
       const topModel = set.writingTask.models[set.writingTask.models.length - 1];
-      const minExpectedWords = vgsId === 'vgs-1' ? 120 : 220;
-      assert.ok(
-        countWords(topModel.text) >= minExpectedWords,
-        `expected ${vgsId}:${set.id} top model >= ${minExpectedWords} words, got ${countWords(topModel.text)}`,
-      );
+      const topWords = countWords(topModel.text);
+      if (vgsId === 'vgs-1') {
+        assert.ok(topWords >= 120, `expected vgs-1:${set.id} top model >= 120 words, got ${topWords}`);
+      } else if (vgsId === 'vgs-2') {
+        assert.ok(set.writingTask.targetMax <= 200, `expected vgs-2:${set.id} targetMax <= 200`);
+        assert.ok(topWords >= 150 && topWords <= 205, `expected vgs-2:${set.id} top model 150..205 words, got ${topWords}`);
+      } else {
+        assert.ok(set.writingTask.targetMin >= 220, `expected vgs-3:${set.id} targetMin >= 220`);
+        assert.ok(topWords >= 220, `expected vgs-3:${set.id} top model >= 220 words, got ${topWords}`);
+      }
       assert.ok(set.oralTask.questions.length >= 2);
     }
   }
-  assert.equal(listeningTasksCount, 4, 'expected 4 VGS Del 1A listening tasks across VGS I and VGS II');
+  assert.equal(listeningTasksCount, 4, 'expected 4 VGS listening tasks across VGS I and VGS III');
+  assert.equal(vgs1ListeningCount, 2, 'expected 2 listening tasks in vgs-1');
+  assert.equal(vgs2ListeningCount, 0, 'expected 0 listening tasks in vgs-2');
+  assert.equal(vgs3ListeningCount, 2, 'expected 2 listening tasks in vgs-3');
+
+  const vgs2Titles = new Set(data.tracks['vgs-2'].sets.map((s) => s.readingTask.textTitle));
+  for (const s of data.tracks['vgs-3'].sets) {
+    assert.equal(vgs2Titles.has(s.readingTask.textTitle), false, `vgs-3:${s.id} must not share readingTask title with vgs-2`);
+  }
+
+  const vgs2Serialized = JSON.stringify(data.tracks['vgs-2']).toLowerCase();
+  assert.equal(vgs2Serialized.includes('subjuntivo'), false, 'vgs-2 must not mention subjuntivo');
+  assert.equal(vgs2Serialized.includes('pluscuamperfecto'), false, 'vgs-2 must not mention pluscuamperfecto');
+  assert.equal(vgs2Serialized.includes('pluskvamperfektum'), false, 'vgs-2 must not mention pluskvamperfektum');
+
+  const vgs3Serialized = JSON.stringify(data.tracks['vgs-3']).toLowerCase();
+  assert.equal(vgs3Serialized.includes('pluscuamperfecto'), true, 'vgs-3 must cover pluscuamperfecto');
+  assert.equal(vgs3Serialized.includes('subjuntivo'), true, 'vgs-3 must cover subjuntivo');
+  assert.equal(
+    data.tracks['vgs-3'].sets.some((s) => s.languageTask.questions.some((q) => q.grammarTag === 'Kondisjonalis')),
+    true,
+    'vgs-3 must cover Kondisjonalis in Del 1B cloze questions',
+  );
 
   const cats = data.tenseTrainer?.categories;
-  assert.equal(cats.length, 4);
+  assert.equal(cats.length, 5);
   for (const cat of cats) {
     assert.ok(cat.items.length >= 6, `expected >= 6 items for tense category ${cat.id}`);
   }
+  const plusCat = cats.find((c) => c.id === 'pluskvamperfektum-subjuntivo');
+  assert.ok(plusCat && plusCat.items.length >= 8, 'expected >= 8 items for pluskvamperfektum-subjuntivo');
 });
 
 test('getShuffledOptions distributes correct answers across multiple button slots', async () => {
@@ -244,7 +313,7 @@ test('getShuffledOptions distributes correct answers across multiple button slot
   assert.equal(typeof shuffle, 'function');
 
   const positions = new Set();
-  for (const vgsId of ['vgs-1', 'vgs-2']) {
+  for (const vgsId of ['vgs-1', 'vgs-2', 'vgs-3']) {
     for (const set of data.tracks[vgsId].sets) {
       set.languageTask.questions.forEach((q, idx) => {
         const res = shuffle(`${vgsId}:${set.id}:lang:${idx}`, q.options, q.correctIndex);

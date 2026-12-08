@@ -44,6 +44,10 @@ for (const viewport of [
       // 1. Eksamensverkstedet: 10. trinn
       await page.goto(`${server.url}/eksamen/`);
       await expect(page.getByRole('heading', { name: 'Eksamensverksted i spansk' })).toBeVisible();
+      await expect(page.locator('#for-spansklaereren')).toBeVisible();
+      await expect(page.locator('#examTeacherBridgeTitle')).toContainText('Bruker du Eksamensverkstedet med klassen?');
+      await expect(page.locator('#for-spansklaereren').getByRole('link', { name: 'Send tilbakemelding til ole@spansk123.no' })).toHaveAttribute('href', /^mailto:ole@spansk123\.no\?/);
+      await expect(page.locator('#for-spansklaereren').getByRole('link', { name: 'Se Skolepakke med Feide og DBA' })).toHaveAttribute('href', '../laerer/index.html#til-avdelingsleder');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
       // Verify outline builder with accents, long-press, hint, phrase bank, persistence, print mirror, two-step clear, and random draw
@@ -124,9 +128,17 @@ for (const viewport of [
       await expect(page.locator('#vgsWritingPrintMirror')).toContainText('Hola Lucía me llamo Nora');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
-      await page.getByRole('button', { name: /VGS Spansk II/ }).click();
-      await expect(page.getByRole('heading', { name: /VGS Spansk II og viderekommende/ })).toBeVisible();
-      await expect(page.locator('#section-lytting')).toContainText('Spania (es-ES)');
+      await page.getByRole('button', { name: 'VGS Spansk II', exact: true }).click();
+      await expect(page.getByRole('heading', { name: /VGS Spansk II: Skriftlig og muntlig eksamen/ })).toBeVisible();
+      await expect(page.locator('#section-lytting')).toHaveCount(0);
+      await expect(page.locator('#section-sprak .cloze-passage')).toBeVisible();
+      await expect(page.locator('#section-sprak')).not.toContainText('[Imperfektum]');
+      const vgs2Blank1Opt = page.locator('#section-sprak .quiz-question').first().locator('.quiz-option-btn').first();
+      await vgs2Blank1Opt.click();
+      await expect(vgs2Blank1Opt).toBeFocused();
+      await expect(page.locator('#section-sprak button[data-cloze-blank="1"]')).toHaveText(/\[1\] [✓✗] /);
+      await expect(page.locator('#section-sprak .quiz-feedback').first()).toContainText('[Imperfektum]');
+
       await expect(page.locator('#vgsWritingAccentHint')).toBeVisible();
       const vgs2Writing = page.locator('#vgsWritingTextarea');
       await expect(vgs2Writing).toHaveAccessibleDescription(/Hold inne.*a → á/);
@@ -135,8 +147,22 @@ for (const viewport of [
       await page.waitForTimeout(450);
       await page.keyboard.up('a');
       await expect(vgs2Writing).toHaveValue('á');
+      const overMaxWords = Array.from({ length: 205 }, (_, i) => `palabra${i}`).join(' ');
+      await vgs2Writing.fill(overMaxWords);
+      await expect(page.locator('#vgsWordCounterBar')).toHaveClass(/over-range/);
 
-      // 3. Utvidede tider (gerundium og preteritum)
+      await page.getByRole('button', { name: 'VGS Spansk III', exact: true }).click();
+      await expect(page.getByRole('heading', { name: /VGS Spansk III: Eksamenstrener/ })).toBeVisible();
+      await expect(page.locator('#section-lytting')).toContainText('Spania (es-ES)');
+      await expect(page.locator('#section-lytting')).toContainText('Prøvemodus');
+      await expect(page.locator('#section-sprak .cloze-passage')).toBeVisible();
+      const vgs3Blank1Opt = page.locator('#section-sprak .quiz-question').first().locator('.quiz-option-btn').first();
+      await vgs3Blank1Opt.click();
+      await expect(page.locator('#section-sprak button[data-cloze-blank="1"]')).toHaveText(/\[1\] [✓✗] /);
+      await page.locator('.rule-banner .vgs-tense-cta button').click();
+
+      // 3. Utvidede tider (gerundium, preteritum, pluskvamperfektum og konjunktiv)
+      await expect(page.getByRole('button', { name: /Pluskvamperfektum/ })).toHaveAttribute('aria-pressed', 'true');
       await page.getByRole('button', { name: 'Utvidede tider', exact: true }).click();
       const firstTenseOpt = page.locator('.quiz-question').first().locator('.quiz-option-btn').first();
       await firstTenseOpt.click();
