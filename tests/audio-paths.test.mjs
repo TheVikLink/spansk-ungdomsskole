@@ -37,6 +37,13 @@ test('every listening, dictation, approved word, and active exam audio URL match
   for (const entry of approvedWordAudio.entries || []) {
     if (!tracked.has(entry.path)) missing.push(entry.path);
   }
+  const listeningCatalog = JSON.parse(readFileSync('src/data/listening-stories.json', 'utf8'));
+  for (const story of listeningCatalog.stories || []) {
+    if (story?.fullAudio) {
+      const exactPath = `audio/lyttehistorier/${story.fullAudio}`;
+      if (!tracked.has(exactPath)) missing.push(exactPath);
+    }
+  }
 
   const examContext = { window: {} };
   vm.runInNewContext(readFileSync('eksamen/exam-data.js', 'utf8'), examContext);

@@ -26,9 +26,10 @@ const mediaDirectory = new URL('../server/content-media/', import.meta.url);
 await mkdir(mediaDirectory, { recursive: true });
 
 async function stageSchoolAudio(fullAudio) {
-  const audioBytes = await readFile(new URL(`../audio/lyttehistorier/${fullAudio}`, import.meta.url));
+  const normalizedAudio = String(fullAudio || '').normalize('NFC');
+  const audioBytes = await readFile(new URL(`../audio/lyttehistorier/${normalizedAudio}`, import.meta.url));
   const audioDigest = createHash('sha256').update(audioBytes).digest('hex');
-  const audioExt = path.extname(fullAudio).toLowerCase() === '.mp3' ? '.mp3' : '.wav';
+  const audioExt = path.extname(normalizedAudio).toLowerCase() === '.mp3' ? '.mp3' : '.wav';
   const audioFilename = `${audioDigest}${audioExt}`;
   try {
     const existing = await readFile(new URL(audioFilename, mediaDirectory));
