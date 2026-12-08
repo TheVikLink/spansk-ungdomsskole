@@ -394,6 +394,7 @@
     ungdomsskole: 'u',
     vgs1: '1',
     vgs2: '2',
+    vgs3: '3',
   };
 
   const CODE_TO_LEVEL = {
@@ -403,6 +404,8 @@
     vgs1: 'vgs1',
     '2': 'vgs2',
     vgs2: 'vgs2',
+    '3': 'vgs3',
+    vgs3: 'vgs3',
   };
 
   function normalizeFocus(focus) {

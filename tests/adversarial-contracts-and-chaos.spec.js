@@ -273,7 +273,7 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const guards = await attachRuntimeGuards(page);
 
-    const track = rng.pick(['a0', 'a1', 'a2', 'b1']);
+    const track = rng.pick(['a0', 'a1', 'vgs1', 'vgs2', 'vgs3']);
     await page.goto(server.url);
     await page.locator(`.welcome-track-card[data-welcome-track="${track}"]`).click();
     await page.locator('#studentNameInput').fill(`Kaos-${rng.seed}`);
@@ -490,8 +490,8 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     const guards = await attachRuntimeGuards(page);
 
-    // 1. Onboard som VGS II og fullfør en grammatikkøkt (inkl. kontroll av unike knappenavn)
-    await onboardViaUi(page, 'Kontrakt VGS', 'b1');
+    // 1. Onboard som VGS III og fullfør en grammatikkøkt (inkl. kontroll av unike knappenavn)
+    await onboardViaUi(page, 'Kontrakt VGS', 'vgs3');
     await openNavItem(page, '#navGrammar');
     const konjunktivBtn = page.locator('#grammarTopicGrid button', { hasText: 'Konjunktiv' }).first();
     if (await konjunktivBtn.count()) await konjunktivBtn.click();
@@ -552,12 +552,12 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
     await page.reload();
     await expect(page.locator('#mainApp')).toBeVisible();
     await expect(page.locator('#userName')).toHaveText('Kontrakt VGS');
-    await expect(page.locator('#practiceLevelPill')).toContainText('VGS II');
+    await expect(page.locator('#practiceLevelPill')).toContainText('VGS III');
 
-    // 3. /eksamen/ uten ?spor= skal arve VGS II fra lagret nivå
+    // 3. /eksamen/ uten ?spor= skal arve VGS III fra lagret nivå
     await page.goto(`${server.url}/eksamen/index.html`);
-    const vgs2Tab = page.locator('.track-tab[data-track="vgs-2"]');
-    await expect(vgs2Tab).toHaveAttribute('aria-pressed', 'true');
+    const vgs3Tab = page.locator('.track-tab[data-track="vgs-3"]');
+    await expect(vgs3Tab).toHaveAttribute('aria-pressed', 'true');
     await guards.assertClean('Kontrakt G (backup round-trip, eksamen-arv & grammatikk-knapper)');
   });
 });

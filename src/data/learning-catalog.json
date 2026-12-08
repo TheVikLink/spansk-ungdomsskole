@@ -321,6 +321,14 @@
       "sourceNote": "verb-database"
     },
     {
+      "id": "b1.verbs.imperfecto_subjuntivo",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bøye verb i imperfektum konjunktiv (imperfecto de subjuntivo)",
+      "contentStatus": "ready",
+      "sourceNote": "verb-database"
+    },
+    {
       "id": "a1.adjectives.gender_number",
       "level": "A1",
       "group": "Adjektiv og adverb",
@@ -677,6 +685,30 @@
       "level": "B1",
       "group": "Preposisjoner og bindeord",
       "label": "Bruke avanserte bindeord i drøfting",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.verbs.indicativo_vs_subjuntivo",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Skille mellom indikativ og konjunktiv i kontekst",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.grammar.pasiva_se",
+      "level": "B1",
+      "group": "Setninger og uttrykk",
+      "label": "Bruke passiv og upersonlig se",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "b1.verbs.perifrasis",
+      "level": "B1",
+      "group": "Verb, tid og bøying",
+      "label": "Bruke verbalperifraser (llevar, seguir, dejar de, volver a, acabar de)",
       "contentStatus": "ready",
       "sourceNote": "grammar-topic"
     }

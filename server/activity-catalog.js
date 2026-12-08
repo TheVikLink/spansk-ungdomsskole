@@ -2,6 +2,13 @@ import catalog from './content-catalog.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { evaluateAcceptedTextAnswer } from '../src/domain/answer-grading.js';
+import {
+  SUBJECT_PRONOUNS,
+  getVerbAcceptedForms,
+  getVerbConjugationForms,
+  getVerbPromptPronoun,
+  isImperativeTense,
+} from '../src/domain/verb-conjugation.js';
 
 export const AREAS = Object.freeze({
   vocabulary: 'Ordforråd', grammar: 'Grammatikk', verbs: 'Verbbøying', listening: 'Lytting',
@@ -37,6 +44,8 @@ function isActivitySnapshot(snapshot) {
     && snapshot.questions.every((question) => question && typeof question.id === 'string'
       && typeof question.prompt === 'string' && typeof question.explanation === 'string'
       && typeof question.correctOptionId === 'string' && Array.isArray(question.options)
+      && (question.acceptedAnswers === undefined || (Array.isArray(question.acceptedAnswers)
+        && question.acceptedAnswers.every((entry) => typeof entry === 'string')))
       && question.options.length > 0 && question.options.every((option) => typeof option?.id === 'string' && typeof option?.text === 'string')
       && question.options.some((option) => option.id === question.correctOptionId)));
 }
@@ -83,6 +92,13 @@ function gradeQuestionResponse(area, question, answerId, textAnswer) {
     const correctOption = question.options.find((option) => option.id === question.correctOptionId);
     if (!correctOption) return null;
     const candidates = [correctOption.text];
+    if (Array.isArray(question.acceptedAnswers)) {
+      for (const variant of question.acceptedAnswers) {
+        if (typeof variant === 'string' && variant.trim() && !candidates.includes(variant)) {
+          candidates.push(variant);
+        }
+      }
+    }
     if (area === 'vocabulary') {
       const withoutArticle = correctOption.text.replace(/^(?:el|la|los|las|un|una)\s+/iu, '').trim();
       if (withoutArticle && withoutArticle !== correctOption.text) candidates.push(withoutArticle);
@@ -156,49 +172,110 @@ function grammarQuestions(topicId) {
   });
 }
 
-function verbQuestions(verbFilter = (verb) => !verb.reflexive && (!verb.level || verb.level === 'A0' || verb.level === 'A1'), tenseField = 'presente', tenseLabel = 'presens') {
-  const pronouns = ['yo', 'tú', 'él / ella', 'nosotros / nosotras', 'vosotros / vosotras', 'ellos / ellas'];
-  const refl = ['me', 'te', 'se', 'nos', 'os', 'se'];
-  const selectedVerbs = catalog.verbs.filter((verb) => verbFilter(verb) && Array.isArray(verb[tenseField]));
-  const formatForm = (verb, raw, person) => (verb.reflexive ? `${refl[person]} ${raw}` : raw);
-  const allForms = selectedVerbs.flatMap((verb) => verb[tenseField].map((raw, person) => formatForm(verb, raw, person)));
-  return selectedVerbs.flatMap((verb) => verb[tenseField].map((raw, person) => {
-    const form = formatForm(verb, raw, person);
+const isA1CoreVerb = (verb) => !verb.reflexive && (!verb.level || verb.level === 'A0' || verb.level === 'A1');
+const isUpToA2Verb = (verb) => !verb.level || verb.level === 'A0' || verb.level === 'A1' || verb.level === 'A2';
+const isVgsVerb = (verb) => verb.level === 'A2' || verb.level === 'B1';
+const isAllVerbs = () => true;
+
+function verbQuestions(verbFilter = isA1CoreVerb, tense = 'presente', tenseLabel = 'presens') {
+  const imperative = isImperativeTense(tense);
+  const verbEntries = catalog.verbs
+    .filter((verb) => verbFilter(verb))
+    .map((verb) => ({ verb, forms: getVerbConjugationForms(verb, tense) }))
+    .filter(({ forms }) => forms.some((form) => typeof form === 'string' && form.trim()));
+
+  const allForms = verbEntries.flatMap(({ forms }) => forms.filter((form) => typeof form === 'string' && form.trim()));
+
+  return verbEntries.flatMap(({ verb, forms }) => forms.flatMap((form, person) => {
+    if (typeof form !== 'string' || !form.trim()) return [];
+    const displayPronoun = getVerbPromptPronoun(verb, tense, person);
+    if (!displayPronoun) return [];
+
     const pool = allForms.filter((candidate) => candidate !== form);
     const picks = [];
     let offset = 0;
     while (picks.length < 3 && offset < pool.length * 2) {
-      const candidate = pool[(hashIndex(`${verb.key}:${tenseField}:${person}:${offset}`, pool.length) + offset) % pool.length];
+      const candidate = pool[(hashIndex(`${verb.key}:${tense}:${person}:${offset}`, pool.length) + offset) % pool.length];
       if (candidate !== form && !picks.includes(candidate)) picks.push(candidate);
       offset += 1;
     }
     const options = uniqueOptions([form, ...picks].map((text) => ({ id: text, text })))
-      .sort((a, b) => hashIndex(`${verb.key}:${tenseField}:${person}:${a.id}`, 100000) - hashIndex(`${verb.key}:${tenseField}:${person}:${b.id}`, 100000));
-    const displayPronoun = verb.reflexive ? `${pronouns[person]} (${refl[person]})` : pronouns[person];
-    return {
-      id: `${verb.id}:${tenseField}:${person}`,
+      .sort((a, b) => hashIndex(`${verb.key}:${tense}:${person}:${a.id}`, 100000) - hashIndex(`${verb.key}:${tense}:${person}:${b.id}`, 100000));
+
+    const acceptedAnswers = getVerbAcceptedForms(verb, tense, person);
+    const explanation = imperative
+      ? `${displayPronoun}: ${form} (${verb.translation}).`
+      : `${SUBJECT_PRONOUNS[person]} ${form} (${verb.translation}).`;
+
+    return [{
+      id: `${verb.id}:${tense}:${person}`,
       prompt: `Bøy «${verb.infinitive}» i ${tenseLabel}: ${displayPronoun}`,
       options,
       correctOptionId: form,
-      explanation: `${pronouns[person]} ${form} (${verb.translation}).`,
-    };
+      ...(acceptedAnswers.length > 1 ? { acceptedAnswers } : {}),
+      explanation,
+    }];
   }));
 }
 
-function listeningQuestions() {
-  return catalog.listening.questions.map((question) => ({
-    id: question.id, prompt: question.prompt,
+function listeningStoryQuestions(story) {
+  return (story?.questions || []).map((question) => ({
+    id: question.id,
+    prompt: question.prompt,
     options: question.options.map(({ id, text }) => ({ id, text })),
-    correctOptionId: question.correctOptionId, explanation: question.explanation,
+    correctOptionId: question.correctOptionId,
+    explanation: question.explanation,
   }));
 }
 
 const vocabularyCategories = [...new Set(catalog.vocabulary.map((item) => item.category).filter(Boolean))]
   .sort((a, b) => a.localeCompare(b, 'nb'));
 
-const isVgsVerb = (verb) => verb.level === 'A2' || verb.level === 'B1';
-const vgsPresentQuestions = verbQuestions(isVgsVerb, 'presente', 'presens');
-const vgsIndefinidoQuestions = verbQuestions(isVgsVerb, 'indefinido', 'preteritum (indefinido)');
+const VERB_ACTIVITY_SPECS = [
+  { id: 'verbs.present.v1', title: areas.verbs.title, filter: isA1CoreVerb, tense: 'presente', label: 'presens' },
+  { id: 'verbs.a1.futuro.v1', title: 'Verb (A1) – Fremtid (ir a + infinitiv)', filter: isA1CoreVerb, tense: 'futuro', label: 'fremtid (ir a)' },
+  { id: 'verbs.a1.perfecto.v1', title: 'Verb (A1) – Presens perfektum', filter: isA1CoreVerb, tense: 'perfecto', label: 'presens perfektum' },
+  { id: 'verbs.a1.gerundio.v1', title: 'Verb (A1) – Gerundium (estar + -ando/-iendo)', filter: isA1CoreVerb, tense: 'gerundio', label: 'gerundium' },
+  { id: 'verbs.vgs.present.v1', title: 'Verb (A2–B1) – Presens', filter: isVgsVerb, tense: 'presente', label: 'presens' },
+  { id: 'verbs.vgs.indefinido.v1', title: 'Verb (A2–B1) – Preteritum (indefinido)', filter: isAllVerbs, tense: 'indefinido', label: 'preteritum (indefinido)' },
+  { id: 'verbs.vgs.imperfecto.v1', title: 'Verb (A2) – Imperfektum (imperfecto)', filter: isUpToA2Verb, tense: 'imperfecto', label: 'imperfektum (imperfecto)' },
+  { id: 'verbs.vgs.futuro-simple.v1', title: 'Verb (B1) – Fremtid (futuro simple)', filter: isAllVerbs, tense: 'futuroSimple', label: 'fremtid (futuro simple)' },
+  { id: 'verbs.vgs.condicional.v1', title: 'Verb (B1) – Kondisjonalis', filter: isAllVerbs, tense: 'condicional', label: 'kondisjonalis' },
+  { id: 'verbs.vgs.imperativo-afirmativo.v1', title: 'Verb (B1) – Imperativ (bekreftende)', filter: isAllVerbs, tense: 'imperativoAfirmativo', label: 'bekreftende imperativ' },
+  { id: 'verbs.vgs.imperativo-negativo.v1', title: 'Verb (B1) – Imperativ (nektende)', filter: isAllVerbs, tense: 'imperativoNegativo', label: 'nektende imperativ' },
+  { id: 'verbs.vgs.subjuntivo.v1', title: 'Verb (B1) – Presens konjunktiv (subjuntivo)', filter: isAllVerbs, tense: 'subjuntivo', label: 'presens konjunktiv (subjuntivo)' },
+  { id: 'verbs.vgs.pluscuamperfecto.v1', title: 'Verb (B1) – Pluskvamperfektum', filter: isAllVerbs, tense: 'pluscuamperfecto', label: 'pluskvamperfektum' },
+  { id: 'verbs.vgs.imperfecto-subjuntivo.v1', title: 'Verb (B1) – Imperfektum konjunktiv (imperfecto de subjuntivo)', filter: isAllVerbs, tense: 'imperfectoSubjuntivo', label: 'imperfektum konjunktiv (imperfecto de subjuntivo)' },
+];
+
+const builtVerbActivities = VERB_ACTIVITY_SPECS
+  .map((spec) => ({
+    id: spec.id,
+    area: 'verbs',
+    title: spec.title,
+    questions: verbQuestions(spec.filter, spec.tense, spec.label),
+  }))
+  .filter((activity) => activity.questions.length > 0);
+
+const catalogListeningStories = Array.isArray(catalog.listeningStories) && catalog.listeningStories.length > 0
+  ? catalog.listeningStories
+  : (catalog.listening ? [catalog.listening] : []);
+
+const builtListeningActivities = catalogListeningStories
+  .map((story) => {
+    const questions = listeningStoryQuestions(story);
+    const audio = story.audio?.startsWith('/') ? story.audio : `/${story.audio}`;
+    const isLegacyPrimary = story.id === 'leo-sevilla';
+    const levelPrefix = !isLegacyPrimary && story.level ? ` (${story.level})` : '';
+    return {
+      id: `listening.${story.id}.v1`,
+      area: 'listening',
+      title: `Lytting${levelPrefix} – ${story.title}`,
+      audio,
+      questions,
+    };
+  })
+  .filter((activity) => activity.questions.length > 0);
 
 const allQuestions = {
   'vocabulary.all.v1': vocabularyQuestions(),
@@ -206,13 +283,11 @@ const allQuestions = {
     `vocabulary.${categorySlug(category)}.v1`,
     vocabularyCategoryQuestions(category),
   ])),
-  'verbs.present.v1': verbQuestions(),
-  ...(vgsPresentQuestions.length ? { 'verbs.vgs.present.v1': vgsPresentQuestions } : {}),
-  ...(vgsIndefinidoQuestions.length ? { 'verbs.vgs.indefinido.v1': vgsIndefinidoQuestions } : {}),
-  'listening.leo-sevilla.v1': listeningQuestions(),
   ...Object.fromEntries([...new Set(catalog.grammar.map((item) => item.topicId))].map((topicId) => [
     `grammar.${topicId}.v1`, grammarQuestions(topicId),
   ])),
+  ...Object.fromEntries(builtVerbActivities.map((activity) => [activity.id, activity.questions])),
+  ...Object.fromEntries(builtListeningActivities.map((activity) => [activity.id, activity.questions])),
 };
 
 export const activities = Object.freeze([
@@ -237,10 +312,8 @@ export const activities = Object.freeze([
       questions: allQuestions[`grammar.${topicId}.v1`],
     };
   }),
-  { id: 'verbs.present.v1', area: 'verbs', title: areas.verbs.title, questions: allQuestions['verbs.present.v1'] },
-  ...(vgsPresentQuestions.length ? [{ id: 'verbs.vgs.present.v1', area: 'verbs', title: 'Verb (A2–B1) – Presens', questions: vgsPresentQuestions }] : []),
-  ...(vgsIndefinidoQuestions.length ? [{ id: 'verbs.vgs.indefinido.v1', area: 'verbs', title: 'Verb (A2–B1) – Preteritum (indefinido)', questions: vgsIndefinidoQuestions }] : []),
-  { id: 'listening.leo-sevilla.v1', area: 'listening', title: `Lytting – ${catalog.listening.title}`, audio: catalog.listening.audio.startsWith('/') ? catalog.listening.audio : `/${catalog.listening.audio}`, questions: allQuestions['listening.leo-sevilla.v1'] },
+  ...builtVerbActivities,
+  ...builtListeningActivities,
 ]);
 
 export function listActivities() {

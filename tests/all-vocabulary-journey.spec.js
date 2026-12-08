@@ -7,7 +7,11 @@ import { openNavItem } from './helpers/nav.js';
 const appUrl = pathToFileURL(path.resolve('index.html')).href;
 const VGS_VOCAB_CATEGORIES = new Set([
   'teknologi-medier', 'helse-livsstil', 'utdanning-arbeid',
+  'hverdagsliv-bolig', 'reise-transport', 'følelser-relasjoner',
   'klima-miljø', 'samfunn-politikk', 'kultur-identitet', 'argumentasjon',
+  'økonomi-forbruk', 'medier-kildekritikk', 'arbeidsliv-fremtid',
+  'kollokasjoner-verb', 'kollokasjoner-preposisjoner',
+  'samfunn-historie', 'drøfting-nyansering',
 ]);
 const entries = JSON.parse(readFileSync('data/vocabulary-canonical-review.json', 'utf8')).entries
   .filter(entry => !VGS_VOCAB_CATEGORIES.has(entry.kategori));

@@ -12616,6 +12616,6174 @@
           "explicar"
         ]
       }
+    },
+    {
+      "id": "vocab-0824",
+      "norsk": "leilighet",
+      "spansk": "el piso",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "leilighet",
+          "leiligheten"
+        ],
+        "no-es": [
+          "el piso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0825",
+      "norsk": "husleie",
+      "spansk": "el alquiler",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "husleie",
+          "husleien",
+          "leie"
+        ],
+        "no-es": [
+          "el alquiler"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0826",
+      "norsk": "nabolag",
+      "spansk": "el barrio",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "nabolag",
+          "nabolaget",
+          "bydel"
+        ],
+        "no-es": [
+          "el barrio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0827",
+      "norsk": "nabo",
+      "spansk": "el vecino",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "nabo",
+          "naboen"
+        ],
+        "no-es": [
+          "el vecino"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0828",
+      "norsk": "nøkkel",
+      "spansk": "la llave",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "nøkkel",
+          "nøkkelen"
+        ],
+        "no-es": [
+          "la llave"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0829",
+      "norsk": "trapp",
+      "spansk": "la escalera",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "trapp",
+          "trappen",
+          "trappa"
+        ],
+        "no-es": [
+          "la escalera"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0830",
+      "norsk": "heis",
+      "spansk": "el ascensor",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "heis",
+          "heisen"
+        ],
+        "no-es": [
+          "el ascensor"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0831",
+      "norsk": "balkong",
+      "spansk": "el balcón",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "balkong",
+          "balkongen"
+        ],
+        "no-es": [
+          "el balcón"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0832",
+      "norsk": "terrasse",
+      "spansk": "la terraza",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "terrasse",
+          "terrassen"
+        ],
+        "no-es": [
+          "la terraza"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0833",
+      "norsk": "garasje",
+      "spansk": "el garaje",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "garasje",
+          "garasjen"
+        ],
+        "no-es": [
+          "el garaje"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0834",
+      "norsk": "bygning",
+      "spansk": "el edificio",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "bygning",
+          "bygningen",
+          "bygg"
+        ],
+        "no-es": [
+          "el edificio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0835",
+      "norsk": "tak",
+      "spansk": "el techo",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "tak",
+          "taket"
+        ],
+        "no-es": [
+          "el techo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0836",
+      "norsk": "gulv",
+      "spansk": "el suelo",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "gulv",
+          "gulvet"
+        ],
+        "no-es": [
+          "el suelo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0837",
+      "norsk": "vegg",
+      "spansk": "la pared",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "vegg",
+          "veggen"
+        ],
+        "no-es": [
+          "la pared"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0838",
+      "norsk": "oppvarming",
+      "spansk": "la calefacción",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "oppvarming",
+          "oppvarmingen"
+        ],
+        "no-es": [
+          "la calefacción"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0839",
+      "norsk": "strøm",
+      "spansk": "la electricidad",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "strøm",
+          "strømmen",
+          "elektrisitet"
+        ],
+        "no-es": [
+          "la electricidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0840",
+      "norsk": "søppel",
+      "spansk": "la basura",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "søppel",
+          "søppelet",
+          "avfall"
+        ],
+        "no-es": [
+          "la basura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0841",
+      "norsk": "vaskemaskin",
+      "spansk": "la lavadora",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "vaskemaskin",
+          "vaskemaskinen"
+        ],
+        "no-es": [
+          "la lavadora"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0842",
+      "norsk": "flytting",
+      "spansk": "la mudanza",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "flytting",
+          "flyttingen"
+        ],
+        "no-es": [
+          "la mudanza"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0843",
+      "norsk": "regning",
+      "spansk": "la factura",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "regning",
+          "regningen",
+          "faktura"
+        ],
+        "no-es": [
+          "la factura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0844",
+      "norsk": "pris",
+      "spansk": "el precio",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "pris",
+          "prisen"
+        ],
+        "no-es": [
+          "el precio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0845",
+      "norsk": "rabatt",
+      "spansk": "el descuento",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "rabatt",
+          "rabatten"
+        ],
+        "no-es": [
+          "el descuento"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0846",
+      "norsk": "bankkort",
+      "spansk": "la tarjeta",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "bankkort",
+          "bankkortet",
+          "kort"
+        ],
+        "no-es": [
+          "la tarjeta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0847",
+      "norsk": "kontanter",
+      "spansk": "el efectivo",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "kontanter",
+          "kontant"
+        ],
+        "no-es": [
+          "el efectivo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0848",
+      "norsk": "timeplan",
+      "spansk": "el horario",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "timeplan",
+          "timeplanen",
+          "åpningstid"
+        ],
+        "no-es": [
+          "el horario"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0849",
+      "norsk": "postkasse",
+      "spansk": "el buzón",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "postkasse",
+          "postkassen",
+          "postkassa"
+        ],
+        "no-es": [
+          "el buzón"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0850",
+      "norsk": "kjøpesenter",
+      "spansk": "el centro comercial",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "kjøpesenter",
+          "kjøpesenteret"
+        ],
+        "no-es": [
+          "el centro comercial"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0851",
+      "norsk": "bakeri",
+      "spansk": "la panadería",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "bakeri",
+          "bakeriet"
+        ],
+        "no-es": [
+          "la panadería"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0852",
+      "norsk": "å leie",
+      "spansk": "alquilar",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "å leie",
+          "leie"
+        ],
+        "no-es": [
+          "alquilar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0853",
+      "norsk": "å flytte",
+      "spansk": "mudarse",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "å flytte",
+          "flytte"
+        ],
+        "no-es": [
+          "mudarse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0854",
+      "norsk": "å rydde",
+      "spansk": "ordenar",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "å rydde",
+          "rydde",
+          "å ordne"
+        ],
+        "no-es": [
+          "ordenar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0855",
+      "norsk": "å bruke penger",
+      "spansk": "gastar",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "å bruke penger",
+          "bruke penger"
+        ],
+        "no-es": [
+          "gastar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0856",
+      "norsk": "å reparere",
+      "spansk": "reparar",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "å reparere",
+          "reparere",
+          "å fikse"
+        ],
+        "no-es": [
+          "reparar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0857",
+      "norsk": "koselig",
+      "spansk": "acogedor",
+      "kategori": "hverdagsliv-bolig",
+      "svar": {
+        "es-no": [
+          "koselig"
+        ],
+        "no-es": [
+          "acogedor"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0858",
+      "norsk": "billett",
+      "spansk": "el billete",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "billett",
+          "billetten"
+        ],
+        "no-es": [
+          "el billete"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0859",
+      "norsk": "pass",
+      "spansk": "el pasaporte",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "pass",
+          "passet"
+        ],
+        "no-es": [
+          "el pasaporte"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0860",
+      "norsk": "koffert",
+      "spansk": "la maleta",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "koffert",
+          "kofferten"
+        ],
+        "no-es": [
+          "la maleta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0861",
+      "norsk": "bagasje",
+      "spansk": "el equipaje",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "bagasje",
+          "bagasjen"
+        ],
+        "no-es": [
+          "el equipaje"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0862",
+      "norsk": "flyreise",
+      "spansk": "el vuelo",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "flyreise",
+          "flyreisen",
+          "flyvning",
+          "flygning"
+        ],
+        "no-es": [
+          "el vuelo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0863",
+      "norsk": "avgang",
+      "spansk": "la salida",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "avgang",
+          "avgangen",
+          "utgang"
+        ],
+        "no-es": [
+          "la salida"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0864",
+      "norsk": "ankomst",
+      "spansk": "la llegada",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "ankomst",
+          "ankomsten"
+        ],
+        "no-es": [
+          "la llegada"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0865",
+      "norsk": "forsinkelse",
+      "spansk": "el retraso",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "forsinkelse",
+          "forsinkelsen"
+        ],
+        "no-es": [
+          "el retraso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0866",
+      "norsk": "perrong",
+      "spansk": "el andén",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "perrong",
+          "perrongen",
+          "plattform"
+        ],
+        "no-es": [
+          "el andén"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0867",
+      "norsk": "holdeplass",
+      "spansk": "la parada",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "holdeplass",
+          "holdeplassen",
+          "stopp"
+        ],
+        "no-es": [
+          "la parada"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0868",
+      "norsk": "stasjon",
+      "spansk": "la estación",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "stasjon",
+          "stasjonen"
+        ],
+        "no-es": [
+          "la estación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0869",
+      "norsk": "havn",
+      "spansk": "el puerto",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "havn",
+          "havnen",
+          "havna"
+        ],
+        "no-es": [
+          "el puerto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0870",
+      "norsk": "båt",
+      "spansk": "el barco",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "båt",
+          "båten",
+          "skip"
+        ],
+        "no-es": [
+          "el barco"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0871",
+      "norsk": "fly",
+      "spansk": "el avión",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "fly",
+          "flyet"
+        ],
+        "no-es": [
+          "el avión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0872",
+      "norsk": "bil",
+      "spansk": "el coche",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "bil",
+          "bilen"
+        ],
+        "no-es": [
+          "el coche"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0873",
+      "norsk": "trafikk",
+      "spansk": "el tráfico",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "trafikk",
+          "trafikken"
+        ],
+        "no-es": [
+          "el tráfico"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0874",
+      "norsk": "landevei",
+      "spansk": "la carretera",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "landevei",
+          "landeveien",
+          "vei"
+        ],
+        "no-es": [
+          "la carretera"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0875",
+      "norsk": "trafikklys",
+      "spansk": "el semáforo",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "trafikklys",
+          "trafikklyset"
+        ],
+        "no-es": [
+          "el semáforo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0876",
+      "norsk": "veikryss",
+      "spansk": "el cruce",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "veikryss",
+          "veikrysset",
+          "kryss"
+        ],
+        "no-es": [
+          "el cruce"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0877",
+      "norsk": "bestilling",
+      "spansk": "la reserva",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "bestilling",
+          "bestillingen",
+          "reservasjon"
+        ],
+        "no-es": [
+          "la reserva"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0878",
+      "norsk": "vandrerhjem",
+      "spansk": "el albergue",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "vandrerhjem",
+          "vandrerhjemmet"
+        ],
+        "no-es": [
+          "el albergue"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0879",
+      "norsk": "overnatting",
+      "spansk": "el alojamiento",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "overnatting",
+          "overnattingen",
+          "innkvartering"
+        ],
+        "no-es": [
+          "el alojamiento"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0880",
+      "norsk": "guide",
+      "spansk": "el guía",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "guide",
+          "guiden",
+          "reiseleder"
+        ],
+        "no-es": [
+          "el guía"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0881",
+      "norsk": "utflukt",
+      "spansk": "la excursión",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "utflukt",
+          "utflukten"
+        ],
+        "no-es": [
+          "la excursión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0882",
+      "norsk": "reisemål",
+      "spansk": "el destino",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "reisemål",
+          "reisemålet",
+          "destinasjon"
+        ],
+        "no-es": [
+          "el destino"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0883",
+      "norsk": "utlandet",
+      "spansk": "el extranjero",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "utlandet",
+          "utland"
+        ],
+        "no-es": [
+          "el extranjero"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0884",
+      "norsk": "grense",
+      "spansk": "la frontera",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "grense",
+          "grensen",
+          "grensa"
+        ],
+        "no-es": [
+          "la frontera"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0885",
+      "norsk": "suvenir",
+      "spansk": "el recuerdo",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "suvenir",
+          "suveniren",
+          "minne"
+        ],
+        "no-es": [
+          "el recuerdo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0886",
+      "norsk": "turistkontor",
+      "spansk": "la oficina de turismo",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "turistkontor",
+          "turistkontoret"
+        ],
+        "no-es": [
+          "la oficina de turismo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0887",
+      "norsk": "å bestille",
+      "spansk": "reservar",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "å bestille",
+          "bestille",
+          "å reservere"
+        ],
+        "no-es": [
+          "reservar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0888",
+      "norsk": "å sjekke inn bagasje",
+      "spansk": "facturar",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "å sjekke inn bagasje",
+          "sjekke inn bagasje"
+        ],
+        "no-es": [
+          "facturar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0889",
+      "norsk": "å lande",
+      "spansk": "aterrizar",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "å lande",
+          "lande"
+        ],
+        "no-es": [
+          "aterrizar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0890",
+      "norsk": "å gå seg vill",
+      "spansk": "perderse",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "å gå seg vill",
+          "gå seg vill"
+        ],
+        "no-es": [
+          "perderse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0891",
+      "norsk": "å krysse",
+      "spansk": "cruzar",
+      "kategori": "reise-transport",
+      "svar": {
+        "es-no": [
+          "å krysse",
+          "krysse"
+        ],
+        "no-es": [
+          "cruzar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0892",
+      "norsk": "vennskap",
+      "spansk": "la amistad",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "vennskap",
+          "vennskapet"
+        ],
+        "no-es": [
+          "la amistad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0893",
+      "norsk": "tillit",
+      "spansk": "la confianza",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "tillit",
+          "tilliten"
+        ],
+        "no-es": [
+          "la confianza"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0894",
+      "norsk": "respekt",
+      "spansk": "el respeto",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "respekt",
+          "respekten"
+        ],
+        "no-es": [
+          "el respeto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0895",
+      "norsk": "støtte",
+      "spansk": "el apoyo",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "støtte",
+          "støtten",
+          "støtta"
+        ],
+        "no-es": [
+          "el apoyo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0896",
+      "norsk": "råd",
+      "spansk": "el consejo",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "råd",
+          "rådet"
+        ],
+        "no-es": [
+          "el consejo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0897",
+      "norsk": "krangel",
+      "spansk": "la discusión",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "krangel",
+          "krangelen",
+          "diskusjon"
+        ],
+        "no-es": [
+          "la discusión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0898",
+      "norsk": "avtale",
+      "spansk": "el acuerdo",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "avtale",
+          "avtalen",
+          "enighet"
+        ],
+        "no-es": [
+          "el acuerdo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0899",
+      "norsk": "glede",
+      "spansk": "la alegría",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "glede",
+          "gleden"
+        ],
+        "no-es": [
+          "la alegría"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0900",
+      "norsk": "tristhet",
+      "spansk": "la tristeza",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "tristhet",
+          "tristheten",
+          "sorg"
+        ],
+        "no-es": [
+          "la tristeza"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0901",
+      "norsk": "frykt",
+      "spansk": "el miedo",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "frykt",
+          "frykten",
+          "redsel"
+        ],
+        "no-es": [
+          "el miedo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0902",
+      "norsk": "overraskelse",
+      "spansk": "la sorpresa",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "overraskelse",
+          "overraskelsen"
+        ],
+        "no-es": [
+          "la sorpresa"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0903",
+      "norsk": "skam",
+      "spansk": "la vergüenza",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "skam",
+          "skammen",
+          "flauhet"
+        ],
+        "no-es": [
+          "la vergüenza"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0904",
+      "norsk": "stolthet",
+      "spansk": "el orgullo",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "stolthet",
+          "stoltheten"
+        ],
+        "no-es": [
+          "el orgullo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0905",
+      "norsk": "tålmodighet",
+      "spansk": "la paciencia",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "tålmodighet",
+          "tålmodigheten"
+        ],
+        "no-es": [
+          "la paciencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0906",
+      "norsk": "forventning",
+      "spansk": "la ilusión",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "forventning",
+          "forventningen",
+          "begeistring"
+        ],
+        "no-es": [
+          "la ilusión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0907",
+      "norsk": "par",
+      "spansk": "la pareja",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "par",
+          "paret",
+          "partner"
+        ],
+        "no-es": [
+          "la pareja"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0908",
+      "norsk": "kamerat",
+      "spansk": "el compañero",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "kamerat",
+          "kameraten",
+          "medelev"
+        ],
+        "no-es": [
+          "el compañero"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0909",
+      "norsk": "bekjent",
+      "spansk": "el conocido",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "bekjent",
+          "bekjenten"
+        ],
+        "no-es": [
+          "el conocido"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0910",
+      "norsk": "forhold",
+      "spansk": "la relación",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "forhold",
+          "forholdet",
+          "relasjon"
+        ],
+        "no-es": [
+          "la relación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0911",
+      "norsk": "å komme godt overens",
+      "spansk": "llevarse bien",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "å komme godt overens",
+          "komme godt overens"
+        ],
+        "no-es": [
+          "llevarse bien"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0912",
+      "norsk": "å savne",
+      "spansk": "echar de menos",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "å savne",
+          "savne"
+        ],
+        "no-es": [
+          "echar de menos"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0913",
+      "norsk": "å bli sint",
+      "spansk": "enfadarse",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "å bli sint",
+          "bli sint"
+        ],
+        "no-es": [
+          "enfadarse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0914",
+      "norsk": "å glede seg",
+      "spansk": "alegrarse",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "å glede seg",
+          "glede seg"
+        ],
+        "no-es": [
+          "alegrarse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0915",
+      "norsk": "å stole på",
+      "spansk": "confiar",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "å stole på",
+          "stole på"
+        ],
+        "no-es": [
+          "confiar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0916",
+      "norsk": "å tilgi",
+      "spansk": "perdonar",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "å tilgi",
+          "tilgi"
+        ],
+        "no-es": [
+          "perdonar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0917",
+      "norsk": "å love",
+      "spansk": "prometer",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "å love",
+          "love"
+        ],
+        "no-es": [
+          "prometer"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0918",
+      "norsk": "å forstå hverandre",
+      "spansk": "entenderse",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "å forstå hverandre",
+          "forstå hverandre"
+        ],
+        "no-es": [
+          "entenderse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0919",
+      "norsk": "begeistret",
+      "spansk": "emocionado",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "begeistret",
+          "spent"
+        ],
+        "no-es": [
+          "emocionado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0920",
+      "norsk": "nervøs",
+      "spansk": "nervioso",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "nervøs"
+        ],
+        "no-es": [
+          "nervioso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0921",
+      "norsk": "stolt",
+      "spansk": "orgulloso",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "stolt"
+        ],
+        "no-es": [
+          "orgulloso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0922",
+      "norsk": "overrasket",
+      "spansk": "sorprendido",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "overrasket"
+        ],
+        "no-es": [
+          "sorprendido"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0923",
+      "norsk": "skuffet",
+      "spansk": "decepcionado",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "skuffet"
+        ],
+        "no-es": [
+          "decepcionado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0924",
+      "norsk": "rolig",
+      "spansk": "tranquilo",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "rolig"
+        ],
+        "no-es": [
+          "tranquilo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0925",
+      "norsk": "ærlig",
+      "spansk": "sincero",
+      "kategori": "følelser-relasjoner",
+      "svar": {
+        "es-no": [
+          "ærlig",
+          "oppriktig"
+        ],
+        "no-es": [
+          "sincero"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0926",
+      "norsk": "budsjett",
+      "spansk": "el presupuesto",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "budsjett",
+          "budsjettet"
+        ],
+        "no-es": [
+          "el presupuesto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0927",
+      "norsk": "inntekt",
+      "spansk": "el ingreso",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "inntekt",
+          "inntekten",
+          "inntekta"
+        ],
+        "no-es": [
+          "el ingreso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0928",
+      "norsk": "utgift",
+      "spansk": "el gasto",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "utgift",
+          "utgiften",
+          "utgifta"
+        ],
+        "no-es": [
+          "el gasto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0929",
+      "norsk": "gjeld",
+      "spansk": "la deuda",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "gjeld",
+          "gjelden",
+          "gjelda"
+        ],
+        "no-es": [
+          "la deuda"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0930",
+      "norsk": "lån",
+      "spansk": "el préstamo",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "lån",
+          "lånet"
+        ],
+        "no-es": [
+          "el préstamo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0931",
+      "norsk": "skatt",
+      "spansk": "el impuesto",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "skatt",
+          "skatten",
+          "avgift"
+        ],
+        "no-es": [
+          "el impuesto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0932",
+      "norsk": "sparing",
+      "spansk": "el ahorro",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "sparing",
+          "sparingen",
+          "sparinga"
+        ],
+        "no-es": [
+          "el ahorro"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0933",
+      "norsk": "investering",
+      "spansk": "la inversión",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "investering",
+          "investeringen",
+          "investeringa"
+        ],
+        "no-es": [
+          "la inversión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0934",
+      "norsk": "inflasjon",
+      "spansk": "la inflación",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "inflasjon",
+          "inflasjonen"
+        ],
+        "no-es": [
+          "la inflación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0935",
+      "norsk": "krise",
+      "spansk": "la crisis",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "krise",
+          "krisen",
+          "krisa"
+        ],
+        "no-es": [
+          "la crisis"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0936",
+      "norsk": "marked",
+      "spansk": "el mercado",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "marked",
+          "markedet"
+        ],
+        "no-es": [
+          "el mercado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0937",
+      "norsk": "konkurranse",
+      "spansk": "la competencia",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "konkurranse",
+          "konkurransen"
+        ],
+        "no-es": [
+          "la competencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0938",
+      "norsk": "etterspørsel",
+      "spansk": "la demanda",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "etterspørsel",
+          "etterspørselen"
+        ],
+        "no-es": [
+          "la demanda"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0939",
+      "norsk": "tilbud",
+      "spansk": "la oferta",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "tilbud",
+          "tilbudet"
+        ],
+        "no-es": [
+          "la oferta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0940",
+      "norsk": "forbruker",
+      "spansk": "el consumidor",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "forbruker",
+          "forbrukeren"
+        ],
+        "no-es": [
+          "el consumidor"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0941",
+      "norsk": "kvalitet",
+      "spansk": "la calidad",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "kvalitet",
+          "kvaliteten"
+        ],
+        "no-es": [
+          "la calidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0942",
+      "norsk": "garanti",
+      "spansk": "la garantía",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "garanti",
+          "garantien"
+        ],
+        "no-es": [
+          "la garantía"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0943",
+      "norsk": "kvittering",
+      "spansk": "el recibo",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "kvittering",
+          "kvitteringen",
+          "kvitteringa"
+        ],
+        "no-es": [
+          "el recibo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0944",
+      "norsk": "bankkonto",
+      "spansk": "la cuenta bancaria",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "bankkonto",
+          "bankkontoen"
+        ],
+        "no-es": [
+          "la cuenta bancaria"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0945",
+      "norsk": "overføring",
+      "spansk": "la transferencia",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "overføring",
+          "overføringen",
+          "overføringa"
+        ],
+        "no-es": [
+          "la transferencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0946",
+      "norsk": "valuta",
+      "spansk": "la moneda",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "valuta",
+          "valutaen",
+          "mynt"
+        ],
+        "no-es": [
+          "la moneda"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0947",
+      "norsk": "handel",
+      "spansk": "el comercio",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "handel",
+          "handelen"
+        ],
+        "no-es": [
+          "el comercio"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0948",
+      "norsk": "rettferdig handel",
+      "spansk": "el comercio justo",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "rettferdig handel"
+        ],
+        "no-es": [
+          "el comercio justo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0949",
+      "norsk": "ressurs",
+      "spansk": "el recurso",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "ressurs",
+          "ressursen"
+        ],
+        "no-es": [
+          "el recurso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0950",
+      "norsk": "velstand",
+      "spansk": "la prosperidad",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "velstand",
+          "velstanden"
+        ],
+        "no-es": [
+          "la prosperidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0951",
+      "norsk": "ulikhet",
+      "spansk": "la desigualdad",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "ulikhet",
+          "ulikheten",
+          "ulikheta"
+        ],
+        "no-es": [
+          "la desigualdad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0952",
+      "norsk": "å investere",
+      "spansk": "invertir",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "å investere",
+          "investere"
+        ],
+        "no-es": [
+          "invertir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0953",
+      "norsk": "å tjene penger",
+      "spansk": "ganar dinero",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "å tjene penger",
+          "tjene penger"
+        ],
+        "no-es": [
+          "ganar dinero"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0954",
+      "norsk": "å forhandle",
+      "spansk": "negociar",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "å forhandle",
+          "forhandle"
+        ],
+        "no-es": [
+          "negociar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0955",
+      "norsk": "å forbruke",
+      "spansk": "consumir",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "å forbruke",
+          "forbruke"
+        ],
+        "no-es": [
+          "consumir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0956",
+      "norsk": "å låne ut",
+      "spansk": "prestar",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "å låne ut",
+          "låne ut"
+        ],
+        "no-es": [
+          "prestar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0957",
+      "norsk": "å ha råd til",
+      "spansk": "permitirse",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "å ha råd til",
+          "ha råd til"
+        ],
+        "no-es": [
+          "permitirse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0958",
+      "norsk": "rimelig",
+      "spansk": "asequible",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "rimelig",
+          "overkommelig"
+        ],
+        "no-es": [
+          "asequible"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0959",
+      "norsk": "lønnsom",
+      "spansk": "rentable",
+      "kategori": "økonomi-forbruk",
+      "svar": {
+        "es-no": [
+          "lønnsom",
+          "lønnsomt"
+        ],
+        "no-es": [
+          "rentable"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0960",
+      "norsk": "kilde",
+      "spansk": "la fuente",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "kilde",
+          "kilden",
+          "kilda"
+        ],
+        "no-es": [
+          "la fuente"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0961",
+      "norsk": "kildekritikk",
+      "spansk": "la crítica de fuentes",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "kildekritikk",
+          "kildekritikken"
+        ],
+        "no-es": [
+          "la crítica de fuentes"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0962",
+      "norsk": "desinformasjon",
+      "spansk": "la desinformación",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "desinformasjon",
+          "desinformasjonen"
+        ],
+        "no-es": [
+          "la desinformación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0963",
+      "norsk": "algoritme",
+      "spansk": "el algoritmo",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "algoritme",
+          "algoritmen"
+        ],
+        "no-es": [
+          "el algoritmo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0964",
+      "norsk": "overskrift",
+      "spansk": "el titular",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "overskrift",
+          "overskriften",
+          "overskrifta"
+        ],
+        "no-es": [
+          "el titular"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0965",
+      "norsk": "reportasje",
+      "spansk": "el reportaje",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "reportasje",
+          "reportasjen"
+        ],
+        "no-es": [
+          "el reportaje"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0966",
+      "norsk": "kronikk",
+      "spansk": "el artículo de opinión",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "kronikk",
+          "kronikken",
+          "meningsartikkel"
+        ],
+        "no-es": [
+          "el artículo de opinión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0967",
+      "norsk": "journalistikk",
+      "spansk": "el periodismo",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "journalistikk",
+          "journalistikken"
+        ],
+        "no-es": [
+          "el periodismo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0968",
+      "norsk": "redaksjon",
+      "spansk": "la redacción",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "redaksjon",
+          "redaksjonen"
+        ],
+        "no-es": [
+          "la redacción"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0969",
+      "norsk": "publikum",
+      "spansk": "la audiencia",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "publikum",
+          "publikummet",
+          "seertall"
+        ],
+        "no-es": [
+          "la audiencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0970",
+      "norsk": "påvirkning",
+      "spansk": "la influencia",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "påvirkning",
+          "påvirkningen",
+          "innflytelse"
+        ],
+        "no-es": [
+          "la influencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0971",
+      "norsk": "innholdsskaper",
+      "spansk": "el creador de contenido",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "innholdsskaper",
+          "innholdsskaperen"
+        ],
+        "no-es": [
+          "el creador de contenido"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0972",
+      "norsk": "sensur",
+      "spansk": "la censura",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "sensur",
+          "sensuren"
+        ],
+        "no-es": [
+          "la censura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0973",
+      "norsk": "objektivitet",
+      "spansk": "la objetividad",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "objektivitet",
+          "objektiviteten"
+        ],
+        "no-es": [
+          "la objetividad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0974",
+      "norsk": "synspunkt",
+      "spansk": "el punto de vista",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "synspunkt",
+          "synspunktet",
+          "perspektiv"
+        ],
+        "no-es": [
+          "el punto de vista"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0975",
+      "norsk": "rykte",
+      "spansk": "el rumor",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "rykte",
+          "ryktet"
+        ],
+        "no-es": [
+          "el rumor"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0976",
+      "norsk": "bevis",
+      "spansk": "la prueba",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "bevis",
+          "beviset"
+        ],
+        "no-es": [
+          "la prueba"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0977",
+      "norsk": "faktum",
+      "spansk": "el hecho",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "faktum",
+          "faktumet",
+          "fakta"
+        ],
+        "no-es": [
+          "el hecho"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0978",
+      "norsk": "statistikk",
+      "spansk": "la estadística",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "statistikk",
+          "statistikken"
+        ],
+        "no-es": [
+          "la estadística"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0979",
+      "norsk": "spørreundersøkelse",
+      "spansk": "la encuesta",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "spørreundersøkelse",
+          "spørreundersøkelsen",
+          "undersøkelse"
+        ],
+        "no-es": [
+          "la encuesta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0980",
+      "norsk": "plattform",
+      "spansk": "la plataforma",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "plattform",
+          "plattformen",
+          "plattforma"
+        ],
+        "no-es": [
+          "la plataforma"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0981",
+      "norsk": "søkemotor",
+      "spansk": "el buscador",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "søkemotor",
+          "søkemotoren"
+        ],
+        "no-es": [
+          "el buscador"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0982",
+      "norsk": "skjermbilde",
+      "spansk": "la captura de pantalla",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "skjermbilde",
+          "skjermbildet",
+          "skjermdump"
+        ],
+        "no-es": [
+          "la captura de pantalla"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0983",
+      "norsk": "abonnent",
+      "spansk": "el suscriptor",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "abonnent",
+          "abonnenten"
+        ],
+        "no-es": [
+          "el suscriptor"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0984",
+      "norsk": "innhold",
+      "spansk": "el contenido",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "innhold",
+          "innholdet"
+        ],
+        "no-es": [
+          "el contenido"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0985",
+      "norsk": "å verifisere",
+      "spansk": "verificar",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "å verifisere",
+          "verifisere",
+          "å bekrefte"
+        ],
+        "no-es": [
+          "verificar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0986",
+      "norsk": "å sjekke fakta",
+      "spansk": "comprobar los datos",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "å sjekke fakta",
+          "sjekke fakta"
+        ],
+        "no-es": [
+          "comprobar los datos"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0987",
+      "norsk": "å spre",
+      "spansk": "difundir",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "å spre",
+          "spre"
+        ],
+        "no-es": [
+          "difundir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0988",
+      "norsk": "å manipulere",
+      "spansk": "manipular",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "å manipulere",
+          "manipulere"
+        ],
+        "no-es": [
+          "manipular"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0989",
+      "norsk": "å påvirke",
+      "spansk": "influir",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "å påvirke",
+          "påvirke"
+        ],
+        "no-es": [
+          "influir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0990",
+      "norsk": "å sitere",
+      "spansk": "citar",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "å sitere",
+          "sitere"
+        ],
+        "no-es": [
+          "citar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0991",
+      "norsk": "pålitelig",
+      "spansk": "fiable",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "pålitelig",
+          "troverdig"
+        ],
+        "no-es": [
+          "fiable"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0992",
+      "norsk": "kritisk",
+      "spansk": "crítico",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "kritisk"
+        ],
+        "no-es": [
+          "crítico"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0993",
+      "norsk": "objektiv",
+      "spansk": "objetivo",
+      "kategori": "medier-kildekritikk",
+      "svar": {
+        "es-no": [
+          "objektiv",
+          "objektivt"
+        ],
+        "no-es": [
+          "objetivo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0994",
+      "norsk": "stilling",
+      "spansk": "el puesto de trabajo",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "stilling",
+          "stillingen",
+          "stillinga",
+          "arbeidsplass"
+        ],
+        "no-es": [
+          "el puesto de trabajo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0995",
+      "norsk": "arbeidskontrakt",
+      "spansk": "el contrato",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "arbeidskontrakt",
+          "arbeidskontrakten",
+          "kontrakt"
+        ],
+        "no-es": [
+          "el contrato"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0996",
+      "norsk": "arbeidsdag",
+      "spansk": "la jornada laboral",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "arbeidsdag",
+          "arbeidsdagen",
+          "arbeidstid"
+        ],
+        "no-es": [
+          "la jornada laboral"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0997",
+      "norsk": "hjemmekontor",
+      "spansk": "el teletrabajo",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "hjemmekontor",
+          "hjemmekontoret",
+          "fjernarbeid"
+        ],
+        "no-es": [
+          "el teletrabajo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0998",
+      "norsk": "praksisplass",
+      "spansk": "las prácticas",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "praksisplass",
+          "praksisplassen",
+          "praksis"
+        ],
+        "no-es": [
+          "las prácticas"
+        ]
+      }
+    },
+    {
+      "id": "vocab-0999",
+      "norsk": "fagforening",
+      "spansk": "el sindicato",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "fagforening",
+          "fagforeningen",
+          "fagforeninga"
+        ],
+        "no-es": [
+          "el sindicato"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1000",
+      "norsk": "streik",
+      "spansk": "la huelga",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "streik",
+          "streiken"
+        ],
+        "no-es": [
+          "la huelga"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1001",
+      "norsk": "pensjon",
+      "spansk": "la jubilación",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "pensjon",
+          "pensjonen",
+          "pensjonering"
+        ],
+        "no-es": [
+          "la jubilación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1002",
+      "norsk": "forfremmelse",
+      "spansk": "el ascenso",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "forfremmelse",
+          "forfremmelsen"
+        ],
+        "no-es": [
+          "el ascenso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1003",
+      "norsk": "oppsigelse",
+      "spansk": "el despido",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "oppsigelse",
+          "oppsigelsen",
+          "avskjedigelse"
+        ],
+        "no-es": [
+          "el despido"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1004",
+      "norsk": "arbeidsgiver",
+      "spansk": "el empleador",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "arbeidsgiver",
+          "arbeidsgiveren"
+        ],
+        "no-es": [
+          "el empleador"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1005",
+      "norsk": "ansatt",
+      "spansk": "el empleado",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "ansatt",
+          "den ansatte",
+          "arbeidstaker"
+        ],
+        "no-es": [
+          "el empleado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1006",
+      "norsk": "gründer",
+      "spansk": "el emprendedor",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "gründer",
+          "gründeren",
+          "entreprenør"
+        ],
+        "no-es": [
+          "el emprendedor"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1007",
+      "norsk": "yrkesfag",
+      "spansk": "la formación profesional",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "yrkesfag",
+          "yrkesfaget",
+          "yrkesutdanning"
+        ],
+        "no-es": [
+          "la formación profesional"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1008",
+      "norsk": "universitetsgrad",
+      "spansk": "el título universitario",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "universitetsgrad",
+          "universitetsgraden"
+        ],
+        "no-es": [
+          "el título universitario"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1009",
+      "norsk": "kvalifikasjon",
+      "spansk": "la cualificación",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "kvalifikasjon",
+          "kvalifikasjonen"
+        ],
+        "no-es": [
+          "la cualificación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1010",
+      "norsk": "samarbeid",
+      "spansk": "la colaboración",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "samarbeid",
+          "samarbeidet"
+        ],
+        "no-es": [
+          "la colaboración"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1011",
+      "norsk": "ledelse",
+      "spansk": "el liderazgo",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "ledelse",
+          "ledelsen",
+          "lederskap"
+        ],
+        "no-es": [
+          "el liderazgo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1012",
+      "norsk": "kreativitet",
+      "spansk": "la creatividad",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "kreativitet",
+          "kreativiteten"
+        ],
+        "no-es": [
+          "la creatividad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1013",
+      "norsk": "selvstendighet",
+      "spansk": "la independencia",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "selvstendighet",
+          "selvstendigheten",
+          "uavhengighet"
+        ],
+        "no-es": [
+          "la independencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1014",
+      "norsk": "mål",
+      "spansk": "la meta",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "mål",
+          "målet",
+          "målsetting"
+        ],
+        "no-es": [
+          "la meta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1015",
+      "norsk": "motivasjon",
+      "spansk": "la motivación",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "motivasjon",
+          "motivasjonen"
+        ],
+        "no-es": [
+          "la motivación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1016",
+      "norsk": "fremgang",
+      "spansk": "el progreso",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "fremgang",
+          "fremgangen",
+          "framgang"
+        ],
+        "no-es": [
+          "el progreso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1017",
+      "norsk": "innovasjon",
+      "spansk": "la innovación",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "innovasjon",
+          "innovasjonen"
+        ],
+        "no-es": [
+          "la innovación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1018",
+      "norsk": "å ansette",
+      "spansk": "contratar",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "å ansette",
+          "ansette"
+        ],
+        "no-es": [
+          "contratar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1019",
+      "norsk": "å si opp",
+      "spansk": "dimitir",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "å si opp",
+          "si opp",
+          "å trekke seg",
+          "trekke seg"
+        ],
+        "no-es": [
+          "dimitir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1020",
+      "norsk": "å pensjonere seg",
+      "spansk": "jubilarse",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "å pensjonere seg",
+          "pensjonere seg"
+        ],
+        "no-es": [
+          "jubilarse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1021",
+      "norsk": "å samarbeide",
+      "spansk": "colaborar",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "å samarbeide",
+          "samarbeide"
+        ],
+        "no-es": [
+          "colaborar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1022",
+      "norsk": "å spesialisere seg",
+      "spansk": "especializarse",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "å spesialisere seg",
+          "spesialisere seg"
+        ],
+        "no-es": [
+          "especializarse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1023",
+      "norsk": "å utdanne seg",
+      "spansk": "formarse",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "å utdanne seg",
+          "utdanne seg"
+        ],
+        "no-es": [
+          "formarse"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1024",
+      "norsk": "å lykkes",
+      "spansk": "tener éxito",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "å lykkes",
+          "lykkes",
+          "å ha suksess"
+        ],
+        "no-es": [
+          "tener éxito"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1025",
+      "norsk": "krevende",
+      "spansk": "exigente",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "krevende"
+        ],
+        "no-es": [
+          "exigente"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1026",
+      "norsk": "ambisiøs",
+      "spansk": "ambicioso",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "ambisiøs",
+          "ambisiøst"
+        ],
+        "no-es": [
+          "ambicioso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1027",
+      "norsk": "fleksibel",
+      "spansk": "flexible",
+      "kategori": "arbeidsliv-fremtid",
+      "svar": {
+        "es-no": [
+          "fleksibel",
+          "fleksibelt"
+        ],
+        "no-es": [
+          "flexible"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1028",
+      "norsk": "å ta en avgjørelse",
+      "spansk": "tomar una decisión",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ta en avgjørelse",
+          "ta en avgjørelse",
+          "å ta en beslutning"
+        ],
+        "no-es": [
+          "tomar una decisión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1029",
+      "norsk": "å ta hensyn til",
+      "spansk": "tener en cuenta",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ta hensyn til",
+          "ta hensyn til"
+        ],
+        "no-es": [
+          "tener en cuenta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1030",
+      "norsk": "å finne sted",
+      "spansk": "tener lugar",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å finne sted",
+          "finne sted"
+        ],
+        "no-es": [
+          "tener lugar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1031",
+      "norsk": "å ha rett",
+      "spansk": "tener razón",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ha rett",
+          "ha rett"
+        ],
+        "no-es": [
+          "tener razón"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1032",
+      "norsk": "å gi mening",
+      "spansk": "tener sentido",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å gi mening",
+          "gi mening"
+        ],
+        "no-es": [
+          "tener sentido"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1033",
+      "norsk": "å følge med",
+      "spansk": "prestar atención",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å følge med",
+          "følge med",
+          "å være oppmerksom"
+        ],
+        "no-es": [
+          "prestar atención"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1034",
+      "norsk": "å gjøre en innsats",
+      "spansk": "hacer un esfuerzo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å gjøre en innsats",
+          "gjøre en innsats"
+        ],
+        "no-es": [
+          "hacer un esfuerzo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1035",
+      "norsk": "å stille et spørsmål",
+      "spansk": "hacer una pregunta",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å stille et spørsmål",
+          "stille et spørsmål"
+        ],
+        "no-es": [
+          "hacer una pregunta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1036",
+      "norsk": "å gjøre en feil",
+      "spansk": "cometer un error",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å gjøre en feil",
+          "gjøre en feil",
+          "å begå en feil"
+        ],
+        "no-es": [
+          "cometer un error"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1037",
+      "norsk": "å løse et problem",
+      "spansk": "resolver un problema",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å løse et problem",
+          "løse et problem"
+        ],
+        "no-es": [
+          "resolver un problema"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1038",
+      "norsk": "å spille en rolle",
+      "spansk": "desempeñar un papel",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å spille en rolle",
+          "spille en rolle"
+        ],
+        "no-es": [
+          "desempeñar un papel"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1039",
+      "norsk": "å gripe en mulighet",
+      "spansk": "aprovechar una oportunidad",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å gripe en mulighet",
+          "gripe en mulighet",
+          "å utnytte en mulighet"
+        ],
+        "no-es": [
+          "aprovechar una oportunidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1040",
+      "norsk": "å gjennomføre",
+      "spansk": "llevar a cabo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å gjennomføre",
+          "gjennomføre",
+          "å utføre"
+        ],
+        "no-es": [
+          "llevar a cabo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1041",
+      "norsk": "å sette i gang",
+      "spansk": "poner en marcha",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å sette i gang",
+          "sette i gang",
+          "å starte opp"
+        ],
+        "no-es": [
+          "poner en marcha"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1042",
+      "norsk": "å ta kontakt",
+      "spansk": "ponerse en contacto",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ta kontakt",
+          "ta kontakt"
+        ],
+        "no-es": [
+          "ponerse en contacto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1043",
+      "norsk": "å bli enige",
+      "spansk": "ponerse de acuerdo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å bli enige",
+          "bli enige",
+          "å bli enig"
+        ],
+        "no-es": [
+          "ponerse de acuerdo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1044",
+      "norsk": "å komme til enighet",
+      "spansk": "llegar a un acuerdo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å komme til enighet",
+          "komme til enighet",
+          "å inngå en avtale"
+        ],
+        "no-es": [
+          "llegar a un acuerdo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1045",
+      "norsk": "å trekke en konklusjon",
+      "spansk": "llegar a una conclusión",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å trekke en konklusjon",
+          "trekke en konklusjon"
+        ],
+        "no-es": [
+          "llegar a una conclusión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1046",
+      "norsk": "å gi et råd",
+      "spansk": "dar un consejo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å gi et råd",
+          "gi et råd"
+        ],
+        "no-es": [
+          "dar un consejo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1047",
+      "norsk": "å holde et foredrag",
+      "spansk": "dar una charla",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å holde et foredrag",
+          "holde et foredrag"
+        ],
+        "no-es": [
+          "dar una charla"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1048",
+      "norsk": "å legge vekt på",
+      "spansk": "hacer hincapié",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å legge vekt på",
+          "legge vekt på",
+          "å fremheve"
+        ],
+        "no-es": [
+          "hacer hincapié"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1049",
+      "norsk": "å ta initiativ",
+      "spansk": "tomar la iniciativa",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ta initiativ",
+          "ta initiativ"
+        ],
+        "no-es": [
+          "tomar la iniciativa"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1050",
+      "norsk": "å ta notater",
+      "spansk": "tomar apuntes",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ta notater",
+          "ta notater"
+        ],
+        "no-es": [
+          "tomar apuntes"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1051",
+      "norsk": "å iverksette tiltak",
+      "spansk": "tomar medidas",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å iverksette tiltak",
+          "iverksette tiltak",
+          "å ta grep"
+        ],
+        "no-es": [
+          "tomar medidas"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1052",
+      "norsk": "å holde kontakten",
+      "spansk": "mantener el contacto",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å holde kontakten",
+          "holde kontakten"
+        ],
+        "no-es": [
+          "mantener el contacto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1053",
+      "norsk": "å holde et løfte",
+      "spansk": "cumplir una promesa",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å holde et løfte",
+          "holde et løfte"
+        ],
+        "no-es": [
+          "cumplir una promesa"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1054",
+      "norsk": "å nå et mål",
+      "spansk": "alcanzar un objetivo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å nå et mål",
+          "nå et mål",
+          "å oppnå et mål"
+        ],
+        "no-es": [
+          "alcanzar un objetivo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1055",
+      "norsk": "å kaste bort tid",
+      "spansk": "perder el tiempo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å kaste bort tid",
+          "kaste bort tid"
+        ],
+        "no-es": [
+          "perder el tiempo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1056",
+      "norsk": "å vinne tid",
+      "spansk": "ganar tiempo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å vinne tid",
+          "vinne tid",
+          "å spare tid"
+        ],
+        "no-es": [
+          "ganar tiempo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1057",
+      "norsk": "å gå glipp av en sjanse",
+      "spansk": "perder una oportunidad",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å gå glipp av en sjanse",
+          "gå glipp av en sjanse",
+          "å miste en mulighet"
+        ],
+        "no-es": [
+          "perder una oportunidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1058",
+      "norsk": "å føre en samtale",
+      "spansk": "mantener una conversación",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å føre en samtale",
+          "føre en samtale"
+        ],
+        "no-es": [
+          "mantener una conversación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1059",
+      "norsk": "å uttrykke en mening",
+      "spansk": "expresar una opinión",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å uttrykke en mening",
+          "uttrykke en mening"
+        ],
+        "no-es": [
+          "expresar una opinión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1060",
+      "norsk": "å endre mening",
+      "spansk": "cambiar de opinión",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å endre mening",
+          "endre mening",
+          "å skifte mening"
+        ],
+        "no-es": [
+          "cambiar de opinión"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1061",
+      "norsk": "å bytte tema",
+      "spansk": "cambiar de tema",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å bytte tema",
+          "bytte tema",
+          "å skifte tema"
+        ],
+        "no-es": [
+          "cambiar de tema"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1062",
+      "norsk": "å stille krav",
+      "spansk": "poner condiciones",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å stille krav",
+          "stille krav",
+          "å sette betingelser"
+        ],
+        "no-es": [
+          "poner condiciones"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1063",
+      "norsk": "å finne en løsning",
+      "spansk": "encontrar una solución",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å finne en løsning",
+          "finne en løsning"
+        ],
+        "no-es": [
+          "encontrar una solución"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1064",
+      "norsk": "å skape arbeidsplasser",
+      "spansk": "crear empleo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å skape arbeidsplasser",
+          "skape arbeidsplasser"
+        ],
+        "no-es": [
+          "crear empleo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1065",
+      "norsk": "å forårsake skade",
+      "spansk": "causar daño",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å forårsake skade",
+          "forårsake skade",
+          "å gjøre skade"
+        ],
+        "no-es": [
+          "causar daño"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1066",
+      "norsk": "å redusere kostnader",
+      "spansk": "reducir costes",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å redusere kostnader",
+          "redusere kostnader"
+        ],
+        "no-es": [
+          "reducir costes"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1067",
+      "norsk": "å dekke behov",
+      "spansk": "cubrir necesidades",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å dekke behov",
+          "dekke behov"
+        ],
+        "no-es": [
+          "cubrir necesidades"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1068",
+      "norsk": "å utvide kunnskapen",
+      "spansk": "ampliar conocimientos",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å utvide kunnskapen",
+          "utvide kunnskapen"
+        ],
+        "no-es": [
+          "ampliar conocimientos"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1069",
+      "norsk": "å stille spørsmål ved",
+      "spansk": "poner en duda",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å stille spørsmål ved",
+          "stille spørsmål ved",
+          "å trekke i tvil"
+        ],
+        "no-es": [
+          "poner en duda"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1070",
+      "norsk": "å gi opp",
+      "spansk": "darse por vencido",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å gi opp",
+          "gi opp"
+        ],
+        "no-es": [
+          "darse por vencido"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1071",
+      "norsk": "å ta feil",
+      "spansk": "estar equivocado",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ta feil",
+          "ta feil"
+        ],
+        "no-es": [
+          "estar equivocado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1072",
+      "norsk": "å høre etter",
+      "spansk": "hacer caso",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å høre etter",
+          "høre etter",
+          "å adlyde"
+        ],
+        "no-es": [
+          "hacer caso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1073",
+      "norsk": "å ta ansvar",
+      "spansk": "asumir la responsabilidad",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ta ansvar",
+          "ta ansvar"
+        ],
+        "no-es": [
+          "asumir la responsabilidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1074",
+      "norsk": "å ta en risiko",
+      "spansk": "correr un riesgo",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å ta en risiko",
+          "ta en risiko"
+        ],
+        "no-es": [
+          "correr un riesgo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1075",
+      "norsk": "å sette spor",
+      "spansk": "dejar huella",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å sette spor",
+          "sette spor"
+        ],
+        "no-es": [
+          "dejar huella"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1076",
+      "norsk": "å vekke oppsikt",
+      "spansk": "llamar la atención",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å vekke oppsikt",
+          "vekke oppsikt",
+          "å tiltrekke seg oppmerksomhet"
+        ],
+        "no-es": [
+          "llamar la atención"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1077",
+      "norsk": "å legge til rette for",
+      "spansk": "facilitar el acceso",
+      "kategori": "kollokasjoner-verb",
+      "svar": {
+        "es-no": [
+          "å legge til rette for",
+          "legge til rette for"
+        ],
+        "no-es": [
+          "facilitar el acceso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1078",
+      "norsk": "å innse",
+      "spansk": "darse cuenta de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å innse",
+          "innse",
+          "å legge merke til"
+        ],
+        "no-es": [
+          "darse cuenta de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1079",
+      "norsk": "å avhenge av",
+      "spansk": "depender de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å avhenge av",
+          "avhenge av"
+        ],
+        "no-es": [
+          "depender de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1080",
+      "norsk": "å bestå av",
+      "spansk": "consistir en",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å bestå av",
+          "bestå av"
+        ],
+        "no-es": [
+          "consistir en"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1081",
+      "norsk": "å handle om",
+      "spansk": "tratar de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å handle om",
+          "handle om",
+          "å prøve å"
+        ],
+        "no-es": [
+          "tratar de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1082",
+      "norsk": "å drømme om",
+      "spansk": "soñar con",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å drømme om",
+          "drømme om"
+        ],
+        "no-es": [
+          "soñar con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1083",
+      "norsk": "å regne med",
+      "spansk": "contar con",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å regne med",
+          "regne med"
+        ],
+        "no-es": [
+          "contar con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1084",
+      "norsk": "å venne seg til",
+      "spansk": "acostumbrarse a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å venne seg til",
+          "venne seg til"
+        ],
+        "no-es": [
+          "acostumbrarse a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1085",
+      "norsk": "å bekymre seg for",
+      "spansk": "preocuparse por",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å bekymre seg for",
+          "bekymre seg for"
+        ],
+        "no-es": [
+          "preocuparse por"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1086",
+      "norsk": "å interessere seg for",
+      "spansk": "interesarse por",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å interessere seg for",
+          "interessere seg for"
+        ],
+        "no-es": [
+          "interesarse por"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1087",
+      "norsk": "å klage på",
+      "spansk": "quejarse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å klage på",
+          "klage på",
+          "å klage over"
+        ],
+        "no-es": [
+          "quejarse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1088",
+      "norsk": "å ha ansvaret for",
+      "spansk": "encargarse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å ha ansvaret for",
+          "ha ansvaret for",
+          "å ta seg av"
+        ],
+        "no-es": [
+          "encargarse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1089",
+      "norsk": "å ta seg av",
+      "spansk": "ocuparse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å ta seg av",
+          "ta seg av"
+        ],
+        "no-es": [
+          "ocuparse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1090",
+      "norsk": "å angre på",
+      "spansk": "arrepentirse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å angre på",
+          "angre på"
+        ],
+        "no-es": [
+          "arrepentirse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1091",
+      "norsk": "å bli kvitt",
+      "spansk": "librarse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å bli kvitt",
+          "bli kvitt"
+        ],
+        "no-es": [
+          "librarse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1092",
+      "norsk": "å nøye seg med",
+      "spansk": "conformarse con",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å nøye seg med",
+          "nøye seg med"
+        ],
+        "no-es": [
+          "conformarse con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1093",
+      "norsk": "å insistere på",
+      "spansk": "insistir en",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å insistere på",
+          "insistere på"
+        ],
+        "no-es": [
+          "insistir en"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1094",
+      "norsk": "å tvile på",
+      "spansk": "dudar de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å tvile på",
+          "tvile på"
+        ],
+        "no-es": [
+          "dudar de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1095",
+      "norsk": "å sammenligne med",
+      "spansk": "comparar con",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å sammenligne med",
+          "sammenligne med"
+        ],
+        "no-es": [
+          "comparar con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1096",
+      "norsk": "å bidra til",
+      "spansk": "contribuir a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å bidra til",
+          "bidra til"
+        ],
+        "no-es": [
+          "contribuir a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1097",
+      "norsk": "å gi opphav til",
+      "spansk": "dar lugar a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å gi opphav til",
+          "gi opphav til",
+          "å føre til"
+        ],
+        "no-es": [
+          "dar lugar a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1098",
+      "norsk": "å fokusere på",
+      "spansk": "centrarse en",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å fokusere på",
+          "fokusere på"
+        ],
+        "no-es": [
+          "centrarse en"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1099",
+      "norsk": "å basere seg på",
+      "spansk": "basarse en",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å basere seg på",
+          "basere seg på"
+        ],
+        "no-es": [
+          "basarse en"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1100",
+      "norsk": "å være en del av",
+      "spansk": "formar parte de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være en del av",
+          "være en del av"
+        ],
+        "no-es": [
+          "formar parte de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1101",
+      "norsk": "å tilpasse seg",
+      "spansk": "adaptarse a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å tilpasse seg",
+          "tilpasse seg"
+        ],
+        "no-es": [
+          "adaptarse a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1102",
+      "norsk": "å nærme seg",
+      "spansk": "acercarse a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å nærme seg",
+          "nærme seg"
+        ],
+        "no-es": [
+          "acercarse a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1103",
+      "norsk": "å fjerne seg fra",
+      "spansk": "alejarse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å fjerne seg fra",
+          "fjerne seg fra"
+        ],
+        "no-es": [
+          "alejarse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1104",
+      "norsk": "å skille seg fra",
+      "spansk": "diferenciarse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å skille seg fra",
+          "skille seg fra"
+        ],
+        "no-es": [
+          "diferenciarse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1105",
+      "norsk": "å ligne på",
+      "spansk": "parecerse a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å ligne på",
+          "ligne på",
+          "å likne på"
+        ],
+        "no-es": [
+          "parecerse a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1106",
+      "norsk": "å huske på",
+      "spansk": "acordarse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å huske på",
+          "huske på",
+          "å huske"
+        ],
+        "no-es": [
+          "acordarse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1107",
+      "norsk": "å glemme bort",
+      "spansk": "olvidarse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å glemme bort",
+          "glemme bort",
+          "å glemme"
+        ],
+        "no-es": [
+          "olvidarse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1108",
+      "norsk": "å glede seg over",
+      "spansk": "alegrarse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å glede seg over",
+          "glede seg over"
+        ],
+        "no-es": [
+          "alegrarse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1109",
+      "norsk": "å være stolt av",
+      "spansk": "estar orgulloso de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være stolt av",
+          "være stolt av"
+        ],
+        "no-es": [
+          "estar orgulloso de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1110",
+      "norsk": "å være redd for",
+      "spansk": "tener miedo de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være redd for",
+          "være redd for"
+        ],
+        "no-es": [
+          "tener miedo de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1111",
+      "norsk": "å være sikker på",
+      "spansk": "estar seguro de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være sikker på",
+          "være sikker på"
+        ],
+        "no-es": [
+          "estar seguro de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1112",
+      "norsk": "å være klar over",
+      "spansk": "ser consciente de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være klar over",
+          "være klar over",
+          "å være bevisst på"
+        ],
+        "no-es": [
+          "ser consciente de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1113",
+      "norsk": "å være i stand til",
+      "spansk": "ser capaz de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være i stand til",
+          "være i stand til"
+        ],
+        "no-es": [
+          "ser capaz de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1114",
+      "norsk": "å være villig til",
+      "spansk": "estar dispuesto a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være villig til",
+          "være villig til"
+        ],
+        "no-es": [
+          "estar dispuesto a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1115",
+      "norsk": "å være fornøyd med",
+      "spansk": "estar satisfecho con",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være fornøyd med",
+          "være fornøyd med"
+        ],
+        "no-es": [
+          "estar satisfecho con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1116",
+      "norsk": "å være knyttet til",
+      "spansk": "estar relacionado con",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være knyttet til",
+          "være knyttet til",
+          "å henge sammen med"
+        ],
+        "no-es": [
+          "estar relacionado con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1117",
+      "norsk": "å være for",
+      "spansk": "estar a favor de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være for",
+          "være for"
+        ],
+        "no-es": [
+          "estar a favor de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1118",
+      "norsk": "å være imot",
+      "spansk": "estar en contra de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å være imot",
+          "være imot",
+          "å være mot"
+        ],
+        "no-es": [
+          "estar en contra de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1119",
+      "norsk": "å slutte med",
+      "spansk": "dejar de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å slutte med",
+          "slutte med",
+          "å slutte å"
+        ],
+        "no-es": [
+          "dejar de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1120",
+      "norsk": "å gjøre på nytt",
+      "spansk": "volver a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å gjøre på nytt",
+          "gjøre på nytt",
+          "å gjøre igjen"
+        ],
+        "no-es": [
+          "volver a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1121",
+      "norsk": "å ta fatt på",
+      "spansk": "ponerse a",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å ta fatt på",
+          "ta fatt på",
+          "å begynne å"
+        ],
+        "no-es": [
+          "ponerse a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1122",
+      "norsk": "å fortsette med",
+      "spansk": "seguir con",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å fortsette med",
+          "fortsette med"
+        ],
+        "no-es": [
+          "seguir con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1123",
+      "norsk": "å ha å gjøre med",
+      "spansk": "tener que ver con",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å ha å gjøre med",
+          "ha å gjøre med"
+        ],
+        "no-es": [
+          "tener que ver con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1124",
+      "norsk": "å legge merke til",
+      "spansk": "fijarse en",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å legge merke til",
+          "legge merke til"
+        ],
+        "no-es": [
+          "fijarse en"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1125",
+      "norsk": "å utnytte",
+      "spansk": "aprovecharse de",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å utnytte",
+          "utnytte",
+          "å benytte seg av"
+        ],
+        "no-es": [
+          "aprovecharse de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1126",
+      "norsk": "å reagere på",
+      "spansk": "reaccionar ante",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å reagere på",
+          "reagere på"
+        ],
+        "no-es": [
+          "reaccionar ante"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1127",
+      "norsk": "å kjempe for",
+      "spansk": "luchar por",
+      "kategori": "kollokasjoner-preposisjoner",
+      "svar": {
+        "es-no": [
+          "å kjempe for",
+          "kjempe for"
+        ],
+        "no-es": [
+          "luchar por"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1128",
+      "norsk": "grunnlov",
+      "spansk": "la constitución",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "grunnlov",
+          "grunnloven"
+        ],
+        "no-es": [
+          "la constitución"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1129",
+      "norsk": "parlament",
+      "spansk": "el parlamento",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "parlament",
+          "parlamentet"
+        ],
+        "no-es": [
+          "el parlamento"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1130",
+      "norsk": "diktatur",
+      "spansk": "la dictadura",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "diktatur",
+          "diktaturet"
+        ],
+        "no-es": [
+          "la dictadura"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1131",
+      "norsk": "monarki",
+      "spansk": "la monarquía",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "monarki",
+          "monarkiet"
+        ],
+        "no-es": [
+          "la monarquía"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1132",
+      "norsk": "republikk",
+      "spansk": "la república",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "republikk",
+          "republikken"
+        ],
+        "no-es": [
+          "la república"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1133",
+      "norsk": "revolusjon",
+      "spansk": "la revolución",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "revolusjon",
+          "revolusjonen"
+        ],
+        "no-es": [
+          "la revolución"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1134",
+      "norsk": "selvstyre",
+      "spansk": "la autonomía",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "selvstyre",
+          "selvstyret",
+          "autonomi"
+        ],
+        "no-es": [
+          "la autonomía"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1135",
+      "norsk": "borgerkrig",
+      "spansk": "la guerra civil",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "borgerkrig",
+          "borgerkrigen"
+        ],
+        "no-es": [
+          "la guerra civil"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1136",
+      "norsk": "overgang",
+      "spansk": "la transición",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "overgang",
+          "overgangen"
+        ],
+        "no-es": [
+          "la transición"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1137",
+      "norsk": "kolonisering",
+      "spansk": "la colonización",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "kolonisering",
+          "koloniseringen",
+          "koloniseringa"
+        ],
+        "no-es": [
+          "la colonización"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1138",
+      "norsk": "urfolk",
+      "spansk": "los pueblos indígenas",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "urfolk",
+          "urfolket",
+          "urbefolkning"
+        ],
+        "no-es": [
+          "los pueblos indígenas"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1139",
+      "norsk": "arv",
+      "spansk": "la herencia",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "arv",
+          "arven"
+        ],
+        "no-es": [
+          "la herencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1140",
+      "norsk": "minnesmerke",
+      "spansk": "el monumento",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "minnesmerke",
+          "minnesmerket",
+          "monument"
+        ],
+        "no-es": [
+          "el monumento"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1141",
+      "norsk": "tidsepoke",
+      "spansk": "la época",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "tidsepoke",
+          "tidsepoken",
+          "epoke"
+        ],
+        "no-es": [
+          "la época"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1142",
+      "norsk": "århundre",
+      "spansk": "el siglo",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "århundre",
+          "århundret"
+        ],
+        "no-es": [
+          "el siglo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1143",
+      "norsk": "generasjon",
+      "spansk": "la generación",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "generasjon",
+          "generasjonen"
+        ],
+        "no-es": [
+          "la generación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1144",
+      "norsk": "befolkningsvekst",
+      "spansk": "el crecimiento demográfico",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "befolkningsvekst",
+          "befolkningsveksten"
+        ],
+        "no-es": [
+          "el crecimiento demográfico"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1145",
+      "norsk": "urbanisering",
+      "spansk": "la urbanización",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "urbanisering",
+          "urbaniseringen",
+          "urbaniseringa"
+        ],
+        "no-es": [
+          "la urbanización"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1146",
+      "norsk": "landsbygd",
+      "spansk": "el mundo rural",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "landsbygd",
+          "landsbygda",
+          "landsbygden"
+        ],
+        "no-es": [
+          "el mundo rural"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1147",
+      "norsk": "velferdsstat",
+      "spansk": "el estado del bienestar",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "velferdsstat",
+          "velferdsstaten"
+        ],
+        "no-es": [
+          "el estado del bienestar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1148",
+      "norsk": "offentlig helsevesen",
+      "spansk": "la sanidad pública",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "offentlig helsevesen",
+          "helsevesen",
+          "helsevesenet"
+        ],
+        "no-es": [
+          "la sanidad pública"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1149",
+      "norsk": "rettsstat",
+      "spansk": "el estado de derecho",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "rettsstat",
+          "rettsstaten"
+        ],
+        "no-es": [
+          "el estado de derecho"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1150",
+      "norsk": "korrupsjon",
+      "spansk": "la corrupción",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "korrupsjon",
+          "korrupsjonen"
+        ],
+        "no-es": [
+          "la corrupción"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1151",
+      "norsk": "demonstrasjon",
+      "spansk": "la manifestación",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "demonstrasjon",
+          "demonstrasjonen"
+        ],
+        "no-es": [
+          "la manifestación"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1152",
+      "norsk": "protest",
+      "spansk": "la protesta",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "protest",
+          "protesten"
+        ],
+        "no-es": [
+          "la protesta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1153",
+      "norsk": "aktivisme",
+      "spansk": "el activismo",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "aktivisme",
+          "aktivismen"
+        ],
+        "no-es": [
+          "el activismo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1154",
+      "norsk": "miljøbevegelse",
+      "spansk": "el movimiento ecologista",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "miljøbevegelse",
+          "miljøbevegelsen"
+        ],
+        "no-es": [
+          "el movimiento ecologista"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1155",
+      "norsk": "flyktning",
+      "spansk": "el refugiado",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "flyktning",
+          "flyktningen"
+        ],
+        "no-es": [
+          "el refugiado"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1156",
+      "norsk": "statsborgerskap",
+      "spansk": "la nacionalidad",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "statsborgerskap",
+          "statsborgerskapet",
+          "nasjonalitet"
+        ],
+        "no-es": [
+          "la nacionalidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1157",
+      "norsk": "minoritet",
+      "spansk": "la minoría",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "minoritet",
+          "minoriteten",
+          "mindretall"
+        ],
+        "no-es": [
+          "la minoría"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1158",
+      "norsk": "flertall",
+      "spansk": "la mayoría",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "flertall",
+          "flertallet",
+          "majoritet"
+        ],
+        "no-es": [
+          "la mayoría"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1159",
+      "norsk": "debatt",
+      "spansk": "el debate",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "debatt",
+          "debatten"
+        ],
+        "no-es": [
+          "el debate"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1160",
+      "norsk": "forpliktelse",
+      "spansk": "el compromiso",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "forpliktelse",
+          "forpliktelsen",
+          "engasjement",
+          "kompromiss"
+        ],
+        "no-es": [
+          "el compromiso"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1161",
+      "norsk": "sanksjon",
+      "spansk": "la sanción",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "sanksjon",
+          "sanksjonen"
+        ],
+        "no-es": [
+          "la sanción"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1162",
+      "norsk": "fredsavtale",
+      "spansk": "el tratado de paz",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "fredsavtale",
+          "fredsavtalen"
+        ],
+        "no-es": [
+          "el tratado de paz"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1163",
+      "norsk": "internasjonalt samarbeid",
+      "spansk": "la cooperación internacional",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "internasjonalt samarbeid"
+        ],
+        "no-es": [
+          "la cooperación internacional"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1164",
+      "norsk": "globalisering",
+      "spansk": "la globalización",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "globalisering",
+          "globaliseringen",
+          "globaliseringa"
+        ],
+        "no-es": [
+          "la globalización"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1165",
+      "norsk": "menneskeverd",
+      "spansk": "la dignidad humana",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "menneskeverd",
+          "menneskeverdet"
+        ],
+        "no-es": [
+          "la dignidad humana"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1166",
+      "norsk": "å protestere",
+      "spansk": "protestar",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "å protestere",
+          "protestere"
+        ],
+        "no-es": [
+          "protestar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1167",
+      "norsk": "å reformere",
+      "spansk": "reformar",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "å reformere",
+          "reformere"
+        ],
+        "no-es": [
+          "reformar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1168",
+      "norsk": "å styre",
+      "spansk": "gobernar",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "å styre",
+          "styre",
+          "å regjere"
+        ],
+        "no-es": [
+          "gobernar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1169",
+      "norsk": "å grunnlegge",
+      "spansk": "fundar",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "å grunnlegge",
+          "grunnlegge"
+        ],
+        "no-es": [
+          "fundar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1170",
+      "norsk": "å bekjempe",
+      "spansk": "combatir",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "å bekjempe",
+          "bekjempe"
+        ],
+        "no-es": [
+          "combatir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1171",
+      "norsk": "å fremme",
+      "spansk": "fomentar",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "å fremme",
+          "fremme"
+        ],
+        "no-es": [
+          "fomentar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1172",
+      "norsk": "å sikre",
+      "spansk": "garantizar",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "å sikre",
+          "sikre",
+          "å garantere"
+        ],
+        "no-es": [
+          "garantizar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1173",
+      "norsk": "historisk",
+      "spansk": "histórico",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "historisk"
+        ],
+        "no-es": [
+          "histórico"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1174",
+      "norsk": "demokratisk",
+      "spansk": "democrático",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "demokratisk"
+        ],
+        "no-es": [
+          "democrático"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1175",
+      "norsk": "rettferdig",
+      "spansk": "justo",
+      "kategori": "samfunn-historie",
+      "svar": {
+        "es-no": [
+          "rettferdig"
+        ],
+        "no-es": [
+          "justo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1176",
+      "norsk": "konkret",
+      "spansk": "en concreto",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "konkret",
+          "nærmere bestemt"
+        ],
+        "no-es": [
+          "en concreto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1177",
+      "norsk": "når alt kommer til alt",
+      "spansk": "a fin de cuentas",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "når alt kommer til alt",
+          "til syvende og sist"
+        ],
+        "no-es": [
+          "a fin de cuentas"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1178",
+      "norsk": "i tillegg til dette",
+      "spansk": "asimismo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "i tillegg til dette",
+          "dessuten",
+          "likeledes"
+        ],
+        "no-es": [
+          "asimismo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1179",
+      "norsk": "likevel",
+      "spansk": "aun así",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "likevel",
+          "allikevel"
+        ],
+        "no-es": [
+          "aun así"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1180",
+      "norsk": "som følge av dette",
+      "spansk": "como consecuencia",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "som følge av dette",
+          "som en konsekvens"
+        ],
+        "no-es": [
+          "como consecuencia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1181",
+      "norsk": "med andre ord",
+      "spansk": "es decir",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "med andre ord",
+          "det vil si"
+        ],
+        "no-es": [
+          "es decir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1182",
+      "norsk": "sagt på en annen måte",
+      "spansk": "dicho de otro modo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "sagt på en annen måte",
+          "med andre ord"
+        ],
+        "no-es": [
+          "dicho de otro modo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1183",
+      "norsk": "hva angår",
+      "spansk": "en cuanto a",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "hva angår",
+          "når det gjelder"
+        ],
+        "no-es": [
+          "en cuanto a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1184",
+      "norsk": "med hensyn til",
+      "spansk": "respecto a",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "med hensyn til",
+          "angående"
+        ],
+        "no-es": [
+          "respecto a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1185",
+      "norsk": "i forhold til",
+      "spansk": "en relación con",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "i forhold til",
+          "i forbindelse med"
+        ],
+        "no-es": [
+          "en relación con"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1186",
+      "norsk": "i motsetning til",
+      "spansk": "a diferencia de",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "i motsetning til",
+          "til forskjell fra"
+        ],
+        "no-es": [
+          "a diferencia de"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1187",
+      "norsk": "av denne grunn",
+      "spansk": "por este motivo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "av denne grunn",
+          "derfor"
+        ],
+        "no-es": [
+          "por este motivo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1188",
+      "norsk": "takket være",
+      "spansk": "gracias a",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "takket være"
+        ],
+        "no-es": [
+          "gracias a"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1189",
+      "norsk": "til tross for alt",
+      "spansk": "a pesar de todo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "til tross for alt",
+          "trass i alt"
+        ],
+        "no-es": [
+          "a pesar de todo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1190",
+      "norsk": "selv om det er sant at",
+      "spansk": "si bien es cierto que",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "selv om det er sant at"
+        ],
+        "no-es": [
+          "si bien es cierto que"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1191",
+      "norsk": "det er verdt å nevne",
+      "spansk": "cabe destacar",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "det er verdt å nevne",
+          "det bør fremheves"
+        ],
+        "no-es": [
+          "cabe destacar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1192",
+      "norsk": "man må ta i betraktning",
+      "spansk": "hay que tener en cuenta",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "man må ta i betraktning",
+          "man må ta hensyn til"
+        ],
+        "no-es": [
+          "hay que tener en cuenta"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1193",
+      "norsk": "fra mitt perspektiv",
+      "spansk": "desde mi punto de vista",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "fra mitt perspektiv",
+          "fra mitt synspunkt"
+        ],
+        "no-es": [
+          "desde mi punto de vista"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1194",
+      "norsk": "så vidt jeg vet",
+      "spansk": "que yo sepa",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "så vidt jeg vet"
+        ],
+        "no-es": [
+          "que yo sepa"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1195",
+      "norsk": "i virkeligheten",
+      "spansk": "en realidad",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "i virkeligheten",
+          "egentlig"
+        ],
+        "no-es": [
+          "en realidad"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1196",
+      "norsk": "innerst inne",
+      "spansk": "en el fondo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "innerst inne",
+          "egentlig"
+        ],
+        "no-es": [
+          "en el fondo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1197",
+      "norsk": "tvert imot",
+      "spansk": "al contrario",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "tvert imot"
+        ],
+        "no-es": [
+          "al contrario"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1198",
+      "norsk": "på samme måte",
+      "spansk": "del mismo modo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "på samme måte",
+          "likeledes"
+        ],
+        "no-es": [
+          "del mismo modo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1199",
+      "norsk": "faktisk",
+      "spansk": "de hecho",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "faktisk",
+          "i realiteten"
+        ],
+        "no-es": [
+          "de hecho"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1200",
+      "norsk": "spesielt",
+      "spansk": "en particular",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "spesielt",
+          "særlig"
+        ],
+        "no-es": [
+          "en particular"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1201",
+      "norsk": "generelt sett",
+      "spansk": "por lo general",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "generelt sett",
+          "vanligvis"
+        ],
+        "no-es": [
+          "por lo general"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1202",
+      "norsk": "i hovedtrekk",
+      "spansk": "en líneas generales",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "i hovedtrekk",
+          "stort sett"
+        ],
+        "no-es": [
+          "en líneas generales"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1203",
+      "norsk": "i stor grad",
+      "spansk": "en gran medida",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "i stor grad"
+        ],
+        "no-es": [
+          "en gran medida"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1204",
+      "norsk": "til en viss grad",
+      "spansk": "hasta cierto punto",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "til en viss grad"
+        ],
+        "no-es": [
+          "hasta cierto punto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1205",
+      "norsk": "uten tvil",
+      "spansk": "sin duda",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "uten tvil"
+        ],
+        "no-es": [
+          "sin duda"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1206",
+      "norsk": "sannsynligvis",
+      "spansk": "probablemente",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "sannsynligvis",
+          "trolig"
+        ],
+        "no-es": [
+          "probablemente"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1207",
+      "norsk": "muligens",
+      "spansk": "posiblemente",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "muligens",
+          "kanskje"
+        ],
+        "no-es": [
+          "posiblemente"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1208",
+      "norsk": "tilsynelatende",
+      "spansk": "al parecer",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "tilsynelatende",
+          "tydeligvis"
+        ],
+        "no-es": [
+          "al parecer"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1209",
+      "norsk": "heldigvis",
+      "spansk": "por suerte",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "heldigvis"
+        ],
+        "no-es": [
+          "por suerte"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1210",
+      "norsk": "dessverre",
+      "spansk": "por desgracia",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "dessverre",
+          "uheldigvis"
+        ],
+        "no-es": [
+          "por desgracia"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1211",
+      "norsk": "på kort sikt",
+      "spansk": "a corto plazo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "på kort sikt"
+        ],
+        "no-es": [
+          "a corto plazo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1212",
+      "norsk": "på lang sikt",
+      "spansk": "a largo plazo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "på lang sikt"
+        ],
+        "no-es": [
+          "a largo plazo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1213",
+      "norsk": "for øyeblikket",
+      "spansk": "por el momento",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "for øyeblikket",
+          "foreløpig"
+        ],
+        "no-es": [
+          "por el momento"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1214",
+      "norsk": "i mellomtiden",
+      "spansk": "mientras tanto",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "i mellomtiden"
+        ],
+        "no-es": [
+          "mientras tanto"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1215",
+      "norsk": "avslutningsvis",
+      "spansk": "para terminar",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "avslutningsvis",
+          "for å avslutte"
+        ],
+        "no-es": [
+          "para terminar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1216",
+      "norsk": "alt i alt",
+      "spansk": "en definitiva",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "alt i alt",
+          "oppsummert"
+        ],
+        "no-es": [
+          "en definitiva"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1217",
+      "norsk": "med vennlig hilsen",
+      "spansk": "atentamente",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "med vennlig hilsen",
+          "vennlig hilsen"
+        ],
+        "no-es": [
+          "atentamente"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1218",
+      "norsk": "på forhånd takk",
+      "spansk": "gracias de antemano",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "på forhånd takk"
+        ],
+        "no-es": [
+          "gracias de antemano"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1219",
+      "norsk": "hjertelig hilsen",
+      "spansk": "un cordial saludo",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "hjertelig hilsen",
+          "vennlig hilsen"
+        ],
+        "no-es": [
+          "un cordial saludo"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1220",
+      "norsk": "å nyansere",
+      "spansk": "matizar",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "å nyansere",
+          "nyansere"
+        ],
+        "no-es": [
+          "matizar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1221",
+      "norsk": "å understreke",
+      "spansk": "subrayar",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "å understreke",
+          "understreke",
+          "å fremheve"
+        ],
+        "no-es": [
+          "subrayar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1222",
+      "norsk": "å oppsummere",
+      "spansk": "resumir",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "å oppsummere",
+          "oppsummere",
+          "å sammenfatte"
+        ],
+        "no-es": [
+          "resumir"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1223",
+      "norsk": "å begrunne",
+      "spansk": "justificar",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "å begrunne",
+          "begrunne"
+        ],
+        "no-es": [
+          "justificar"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1224",
+      "norsk": "å overbevise",
+      "spansk": "convencer",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "å overbevise",
+          "overbevise"
+        ],
+        "no-es": [
+          "convencer"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1225",
+      "norsk": "avgjørende",
+      "spansk": "fundamental",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "avgjørende",
+          "grunnleggende"
+        ],
+        "no-es": [
+          "fundamental"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1226",
+      "norsk": "vesentlig",
+      "spansk": "esencial",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "vesentlig",
+          "essensiell"
+        ],
+        "no-es": [
+          "esencial"
+        ]
+      }
+    },
+    {
+      "id": "vocab-1227",
+      "norsk": "omstridt",
+      "spansk": "polémico",
+      "kategori": "drøfting-nyansering",
+      "svar": {
+        "es-no": [
+          "omstridt",
+          "kontroversiell"
+        ],
+        "no-es": [
+          "polémico"
+        ]
+      }
     }
   ]
 }

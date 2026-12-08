@@ -130,23 +130,23 @@ test.describe('A+ student journeys (Journeys 1–4)', () => {
     await expect(page.locator('#homeLearningFeed')).toContainText('Bruke gustar med én ting eller aktivitet');
   });
 
-  test('Journey 3 (VGS II): Lag 3 visible without Vis flere, verb cues, Shift+letter & ü toolbar, choice focus, and B1 listening order/completion', async ({ page }) => {
+  test('Journey 3 (VGS III): Lag 3 visible without Vis flere, verb cues, Shift+letter & ü toolbar, choice focus, and B1 listening order/completion', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto(server.url);
-    await page.locator('#studentNameInput').fill('VGS II Elev');
-    await page.locator('.welcome-track-card[data-welcome-track="b1"]').click();
+    await page.locator('#studentNameInput').fill('VGS III Elev');
+    await page.locator('.welcome-track-card[data-welcome-track="vgs3"]').click();
     await page.locator('.login-btn-primary').click();
 
     // Lag 3 card is visible in initial 4 cards without clicking "Vis flere"
     await expect(page.locator('#homeLearningFeed article')).toHaveCount(4);
-    await expect(page.locator('#homeLearningFeed')).toContainText('Eksamensverkstedet for VGS II');
+    await expect(page.locator('#homeLearningFeed')).toContainText('Eksamensverkstedet for VGS III');
 
     // #navExam displays Eksamensverkstedet
     await expect(page.locator('#navExam')).toContainText('Eksamensverkstedet');
 
     // buildFrontierVerbQuizCandidates includes time cues
     const verbCandidateCheck = await page.evaluate(() => {
-      const cands = buildFrontierVerbQuizCandidates({ level: 'vgs2', learningProgress: normalizeLearningProgress(null) });
+      const cands = buildFrontierVerbQuizCandidates({ level: 'vgs3', learningProgress: normalizeLearningProgress(null) });
       return {
         indefinidoPrompt: cands.find(c => c.primaryConstruct === 'verb_indefinido')?.prompt || '',
         subjuntivoPrompt: cands.find(c => c.primaryConstruct === 'verb_subjuntivo')?.prompt || '',

@@ -108,9 +108,141 @@ test('keeps A0-A1 middle-school verb catalog shielded from VGS A2-B1 verbs while
   assert.equal(baseVocab.questions.some((q) => /bærekraft|klimaendring|kunstig intelligens/i.test(q.prompt)), false);
 
   const vgsTech = getActivity('vocabulary.teknologi-medier.v1');
+  const vgsHousing = getActivity('vocabulary.hverdagsliv-bolig.v1');
+  const vgsTravel = getActivity('vocabulary.reise-transport.v1');
+  const vgsRelations = getActivity('vocabulary.folelser-relasjoner.v1');
   const vgsClimate = getActivity('vocabulary.klima-miljo.v1');
   assert.ok(vgsTech && vgsTech.title.includes('(A2)') && vgsTech.questions.length >= 30);
+  assert.ok(vgsHousing && vgsHousing.title.includes('(A2)') && vgsHousing.questions.length === 34);
+  assert.ok(vgsTravel && vgsTravel.title.includes('(A2)') && vgsTravel.questions.length === 34);
+  assert.ok(vgsRelations && vgsRelations.title.includes('(A2)') && vgsRelations.questions.length === 34);
+  assert.equal(baseVocab.questions.some((q) => /husleie|vandrerhjem|tålmodighet/i.test(q.prompt)), false);
   assert.ok(vgsClimate && vgsClimate.title.includes('(B1)') && vgsClimate.questions.length >= 30);
   const c0 = vgsClimate.questions[0];
   assert.equal(evaluateAnswer('vocabulary.klima-miljo.v1', c0.id, c0.correctOptionId)?.outcome, 'correct');
+});
+
+test('exposes all 13 active verb tenses and all 9 local listening stories (A0–B1) with immutable audio', async () => {
+  const expectedVerbIds = [
+    'verbs.present.v1',
+    'verbs.a1.futuro.v1',
+    'verbs.a1.perfecto.v1',
+    'verbs.a1.gerundio.v1',
+    'verbs.vgs.present.v1',
+    'verbs.vgs.indefinido.v1',
+    'verbs.vgs.imperfecto.v1',
+    'verbs.vgs.futuro-simple.v1',
+    'verbs.vgs.condicional.v1',
+    'verbs.vgs.imperativo-afirmativo.v1',
+    'verbs.vgs.imperativo-negativo.v1',
+    'verbs.vgs.subjuntivo.v1',
+    'verbs.vgs.pluscuamperfecto.v1',
+    'verbs.vgs.imperfecto-subjuntivo.v1',
+  ];
+
+  for (const id of expectedVerbIds) {
+    const activity = getActivity(id);
+    assert.ok(activity, `missing verb activity ${id}`);
+    assert.ok(activity.questions.length >= 90 && activity.questions.length <= 1000, `unexpected count for ${id}: ${activity.questions.length}`);
+    const published = snapshotActivity(activity, 5);
+    assert.equal(verifyActivitySnapshot(published.snapshot, published.contentVersion), true);
+    const pub = publicActivitySnapshot(published.snapshot);
+    assert.equal(pub.questions.every((q) => !('acceptedAnswers' in q) && !('correctOptionId' in q)), true);
+    const first = published.snapshot.questions[0];
+    const correctText = first.options.find((opt) => opt.id === first.correctOptionId).text;
+    assert.equal(evaluateSnapshot(published.snapshot, first.id, undefined, correctText)?.outcome, 'correct');
+  }
+
+  // Live imperfecto de subjuntivo activity accepts both -ra and -se variants without leaking acceptedAnswers
+  const impSubjActivity = getActivity('verbs.vgs.imperfecto-subjuntivo.v1');
+  const tenerQ = impSubjActivity.questions.find((q) => q.prompt.includes('«tener»') && q.prompt.endsWith(': yo'));
+  assert.ok(tenerQ, 'expected tener yo in verbs.vgs.imperfecto-subjuntivo.v1');
+  assert.equal(evaluateAnswer('verbs.vgs.imperfecto-subjuntivo.v1', tenerQ.id, undefined, 'tuviera')?.outcome, 'correct');
+  assert.equal(evaluateAnswer('verbs.vgs.imperfecto-subjuntivo.v1', tenerQ.id, undefined, 'tuviese')?.outcome, 'correct');
+  const proponerQ = impSubjActivity.questions.find((q) => q.prompt.includes('«proponer»') && q.prompt.endsWith(': nosotros / nosotras'));
+  assert.ok(proponerQ, 'expected new B1 verb proponer in verbs.vgs.imperfecto-subjuntivo.v1');
+  assert.equal(evaluateAnswer('verbs.vgs.imperfecto-subjuntivo.v1', proponerQ.id, undefined, 'propusiéramos')?.outcome, 'correct');
+  assert.equal(evaluateAnswer('verbs.vgs.imperfecto-subjuntivo.v1', proponerQ.id, undefined, 'propusiésemos')?.outcome, 'correct');
+
+  // A2 imperfecto stays shielded from B1-only verbs, while B1 subjuntivo includes both core and B1 verbs
+  const imperfecto = getActivity('verbs.vgs.imperfecto.v1');
+  assert.equal(imperfecto.questions.some((q) => /desarrollar|proteger/i.test(q.prompt)), false);
+  assert.equal(imperfecto.questions.some((q) => /levantarse/i.test(q.prompt)), true);
+  assert.equal(imperfecto.questions.some((q) => /hablar/i.test(q.prompt)), true);
+
+  const subjuntivo = getActivity('verbs.vgs.subjuntivo.v1');
+  assert.equal(subjuntivo.questions.some((q) => /proteger/i.test(q.prompt)), true);
+  assert.equal(subjuntivo.questions.some((q) => /tener/i.test(q.prompt)), true);
+
+  // Expanded A2/B1 grammar depth and 3 new B1 grammar topics are exposed in Feide
+  for (const grammarId of [
+    'grammar.porPara.v1',
+    'grammar.indicativoVsSubjuntivo.v1',
+    'grammar.pasivaSeImpersonal.v1',
+    'grammar.perifrasisVerbales.v1',
+  ]) {
+    const g = getActivity(grammarId);
+    assert.ok(g, `missing grammar activity ${grammarId}`);
+    assert.ok(g.questions.length >= 18, `expected >= 18 questions for ${grammarId}, got ${g.questions.length}`);
+  }
+
+  // Imperatives use tú/usted/vosotros/ustedes and never yo/nosotros
+  const impAf = getActivity('verbs.vgs.imperativo-afirmativo.v1');
+  assert.equal(impAf.questions.some((q) => /: yo\b|: nosotros/i.test(q.prompt)), false);
+  assert.equal(impAf.questions.some((q) => /: usted\b/i.test(q.prompt)), true);
+
+  // Snapshot acceptedAnswers allows valid morphological variants (e.g. -ra and -se) without leaking them
+  const variantSnapshot = snapshotActivity({
+    id: 'verbs.vgs.imperfecto-subjuntivo.test',
+    area: 'verbs',
+    title: 'Test imperfektum konjunktiv',
+    questions: [{
+      id: 'q1',
+      prompt: 'Bøy «tener» i imperfektum konjunktiv: yo',
+      options: [
+        { id: 'tuviera', text: 'tuviera' },
+        { id: 'tengo', text: 'tengo' },
+      ],
+      correctOptionId: 'tuviera',
+      acceptedAnswers: ['tuviera', 'tuviese'],
+      explanation: 'yo tuviera (å ha).',
+    }],
+  });
+  assert.equal(verifyActivitySnapshot(variantSnapshot.snapshot, variantSnapshot.contentVersion), true);
+  assert.equal('acceptedAnswers' in publicActivitySnapshot(variantSnapshot.snapshot).questions[0], false);
+  assert.equal(evaluateSnapshot(variantSnapshot.snapshot, 'q1', undefined, 'tuviera')?.outcome, 'correct');
+  assert.equal(evaluateSnapshot(variantSnapshot.snapshot, 'q1', undefined, 'tuviese')?.outcome, 'correct');
+
+  // All 9 local listening stories across A0–B1 are exposed with verified content-addressed audio files
+  const expectedListeningIds = [
+    'listening.leo-sevilla.v1',
+    'listening.carmen-madrid-a0.v1',
+    'listening.mateo-puebla-a0.v1',
+    'listening.diego-cartagena-a1.v1',
+    'listening.ines-valparaiso-a1.v1',
+    'listening.sofia-bilbao-a2.v1',
+    'listening.andres-guadalajara-b1.v1',
+    'listening.clara-granada-b1.v1',
+    'listening.tomas-buenos-aires-b1.v1',
+  ];
+
+  const listeningActivities = listActivities().filter((activity) => activity.area === 'listening');
+  assert.equal(listeningActivities[0].id, 'listening.leo-sevilla.v1');
+  assert.equal(listeningActivities.length, expectedListeningIds.length);
+
+  for (const id of expectedListeningIds) {
+    const activity = getActivity(id);
+    assert.ok(activity, `missing listening activity ${id}`);
+    assert.ok(activity.audio && activity.audio.startsWith('/audio/school-content/'));
+    const filename = activity.audio.split('/').at(-1);
+    const diskPath = getSchoolContentAudioPath(filename);
+    assert.ok(diskPath, `invalid media filename for ${id}`);
+    await access(diskPath);
+    const bytes = await readFile(diskPath);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), filename.slice(0, -4), `hash mismatch for ${id}`);
+    const published = snapshotActivity(activity);
+    const q0 = published.snapshot.questions[0];
+    assert.equal(evaluateSnapshot(published.snapshot, q0.id, q0.correctOptionId)?.outcome, 'correct');
+    assert.equal(evaluateSnapshot(published.snapshot, q0.id, undefined, 'fritekst'), null);
+  }
 });

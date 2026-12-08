@@ -136,7 +136,15 @@ export function extractAllItems(html) {
       reflexive: Boolean(verb.reflexive),
       presente: verb.presente,
       participio: verb.participio,
-      ...(verb.indefinido ? { indefinido: verb.indefinido } : {})
+      ...(verb.gerundio ? { gerundio: verb.gerundio } : {}),
+      ...(verb.indefinido ? { indefinido: verb.indefinido } : {}),
+      ...(verb.imperfecto ? { imperfecto: verb.imperfecto } : {}),
+      ...(verb.futuroSimple ? { futuroSimple: verb.futuroSimple } : {}),
+      ...(verb.condicional ? { condicional: verb.condicional } : {}),
+      ...(verb.subjuntivo ? { subjuntivo: verb.subjuntivo } : {}),
+      ...(verb.imperfectoSubjuntivo ? { imperfectoSubjuntivo: verb.imperfectoSubjuntivo } : {}),
+      ...(verb.imperativoAfirmativo ? { imperativoAfirmativo: verb.imperativoAfirmativo } : {}),
+      ...(verb.imperativoNegativo ? { imperativoNegativo: verb.imperativoNegativo } : {})
     })),
     pronouns,
     haberPresente,

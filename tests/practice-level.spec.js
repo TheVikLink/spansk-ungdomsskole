@@ -23,7 +23,15 @@ test.describe('cumulative practice level selector', () => {
     expect(await page.evaluate(() => localStorage.getItem('spansk123_practiceLevel'))).toBe('vgs2');
 
     await openNavItem(page, '#navVocab');
-    await expect(page.locator('#vocabSettings .practice-level-notice')).toContainText('VGS Spansk II (B1)');
+    await expect(page.locator('#vocabSettings .practice-level-notice')).toContainText('VGS Spansk II (A2)');
+
+    await page.locator('#practiceLevelPill').click();
+    await page.locator('input[name="settingsPracticeLevel"][value="vgs3"]').check();
+    await page.getByRole('button', { name: 'Lagre', exact: true }).click();
+
+    await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS III');
+    expect(await page.evaluate(() => localStorage.getItem('spansk123_practiceLevel'))).toBe('vgs3');
+    await expect(page.locator('#vocabSettings .practice-level-notice')).toContainText('VGS Spansk III (B1)');
 
     await page.locator('#navExploreSummary').click();
     await expect(page.locator('#navExamBadge')).toBeVisible();
@@ -42,6 +50,13 @@ test.describe('cumulative practice level selector', () => {
 
     await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS I');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    await page.goto(`${appUrl}?niva=vgs3`);
+    await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS III');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    await page.goto(`${appUrl}?niva=a2`);
+    await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS II');
   });
 
   test('exports and imports practiceLevel and defaults legacy backups to ungdomsskole', async ({ page }) => {
@@ -49,16 +64,17 @@ test.describe('cumulative practice level selector', () => {
 
     const exported = await page.evaluate(() => {
       localStorage.clear();
-      studentName = 'VGS II Elev';
-      setPracticeLevel('vgs2', { persist: true, refresh: false });
+      studentName = 'VGS III Elev';
+      setPracticeLevel('vgs3', { persist: true, refresh: false });
       return buildProgressExportData();
     });
 
-    expect(exported.practiceLevel).toBe('vgs2');
+    expect(exported.practiceLevel).toBe('vgs3');
+    expect(exported.starterBand).toBe('B1');
 
     const legacyImported = await page.evaluate(() => {
       localStorage.clear();
-      setPracticeLevel('vgs2', { persist: true, refresh: false });
+      setPracticeLevel('vgs3', { persist: true, refresh: false });
       const res = importProgressData({
         version: 'spansk123_export_v1',
         studentName: 'Gammel Sikkerhetskopi',
@@ -73,11 +89,12 @@ test.describe('cumulative practice level selector', () => {
     const vgsImported = await page.evaluate((payload) => {
       localStorage.clear();
       const res = importProgressData(payload);
-      return { res, level: getPracticeLevel() };
+      return { res, level: getPracticeLevel(), band: getStarterBand() };
     }, exported);
 
     expect(vgsImported.res.imported).toBe(true);
-    expect(vgsImported.level).toBe('vgs2');
+    expect(vgsImported.level).toBe('vgs3');
+    expect(vgsImported.band).toBe('B1');
   });
 
   test('gates extended verb tenses and VGS verbs by practice level and accepts reflexive forms', async ({ page }) => {
@@ -96,6 +113,14 @@ test.describe('cumulative practice level selector', () => {
     await expect(page.locator('#verbSettings .verb-card')).toHaveCount(41);
     await expect(page.locator('#tenseIndefinido')).toBeVisible();
     await expect(page.locator('#tenseSubjuntivo')).toBeHidden();
+    await expect(page.locator('#tensePluscuamperfecto')).toBeHidden();
+
+    await page.evaluate(() => setPracticeLevel('vgs2'));
+    await expect(page.locator('#verbSettings .verb-card')).toHaveCount(41);
+    await expect(page.locator('#tenseIndefinido')).toBeVisible();
+    await expect(page.locator('#tenseImperfecto')).toBeVisible();
+    await expect(page.locator('#tenseSubjuntivo')).toBeHidden();
+    await expect(page.locator('#tensePluscuamperfecto')).toBeHidden();
 
     const acceptedReflexive = await page.evaluate(() => ({
       futuro: getVerbAcceptedForms(verbDatabase.levantarse, 'futuro', 0),
@@ -104,12 +129,13 @@ test.describe('cumulative practice level selector', () => {
     expect(acceptedReflexive.futuro).toEqual(['me voy a levantar', 'voy a levantarme']);
     expect(acceptedReflexive.gerundio).toEqual(['me estoy levantando', 'estoy levantándome']);
 
-    await page.evaluate(() => setPracticeLevel('vgs2'));
-    await expect(page.locator('#verbSettings .verb-card')).toHaveCount(50);
+    await page.evaluate(() => setPracticeLevel('vgs3'));
+    await expect(page.locator('#verbSettings .verb-card')).toHaveCount(78);
     await expect(page.locator('#tenseImperativoAfirmativo')).toBeVisible();
     await expect(page.locator('#tenseImperativoNegativo')).toBeVisible();
     await expect(page.locator('#tenseSubjuntivo')).toBeVisible();
     await expect(page.locator('#tensePluscuamperfecto')).toBeVisible();
+    await expect(page.locator('#tenseImperfectoSubjuntivo')).toBeVisible();
 
     await page.locator('#tenseImperativoAfirmativo').click();
     await page.locator('[data-verb-focus="reflexive"]').click();
@@ -134,6 +160,20 @@ test.describe('cumulative practice level selector', () => {
     await page.evaluate(() => setPracticeLevel('vgs1'));
     await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(15);
 
+    await page.evaluate(() => setPracticeLevel('vgs2'));
+    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(15);
+    await expect(page.locator('#grammarTopicGrid [data-topic-id="subjuntivo"]')).toHaveCount(0);
+    await expect(page.locator('#grammarTopicGrid [data-topic-id="pluscuamperfecto"]')).toHaveCount(0);
+
+    // Objektspronomen on A2 (vgs2) must exclude B1 double pronouns (se lo / se la)
+    await page.locator('#grammarTopicGrid [data-topic-id="objectPronouns"] .grammar-topic-main').click();
+    await page.getByRole('button', { name: /Start øvelser/ }).click();
+    const vgs2ObjSkillIds = await page.evaluate(() => grammarExercises.map(ex => ex.skillId));
+    expect(vgs2ObjSkillIds.length).toBeGreaterThanOrEqual(5);
+    expect(vgs2ObjSkillIds.every(id => id === 'a2.pronouns.direct_indirect')).toBe(true);
+    await page.locator('#grammarExercise').getByRole('button', { name: /Avslutt/ }).click();
+    await page.locator('#grammarExerciseArea').getByRole('button', { name: /Velg tema/ }).click();
+
     await page.locator('#grammarTopicGrid [data-topic-id="porPara"] .grammar-topic-main').click();
     await expect(page.locator('#grammarExercise')).not.toHaveClass(/hidden/);
     await page.getByRole('button', { name: /Start øvelser/ }).click();
@@ -144,8 +184,8 @@ test.describe('cumulative practice level selector', () => {
     await page.locator('#grammarExercise').getByRole('button', { name: /Avslutt/ }).click();
     await page.locator('#grammarExerciseArea').getByRole('button', { name: /Velg tema/ }).click();
 
-    await page.evaluate(() => setPracticeLevel('vgs2'));
-    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(20);
+    await page.evaluate(() => setPracticeLevel('vgs3'));
+    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(23);
     await page.locator('#grammarTopicGrid [data-topic-id="subjuntivo"] .grammar-topic-main').click();
     await page.getByRole('button', { name: /Start øvelser/ }).click();
     const b1First = await page.evaluate(() => grammarExercises[grammarCurrentIndex]);
@@ -168,15 +208,25 @@ test.describe('cumulative practice level selector', () => {
     await openNavItem(page, '#navVocab');
 
     await expect(page.locator('#statTotal')).toHaveText('591');
+    await expect(page.locator('#categoryGrid [data-category="hverdagsliv-bolig"]')).toHaveCount(0);
     await expect(page.locator('#categoryGrid [data-category="klima-miljø"]')).toHaveCount(0);
 
     await page.evaluate(() => setPracticeLevel('vgs1'));
-    await expect(page.locator('#statTotal')).toHaveText('688');
+    await expect(page.locator('#statTotal')).toHaveText('790');
     await expect(page.locator('#categoryGrid [data-category="teknologi-medier"]')).toHaveCount(1);
+    await expect(page.locator('#categoryGrid [data-category="hverdagsliv-bolig"]')).toHaveCount(1);
+    await expect(page.locator('#categoryGrid [data-category="reise-transport"]')).toHaveCount(1);
+    await expect(page.locator('#categoryGrid [data-category="følelser-relasjoner"]')).toHaveCount(1);
     await expect(page.locator('#categoryGrid [data-category="klima-miljø"]')).toHaveCount(0);
 
     await page.evaluate(() => setPracticeLevel('vgs2'));
-    await expect(page.locator('#statTotal')).toHaveText('823');
+    await expect(page.locator('#statTotal')).toHaveText('790');
+    await expect(page.locator('#categoryGrid [data-category="teknologi-medier"]')).toHaveCount(1);
+    await expect(page.locator('#categoryGrid [data-category="hverdagsliv-bolig"]')).toHaveCount(1);
+    await expect(page.locator('#categoryGrid [data-category="klima-miljø"]')).toHaveCount(0);
+
+    await page.evaluate(() => setPracticeLevel('vgs3'));
+    await expect(page.locator('#statTotal')).toHaveText('1227');
     await expect(page.locator('#categoryGrid [data-category="klima-miljø"]')).toHaveCount(1);
 
     await page.evaluate(() => selectCategoryAndStudy('klima-miljø'));
@@ -229,6 +279,11 @@ test.describe('cumulative practice level selector', () => {
     await expect(page.locator('#listeningStoryList')).not.toContainText('Mellom to kulturer i Buenos Aires');
 
     await page.evaluate(() => setPracticeLevel('vgs2'));
+    await expect(page.locator('#listeningStoryList .listening-story-card')).toHaveCount(6);
+    await expect(page.locator('#listeningStoryList')).toContainText('Sofía velger fremtiden i Bilbao');
+    await expect(page.locator('#listeningStoryList')).not.toContainText('Mellom to kulturer i Buenos Aires');
+
+    await page.evaluate(() => setPracticeLevel('vgs3'));
     await expect(page.locator('#listeningStoryList .listening-story-card')).toHaveCount(9);
     for (const title of [
       'Sofía velger fremtiden i Bilbao',
@@ -272,14 +327,14 @@ test.describe('cumulative practice level selector', () => {
     expect(feedCards.every(card => card.cefrRank === 1)).toBe(true);
   });
 
-  test('routes VGS I (A2) home learning feed to A2 frontier across quiz, verbs, grammar, listening, and vocab', async ({ page }) => {
+  test('routes VGS I (A1–A2) and VGS II (A2) home learning feeds to A2 frontier across quiz, verbs, grammar, listening, and vocab', async ({ page }) => {
     await page.goto(appUrl);
     await page.locator('#studentNameInput').fill('VGS 1 Elev');
     await page.locator('.login-btn-primary').click();
 
     await page.evaluate(() => setPracticeLevel('vgs1'));
 
-    await expect(page.locator('#homeLearningFeed article').first()).toContainText('VGS Spansk I (A2)');
+    await expect(page.locator('#homeLearningFeed article').first()).toContainText('VGS Spansk I (A1–A2)');
 
     const vgs1Summary = await page.evaluate(() => {
       const today = new Date('2026-12-04T10:00:00Z');
@@ -300,22 +355,31 @@ test.describe('cumulative practice level selector', () => {
     expect(vgs1Summary.firstGrammar.id).toMatch(/^grammar:a2\./);
     expect(vgs1Summary.firstListening.id).toBe('listening:sofia-bilbao-a2');
     expect(vgs1Summary.newWordCard.reason).toContain('A2');
-    expect(vgs1Summary.newWordCategories.every(cat => ['teknologi-medier', 'helse-livsstil', 'utdanning-arbeid'].includes(cat))).toBe(true);
+    expect(vgs1Summary.newWordCategories.every(cat => ['teknologi-medier', 'helse-livsstil', 'utdanning-arbeid', 'hverdagsliv-bolig', 'reise-transport', 'følelser-relasjoner'].includes(cat))).toBe(true);
     expect(vgs1Summary.visibleTitles.some(t => /preteritum|imperfektum|refleksive/i.test(t))).toBe(true);
-  });
-
-  test('routes VGS II (B1) feed to B1 frontier and patches recorded lower-band weaknesses automatically', async ({ page }) => {
-    await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('VGS 2 Elev');
-    await page.locator('.login-btn-primary').click();
 
     await page.evaluate(() => setPracticeLevel('vgs2'));
-    await expect(page.locator('#homeLearningFeed article').first()).toContainText('VGS Spansk II (B1)');
+    await expect(page.locator('#homeLearningFeed article').first()).toContainText('VGS Spansk II (A2)');
+    const vgs2FeedHasB1 = await page.evaluate(() => {
+      const today = new Date('2026-12-04T10:00:00Z');
+      const feed = getHomeFeedCards(loadLearningProgress(), today, false, 'vgs2');
+      return feed.some(c => c.id.startsWith('grammar:b1.') || c.id.startsWith('verbs:b1.') || c.id.includes('-b1'));
+    });
+    expect(vgs2FeedHasB1).toBe(false);
+  });
+
+  test('routes VGS III (B1) feed to B1 frontier and patches recorded lower-band weaknesses automatically', async ({ page }) => {
+    await page.goto(appUrl);
+    await page.locator('#studentNameInput').fill('VGS 3 Elev');
+    await page.locator('.login-btn-primary').click();
+
+    await page.evaluate(() => setPracticeLevel('vgs3'));
+    await expect(page.locator('#homeLearningFeed article').first()).toContainText('VGS Spansk III (B1)');
 
     const cleanB1 = await page.evaluate(() => {
       const today = new Date('2026-12-04T10:00:00Z');
       const feed = getHomeFeedCards(loadLearningProgress(), today, false);
-      const newWords = getHomeVocabularyRecommendations(cards, loadLearningProgress(), today, 'vgs2');
+      const newWords = getHomeVocabularyRecommendations(cards, loadLearningProgress(), today, 'vgs3');
       return {
         firstVerb: feed.find(c => c.area === 'verbs'),
         firstGrammar: feed.find(c => c.area === 'grammar'),
@@ -329,7 +393,12 @@ test.describe('cumulative practice level selector', () => {
     expect(cleanB1.firstGrammar.id).toMatch(/^grammar:b1\./);
     expect(cleanB1.firstListening.id).toMatch(/^listening:(tomas|clara|andres)-/);
     expect(cleanB1.newWordCard.reason).toContain('B1');
-    expect(cleanB1.newWordCategories.every(cat => ['klima-miljø', 'samfunn-politikk', 'kultur-identitet', 'argumentasjon'].includes(cat))).toBe(true);
+    expect(cleanB1.newWordCategories.every(cat => [
+      'klima-miljø', 'samfunn-politikk', 'kultur-identitet', 'argumentasjon',
+      'økonomi-forbruk', 'medier-kildekritikk', 'arbeidsliv-fremtid',
+      'kollokasjoner-verb', 'kollokasjoner-preposisjoner',
+      'samfunn-historie', 'drøfting-nyansering',
+    ].includes(cat))).toBe(true);
 
     const patchedFeed = await page.evaluate(() => {
       const progress = normalizeLearningProgress(null);
@@ -385,7 +454,8 @@ test.describe('cumulative practice level selector', () => {
       };
       return {
         vgs1: inspectLevel('vgs1'),
-        vgs2: inspectLevel('vgs2')
+        vgs2: inspectLevel('vgs2'),
+        vgs3: inspectLevel('vgs3')
       };
     });
 
@@ -399,12 +469,18 @@ test.describe('cumulative practice level selector', () => {
     expect(quizBreakdown.vgs2.frontierCount).toBeGreaterThanOrEqual(7);
     expect(quizBreakdown.vgs2.lowerCount).toBeGreaterThanOrEqual(1);
     expect(quizBreakdown.vgs2.vgsTypedVerbs).toBeGreaterThanOrEqual(1);
+    expect(quizBreakdown.vgs2.ranks.every(r => r <= 2)).toBe(true);
+
+    expect(quizBreakdown.vgs3.count).toBe(10);
+    expect(quizBreakdown.vgs3.frontierCount).toBeGreaterThanOrEqual(7);
+    expect(quizBreakdown.vgs3.lowerCount).toBeGreaterThanOrEqual(1);
+    expect(quizBreakdown.vgs3.vgsTypedVerbs).toBeGreaterThanOrEqual(1);
 
     await page.evaluate(() => {
-      setPracticeLevel('vgs2');
+      setPracticeLevel('vgs3');
       showPage('vocab');
     });
-    await expect(page.locator('#mixedQuizLauncherStatus')).toContainText('VGS Spansk II (B1)');
+    await expect(page.locator('#mixedQuizLauncherStatus')).toContainText('VGS Spansk III (B1)');
     await page.locator('#startMixedQuizBtn').click();
     await expect(page.locator('#mixedQuizStudy')).toBeVisible();
 
@@ -424,18 +500,18 @@ test.describe('cumulative practice level selector', () => {
     expect(updatedCell.correct).toBeGreaterThanOrEqual(1);
   });
 
-  test('updates Start feed live when switching between VGS II and Ungdomsskole without overflow', async ({ page }) => {
+  test('updates Start feed live when switching between VGS III and Ungdomsskole without overflow', async ({ page }) => {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(appUrl);
       await page.evaluate(() => {
         localStorage.clear();
         studentName = 'Nivåbytter';
-        setPracticeLevel('vgs2', { persist: true, refresh: false });
+        setPracticeLevel('vgs3', { persist: true, refresh: false });
         showMainApp();
       });
 
-      await expect(page.locator('#homeLearningFeed article').first()).toContainText('VGS Spansk II (B1)');
+      await expect(page.locator('#homeLearningFeed article').first()).toContainText('VGS Spansk III (B1)');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
       await page.locator('#practiceLevelPill').click();
@@ -449,7 +525,7 @@ test.describe('cumulative practice level selector', () => {
 });
 
 test.describe('Fase 1 welcome track picker and A0/A1 starterBand routing', () => {
-  test('pre-selects 8. trinn (A0) by default and lets all 4 tracks start in one click', async ({ page }) => {
+  test('pre-selects 8. trinn (A0) by default and lets all 5 tracks start in one click', async ({ page }) => {
     await page.goto(appUrl);
     await expect(page.locator('#welcomeTrackPicker [data-welcome-track="a0"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#welcomeMadrigalPreview')).toBeVisible();
@@ -465,8 +541,9 @@ test.describe('Fase 1 welcome track picker and A0/A1 starterBand routing', () =>
 
     const expectations = [
       ['a1', 'ungdomsskole', 'A1', 'Nivå: Ungdomsskole'],
-      ['a2', 'vgs1', 'A2', 'Nivå: VGS I'],
-      ['b1', 'vgs2', 'B1', 'Nivå: VGS II']
+      ['vgs1', 'vgs1', 'A2', 'Nivå: VGS I'],
+      ['vgs2', 'vgs2', 'A2', 'Nivå: VGS II'],
+      ['vgs3', 'vgs3', 'B1', 'Nivå: VGS III']
     ];
     for (const [trackId, expectedLevel, expectedBand, expectedPill] of expectations) {
       await page.goto(appUrl);
@@ -700,11 +777,11 @@ test.describe('Fase 2 adaptive A0-B1 placement and placementBaseline', () => {
       stageHistory: ['a1_entry', 'a2_frontier', 'b1_frontier'],
       resultBand: 'A2',
       insufficientEvidence: false,
-      practiceLevel: 'vgs1',
+      practiceLevel: 'vgs2',
       starterBand: 'A2',
       placementBaseline: {
         band: 'A2',
-        practiceLevel: 'vgs1',
+        practiceLevel: 'vgs2',
         starterBand: 'A2',
         assumedMasteredThroughRank: 1,
         assumedMasteredThroughFineRank: 1
@@ -716,11 +793,11 @@ test.describe('Fase 2 adaptive A0-B1 placement and placementBaseline', () => {
       stageHistory: ['a1_entry', 'a2_frontier', 'b1_frontier'],
       resultBand: 'B1',
       insufficientEvidence: false,
-      practiceLevel: 'vgs2',
+      practiceLevel: 'vgs3',
       starterBand: 'B1',
       placementBaseline: {
         band: 'B1',
-        practiceLevel: 'vgs2',
+        practiceLevel: 'vgs3',
         starterBand: 'B1',
         assumedMasteredThroughRank: 2,
         assumedMasteredThroughFineRank: 2
@@ -820,7 +897,7 @@ test.describe('Fase 2 adaptive A0-B1 placement and placementBaseline', () => {
     expect(audit.vgs1HasB1).toBe(false);
     expect(audit.baselineAfterSave).toMatchObject({
       band: 'A2',
-      practiceLevel: 'vgs1',
+      practiceLevel: 'vgs2',
       starterBand: 'A2',
       assumedMasteredThroughRank: 1
     });
@@ -908,6 +985,13 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
       const combinedSvg = SpanskQrSvg.createQrSvgElement(combinedUrl, 'Combined');
       const combinedDecoded = SpanskQrSvg.decodeChapterPayload(combinedToken);
 
+      const vgs3Token = SpanskQrSvg.encodeChapterPayload({
+        title: 'Konjunktiv VGS III',
+        words: [],
+        focus: { level: 'vgs3', grammarTopicId: 'subjuntivo', verbTense: 'subjuntivo' }
+      });
+      const vgs3Decoded = SpanskQrSvg.decodeChapterPayload(vgs3Token);
+
       const legacyToken = SpanskQrSvg.encodeChapterPayload({
         title: 'Gammel økt',
         words: [{ es: 'hola', no: 'hei' }]
@@ -921,6 +1005,7 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
         combinedUrlBytes: new TextEncoder().encode(combinedUrl).length,
         combinedHasSvg: Boolean(combinedSvg),
         combinedDecoded,
+        vgs3Decoded,
         legacyHasV2Marker: atob(legacyToken.replace(/-/g, '+').replace(/_/g, '/')).startsWith('@v2'),
         legacyDecoded
       };
@@ -933,6 +1018,12 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
       title: 'Fortid i VGS I',
       words: [],
       focus: { level: 'vgs1', grammarTopicId: 'pastContrast', verbTense: 'indefinido', listeningStoryId: null }
+    });
+    expect(qrCheck.vgs3Decoded).toEqual({
+      version: 2,
+      title: 'Konjunktiv VGS III',
+      words: [],
+      focus: { level: 'vgs3', grammarTopicId: 'subjuntivo', verbTense: 'subjuntivo', listeningStoryId: null }
     });
     expect(qrCheck.combinedUrlBytes).toBeLessThanOrEqual(370);
     expect(qrCheck.combinedHasSvg).toBe(true);
@@ -955,7 +1046,7 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
 
       saveTeacherFocus({
         title: 'B1 Subjuntivo',
-        level: 'vgs2',
+        level: 'vgs3',
         grammarTopicId: 'subjuntivo'
       }, tNow);
       const exported = buildProgressExportData();
@@ -1044,14 +1135,14 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
       // Verify #homePrimaryContent still has strictly 2 top-level sections
       await expect(page.locator('#homePrimaryContent > section')).toHaveCount(2);
 
-      // Verify Lag 3 Eksamensverkstedet card in feed for vgs1/vgs2 vs omitted on ungdomsskole
+      // Verify Lag 3 Eksamensverkstedet card in feed for vgs1/vgs2/vgs3 vs omitted on ungdomsskole
       const lag3 = await page.evaluate(() => {
         const today = new Date('2026-10-15T10:00:00Z');
         const lp = loadLearningProgress();
         const getExam = (lvl, band) => {
           const cardsList = getHomeFeedCards(lp, today, false, lvl, band);
           const examIdx = cardsList.findIndex(c => c.id === 'exam:vgs');
-          const firstLowerIdx = cardsList.findIndex(c => c.cefrRank < (lvl === 'vgs2' ? 3 : 2) && !c.isGapPatch && c.id !== 'quiz' && c.id !== 'review');
+          const firstLowerIdx = cardsList.findIndex(c => c.cefrRank < (lvl === 'vgs3' ? 3 : 2) && !c.isGapPatch && c.id !== 'quiz' && c.id !== 'review');
           return {
             examCard: cardsList[examIdx] ? { id: cardsList[examIdx].id, href: cardsList[examIdx].href, title: cardsList[examIdx].title } : null,
             examIdx,
@@ -1061,7 +1152,8 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
         return {
           ungdom: getExam('ungdomsskole', 'A0'),
           vgs1: getExam('vgs1', 'A2'),
-          vgs2: getExam('vgs2', 'B1')
+          vgs2: getExam('vgs2', 'A2'),
+          vgs3: getExam('vgs3', 'B1')
         };
       });
 
@@ -1078,6 +1170,13 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
         href: 'eksamen/index.html?spor=vgs-2',
         title: 'Eksamensverkstedet for VGS II'
       });
+      expect(lag3.vgs3.examCard).toEqual({
+        id: 'exam:vgs',
+        href: 'eksamen/index.html?spor=vgs-3',
+        title: 'Eksamensverkstedet for VGS III'
+      });
+      expect(lag3.vgs3.examIdx).toBeGreaterThan(0);
+      expect(lag3.vgs3.examIdx).toBeLessThan(lag3.vgs3.firstLowerIdx);
 
       // Verb CTA launches verbExercise, then back to Øv and listening CTA launches listeningExercise
       await page.locator('#homeTeacherFocus [data-teacher-focus-action="verb"]').click();
@@ -1157,6 +1256,34 @@ test.describe('Fase 3 QR v2 teacher focus, Feide coexistence, and Lag 3 exam car
       await page.reload();
       await expect(page.locator('#homeTeacherFocus')).toBeHidden();
 
+      // Flow (c): VGS Spansk III focus QR on /laerer/ + /eksamen/ track inheritance for all 4 levels
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(`${server.url}laerer/index.html`);
+      await page.locator('#chapterQrTitle').fill('Uke 44: Konjunktiv VGS III');
+      await page.locator('#chapterQrFocusDetails > summary').click();
+      await page.locator('#chapterQrLevel').selectOption('vgs3');
+      await page.locator('#chapterQrGrammar').selectOption('subjuntivo');
+      await page.locator('#chapterQrGenerateBtn').click();
+      await expect(page.locator('#chapterQrSvgWrap svg')).toBeVisible();
+      const vgs3QrUrl = await page.locator('#chapterQrLinkInput').inputValue();
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => localStorage.clear());
+      await page.goto(vgs3QrUrl);
+      await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS III');
+      await expect(page.locator('#homeTeacherFocus')).toContainText('VGS Spansk III (B1)');
+
+      for (const [practiceLevel, expectedTrack] of [
+        ['ungdomsskole', '10-trinn'],
+        ['vgs1', 'vgs-1'],
+        ['vgs2', 'vgs-2'],
+        ['vgs3', 'vgs-3'],
+      ]) {
+        await page.evaluate((lvl) => localStorage.setItem('spansk123_practiceLevel', lvl), practiceLevel);
+        await page.goto(`${server.url}eksamen/index.html`);
+        await expect(page.locator(`.track-tab[data-track="${expectedTrack}"]`)).toHaveAttribute('aria-pressed', 'true');
+      }
+
       expect(errors).toEqual([]);
     } finally {
       await server.close();
@@ -1204,7 +1331,7 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
         showPage('brainmap');
       });
 
-      await expect(page.locator('#brainmapBandSummary')).toContainText('VGS Spansk I (A2): 1 av 8 ferdigheter mestret');
+      await expect(page.locator('#brainmapBandSummary')).toContainText('VGS Spansk I og II (A2): 1 av 8 ferdigheter mestret');
       await expect(page.locator('#brainmapBandSummary')).toContainText('Aktivt nivå');
       await expect(page.locator('#brainmapBandSwitcher [data-brainmap-band="A2"]')).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('[data-brainmap-skill-action]')).toHaveCount(8);
@@ -1232,8 +1359,8 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
 
       // Peek up to B1 without mutating active practice level
       await page.locator('#brainmapBandSwitcher [data-brainmap-band="B1"]').click();
-      await expect(page.locator('.brainmap-peek-notice')).toContainText('Du kikker på neste mål (VGS Spansk II (B1))');
-      await expect(page.locator('[data-brainmap-skill-action]')).toHaveCount(13);
+      await expect(page.locator('.brainmap-peek-notice')).toContainText('Du kikker på neste mål (VGS Spansk III (B1))');
+      await expect(page.locator('[data-brainmap-skill-action]')).toHaveCount(17);
       expect(await page.evaluate(() => getPracticeLevel())).toBe('vgs1');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
@@ -1373,19 +1500,19 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
     const homeBanner = page.locator('#homeLevelUpgrade [data-level-upgrade-banner]');
     await expect(homeBanner).toBeVisible();
     await expect(homeBanner).toContainText('Klar for neste nivå?');
-    await expect(homeBanner).toContainText('Prøv VGS Spansk I (A2)');
+    await expect(homeBanner).toContainText('Prøv VGS Spansk II (A2)');
     await expect(page.locator('#homePrimaryContent > section')).toHaveCount(2);
 
     // Also visible in Mitt nivå
     await openNavItem(page, '#navBrainmap');
     const brainmapBanner = page.locator('#brainmapLevelUpgrade [data-level-upgrade-banner]');
     await expect(brainmapBanner).toBeVisible();
-    await brainmapBanner.getByRole('button', { name: 'Prøv VGS Spansk I (A2)' }).click();
+    await brainmapBanner.getByRole('button', { name: 'Prøv VGS Spansk II (A2)' }).click();
 
-    await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS I');
-    await expect(page.locator('#brainmapBandSummary')).toContainText('VGS Spansk I (A2): 0 av 8 ferdigheter mestret');
+    await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS II');
+    await expect(page.locator('#brainmapBandSummary')).toContainText('VGS Spansk I og II (A2): 0 av 8 ferdigheter mestret');
 
-    // Reach >= 80% on vgs1 (7 of 8 = 87.5%) and verify dismiss + clearAllLocalAppData()
+    // Reach >= 80% on vgs2 (7 of 8 = 87.5%) and verify dismiss + clearAllLocalAppData()
     await page.evaluate(() => {
       const nowIso = new Date().toISOString();
       const lp = loadLearningProgress(nowIso);
@@ -1396,10 +1523,10 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
       saveLearningProgress(lp);
       renderBrainmap();
     });
-    await expect(page.locator('#brainmapLevelUpgrade [data-level-upgrade-banner]')).toContainText('Prøv VGS Spansk II (B1)');
+    await expect(page.locator('#brainmapLevelUpgrade [data-level-upgrade-banner]')).toContainText('Prøv VGS Spansk III (B1)');
     await page.locator('#brainmapLevelUpgrade').getByRole('button', { name: 'Ikke nå' }).click();
     await expect(page.locator('#brainmapLevelUpgrade [data-level-upgrade-banner]')).toHaveCount(0);
-    expect(await page.evaluate(() => localStorage.getItem('spansk123_dismissedLevelUpgrade'))).toBe('vgs1');
+    expect(await page.evaluate(() => localStorage.getItem('spansk123_dismissedLevelUpgrade'))).toBe('vgs2');
 
     const clearedKey = await page.evaluate(() => {
       clearAllLocalAppData();
@@ -1442,7 +1569,7 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
       verbFeedRecall = false;
 
       const candidateIssues = [];
-      for (const level of ['ungdomsskole', 'vgs1', 'vgs2']) {
+      for (const level of ['ungdomsskole', 'vgs1', 'vgs2', 'vgs3']) {
         const candidates = buildFrontierVerbQuizCandidates({
           level,
           learningProgress: normalizeLearningProgress(null)
@@ -1457,7 +1584,7 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
       return { tenseKeys, feedResults, candidateIssues };
     });
 
-    expect(audit.tenseKeys).toHaveLength(12);
+    expect(audit.tenseKeys).toHaveLength(13);
     expect(audit.candidateIssues).toEqual([]);
     for (const tense of audit.tenseKeys) {
       const entry = audit.feedResults[tense];
@@ -1524,5 +1651,44 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
     await expect(page.locator('#brainmapPage')).toBeVisible();
     await expect(page.locator('.nav-bar')).toBeVisible();
     expect(await page.evaluate(() => document.body.classList.contains('in-practice-session'))).toBe(false);
+  });
+
+  test('VGS III exposes imperfecto de subjuntivo with -ra/-se acceptance and expanded B1 verbs while VGS II stays A2-scoped', async ({ page }) => {
+    await page.goto(appUrl);
+    await page.locator('#studentNameInput').fill('VGS3 Verbelev');
+    await page.locator('.login-btn-primary').click();
+
+    await page.evaluate(() => setPracticeLevel('vgs2'));
+    await openNavItem(page, '#navVerbs');
+    await page.locator('#verbCustomizeDisclosure > summary').click();
+    await expect(page.locator('#tenseImperfectoSubjuntivo')).toBeHidden();
+    const vgs2HasB1Verb = await page.evaluate(() => getVisibleVerbEntries('vgs2').some(([k]) => k === 'proponer'));
+    expect(vgs2HasB1Verb).toBe(false);
+
+    await page.evaluate(() => setPracticeLevel('vgs3'));
+    await expect(page.locator('#tenseImperfectoSubjuntivo')).toBeVisible();
+    const vgs3Count = await page.evaluate(() => getVisibleVerbEntries('vgs3').length);
+    expect(vgs3Count).toBeGreaterThanOrEqual(75);
+
+    await page.evaluate(() => {
+      selectTense('imperfectoSubjuntivo');
+      startVerbSession({
+        exercises: [
+          { verb: verbDatabase.proponer, pronounIndex: 0, tense: 'imperfectoSubjuntivo' },
+          { verb: verbDatabase.comprometerse, pronounIndex: 3, tense: 'imperfectoSubjuntivo' }
+        ]
+      });
+    });
+
+    // Test -se variant acceptance on proponer (yo -> propusiese accepted alongside propusiera)
+    await page.locator('#verbInput').fill('propusiese');
+    await page.getByRole('button', { name: /Sjekk svar/ }).click();
+    await expect(page.locator('#verbFeedback')).toContainText(/Riktig|Helt riktig/i);
+
+    await page.locator('#verbExercise').getByRole('button', { name: /Neste/ }).click();
+    // Test canonical -ra reflexive nosotros form with written accent
+    await page.locator('#verbInput').fill('nos comprometiéramos');
+    await page.getByRole('button', { name: /Sjekk svar/ }).click();
+    await expect(page.locator('#verbFeedback')).toContainText(/Riktig|Helt riktig/i);
   });
 });

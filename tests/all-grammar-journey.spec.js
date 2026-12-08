@@ -134,7 +134,9 @@ test('elev fullfører alle grammatikkleksjoner og mestrer hvert tema over flere 
 });
 
 test('skoleelev løser hver enkelt grammatikkoppgave gjennom tildelte lekser', async ({ browser, page: student }) => {
-  test.setTimeout(300_000);
+  const { grammar } = JSON.parse(readFileSync(path.resolve('server/content-catalog.json'), 'utf8'));
+  const rateLimitWindows = Math.floor(grammar.length / 50);
+  test.setTimeout(Math.max(300_000, (rateLimitWindows + 3) * 65_000));
   const school = await startSchoolFixture();
   const teacherContext = await browser.newContext();
   try {
@@ -161,7 +163,6 @@ test('skoleelev løser hver enkelt grammatikkoppgave gjennom tildelte lekser', a
     await teacher.reload();
     await expect(classRow).toContainText('1 elev');
 
-    const { grammar } = JSON.parse(readFileSync(path.resolve('server/content-catalog.json'), 'utf8'));
     const topicIds = [...new Set(grammar.map(ex => ex.topicId))];
     expect(topicIds.length).toBeGreaterThan(0);
     let answersInWindow = 0;

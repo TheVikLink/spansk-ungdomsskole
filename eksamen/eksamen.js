@@ -291,8 +291,9 @@
     }
     try {
       const level = String(localStorage.getItem('spansk123_practiceLevel') || '').trim().toLowerCase();
-      if (level === 'vgs2' || level === 'vgs-2' || level === 'b1') return 'vgs-2';
-      if (level === 'vgs1' || level === 'vgs-1' || level === 'a2') return 'vgs-1';
+      if (level === 'vgs3' || level === 'vgs-3' || level === 'b1' || level === 'b1-b2' || level === 'b1_b2' || level === 'b2') return 'vgs-3';
+      if (level === 'vgs2' || level === 'vgs-2' || level === 'a2') return 'vgs-2';
+      if (level === 'vgs1' || level === 'vgs-1' || level === 'a1-a2' || level === 'a1_a2') return 'vgs-1';
     } catch {
       // Ignore storage access errors in restricted contexts.
     }

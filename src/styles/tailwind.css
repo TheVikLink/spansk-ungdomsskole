@@ -302,6 +302,10 @@ textarea:focus-visible,
     transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.welcome-track-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
 .welcome-track-card:hover {
     border-color: var(--primary);
     background: var(--primary-soft);
@@ -6577,4 +6581,236 @@ body:has(
     font-size: 12px;
     color: var(--gray-600);
     margin-top: 2px;
+}
+
+/* ==================== */
+/* GRAMMAR CLOZE MODE   */
+/* ==================== */
+.grammar-topic-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.grammar-topic-actions .grammar-topic-theory-link {
+    margin-top: 0;
+}
+
+.grammar-topic-cloze-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #99f6e4;
+    border-radius: 999px;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.grammar-topic-cloze-link:hover,
+.grammar-topic-cloze-link:focus-visible {
+    background: #ccfbf1;
+    border-color: #14b8a6;
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+}
+
+.grammar-cloze-shell {
+    max-width: 52rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 16px;
+}
+
+.grammar-cloze-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.grammar-cloze-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.grammar-cloze-title {
+    margin: 0 0 4px;
+    font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+    color: var(--gray-900);
+}
+
+.grammar-cloze-intro {
+    margin: 0;
+    font-size: 14px;
+    color: var(--gray-600);
+}
+
+.grammar-cloze-pager {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-600);
+    background: var(--gray-100);
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.grammar-cloze-passage {
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-left: 4px solid var(--primary);
+    border-radius: 14px;
+    padding: clamp(16px, 3vw, 24px);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.grammar-cloze-body {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.12rem);
+    line-height: 2;
+    color: var(--gray-900);
+    overflow-wrap: anywhere;
+}
+
+.cloze-blank-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    margin: 0.1rem 0.2rem;
+    padding: 0.12rem 0.55rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--gray-700);
+    background: #f8fafc;
+    color: var(--gray-900);
+    font: inherit;
+    font-size: 0.94em;
+    font-weight: 700;
+    cursor: pointer;
+    vertical-align: baseline;
+    max-width: 100%;
+}
+
+.cloze-blank-btn:hover,
+.cloze-blank-btn:focus-visible {
+    border-color: var(--primary);
+    background: #eef2ff;
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.cloze-blank-btn.is-correct {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 2px solid #15803d;
+}
+
+.cloze-blank-btn.is-wrong {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 2px dashed #b91c1c;
+}
+
+.grammar-cloze-score {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0c4a6e;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.grammar-cloze-questions {
+    display: grid;
+    gap: 12px;
+}
+
+.grammar-cloze-card {
+    background: #ffffff;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.grammar-cloze-card-title {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--gray-800);
+}
+
+.grammar-cloze-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+}
+
+.grammar-cloze-option-btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gray-300);
+    background: #ffffff;
+    color: var(--gray-900);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.grammar-cloze-option-btn:hover,
+.grammar-cloze-option-btn:focus-visible {
+    border-color: var(--primary);
+    background: #eef2ff;
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.grammar-cloze-option-btn.is-correct {
+    background: #ecfdf5;
+    border: 2px solid #15803d;
+    color: #065f46;
+}
+
+.grammar-cloze-option-btn.is-wrong {
+    background: #fef2f2;
+    border: 2px dashed #b91c1c;
+    color: #991b1b;
+}
+
+.grammar-cloze-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.grammar-cloze-feedback.is-ok {
+    background: #ecfdf5;
+    color: #065f46;
+    border-left: 3px solid #15803d;
+}
+
+.grammar-cloze-feedback.is-wrong {
+    background: #fef2f2;
+    color: #991b1b;
+    border-left: 3px solid #b91c1c;
+}
+
+.grammar-cloze-actions {
+    margin-top: 4px;
 }

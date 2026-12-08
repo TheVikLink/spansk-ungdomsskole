@@ -55,6 +55,14 @@
         "habléis",
         "hablen"
       ],
+      "imperfectoSubjuntivo": [
+        "hablara",
+        "hablaras",
+        "hablara",
+        "habláramos",
+        "hablarais",
+        "hablaran"
+      ],
       "imperativoAfirmativo": {
         "1": "habla",
         "2": "hable",
@@ -121,6 +129,14 @@
         "trabajemos",
         "trabajéis",
         "trabajen"
+      ],
+      "imperfectoSubjuntivo": [
+        "trabajara",
+        "trabajaras",
+        "trabajara",
+        "trabajáramos",
+        "trabajarais",
+        "trabajaran"
       ],
       "imperativoAfirmativo": {
         "1": "trabaja",
@@ -189,6 +205,14 @@
         "estudiéis",
         "estudien"
       ],
+      "imperfectoSubjuntivo": [
+        "estudiara",
+        "estudiaras",
+        "estudiara",
+        "estudiáramos",
+        "estudiarais",
+        "estudiaran"
+      ],
       "imperativoAfirmativo": {
         "1": "estudia",
         "2": "estudie",
@@ -255,6 +279,14 @@
         "bailemos",
         "bailéis",
         "bailen"
+      ],
+      "imperfectoSubjuntivo": [
+        "bailara",
+        "bailaras",
+        "bailara",
+        "bailáramos",
+        "bailarais",
+        "bailaran"
       ],
       "imperativoAfirmativo": {
         "1": "baila",
@@ -323,6 +355,14 @@
         "compréis",
         "compren"
       ],
+      "imperfectoSubjuntivo": [
+        "comprara",
+        "compraras",
+        "comprara",
+        "compráramos",
+        "comprarais",
+        "compraran"
+      ],
       "imperativoAfirmativo": {
         "1": "compra",
         "2": "compre",
@@ -389,6 +429,14 @@
         "escuchemos",
         "escuchéis",
         "escuchen"
+      ],
+      "imperfectoSubjuntivo": [
+        "escuchara",
+        "escucharas",
+        "escuchara",
+        "escucháramos",
+        "escucharais",
+        "escucharan"
       ],
       "imperativoAfirmativo": {
         "1": "escucha",
@@ -457,6 +505,14 @@
         "cantéis",
         "canten"
       ],
+      "imperfectoSubjuntivo": [
+        "cantara",
+        "cantaras",
+        "cantara",
+        "cantáramos",
+        "cantarais",
+        "cantaran"
+      ],
       "imperativoAfirmativo": {
         "1": "canta",
         "2": "cante",
@@ -523,6 +579,14 @@
         "comamos",
         "comáis",
         "coman"
+      ],
+      "imperfectoSubjuntivo": [
+        "comiera",
+        "comieras",
+        "comiera",
+        "comiéramos",
+        "comierais",
+        "comieran"
       ],
       "imperativoAfirmativo": {
         "1": "come",
@@ -591,6 +655,14 @@
         "bebáis",
         "beban"
       ],
+      "imperfectoSubjuntivo": [
+        "bebiera",
+        "bebieras",
+        "bebiera",
+        "bebiéramos",
+        "bebierais",
+        "bebieran"
+      ],
       "imperativoAfirmativo": {
         "1": "bebe",
         "2": "beba",
@@ -657,6 +729,14 @@
         "leamos",
         "leáis",
         "lean"
+      ],
+      "imperfectoSubjuntivo": [
+        "leyera",
+        "leyeras",
+        "leyera",
+        "leyéramos",
+        "leyerais",
+        "leyeran"
       ],
       "imperativoAfirmativo": {
         "1": "lee",
@@ -725,6 +805,14 @@
         "aprendáis",
         "aprendan"
       ],
+      "imperfectoSubjuntivo": [
+        "aprendiera",
+        "aprendieras",
+        "aprendiera",
+        "aprendiéramos",
+        "aprendierais",
+        "aprendieran"
+      ],
       "imperativoAfirmativo": {
         "1": "aprende",
         "2": "aprenda",
@@ -791,6 +879,14 @@
         "vivamos",
         "viváis",
         "vivan"
+      ],
+      "imperfectoSubjuntivo": [
+        "viviera",
+        "vivieras",
+        "viviera",
+        "viviéramos",
+        "vivierais",
+        "vivieran"
       ],
       "imperativoAfirmativo": {
         "1": "vive",
@@ -859,6 +955,14 @@
         "escribáis",
         "escriban"
       ],
+      "imperfectoSubjuntivo": [
+        "escribiera",
+        "escribieras",
+        "escribiera",
+        "escribiéramos",
+        "escribierais",
+        "escribieran"
+      ],
       "imperativoAfirmativo": {
         "1": "escribe",
         "2": "escriba",
@@ -925,6 +1029,14 @@
         "seamos",
         "seáis",
         "sean"
+      ],
+      "imperfectoSubjuntivo": [
+        "fuera",
+        "fueras",
+        "fuera",
+        "fuéramos",
+        "fuerais",
+        "fueran"
       ],
       "imperativoAfirmativo": {
         "1": "sé",
@@ -993,6 +1105,14 @@
         "estéis",
         "estén"
       ],
+      "imperfectoSubjuntivo": [
+        "estuviera",
+        "estuvieras",
+        "estuviera",
+        "estuviéramos",
+        "estuvierais",
+        "estuvieran"
+      ],
       "imperativoAfirmativo": {
         "1": "está",
         "2": "esté",
@@ -1059,6 +1179,14 @@
         "tengamos",
         "tengáis",
         "tengan"
+      ],
+      "imperfectoSubjuntivo": [
+        "tuviera",
+        "tuvieras",
+        "tuviera",
+        "tuviéramos",
+        "tuvierais",
+        "tuvieran"
       ],
       "imperativoAfirmativo": {
         "1": "ten",
@@ -1127,6 +1255,14 @@
         "vayáis",
         "vayan"
       ],
+      "imperfectoSubjuntivo": [
+        "fuera",
+        "fueras",
+        "fuera",
+        "fuéramos",
+        "fuerais",
+        "fueran"
+      ],
       "imperativoAfirmativo": {
         "1": "ve",
         "2": "vaya",
@@ -1193,6 +1329,14 @@
         "hagamos",
         "hagáis",
         "hagan"
+      ],
+      "imperfectoSubjuntivo": [
+        "hiciera",
+        "hicieras",
+        "hiciera",
+        "hiciéramos",
+        "hicierais",
+        "hicieran"
       ],
       "imperativoAfirmativo": {
         "1": "haz",
@@ -1261,6 +1405,14 @@
         "podáis",
         "puedan"
       ],
+      "imperfectoSubjuntivo": [
+        "pudiera",
+        "pudieras",
+        "pudiera",
+        "pudiéramos",
+        "pudierais",
+        "pudieran"
+      ],
       "imperativoAfirmativo": {
         "1": "puede",
         "2": "pueda",
@@ -1327,6 +1479,14 @@
         "queramos",
         "queráis",
         "quieran"
+      ],
+      "imperfectoSubjuntivo": [
+        "quisiera",
+        "quisieras",
+        "quisiera",
+        "quisiéramos",
+        "quisierais",
+        "quisieran"
       ],
       "imperativoAfirmativo": {
         "1": "quiere",
@@ -1395,6 +1555,14 @@
         "digáis",
         "digan"
       ],
+      "imperfectoSubjuntivo": [
+        "dijera",
+        "dijeras",
+        "dijera",
+        "dijéramos",
+        "dijerais",
+        "dijeran"
+      ],
       "imperativoAfirmativo": {
         "1": "di",
         "2": "diga",
@@ -1461,6 +1629,14 @@
         "sepamos",
         "sepáis",
         "sepan"
+      ],
+      "imperfectoSubjuntivo": [
+        "supiera",
+        "supieras",
+        "supiera",
+        "supiéramos",
+        "supierais",
+        "supieran"
       ],
       "imperativoAfirmativo": {
         "1": "sabe",
@@ -1529,6 +1705,14 @@
         "vengáis",
         "vengan"
       ],
+      "imperfectoSubjuntivo": [
+        "viniera",
+        "vinieras",
+        "viniera",
+        "viniéramos",
+        "vinierais",
+        "vinieran"
+      ],
       "imperativoAfirmativo": {
         "1": "ven",
         "2": "venga",
@@ -1595,6 +1779,14 @@
         "salgamos",
         "salgáis",
         "salgan"
+      ],
+      "imperfectoSubjuntivo": [
+        "saliera",
+        "salieras",
+        "saliera",
+        "saliéramos",
+        "salierais",
+        "salieran"
       ],
       "imperativoAfirmativo": {
         "1": "sal",
@@ -1663,6 +1855,14 @@
         "veáis",
         "vean"
       ],
+      "imperfectoSubjuntivo": [
+        "viera",
+        "vieras",
+        "viera",
+        "viéramos",
+        "vierais",
+        "vieran"
+      ],
       "imperativoAfirmativo": {
         "1": "ve",
         "2": "vea",
@@ -1729,6 +1929,14 @@
         "prefiramos",
         "prefiráis",
         "prefieran"
+      ],
+      "imperfectoSubjuntivo": [
+        "prefiriera",
+        "prefirieras",
+        "prefiriera",
+        "prefiriéramos",
+        "prefirierais",
+        "prefirieran"
       ],
       "imperativoAfirmativo": {
         "1": "prefiere",
@@ -1797,6 +2005,14 @@
         "empecéis",
         "empiecen"
       ],
+      "imperfectoSubjuntivo": [
+        "empezara",
+        "empezaras",
+        "empezara",
+        "empezáramos",
+        "empezarais",
+        "empezaran"
+      ],
       "imperativoAfirmativo": {
         "1": "empieza",
         "2": "empiece",
@@ -1863,6 +2079,14 @@
         "comencemos",
         "comencéis",
         "comiencen"
+      ],
+      "imperfectoSubjuntivo": [
+        "comenzara",
+        "comenzaras",
+        "comenzara",
+        "comenzáramos",
+        "comenzarais",
+        "comenzaran"
       ],
       "imperativoAfirmativo": {
         "1": "comienza",
@@ -1931,6 +2155,14 @@
         "entendáis",
         "entiendan"
       ],
+      "imperfectoSubjuntivo": [
+        "entendiera",
+        "entendieras",
+        "entendiera",
+        "entendiéramos",
+        "entendierais",
+        "entendieran"
+      ],
       "imperativoAfirmativo": {
         "1": "entiende",
         "2": "entienda",
@@ -1997,6 +2229,14 @@
         "durmamos",
         "durmáis",
         "duerman"
+      ],
+      "imperfectoSubjuntivo": [
+        "durmiera",
+        "durmieras",
+        "durmiera",
+        "durmiéramos",
+        "durmierais",
+        "durmieran"
       ],
       "imperativoAfirmativo": {
         "1": "duerme",
@@ -2065,6 +2305,14 @@
         "volváis",
         "vuelvan"
       ],
+      "imperfectoSubjuntivo": [
+        "volviera",
+        "volvieras",
+        "volviera",
+        "volviéramos",
+        "volvierais",
+        "volvieran"
+      ],
       "imperativoAfirmativo": {
         "1": "vuelve",
         "2": "vuelva",
@@ -2131,6 +2379,14 @@
         "pidamos",
         "pidáis",
         "pidan"
+      ],
+      "imperfectoSubjuntivo": [
+        "pidiera",
+        "pidieras",
+        "pidiera",
+        "pidiéramos",
+        "pidierais",
+        "pidieran"
       ],
       "imperativoAfirmativo": {
         "1": "pide",
@@ -2199,6 +2455,14 @@
         "repitáis",
         "repitan"
       ],
+      "imperfectoSubjuntivo": [
+        "repitiera",
+        "repitieras",
+        "repitiera",
+        "repitiéramos",
+        "repitierais",
+        "repitieran"
+      ],
       "imperativoAfirmativo": {
         "1": "repite",
         "2": "repita",
@@ -2265,6 +2529,14 @@
         "sirvamos",
         "sirváis",
         "sirvan"
+      ],
+      "imperfectoSubjuntivo": [
+        "sirviera",
+        "sirvieras",
+        "sirviera",
+        "sirviéramos",
+        "sirvierais",
+        "sirvieran"
       ],
       "imperativoAfirmativo": {
         "1": "sirve",
@@ -2335,6 +2607,14 @@
         "levantéis",
         "levanten"
       ],
+      "imperfectoSubjuntivo": [
+        "levantara",
+        "levantaras",
+        "levantara",
+        "levantáramos",
+        "levantarais",
+        "levantaran"
+      ],
       "imperativoAfirmativo": {
         "1": "levántate",
         "2": "levántese",
@@ -2403,6 +2683,14 @@
         "duchemos",
         "duchéis",
         "duchen"
+      ],
+      "imperfectoSubjuntivo": [
+        "duchara",
+        "ducharas",
+        "duchara",
+        "ducháramos",
+        "ducharais",
+        "ducharan"
       ],
       "imperativoAfirmativo": {
         "1": "dúchate",
@@ -2473,6 +2761,14 @@
         "acostéis",
         "acuesten"
       ],
+      "imperfectoSubjuntivo": [
+        "acostara",
+        "acostaras",
+        "acostara",
+        "acostáramos",
+        "acostarais",
+        "acostaran"
+      ],
       "imperativoAfirmativo": {
         "1": "acuéstate",
         "2": "acuéstese",
@@ -2541,6 +2837,14 @@
         "pongamos",
         "pongáis",
         "pongan"
+      ],
+      "imperfectoSubjuntivo": [
+        "pusiera",
+        "pusieras",
+        "pusiera",
+        "pusiéramos",
+        "pusierais",
+        "pusieran"
       ],
       "imperativoAfirmativo": {
         "1": "ponte",
@@ -2611,6 +2915,14 @@
         "quedéis",
         "queden"
       ],
+      "imperfectoSubjuntivo": [
+        "quedara",
+        "quedaras",
+        "quedara",
+        "quedáramos",
+        "quedarais",
+        "quedaran"
+      ],
       "imperativoAfirmativo": {
         "1": "quédate",
         "2": "quédese",
@@ -2679,6 +2991,14 @@
         "sintamos",
         "sintáis",
         "sientan"
+      ],
+      "imperfectoSubjuntivo": [
+        "sintiera",
+        "sintieras",
+        "sintiera",
+        "sintiéramos",
+        "sintierais",
+        "sintieran"
       ],
       "imperativoAfirmativo": {
         "1": "siéntete",
@@ -2749,6 +3069,14 @@
         "preocupéis",
         "preocupen"
       ],
+      "imperfectoSubjuntivo": [
+        "preocupara",
+        "preocuparas",
+        "preocupara",
+        "preocupáramos",
+        "preocuparais",
+        "preocuparan"
+      ],
       "imperativoAfirmativo": {
         "1": "preocúpate",
         "2": "preocúpese",
@@ -2816,6 +3144,14 @@
         "sigamos",
         "sigáis",
         "sigan"
+      ],
+      "imperfectoSubjuntivo": [
+        "siguiera",
+        "siguieras",
+        "siguiera",
+        "siguiéramos",
+        "siguierais",
+        "siguieran"
       ],
       "imperativoAfirmativo": {
         "1": "sigue",
@@ -2885,6 +3221,14 @@
         "consigáis",
         "consigan"
       ],
+      "imperfectoSubjuntivo": [
+        "consiguiera",
+        "consiguieras",
+        "consiguiera",
+        "consiguiéramos",
+        "consiguierais",
+        "consiguieran"
+      ],
       "imperativoAfirmativo": {
         "1": "consigue",
         "2": "consiga",
@@ -2952,6 +3296,14 @@
         "elijamos",
         "elijáis",
         "elijan"
+      ],
+      "imperfectoSubjuntivo": [
+        "eligiera",
+        "eligieras",
+        "eligiera",
+        "eligiéramos",
+        "eligierais",
+        "eligieran"
       ],
       "imperativoAfirmativo": {
         "1": "elige",
@@ -3021,6 +3373,14 @@
         "opinéis",
         "opinen"
       ],
+      "imperfectoSubjuntivo": [
+        "opinara",
+        "opinaras",
+        "opinara",
+        "opináramos",
+        "opinarais",
+        "opinaran"
+      ],
       "imperativoAfirmativo": {
         "1": "opina",
         "2": "opine",
@@ -3088,6 +3448,14 @@
         "decidamos",
         "decidáis",
         "decidan"
+      ],
+      "imperfectoSubjuntivo": [
+        "decidiera",
+        "decidieras",
+        "decidiera",
+        "decidiéramos",
+        "decidierais",
+        "decidieran"
       ],
       "imperativoAfirmativo": {
         "1": "decide",
@@ -3157,6 +3525,14 @@
         "apoyéis",
         "apoyen"
       ],
+      "imperfectoSubjuntivo": [
+        "apoyara",
+        "apoyaras",
+        "apoyara",
+        "apoyáramos",
+        "apoyarais",
+        "apoyaran"
+      ],
       "imperativoAfirmativo": {
         "1": "apoya",
         "2": "apoye",
@@ -3224,6 +3600,14 @@
         "mejoremos",
         "mejoréis",
         "mejoren"
+      ],
+      "imperfectoSubjuntivo": [
+        "mejorara",
+        "mejoraras",
+        "mejorara",
+        "mejoráramos",
+        "mejorarais",
+        "mejoraran"
       ],
       "imperativoAfirmativo": {
         "1": "mejora",
@@ -3293,6 +3677,14 @@
         "protejáis",
         "protejan"
       ],
+      "imperfectoSubjuntivo": [
+        "protegiera",
+        "protegieras",
+        "protegiera",
+        "protegiéramos",
+        "protegierais",
+        "protegieran"
+      ],
       "imperativoAfirmativo": {
         "1": "protege",
         "2": "proteja",
@@ -3361,6 +3753,14 @@
         "desarrolléis",
         "desarrollen"
       ],
+      "imperfectoSubjuntivo": [
+        "desarrollara",
+        "desarrollaras",
+        "desarrollara",
+        "desarrolláramos",
+        "desarrollarais",
+        "desarrollaran"
+      ],
       "imperativoAfirmativo": {
         "1": "desarrolla",
         "2": "desarrolle",
@@ -3372,6 +3772,2140 @@
         "2": "no desarrolle",
         "4": "no desarrolléis",
         "5": "no desarrollen"
+      }
+    },
+    "proponer": {
+      "infinitive": "proponer",
+      "translation": "å foreslå",
+      "type": "uregelmessig (B1)",
+      "level": "B1",
+      "presente": [
+        "propongo",
+        "propones",
+        "propone",
+        "proponemos",
+        "proponéis",
+        "proponen"
+      ],
+      "participio": "propuesto",
+      "gerundio": "proponiendo",
+      "indefinido": [
+        "propuse",
+        "propusiste",
+        "propuso",
+        "propusimos",
+        "propusisteis",
+        "propusieron"
+      ],
+      "imperfecto": [
+        "proponía",
+        "proponías",
+        "proponía",
+        "proponíamos",
+        "proponíais",
+        "proponían"
+      ],
+      "futuroSimple": [
+        "propondré",
+        "propondrás",
+        "propondrá",
+        "propondremos",
+        "propondréis",
+        "propondrán"
+      ],
+      "condicional": [
+        "propondría",
+        "propondrías",
+        "propondría",
+        "propondríamos",
+        "propondríais",
+        "propondrían"
+      ],
+      "subjuntivo": [
+        "proponga",
+        "propongas",
+        "proponga",
+        "propongamos",
+        "propongáis",
+        "propongan"
+      ],
+      "imperfectoSubjuntivo": [
+        "propusiera",
+        "propusieras",
+        "propusiera",
+        "propusiéramos",
+        "propusierais",
+        "propusieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "propón",
+        "2": "proponga",
+        "4": "proponed",
+        "5": "propongan"
+      },
+      "imperativoNegativo": {
+        "1": "no propongas",
+        "2": "no proponga",
+        "4": "no propongáis",
+        "5": "no propongan"
+      }
+    },
+    "suponer": {
+      "infinitive": "suponer",
+      "translation": "å anta / innebære",
+      "type": "uregelmessig (B1)",
+      "level": "B1",
+      "presente": [
+        "supongo",
+        "supones",
+        "supone",
+        "suponemos",
+        "suponéis",
+        "suponen"
+      ],
+      "participio": "supuesto",
+      "gerundio": "suponiendo",
+      "indefinido": [
+        "supuse",
+        "supusiste",
+        "supuso",
+        "supusimos",
+        "supusisteis",
+        "supusieron"
+      ],
+      "imperfecto": [
+        "suponía",
+        "suponías",
+        "suponía",
+        "suponíamos",
+        "suponíais",
+        "suponían"
+      ],
+      "futuroSimple": [
+        "supondré",
+        "supondrás",
+        "supondrá",
+        "supondremos",
+        "supondréis",
+        "supondrán"
+      ],
+      "condicional": [
+        "supondría",
+        "supondrías",
+        "supondría",
+        "supondríamos",
+        "supondríais",
+        "supondrían"
+      ],
+      "subjuntivo": [
+        "suponga",
+        "supongas",
+        "suponga",
+        "supongamos",
+        "supongáis",
+        "supongan"
+      ],
+      "imperfectoSubjuntivo": [
+        "supusiera",
+        "supusieras",
+        "supusiera",
+        "supusiéramos",
+        "supusierais",
+        "supusieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "supón",
+        "2": "suponga",
+        "4": "suponed",
+        "5": "supongan"
+      },
+      "imperativoNegativo": {
+        "1": "no supongas",
+        "2": "no suponga",
+        "4": "no supongáis",
+        "5": "no supongan"
+      }
+    },
+    "lograr": {
+      "infinitive": "lograr",
+      "translation": "å oppnå / klare",
+      "type": "regular -ar (B1)",
+      "level": "B1",
+      "presente": [
+        "logro",
+        "logras",
+        "logra",
+        "logramos",
+        "lográis",
+        "logran"
+      ],
+      "participio": "logrado",
+      "gerundio": "logrando",
+      "indefinido": [
+        "logré",
+        "lograste",
+        "logró",
+        "logramos",
+        "lograsteis",
+        "lograron"
+      ],
+      "imperfecto": [
+        "lograba",
+        "lograbas",
+        "lograba",
+        "lográbamos",
+        "lograbais",
+        "lograban"
+      ],
+      "futuroSimple": [
+        "lograré",
+        "lograrás",
+        "logrará",
+        "lograremos",
+        "lograréis",
+        "lograrán"
+      ],
+      "condicional": [
+        "lograría",
+        "lograrías",
+        "lograría",
+        "lograríamos",
+        "lograríais",
+        "lograrían"
+      ],
+      "subjuntivo": [
+        "logre",
+        "logres",
+        "logre",
+        "logremos",
+        "logréis",
+        "logren"
+      ],
+      "imperfectoSubjuntivo": [
+        "lograra",
+        "lograras",
+        "lograra",
+        "lográramos",
+        "lograrais",
+        "lograran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "logra",
+        "2": "logre",
+        "4": "lograd",
+        "5": "logren"
+      },
+      "imperativoNegativo": {
+        "1": "no logres",
+        "2": "no logre",
+        "4": "no logréis",
+        "5": "no logren"
+      }
+    },
+    "evitar": {
+      "infinitive": "evitar",
+      "translation": "å unngå",
+      "type": "regular -ar (B1)",
+      "level": "B1",
+      "presente": [
+        "evito",
+        "evitas",
+        "evita",
+        "evitamos",
+        "evitáis",
+        "evitan"
+      ],
+      "participio": "evitado",
+      "gerundio": "evitando",
+      "indefinido": [
+        "evité",
+        "evitaste",
+        "evitó",
+        "evitamos",
+        "evitasteis",
+        "evitaron"
+      ],
+      "imperfecto": [
+        "evitaba",
+        "evitabas",
+        "evitaba",
+        "evitábamos",
+        "evitabais",
+        "evitaban"
+      ],
+      "futuroSimple": [
+        "evitaré",
+        "evitarás",
+        "evitará",
+        "evitaremos",
+        "evitaréis",
+        "evitarán"
+      ],
+      "condicional": [
+        "evitaría",
+        "evitarías",
+        "evitaría",
+        "evitaríamos",
+        "evitaríais",
+        "evitarían"
+      ],
+      "subjuntivo": [
+        "evite",
+        "evites",
+        "evite",
+        "evitemos",
+        "evitéis",
+        "eviten"
+      ],
+      "imperfectoSubjuntivo": [
+        "evitara",
+        "evitaras",
+        "evitara",
+        "evitáramos",
+        "evitarais",
+        "evitaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "evita",
+        "2": "evite",
+        "4": "evitad",
+        "5": "eviten"
+      },
+      "imperativoNegativo": {
+        "1": "no evites",
+        "2": "no evite",
+        "4": "no evitéis",
+        "5": "no eviten"
+      }
+    },
+    "reducir": {
+      "infinitive": "reducir",
+      "translation": "å redusere",
+      "type": "uregelmessig -cir (B1)",
+      "level": "B1",
+      "presente": [
+        "reduzco",
+        "reduces",
+        "reduce",
+        "reducimos",
+        "reducís",
+        "reducen"
+      ],
+      "participio": "reducido",
+      "gerundio": "reduciendo",
+      "indefinido": [
+        "reduje",
+        "redujiste",
+        "redujo",
+        "redujimos",
+        "redujisteis",
+        "redujeron"
+      ],
+      "imperfecto": [
+        "reducía",
+        "reducías",
+        "reducía",
+        "reducíamos",
+        "reducíais",
+        "reducían"
+      ],
+      "futuroSimple": [
+        "reduciré",
+        "reducirás",
+        "reducirá",
+        "reduciremos",
+        "reduciréis",
+        "reducirán"
+      ],
+      "condicional": [
+        "reduciría",
+        "reducirías",
+        "reduciría",
+        "reduciríamos",
+        "reduciríais",
+        "reducirían"
+      ],
+      "subjuntivo": [
+        "reduzca",
+        "reduzcas",
+        "reduzca",
+        "reduzcamos",
+        "reduzcáis",
+        "reduzcan"
+      ],
+      "imperfectoSubjuntivo": [
+        "redujera",
+        "redujeras",
+        "redujera",
+        "redujéramos",
+        "redujerais",
+        "redujeran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "reduce",
+        "2": "reduzca",
+        "4": "reducid",
+        "5": "reduzcan"
+      },
+      "imperativoNegativo": {
+        "1": "no reduzcas",
+        "2": "no reduzca",
+        "4": "no reduzcáis",
+        "5": "no reduzcan"
+      }
+    },
+    "fomentar": {
+      "infinitive": "fomentar",
+      "translation": "å fremme / oppmuntre til",
+      "type": "regular -ar (B1)",
+      "level": "B1",
+      "presente": [
+        "fomento",
+        "fomentas",
+        "fomenta",
+        "fomentamos",
+        "fomentáis",
+        "fomentan"
+      ],
+      "participio": "fomentado",
+      "gerundio": "fomentando",
+      "indefinido": [
+        "fomenté",
+        "fomentaste",
+        "fomentó",
+        "fomentamos",
+        "fomentasteis",
+        "fomentaron"
+      ],
+      "imperfecto": [
+        "fomentaba",
+        "fomentabas",
+        "fomentaba",
+        "fomentábamos",
+        "fomentabais",
+        "fomentaban"
+      ],
+      "futuroSimple": [
+        "fomentaré",
+        "fomentarás",
+        "fomentará",
+        "fomentaremos",
+        "fomentaréis",
+        "fomentarán"
+      ],
+      "condicional": [
+        "fomentaría",
+        "fomentarías",
+        "fomentaría",
+        "fomentaríamos",
+        "fomentaríais",
+        "fomentarían"
+      ],
+      "subjuntivo": [
+        "fomente",
+        "fomentes",
+        "fomente",
+        "fomentemos",
+        "fomentéis",
+        "fomenten"
+      ],
+      "imperfectoSubjuntivo": [
+        "fomentara",
+        "fomentaras",
+        "fomentara",
+        "fomentáramos",
+        "fomentarais",
+        "fomentaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "fomenta",
+        "2": "fomente",
+        "4": "fomentad",
+        "5": "fomenten"
+      },
+      "imperativoNegativo": {
+        "1": "no fomentes",
+        "2": "no fomente",
+        "4": "no fomentéis",
+        "5": "no fomenten"
+      }
+    },
+    "exigir": {
+      "infinitive": "exigir",
+      "translation": "å kreve",
+      "type": "ortografisk -gir (B1)",
+      "level": "B1",
+      "presente": [
+        "exijo",
+        "exiges",
+        "exige",
+        "exigimos",
+        "exigís",
+        "exigen"
+      ],
+      "participio": "exigido",
+      "gerundio": "exigiendo",
+      "indefinido": [
+        "exigí",
+        "exigiste",
+        "exigió",
+        "exigimos",
+        "exigisteis",
+        "exigieron"
+      ],
+      "imperfecto": [
+        "exigía",
+        "exigías",
+        "exigía",
+        "exigíamos",
+        "exigíais",
+        "exigían"
+      ],
+      "futuroSimple": [
+        "exigiré",
+        "exigirás",
+        "exigirá",
+        "exigiremos",
+        "exigiréis",
+        "exigirán"
+      ],
+      "condicional": [
+        "exigiría",
+        "exigirías",
+        "exigiría",
+        "exigiríamos",
+        "exigiríais",
+        "exigirían"
+      ],
+      "subjuntivo": [
+        "exija",
+        "exijas",
+        "exija",
+        "exijamos",
+        "exijáis",
+        "exijan"
+      ],
+      "imperfectoSubjuntivo": [
+        "exigiera",
+        "exigieras",
+        "exigiera",
+        "exigiéramos",
+        "exigierais",
+        "exigieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "exige",
+        "2": "exija",
+        "4": "exigid",
+        "5": "exijan"
+      },
+      "imperativoNegativo": {
+        "1": "no exijas",
+        "2": "no exija",
+        "4": "no exijáis",
+        "5": "no exijan"
+      }
+    },
+    "dudar": {
+      "infinitive": "dudar",
+      "translation": "å tvile",
+      "type": "regular -ar (B1)",
+      "level": "B1",
+      "presente": [
+        "dudo",
+        "dudas",
+        "duda",
+        "dudamos",
+        "dudáis",
+        "dudan"
+      ],
+      "participio": "dudado",
+      "gerundio": "dudando",
+      "indefinido": [
+        "dudé",
+        "dudaste",
+        "dudó",
+        "dudamos",
+        "dudasteis",
+        "dudaron"
+      ],
+      "imperfecto": [
+        "dudaba",
+        "dudabas",
+        "dudaba",
+        "dudábamos",
+        "dudabais",
+        "dudaban"
+      ],
+      "futuroSimple": [
+        "dudaré",
+        "dudarás",
+        "dudará",
+        "dudaremos",
+        "dudaréis",
+        "dudarán"
+      ],
+      "condicional": [
+        "dudaría",
+        "dudarías",
+        "dudaría",
+        "dudaríamos",
+        "dudaríais",
+        "dudarían"
+      ],
+      "subjuntivo": [
+        "dude",
+        "dudes",
+        "dude",
+        "dudemos",
+        "dudéis",
+        "duden"
+      ],
+      "imperfectoSubjuntivo": [
+        "dudara",
+        "dudaras",
+        "dudara",
+        "dudáramos",
+        "dudarais",
+        "dudaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "duda",
+        "2": "dude",
+        "4": "dudad",
+        "5": "duden"
+      },
+      "imperativoNegativo": {
+        "1": "no dudes",
+        "2": "no dude",
+        "4": "no dudéis",
+        "5": "no duden"
+      }
+    },
+    "advertir": {
+      "infinitive": "advertir",
+      "translation": "å advare / legge merke til",
+      "type": "stammeendring e→ie/i (B1)",
+      "level": "B1",
+      "presente": [
+        "advierto",
+        "adviertes",
+        "advierte",
+        "advertimos",
+        "advertís",
+        "advierten"
+      ],
+      "participio": "advertido",
+      "gerundio": "advirtiendo",
+      "indefinido": [
+        "advertí",
+        "advertiste",
+        "advirtió",
+        "advertimos",
+        "advertisteis",
+        "advirtieron"
+      ],
+      "imperfecto": [
+        "advertía",
+        "advertías",
+        "advertía",
+        "advertíamos",
+        "advertíais",
+        "advertían"
+      ],
+      "futuroSimple": [
+        "advertiré",
+        "advertirás",
+        "advertirá",
+        "advertiremos",
+        "advertiréis",
+        "advertirán"
+      ],
+      "condicional": [
+        "advertiría",
+        "advertirías",
+        "advertiría",
+        "advertiríamos",
+        "advertiríais",
+        "advertirían"
+      ],
+      "subjuntivo": [
+        "advierta",
+        "adviertas",
+        "advierta",
+        "advirtamos",
+        "advirtáis",
+        "adviertan"
+      ],
+      "imperfectoSubjuntivo": [
+        "advirtiera",
+        "advirtieras",
+        "advirtiera",
+        "advirtiéramos",
+        "advirtierais",
+        "advirtieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "advierte",
+        "2": "advierta",
+        "4": "advertid",
+        "5": "adviertan"
+      },
+      "imperativoNegativo": {
+        "1": "no adviertas",
+        "2": "no advierta",
+        "4": "no advirtáis",
+        "5": "no adviertan"
+      }
+    },
+    "destacar": {
+      "infinitive": "destacar",
+      "translation": "å fremheve / utmerke seg",
+      "type": "ortografisk -car (B1)",
+      "level": "B1",
+      "presente": [
+        "destaco",
+        "destacas",
+        "destaca",
+        "destacamos",
+        "destacáis",
+        "destacan"
+      ],
+      "participio": "destacado",
+      "gerundio": "destacando",
+      "indefinido": [
+        "destaqué",
+        "destacaste",
+        "destacó",
+        "destacamos",
+        "destacasteis",
+        "destacaron"
+      ],
+      "imperfecto": [
+        "destacaba",
+        "destacabas",
+        "destacaba",
+        "destacábamos",
+        "destacabais",
+        "destacaban"
+      ],
+      "futuroSimple": [
+        "destacaré",
+        "destacarás",
+        "destacará",
+        "destacaremos",
+        "destacaréis",
+        "destacarán"
+      ],
+      "condicional": [
+        "destacaría",
+        "destacarías",
+        "destacaría",
+        "destacaríamos",
+        "destacaríais",
+        "destacarían"
+      ],
+      "subjuntivo": [
+        "destaque",
+        "destaques",
+        "destaque",
+        "destaquemos",
+        "destaquéis",
+        "destaquen"
+      ],
+      "imperfectoSubjuntivo": [
+        "destacara",
+        "destacaras",
+        "destacara",
+        "destacáramos",
+        "destacarais",
+        "destacaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "destaca",
+        "2": "destaque",
+        "4": "destacad",
+        "5": "destaquen"
+      },
+      "imperativoNegativo": {
+        "1": "no destaques",
+        "2": "no destaque",
+        "4": "no destaquéis",
+        "5": "no destaquen"
+      }
+    },
+    "mantener": {
+      "infinitive": "mantener",
+      "translation": "å opprettholde / beholde",
+      "type": "uregelmessig (B1)",
+      "level": "B1",
+      "presente": [
+        "mantengo",
+        "mantienes",
+        "mantiene",
+        "mantenemos",
+        "mantenéis",
+        "mantienen"
+      ],
+      "participio": "mantenido",
+      "gerundio": "manteniendo",
+      "indefinido": [
+        "mantuve",
+        "mantuviste",
+        "mantuvo",
+        "mantuvimos",
+        "mantuvisteis",
+        "mantuvieron"
+      ],
+      "imperfecto": [
+        "mantenía",
+        "mantenías",
+        "mantenía",
+        "manteníamos",
+        "manteníais",
+        "mantenían"
+      ],
+      "futuroSimple": [
+        "mantendré",
+        "mantendrás",
+        "mantendrá",
+        "mantendremos",
+        "mantendréis",
+        "mantendrán"
+      ],
+      "condicional": [
+        "mantendría",
+        "mantendrías",
+        "mantendría",
+        "mantendríamos",
+        "mantendríais",
+        "mantendrían"
+      ],
+      "subjuntivo": [
+        "mantenga",
+        "mantengas",
+        "mantenga",
+        "mantengamos",
+        "mantengáis",
+        "mantengan"
+      ],
+      "imperfectoSubjuntivo": [
+        "mantuviera",
+        "mantuvieras",
+        "mantuviera",
+        "mantuviéramos",
+        "mantuvierais",
+        "mantuvieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "mantén",
+        "2": "mantenga",
+        "4": "mantened",
+        "5": "mantengan"
+      },
+      "imperativoNegativo": {
+        "1": "no mantengas",
+        "2": "no mantenga",
+        "4": "no mantengáis",
+        "5": "no mantengan"
+      }
+    },
+    "ofrecer": {
+      "infinitive": "ofrecer",
+      "translation": "å tilby",
+      "type": "uregelmessig -cer (B1)",
+      "level": "B1",
+      "presente": [
+        "ofrezco",
+        "ofreces",
+        "ofrece",
+        "ofrecemos",
+        "ofrecéis",
+        "ofrecen"
+      ],
+      "participio": "ofrecido",
+      "gerundio": "ofreciendo",
+      "indefinido": [
+        "ofrecí",
+        "ofreciste",
+        "ofreció",
+        "ofrecimos",
+        "ofrecisteis",
+        "ofrecieron"
+      ],
+      "imperfecto": [
+        "ofrecía",
+        "ofrecías",
+        "ofrecía",
+        "ofrecíamos",
+        "ofrecíais",
+        "ofrecían"
+      ],
+      "futuroSimple": [
+        "ofreceré",
+        "ofrecerás",
+        "ofrecerá",
+        "ofreceremos",
+        "ofreceréis",
+        "ofrecerán"
+      ],
+      "condicional": [
+        "ofrecería",
+        "ofrecerías",
+        "ofrecería",
+        "ofreceríamos",
+        "ofreceríais",
+        "ofrecerían"
+      ],
+      "subjuntivo": [
+        "ofrezca",
+        "ofrezcas",
+        "ofrezca",
+        "ofrezcamos",
+        "ofrezcáis",
+        "ofrezcan"
+      ],
+      "imperfectoSubjuntivo": [
+        "ofreciera",
+        "ofrecieras",
+        "ofreciera",
+        "ofreciéramos",
+        "ofrecierais",
+        "ofrecieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "ofrece",
+        "2": "ofrezca",
+        "4": "ofreced",
+        "5": "ofrezcan"
+      },
+      "imperativoNegativo": {
+        "1": "no ofrezcas",
+        "2": "no ofrezca",
+        "4": "no ofrezcáis",
+        "5": "no ofrezcan"
+      }
+    },
+    "resolver": {
+      "infinitive": "resolver",
+      "translation": "å løse",
+      "type": "stammeendring o→ue (B1)",
+      "level": "B1",
+      "presente": [
+        "resuelvo",
+        "resuelves",
+        "resuelve",
+        "resolvemos",
+        "resolvéis",
+        "resuelven"
+      ],
+      "participio": "resuelto",
+      "gerundio": "resolviendo",
+      "indefinido": [
+        "resolví",
+        "resolviste",
+        "resolvió",
+        "resolvimos",
+        "resolvisteis",
+        "resolvieron"
+      ],
+      "imperfecto": [
+        "resolvía",
+        "resolvías",
+        "resolvía",
+        "resolvíamos",
+        "resolvíais",
+        "resolvían"
+      ],
+      "futuroSimple": [
+        "resolveré",
+        "resolverás",
+        "resolverá",
+        "resolveremos",
+        "resolveréis",
+        "resolverán"
+      ],
+      "condicional": [
+        "resolvería",
+        "resolverías",
+        "resolvería",
+        "resolveríamos",
+        "resolveríais",
+        "resolverían"
+      ],
+      "subjuntivo": [
+        "resuelva",
+        "resuelvas",
+        "resuelva",
+        "resolvamos",
+        "resolváis",
+        "resuelvan"
+      ],
+      "imperfectoSubjuntivo": [
+        "resolviera",
+        "resolvieras",
+        "resolviera",
+        "resolviéramos",
+        "resolvierais",
+        "resolvieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "resuelve",
+        "2": "resuelva",
+        "4": "resolved",
+        "5": "resuelvan"
+      },
+      "imperativoNegativo": {
+        "1": "no resuelvas",
+        "2": "no resuelva",
+        "4": "no resolváis",
+        "5": "no resuelvan"
+      }
+    },
+    "permitir": {
+      "infinitive": "permitir",
+      "translation": "å tillate",
+      "type": "regular -ir (B1)",
+      "level": "B1",
+      "presente": [
+        "permito",
+        "permites",
+        "permite",
+        "permitimos",
+        "permitís",
+        "permiten"
+      ],
+      "participio": "permitido",
+      "gerundio": "permitiendo",
+      "indefinido": [
+        "permití",
+        "permitiste",
+        "permitió",
+        "permitimos",
+        "permitisteis",
+        "permitieron"
+      ],
+      "imperfecto": [
+        "permitía",
+        "permitías",
+        "permitía",
+        "permitíamos",
+        "permitíais",
+        "permitían"
+      ],
+      "futuroSimple": [
+        "permitiré",
+        "permitirás",
+        "permitirá",
+        "permitiremos",
+        "permitiréis",
+        "permitirán"
+      ],
+      "condicional": [
+        "permitiría",
+        "permitirías",
+        "permitiría",
+        "permitiríamos",
+        "permitiríais",
+        "permitirían"
+      ],
+      "subjuntivo": [
+        "permita",
+        "permitas",
+        "permita",
+        "permitamos",
+        "permitáis",
+        "permitan"
+      ],
+      "imperfectoSubjuntivo": [
+        "permitiera",
+        "permitieras",
+        "permitiera",
+        "permitiéramos",
+        "permitierais",
+        "permitieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "permite",
+        "2": "permita",
+        "4": "permitid",
+        "5": "permitan"
+      },
+      "imperativoNegativo": {
+        "1": "no permitas",
+        "2": "no permita",
+        "4": "no permitáis",
+        "5": "no permitan"
+      }
+    },
+    "impedir": {
+      "infinitive": "impedir",
+      "translation": "å hindre",
+      "type": "stammeendring e→i (B1)",
+      "level": "B1",
+      "presente": [
+        "impido",
+        "impides",
+        "impide",
+        "impedimos",
+        "impedís",
+        "impiden"
+      ],
+      "participio": "impedido",
+      "gerundio": "impidiendo",
+      "indefinido": [
+        "impedí",
+        "impediste",
+        "impidió",
+        "impedimos",
+        "impedisteis",
+        "impidieron"
+      ],
+      "imperfecto": [
+        "impedía",
+        "impedías",
+        "impedía",
+        "impedíamos",
+        "impedíais",
+        "impedían"
+      ],
+      "futuroSimple": [
+        "impediré",
+        "impedirás",
+        "impedirá",
+        "impediremos",
+        "impediréis",
+        "impedirán"
+      ],
+      "condicional": [
+        "impediría",
+        "impedirías",
+        "impediría",
+        "impediríamos",
+        "impediríais",
+        "impedirían"
+      ],
+      "subjuntivo": [
+        "impida",
+        "impidas",
+        "impida",
+        "impidamos",
+        "impidáis",
+        "impidan"
+      ],
+      "imperfectoSubjuntivo": [
+        "impidiera",
+        "impidieras",
+        "impidiera",
+        "impidiéramos",
+        "impidierais",
+        "impidieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "impide",
+        "2": "impida",
+        "4": "impedid",
+        "5": "impidan"
+      },
+      "imperativoNegativo": {
+        "1": "no impidas",
+        "2": "no impida",
+        "4": "no impidáis",
+        "5": "no impidan"
+      }
+    },
+    "influir": {
+      "infinitive": "influir",
+      "translation": "å påvirke",
+      "type": "uregelmessig -uir (B1)",
+      "level": "B1",
+      "presente": [
+        "influyo",
+        "influyes",
+        "influye",
+        "influimos",
+        "influís",
+        "influyen"
+      ],
+      "participio": "influido",
+      "gerundio": "influyendo",
+      "indefinido": [
+        "influí",
+        "influiste",
+        "influyó",
+        "influimos",
+        "influisteis",
+        "influyeron"
+      ],
+      "imperfecto": [
+        "influía",
+        "influías",
+        "influía",
+        "influíamos",
+        "influíais",
+        "influían"
+      ],
+      "futuroSimple": [
+        "influiré",
+        "influirás",
+        "influirá",
+        "influiremos",
+        "influiréis",
+        "influirán"
+      ],
+      "condicional": [
+        "influiría",
+        "influirías",
+        "influiría",
+        "influiríamos",
+        "influiríais",
+        "influirían"
+      ],
+      "subjuntivo": [
+        "influya",
+        "influyas",
+        "influya",
+        "influyamos",
+        "influyáis",
+        "influyan"
+      ],
+      "imperfectoSubjuntivo": [
+        "influyera",
+        "influyeras",
+        "influyera",
+        "influyéramos",
+        "influyerais",
+        "influyeran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "influye",
+        "2": "influya",
+        "4": "influid",
+        "5": "influyan"
+      },
+      "imperativoNegativo": {
+        "1": "no influyas",
+        "2": "no influya",
+        "4": "no influyáis",
+        "5": "no influyan"
+      }
+    },
+    "depender": {
+      "infinitive": "depender",
+      "translation": "å avhenge (av)",
+      "type": "regular -er (B1)",
+      "level": "B1",
+      "presente": [
+        "dependo",
+        "dependes",
+        "depende",
+        "dependemos",
+        "dependéis",
+        "dependen"
+      ],
+      "participio": "dependido",
+      "gerundio": "dependiendo",
+      "indefinido": [
+        "dependí",
+        "dependiste",
+        "dependió",
+        "dependimos",
+        "dependisteis",
+        "dependieron"
+      ],
+      "imperfecto": [
+        "dependía",
+        "dependías",
+        "dependía",
+        "dependíamos",
+        "dependíais",
+        "dependían"
+      ],
+      "futuroSimple": [
+        "dependeré",
+        "dependerás",
+        "dependerá",
+        "dependeremos",
+        "dependeréis",
+        "dependerán"
+      ],
+      "condicional": [
+        "dependería",
+        "dependerías",
+        "dependería",
+        "dependeríamos",
+        "dependeríais",
+        "dependerían"
+      ],
+      "subjuntivo": [
+        "dependa",
+        "dependas",
+        "dependa",
+        "dependamos",
+        "dependáis",
+        "dependan"
+      ],
+      "imperfectoSubjuntivo": [
+        "dependiera",
+        "dependieras",
+        "dependiera",
+        "dependiéramos",
+        "dependierais",
+        "dependieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "depende",
+        "2": "dependa",
+        "4": "depended",
+        "5": "dependan"
+      },
+      "imperativoNegativo": {
+        "1": "no dependas",
+        "2": "no dependa",
+        "4": "no dependáis",
+        "5": "no dependan"
+      }
+    },
+    "sustituir": {
+      "infinitive": "sustituir",
+      "translation": "å erstatte",
+      "type": "uregelmessig -uir (B1)",
+      "level": "B1",
+      "presente": [
+        "sustituyo",
+        "sustituyes",
+        "sustituye",
+        "sustituimos",
+        "sustituís",
+        "sustituyen"
+      ],
+      "participio": "sustituido",
+      "gerundio": "sustituyendo",
+      "indefinido": [
+        "sustituí",
+        "sustituiste",
+        "sustituyó",
+        "sustituimos",
+        "sustituisteis",
+        "sustituyeron"
+      ],
+      "imperfecto": [
+        "sustituía",
+        "sustituías",
+        "sustituía",
+        "sustituíamos",
+        "sustituíais",
+        "sustituían"
+      ],
+      "futuroSimple": [
+        "sustituiré",
+        "sustituirás",
+        "sustituirá",
+        "sustituiremos",
+        "sustituiréis",
+        "sustituirán"
+      ],
+      "condicional": [
+        "sustituiría",
+        "sustituirías",
+        "sustituiría",
+        "sustituiríamos",
+        "sustituiríais",
+        "sustituirían"
+      ],
+      "subjuntivo": [
+        "sustituya",
+        "sustituyas",
+        "sustituya",
+        "sustituyamos",
+        "sustituyáis",
+        "sustituyan"
+      ],
+      "imperfectoSubjuntivo": [
+        "sustituyera",
+        "sustituyeras",
+        "sustituyera",
+        "sustituyéramos",
+        "sustituyerais",
+        "sustituyeran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "sustituye",
+        "2": "sustituya",
+        "4": "sustituid",
+        "5": "sustituyan"
+      },
+      "imperativoNegativo": {
+        "1": "no sustituyas",
+        "2": "no sustituya",
+        "4": "no sustituyáis",
+        "5": "no sustituyan"
+      }
+    },
+    "abordar": {
+      "infinitive": "abordar",
+      "translation": "å ta opp / håndtere",
+      "type": "regular -ar (B1)",
+      "level": "B1",
+      "presente": [
+        "abordo",
+        "abordas",
+        "aborda",
+        "abordamos",
+        "abordáis",
+        "abordan"
+      ],
+      "participio": "abordado",
+      "gerundio": "abordando",
+      "indefinido": [
+        "abordé",
+        "abordaste",
+        "abordó",
+        "abordamos",
+        "abordasteis",
+        "abordaron"
+      ],
+      "imperfecto": [
+        "abordaba",
+        "abordabas",
+        "abordaba",
+        "abordábamos",
+        "abordabais",
+        "abordaban"
+      ],
+      "futuroSimple": [
+        "abordaré",
+        "abordarás",
+        "abordará",
+        "abordaremos",
+        "abordaréis",
+        "abordarán"
+      ],
+      "condicional": [
+        "abordaría",
+        "abordarías",
+        "abordaría",
+        "abordaríamos",
+        "abordaríais",
+        "abordarían"
+      ],
+      "subjuntivo": [
+        "aborde",
+        "abordes",
+        "aborde",
+        "abordemos",
+        "abordéis",
+        "aborden"
+      ],
+      "imperfectoSubjuntivo": [
+        "abordara",
+        "abordaras",
+        "abordara",
+        "abordáramos",
+        "abordarais",
+        "abordaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "aborda",
+        "2": "aborde",
+        "4": "abordad",
+        "5": "aborden"
+      },
+      "imperativoNegativo": {
+        "1": "no abordes",
+        "2": "no aborde",
+        "4": "no abordéis",
+        "5": "no aborden"
+      }
+    },
+    "reflejar": {
+      "infinitive": "reflejar",
+      "translation": "å gjenspeile",
+      "type": "regular -ar (B1)",
+      "level": "B1",
+      "presente": [
+        "reflejo",
+        "reflejas",
+        "refleja",
+        "reflejamos",
+        "reflejáis",
+        "reflejan"
+      ],
+      "participio": "reflejado",
+      "gerundio": "reflejando",
+      "indefinido": [
+        "reflejé",
+        "reflejaste",
+        "reflejó",
+        "reflejamos",
+        "reflejasteis",
+        "reflejaron"
+      ],
+      "imperfecto": [
+        "reflejaba",
+        "reflejabas",
+        "reflejaba",
+        "reflejábamos",
+        "reflejabais",
+        "reflejaban"
+      ],
+      "futuroSimple": [
+        "reflejaré",
+        "reflejarás",
+        "reflejará",
+        "reflejaremos",
+        "reflejaréis",
+        "reflejarán"
+      ],
+      "condicional": [
+        "reflejaría",
+        "reflejarías",
+        "reflejaría",
+        "reflejaríamos",
+        "reflejaríais",
+        "reflejarían"
+      ],
+      "subjuntivo": [
+        "refleje",
+        "reflejes",
+        "refleje",
+        "reflejemos",
+        "reflejéis",
+        "reflejen"
+      ],
+      "imperfectoSubjuntivo": [
+        "reflejara",
+        "reflejaras",
+        "reflejara",
+        "reflejáramos",
+        "reflejarais",
+        "reflejaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "refleja",
+        "2": "refleje",
+        "4": "reflejad",
+        "5": "reflejen"
+      },
+      "imperativoNegativo": {
+        "1": "no reflejes",
+        "2": "no refleje",
+        "4": "no reflejéis",
+        "5": "no reflejen"
+      }
+    },
+    "comprometerse": {
+      "infinitive": "comprometerse",
+      "translation": "å forplikte seg / engasjere seg",
+      "type": "refleksivt -er (B1)",
+      "level": "B1",
+      "reflexive": true,
+      "presente": [
+        "comprometo",
+        "comprometes",
+        "compromete",
+        "comprometemos",
+        "comprometéis",
+        "comprometen"
+      ],
+      "participio": "comprometido",
+      "gerundio": "comprometiendo",
+      "indefinido": [
+        "comprometí",
+        "comprometiste",
+        "comprometió",
+        "comprometimos",
+        "comprometisteis",
+        "comprometieron"
+      ],
+      "imperfecto": [
+        "comprometía",
+        "comprometías",
+        "comprometía",
+        "comprometíamos",
+        "comprometíais",
+        "comprometían"
+      ],
+      "futuroSimple": [
+        "comprometeré",
+        "comprometerás",
+        "comprometerá",
+        "comprometeremos",
+        "comprometeréis",
+        "comprometerán"
+      ],
+      "condicional": [
+        "comprometería",
+        "comprometerías",
+        "comprometería",
+        "comprometeríamos",
+        "comprometeríais",
+        "comprometerían"
+      ],
+      "subjuntivo": [
+        "comprometa",
+        "comprometas",
+        "comprometa",
+        "comprometamos",
+        "comprometáis",
+        "comprometan"
+      ],
+      "imperfectoSubjuntivo": [
+        "comprometiera",
+        "comprometieras",
+        "comprometiera",
+        "comprometiéramos",
+        "comprometierais",
+        "comprometieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "comprométete",
+        "2": "comprométase",
+        "4": "comprometeos",
+        "5": "comprométanse"
+      },
+      "imperativoNegativo": {
+        "1": "no te comprometas",
+        "2": "no se comprometa",
+        "4": "no os comprometáis",
+        "5": "no se comprometan"
+      }
+    },
+    "adaptarse": {
+      "infinitive": "adaptarse",
+      "translation": "å tilpasse seg",
+      "type": "refleksivt -ar (B1)",
+      "level": "B1",
+      "reflexive": true,
+      "presente": [
+        "adapto",
+        "adaptas",
+        "adapta",
+        "adaptamos",
+        "adaptáis",
+        "adaptan"
+      ],
+      "participio": "adaptado",
+      "gerundio": "adaptando",
+      "indefinido": [
+        "adapté",
+        "adaptaste",
+        "adaptó",
+        "adaptamos",
+        "adaptasteis",
+        "adaptaron"
+      ],
+      "imperfecto": [
+        "adaptaba",
+        "adaptabas",
+        "adaptaba",
+        "adaptábamos",
+        "adaptabais",
+        "adaptaban"
+      ],
+      "futuroSimple": [
+        "adaptaré",
+        "adaptarás",
+        "adaptará",
+        "adaptaremos",
+        "adaptaréis",
+        "adaptarán"
+      ],
+      "condicional": [
+        "adaptaría",
+        "adaptarías",
+        "adaptaría",
+        "adaptaríamos",
+        "adaptaríais",
+        "adaptarían"
+      ],
+      "subjuntivo": [
+        "adapte",
+        "adaptes",
+        "adapte",
+        "adaptemos",
+        "adaptéis",
+        "adapten"
+      ],
+      "imperfectoSubjuntivo": [
+        "adaptara",
+        "adaptaras",
+        "adaptara",
+        "adaptáramos",
+        "adaptarais",
+        "adaptaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "adáptate",
+        "2": "adáptese",
+        "4": "adaptaos",
+        "5": "adáptense"
+      },
+      "imperativoNegativo": {
+        "1": "no te adaptes",
+        "2": "no se adapte",
+        "4": "no os adaptéis",
+        "5": "no se adapten"
+      }
+    },
+    "quejarse": {
+      "infinitive": "quejarse",
+      "translation": "å klage",
+      "type": "refleksivt -ar (B1)",
+      "level": "B1",
+      "reflexive": true,
+      "presente": [
+        "quejo",
+        "quejas",
+        "queja",
+        "quejamos",
+        "quejáis",
+        "quejan"
+      ],
+      "participio": "quejado",
+      "gerundio": "quejando",
+      "indefinido": [
+        "quejé",
+        "quejaste",
+        "quejó",
+        "quejamos",
+        "quejasteis",
+        "quejaron"
+      ],
+      "imperfecto": [
+        "quejaba",
+        "quejabas",
+        "quejaba",
+        "quejábamos",
+        "quejabais",
+        "quejaban"
+      ],
+      "futuroSimple": [
+        "quejaré",
+        "quejarás",
+        "quejará",
+        "quejaremos",
+        "quejaréis",
+        "quejarán"
+      ],
+      "condicional": [
+        "quejaría",
+        "quejarías",
+        "quejaría",
+        "quejaríamos",
+        "quejaríais",
+        "quejarían"
+      ],
+      "subjuntivo": [
+        "queje",
+        "quejes",
+        "queje",
+        "quejemos",
+        "quejéis",
+        "quejen"
+      ],
+      "imperfectoSubjuntivo": [
+        "quejara",
+        "quejaras",
+        "quejara",
+        "quejáramos",
+        "quejarais",
+        "quejaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "quéjate",
+        "2": "quéjese",
+        "4": "quejaos",
+        "5": "quéjense"
+      },
+      "imperativoNegativo": {
+        "1": "no te quejes",
+        "2": "no se queje",
+        "4": "no os quejéis",
+        "5": "no se quejen"
+      }
+    },
+    "arrepentirse": {
+      "infinitive": "arrepentirse",
+      "translation": "å angre",
+      "type": "refleksivt e→ie/i (B1)",
+      "level": "B1",
+      "reflexive": true,
+      "presente": [
+        "arrepiento",
+        "arrepientes",
+        "arrepiente",
+        "arrepentimos",
+        "arrepentís",
+        "arrepienten"
+      ],
+      "participio": "arrepentido",
+      "gerundio": "arrepintiendo",
+      "indefinido": [
+        "arrepentí",
+        "arrepentiste",
+        "arrepintió",
+        "arrepentimos",
+        "arrepentisteis",
+        "arrepintieron"
+      ],
+      "imperfecto": [
+        "arrepentía",
+        "arrepentías",
+        "arrepentía",
+        "arrepentíamos",
+        "arrepentíais",
+        "arrepentían"
+      ],
+      "futuroSimple": [
+        "arrepentiré",
+        "arrepentirás",
+        "arrepentirá",
+        "arrepentiremos",
+        "arrepentiréis",
+        "arrepentirán"
+      ],
+      "condicional": [
+        "arrepentiría",
+        "arrepentirías",
+        "arrepentiría",
+        "arrepentiríamos",
+        "arrepentiríais",
+        "arrepentirían"
+      ],
+      "subjuntivo": [
+        "arrepienta",
+        "arrepientas",
+        "arrepienta",
+        "arrepintamos",
+        "arrepintáis",
+        "arrepientan"
+      ],
+      "imperfectoSubjuntivo": [
+        "arrepintiera",
+        "arrepintieras",
+        "arrepintiera",
+        "arrepintiéramos",
+        "arrepintierais",
+        "arrepintieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "arrepiéntete",
+        "2": "arrepiéntase",
+        "4": "arrepentíos",
+        "5": "arrepiéntanse"
+      },
+      "imperativoNegativo": {
+        "1": "no te arrepientas",
+        "2": "no se arrepienta",
+        "4": "no os arrepintáis",
+        "5": "no se arrepientan"
+      }
+    },
+    "esforzarse": {
+      "infinitive": "esforzarse",
+      "translation": "å anstrenge seg",
+      "type": "refleksivt o→ue (B1)",
+      "level": "B1",
+      "reflexive": true,
+      "presente": [
+        "esfuerzo",
+        "esfuerzas",
+        "esfuerza",
+        "esforzamos",
+        "esforzáis",
+        "esfuerzan"
+      ],
+      "participio": "esforzado",
+      "gerundio": "esforzando",
+      "indefinido": [
+        "esforcé",
+        "esforzaste",
+        "esforzó",
+        "esforzamos",
+        "esforzasteis",
+        "esforzaron"
+      ],
+      "imperfecto": [
+        "esforzaba",
+        "esforzabas",
+        "esforzaba",
+        "esforzábamos",
+        "esforzabais",
+        "esforzaban"
+      ],
+      "futuroSimple": [
+        "esforzaré",
+        "esforzarás",
+        "esforzará",
+        "esforzaremos",
+        "esforzaréis",
+        "esforzarán"
+      ],
+      "condicional": [
+        "esforzaría",
+        "esforzarías",
+        "esforzaría",
+        "esforzaríamos",
+        "esforzaríais",
+        "esforzarían"
+      ],
+      "subjuntivo": [
+        "esfuerce",
+        "esfuerces",
+        "esfuerce",
+        "esforcemos",
+        "esforcéis",
+        "esfuercen"
+      ],
+      "imperfectoSubjuntivo": [
+        "esforzara",
+        "esforzaras",
+        "esforzara",
+        "esforzáramos",
+        "esforzarais",
+        "esforzaran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "esfuérzate",
+        "2": "esfuércese",
+        "4": "esforzaos",
+        "5": "esfuércense"
+      },
+      "imperativoNegativo": {
+        "1": "no te esfuerces",
+        "2": "no se esfuerce",
+        "4": "no os esforcéis",
+        "5": "no se esfuercen"
+      }
+    },
+    "atreverse": {
+      "infinitive": "atreverse",
+      "translation": "å våge / tørre",
+      "type": "refleksivt -er (B1)",
+      "level": "B1",
+      "reflexive": true,
+      "presente": [
+        "atrevo",
+        "atreves",
+        "atreve",
+        "atrevemos",
+        "atrevéis",
+        "atreven"
+      ],
+      "participio": "atrevido",
+      "gerundio": "atreviendo",
+      "indefinido": [
+        "atreví",
+        "atreviste",
+        "atrevió",
+        "atrevimos",
+        "atrevisteis",
+        "atrevieron"
+      ],
+      "imperfecto": [
+        "atrevía",
+        "atrevías",
+        "atrevía",
+        "atrevíamos",
+        "atrevíais",
+        "atrevían"
+      ],
+      "futuroSimple": [
+        "atreveré",
+        "atreverás",
+        "atreverá",
+        "atreveremos",
+        "atreveréis",
+        "atreverán"
+      ],
+      "condicional": [
+        "atrevería",
+        "atreverías",
+        "atrevería",
+        "atreveríamos",
+        "atreveríais",
+        "atreverían"
+      ],
+      "subjuntivo": [
+        "atreva",
+        "atrevas",
+        "atreva",
+        "atrevamos",
+        "atreváis",
+        "atrevan"
+      ],
+      "imperfectoSubjuntivo": [
+        "atreviera",
+        "atrevieras",
+        "atreviera",
+        "atreviéramos",
+        "atrevierais",
+        "atrevieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "atrévete",
+        "2": "atrévase",
+        "4": "atreveos",
+        "5": "atrévanse"
+      },
+      "imperativoNegativo": {
+        "1": "no te atrevas",
+        "2": "no se atreva",
+        "4": "no os atreváis",
+        "5": "no se atrevan"
+      }
+    },
+    "aprovechar": {
+      "infinitive": "aprovechar",
+      "translation": "å utnytte / dra nytte av",
+      "type": "regular -ar (B1)",
+      "level": "B1",
+      "presente": [
+        "aprovecho",
+        "aprovechas",
+        "aprovecha",
+        "aprovechamos",
+        "aprovecháis",
+        "aprovechan"
+      ],
+      "participio": "aprovechado",
+      "gerundio": "aprovechando",
+      "indefinido": [
+        "aproveché",
+        "aprovechaste",
+        "aprovechó",
+        "aprovechamos",
+        "aprovechasteis",
+        "aprovecharon"
+      ],
+      "imperfecto": [
+        "aprovechaba",
+        "aprovechabas",
+        "aprovechaba",
+        "aprovechábamos",
+        "aprovechabais",
+        "aprovechaban"
+      ],
+      "futuroSimple": [
+        "aprovecharé",
+        "aprovecharás",
+        "aprovechará",
+        "aprovecharemos",
+        "aprovecharéis",
+        "aprovecharán"
+      ],
+      "condicional": [
+        "aprovecharía",
+        "aprovecharías",
+        "aprovecharía",
+        "aprovecharíamos",
+        "aprovecharíais",
+        "aprovecharían"
+      ],
+      "subjuntivo": [
+        "aproveche",
+        "aproveches",
+        "aproveche",
+        "aprovechemos",
+        "aprovechéis",
+        "aprovechen"
+      ],
+      "imperfectoSubjuntivo": [
+        "aprovechara",
+        "aprovecharas",
+        "aprovechara",
+        "aprovecháramos",
+        "aprovecharais",
+        "aprovecharan"
+      ],
+      "imperativoAfirmativo": {
+        "1": "aprovecha",
+        "2": "aproveche",
+        "4": "aprovechad",
+        "5": "aprovechen"
+      },
+      "imperativoNegativo": {
+        "1": "no aproveches",
+        "2": "no aproveche",
+        "4": "no aprovechéis",
+        "5": "no aprovechen"
+      }
+    },
+    "compartir": {
+      "infinitive": "compartir",
+      "translation": "å dele",
+      "type": "regular -ir (B1)",
+      "level": "B1",
+      "presente": [
+        "comparto",
+        "compartes",
+        "comparte",
+        "compartimos",
+        "compartís",
+        "comparten"
+      ],
+      "participio": "compartido",
+      "gerundio": "compartiendo",
+      "indefinido": [
+        "compartí",
+        "compartiste",
+        "compartió",
+        "compartimos",
+        "compartisteis",
+        "compartieron"
+      ],
+      "imperfecto": [
+        "compartía",
+        "compartías",
+        "compartía",
+        "compartíamos",
+        "compartíais",
+        "compartían"
+      ],
+      "futuroSimple": [
+        "compartiré",
+        "compartirás",
+        "compartirá",
+        "compartiremos",
+        "compartiréis",
+        "compartirán"
+      ],
+      "condicional": [
+        "compartiría",
+        "compartirías",
+        "compartiría",
+        "compartiríamos",
+        "compartiríais",
+        "compartirían"
+      ],
+      "subjuntivo": [
+        "comparta",
+        "compartas",
+        "comparta",
+        "compartamos",
+        "compartáis",
+        "compartan"
+      ],
+      "imperfectoSubjuntivo": [
+        "compartiera",
+        "compartieras",
+        "compartiera",
+        "compartiéramos",
+        "compartierais",
+        "compartieran"
+      ],
+      "imperativoAfirmativo": {
+        "1": "comparte",
+        "2": "comparta",
+        "4": "compartid",
+        "5": "compartan"
+      },
+      "imperativoNegativo": {
+        "1": "no compartas",
+        "2": "no comparta",
+        "4": "no compartáis",
+        "5": "no compartan"
       }
     }
   }

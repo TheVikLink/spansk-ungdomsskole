@@ -139,10 +139,20 @@ const VGS_PRACTICE_VOCAB_CATEGORIES = new Set([
   'teknologi-medier',
   'helse-livsstil',
   'utdanning-arbeid',
+  'hverdagsliv-bolig',
+  'reise-transport',
+  'følelser-relasjoner',
   'klima-miljø',
   'samfunn-politikk',
   'kultur-identitet',
   'argumentasjon',
+  'økonomi-forbruk',
+  'medier-kildekritikk',
+  'arbeidsliv-fremtid',
+  'kollokasjoner-verb',
+  'kollokasjoner-preposisjoner',
+  'samfunn-historie',
+  'drøfting-nyansering',
 ]);
 
 verifyCoverage(
