@@ -1,0 +1,201 @@
+name: Living Feide Student (Staging)
+
+on:
+  schedule:
+    # Daglig kl 05:30 UTC (06:30 / 07:30 norsk tid)
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: Staging-adresse med Feide-innlogging
+        required: false
+        type: string
+        default: 'https://app.spansk123.no'
+      max_answers:
+        description: Maks antall oppgavesvar å sende i dagens økt (0 for ren lesekontroll)
+        required: false
+        type: string
+        default: '1'
+      reset_state:
+        description: Start med blank lokal lagring på /?school=start
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  living-feide-student:
+    name: Daily Persistent Feide Student (app.spansk123.no)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check Feide canary credentials availability
+        id: creds_check
+        env:
+          FEIDE_CANARY_USERNAME: ${{ secrets.FEIDE_CANARY_USERNAME }}
+          FEIDE_CANARY_PASSWORD: ${{ secrets.FEIDE_CANARY_PASSWORD }}
+          FEIDE_TEST_USERNAME: ${{ secrets.FEIDE_TEST_USERNAME }}
+          FEIDE_TEST_PASSWORD: ${{ secrets.FEIDE_TEST_PASSWORD }}
+        run: |
+          if { [ -n "${FEIDE_CANARY_USERNAME:-}" ] && [ -n "${FEIDE_CANARY_PASSWORD:-}" ]; } || \
+             { [ -n "${FEIDE_TEST_USERNAME:-}" ] && [ -n "${FEIDE_TEST_PASSWORD:-}" ]; }; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Living Feide Student venter på hemmeligheter"
+              echo ""
+              echo "Legg til \`FEIDE_CANARY_USERNAME\` og \`FEIDE_CANARY_PASSWORD\` i GitHub Repository Secrets for å aktivere daglig Feide-elev på \`https://app.spansk123.no\`."
+              echo ""
+              echo "Se \`docs/qa/kontinuerlig-overvaking.md\` for komplett oppsett."
+            } >> "$GITHUB_STEP_SUMMARY"
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              echo "Mangler FEIDE_CANARY_USERNAME / FEIDE_CANARY_PASSWORD (eller FEIDE_TEST_*) i GitHub Secrets."
+              exit 1
+            fi
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.creds_check.outputs.configured == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+        if: steps.creds_check.outputs.configured == 'true'
+
+      - name: Cache Playwright browsers
+        id: playwright_cache
+        if: steps.creds_check.outputs.configured == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.creds_check.outputs.configured == 'true' && steps.playwright_cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+
+      - name: Install Playwright system dependencies
+        if: steps.creds_check.outputs.configured == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Restore previous rolling localStorage coexistence state
+        if: steps.creds_check.outputs.configured == 'true' && inputs.reset_state != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/monitoring/feide-state
+          LATEST_ID=$(gh api \
+            "repos/${{ github.repository }}/actions/artifacts?name=living-feide-student-state&per_page=10" \
+            --jq '[.artifacts[] | select(.expired == false)][0].id // empty')
+          if [ -n "$LATEST_ID" ]; then
+            echo "Gjenoppretter lokal elevtilstand fra artifakt $LATEST_ID"
+            gh api "repos/${{ github.repository }}/actions/artifacts/${LATEST_ID}/zip" > /tmp/feide-state.zip
+            unzip -qo /tmp/feide-state.zip -d reports/monitoring/feide-state
+            rm -f /tmp/feide-state.zip
+          fi
+
+      - name: Run daily living Feide student on staging
+        if: steps.creds_check.outputs.configured == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_STAGING_PROJECT_ID: ${{ secrets.VERCEL_STAGING_PROJECT_ID }}
+          FEIDE_CANARY_USERNAME: ${{ secrets.FEIDE_CANARY_USERNAME }}
+          FEIDE_CANARY_PASSWORD: ${{ secrets.FEIDE_CANARY_PASSWORD }}
+          FEIDE_TEST_USERNAME: ${{ secrets.FEIDE_TEST_USERNAME }}
+          FEIDE_TEST_PASSWORD: ${{ secrets.FEIDE_TEST_PASSWORD }}
+          FEIDE_CANARY_ORG: ${{ vars.FEIDE_CANARY_ORG }}
+          FEIDE_CANARY_SCHOOL: ${{ vars.FEIDE_CANARY_SCHOOL }}
+          TARGET_URL: ${{ inputs.target_url || 'https://app.spansk123.no' }}
+          MAX_ANSWERS: ${{ inputs.max_answers || '1' }}
+        run: |
+          set -euo pipefail
+          BYPASS=""
+          if [ -n "${VERCEL_TOKEN:-}" ] && [ -n "${VERCEL_STAGING_PROJECT_ID:-}" ]; then
+            BYPASS=$(
+              curl -fsS \
+                -H "Authorization: Bearer $VERCEL_TOKEN" \
+                "https://api.vercel.com/v9/projects/$VERCEL_STAGING_PROJECT_ID" \
+                | node -e 'let d="";process.stdin.on("data",c=>d+=c);process.stdin.on("end",()=>{try{const j=JSON.parse(d);const keys=Object.keys(j.protectionBypass||{});process.stdout.write(keys[0]||"");}catch{}});'
+            ) || true
+            if [ -n "$BYPASS" ]; then
+              echo "::add-mask::$BYPASS"
+            fi
+          fi
+          VERCEL_AUTOMATION_BYPASS_SECRET="$BYPASS" node scripts/monitoring/living-feide-student.mjs \
+            --target "$TARGET_URL" \
+            --mode feide \
+            --max-answers "$MAX_ANSWERS" \
+            --state-dir reports/monitoring/feide-state \
+            --out-dir reports/monitoring
+
+      - name: Write workflow summary
+        if: always() && steps.creds_check.outputs.configured == 'true'
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+            if (!summaryFile) process.exit(0);
+            try {
+              const j = JSON.parse(fs.readFileSync("reports/monitoring/living-feide-latest.json", "utf8"));
+              const lines = [
+                "### Levende Feide-elev (" + j.date + ")",
+                "",
+                "- **Mål:** " + j.target,
+                "- **Status:** " + (j.ok ? "OK" : "FEIL") + " (fase: `" + j.phaseReached + "`)",
+                "- **Tildelte lekser lest:** " + j.assignmentsVisible,
+                "- **Svar sendt i dag:** " + j.answersSubmitted,
+                "- **Gjenværende forsøkskapasitet i leksebank:** " + (j.remainingBankAttempts ?? "ukjent") + (j.lowCapacityWarning ? " (ADVARSEL: publiser gjerne nye syntetiske lekser i staging)" : ""),
+                "- **Elevdataeksport uten råtekst:** " + (j.exportVerified && j.rawTextLeakFree ? "OK (" + j.exportEventCount + " hendelser)" : "FEIL"),
+                "- **Utlogging + 401 etterpå:** " + (j.logoutVerified && j.postLogout401 ? "OK" : "FEIL"),
+                ...(j.error ? ["- **Feil:** " + j.error] : []),
+              ];
+              fs.appendFileSync(summaryFile, lines.join("\n") + "\n");
+            } catch {}
+          '
+
+      - name: Upload updated rolling Feide localStorage state (90 days)
+        if: always() && steps.creds_check.outputs.configured == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: living-feide-student-state
+          path: reports/monitoring/feide-state/
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Upload Feide canary report and screenshots (30 days)
+        if: always() && steps.creds_check.outputs.configured == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: living-feide-student-report
+          path: |
+            reports/monitoring/living-feide-*.json
+            reports/monitoring/screenshots/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Notify Gmail on failure
+        if: failure() && steps.creds_check.outputs.configured == 'true'
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          MONITOR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node scripts/monitoring/notify-email.mjs \
+            --kind feide-failure \
+            --target "${{ inputs.target_url || 'https://app.spansk123.no' }}" \
+            --journal reports/monitoring/living-feide-latest.json \
+            --run-url "$MONITOR_RUN_URL"

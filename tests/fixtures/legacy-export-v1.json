@@ -1,0 +1,55 @@
+{
+  "version": "spansk123_export_v1",
+  "exportDate": "2026-08-15T09:00:00.000Z",
+  "studentName": "Arkiv Kanari",
+  "practiceHistory": [
+    {
+      "date": "2026-08-14",
+      "words": 10,
+      "correct": 8,
+      "sessions": 1
+    }
+  ],
+  "vocabData": [
+    {
+      "id": 1,
+      "es": "hola",
+      "no": "hei",
+      "interval": 3,
+      "repetitions": 2,
+      "easeFactor": 2.5
+    }
+  ],
+  "grammarData": {
+    "progress": {
+      "articles": {
+        "total": 5,
+        "correct": 4
+      }
+    }
+  },
+  "learningProgress": {
+    "schemaVersion": 1,
+    "createdAt": "2026-08-10T08:00:00.000Z",
+    "updatedAt": "2026-08-14T15:30:00.000Z",
+    "wordProgress": {
+      "core.hola": {
+        "noToEs": { "strength": 2 },
+        "esToNo": { "strength": 3 }
+      }
+    },
+    "skillProgress": {
+      "a0.articles.definite_singular": { "strength": 4 }
+    }
+  },
+  "diagnosis": {
+    "schemaVersion": 1,
+    "status": "complete",
+    "startedAt": "2026-08-10T08:00:00.000Z",
+    "completedAt": "2026-08-10T08:11:00.000Z",
+    "questionIds": ["diag.vocab.greeting.hola.es_no"],
+    "answers": [],
+    "resultBand": "A0+",
+    "recommendedSkillIds": ["a0.articles.definite_singular"]
+  }
+}
