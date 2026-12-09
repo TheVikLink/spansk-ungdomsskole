@@ -456,8 +456,9 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
     assert.match(sitemapBody, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/u);
     for (const expectedUrl of [
       'https://www.spansk123.no/',
+      'https://www.spansk123.no/laerer/',
       'https://www.spansk123.no/undervisning/',
-      'https://www.spansk123.no/school',
+      'https://www.spansk123.no/eksamen/',
       'https://www.spansk123.no/about',
       'https://www.spansk123.no/contact',
       'https://www.spansk123.no/privacy',
@@ -465,6 +466,7 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
     ]) {
       assert.ok(sitemapBody.includes(`<loc>${expectedUrl}</loc>`), `expected ${expectedUrl} in sitemap.xml`);
     }
+    assert.equal(sitemapBody.includes('<loc>https://www.spansk123.no/school</loc>'), false, 'sitemap.xml must not advertise frozen /school route');
 
     const robotsRes = await fetch(`${origin}/robots.txt`);
     assert.equal(robotsRes.status, 200);
@@ -497,11 +499,16 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       assert.match(mdRes.headers.get('content-type') || '', /^text\/markdown/u);
       const mdBody = await mdRes.text();
       assert.ok(mdBody.length >= 500);
+      assert.equal(html.includes('Skolepakke med Feide'), false, `${trustPath} must not pitch frozen Skolepakke med Feide`);
       if (trustPath === '/privacy') {
-        assert.match(html, /auth\.dataporten\.no/u);
+        assert.match(html, /Google Drive/u);
+        assert.match(html, /OneDrive/u);
         assert.match(html, /elev\.html/u);
-        assert.match(mdBody, /auth\.dataporten\.no/u);
+        assert.match(mdBody, /Google Drive/u);
+        assert.match(mdBody, /OneDrive/u);
         assert.match(mdBody, /elev\.html/u);
+        assert.equal(html.includes('auth.dataporten.no'), false);
+        assert.equal(mdBody.includes('auth.dataporten.no'), false);
       }
     }
 

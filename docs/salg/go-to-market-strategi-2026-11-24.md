@@ -1,6 +1,6 @@
 # Salgsstrategi og Go-To-Market-plan – Spansk på 1-2-3
 
-> **Historisk strategiutkast (erstattet 9. desember 2026):** Gjeldende kommersiell linje følger [`laerer-forst-kampanje-2026-12.md`](laerer-forst-kampanje-2026-12.md) og eierbeslutningene av 9. desember 2026: den åpne øvingsappen og Eksamensverkstedet forblir gratis uten konto, `Undervisningspakken (3 490 kr)` selges ikke lenger som eget produkt (alle 46 timer inngår i Skolepakke med Feide), fornyelsesprisen er differensiert (`4 995 kr` inntil 50 spanskelever / `7 900 kr` over 50), priser oppgis uten mva. så lenge Oversikt AS er under 50 000 kr-grensen, og påloggingsfrie løsninger omtales som «null elevdata på server» (ikke «krever ikke godkjenning», ettersom skoleeier godkjenner verktøy lokalt).
+> **Historisk strategiutkast (erstattet 9. desember 2026 etter Via Negativa-splitten):** Gjeldende kommersiell linje følger [`laerer-forst-kampanje-2026-12.md`](laerer-forst-kampanje-2026-12.md): to separate produkter — forenklet ungdomsskoleapp (8.–10. trinn) med 1-klikks Google Drive / OneDrive-lagring og **Skolelisens for 46 undervisningstimer** (tilstandsløs skolekode, null elevkontoer og null elevdata på våre servere; `4 995 kr` første år, deretter `4 995 kr` inntil 50 spanskelever / `7 900 kr` over 50, uten mva. under 50 000 kr-grensen) samt et helt frittstående **Eksamensverksted** (`/eksamen/`, klargjort for eget domene). Skoleeier vurderer fortsatt digitale verktøy lokalt etter Udirs råd.
 
 Dato: 24. november 2026
 Leverandør: Oversikt AS (org.nr. 930 687 758)

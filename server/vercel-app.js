@@ -163,9 +163,8 @@ const NOT_FOUND_HTML = `<!doctype html>
     <nav>
       <a href="/">Til øvingsappen</a>
       <a href="/laerer/">For lærere</a>
-      <a href="/eksamen/">Eksamensverkstedet</a>
       <a href="/undervisning/">Undervisningstimer</a>
-      <a href="/school">Skolepakke med Feide</a>
+      <a href="/eksamen/">Eksamensverkstedet</a>
     </nav>
     <header>
       <h1>Fant ikke siden (404)</h1>

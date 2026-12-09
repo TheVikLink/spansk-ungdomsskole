@@ -1,10 +1,10 @@
 # Lærervideo på 90 sekunder: Slik virker Spansk på 1-2-3
 
-Dato: 6. desember 2026 (oppdatert 9. desember 2026)
+Dato: 6. desember 2026 (oppdatert 9. desember 2026 etter Via Negativa-splitten)
 
-Målgruppe: Spansklærere på 8.–10. trinn og VGS (Spansk I, II og III)
+Målgruppe: Spansklærere på ungdomsskolen (8.–10. trinn)
 
-Formål: Forklare kjerneløftet bak Spansk på 1-2-3: automatisk repetisjon av gloser, verbbøying og grammatikk som elevene holder på å glemme, på tvers av kapitler og fra 8. til 9. og 10. trinn (og VGS), uten konto og uten ekstra planlegging for læreren.
+Formål: Forklare kjerneløftet bak Spansk på 1-2-3 for ungdomsskolen på 90 sekunder: automatisk repetisjon av gloser, tre kjernetider i verb, grammatikk, lytting og Preposisjonsjakt uten elevkonto, med 1-klikks lagring i elevens egen Google Drive eller OneDrive, Kapittel-QR til egen lærebok og 46 ferdige 45-minutters undervisningstimer.
 
 ---
 
@@ -14,13 +14,13 @@ Formål: Forklare kjerneløftet bak Spansk på 1-2-3: automatisk repetisjon av g
 1. `https://www.spansk123.no/laerer/#smart-repetisjon`
 2. `https://www.spansk123.no/?demo=laerer`
 3. `https://www.spansk123.no/laerer/#kapittel-qr`
-4. `https://www.spansk123.no/eksamen/?spor=10-trinn` (og eventuelt `https://www.spansk123.no/undervisning/jul-spania-chile/` i fane 5 hvis du vil vise Tavlemodus i tre sekunder)
+4. `https://www.spansk123.no/undervisning/jul-spania-chile/` (Tavlemodus, lyd og utskrivbare samtalekort)
 
 ### Tekniske innstillinger
 - **Skjerm:** 1920x1080 med **115–125 % zoom** i nettleseren, slik at tekst og knapper er lettleste også på mobil.
 - **Bilde og lyd:** Bruk Loom eller QuickTime med et lite webkamera-vindu nederst i hjørnet og ren mikrofon. Snakk i vanlig kollegatone, uten salgsstemme.
 - **Teksting:** De fleste ser video i Facebook-grupper uten lyd på mobilen. Legg alltid inn undertekster før publisering (ferdig WebVTT-mal står under).
-- **Faktasjekk og tekstregler:** Vis og nevn kun det som faktisk ligger i verktøyet (1 227 standardgloser og uttrykk hvorav 591 for ungdomsskolen og 636 for VGS A2–B1, 1 231 godkjente enkeltordopptak, 78 verb i 13 tider, 24 grammatikktemaer med 15 luketekster, 8 korte innføringsleksjoner, 91 ferdigheter i Kunnskapskartet, 62 uttaleopptak, 9 naturlige lyttehistorier, QR-verktøy for egne kapitler, Eksamensverkstedet og 46 ferdige undervisningstimer). Følg tekstreglene i `.agents/skills/spansk123-salg/SKILL.md` (ingen påstander om målt læringseffekt, ingen feilaktige påstander om at skoleeier aldri trenger å vurdere verktøyet, ingen mva-forbehold eller klassebegrensning, og vanlig tegnsetting uten midtpunkt U+00B7).
+- **Faktasjekk og tekstregler:** Vis og nevn kun det som faktisk ligger i ungdomsskoleappen (591 A0–A1-gloser med godkjente spanske lydopptak, tre kjernetider i verb — presens, `ir a` og presens perfektum — A0–A1-grammatikk, naturlige lyttehistorier, Preposisjonsjakt, 1-klikks sikkerhetskopi til elevens egen Google Drive eller OneDrive, Kapittel-QR til egen lærebok og 46 ferdige 45-minutters undervisningstimer med skolekode). Følg tekstreglene i `.agents/skills/spansk123-salg/SKILL.md` (ingen påstander om målt læringseffekt, ingen feilaktige påstander om at skoleeier aldri trenger å vurdere verktøyet, ingen `eks. mva.` eller klassebegrensning, og vanlig tegnsetting uten midtpunkt U+00B7).
 
 ---
 
@@ -31,15 +31,15 @@ Formål: Forklare kjerneløftet bak Spansk på 1-2-3: automatisk repetisjon av g
 - **Replikk:**
   > «Det aller vanskeligste i spanskundervisningen, som nesten ingen har tid eller system til, er å repetere stoffet elevene holder på å glemme. I dag pugger mange til gloseprøve på fredag, og to uker senere er det borte. Og det vi lærte i 8. trinn må ofte læres på nytt i 9. og 10. Spansk på 1-2-3 automatiserer nettopp dette, på tvers av både gloser, verbbøying og grammatikk.»
 
-### 0:20–0:50 | Ferdig øvingsbank som kan gis i lekse og brukes så mye eleven vil
-- **Skjerm og handling:** Bytt til fane 2 (`/?demo=laerer`). Vis kort at øvingen dekker gloser, verb og grammatikk. Skriv ett spansk eller norsk svar, vis aksenthjelp og tilbakemelding (inkludert flertydige godkjente svar), klikk på lydknappen for å vise tydelig spansk uttale, og åpne `Mitt nivå` (Kunnskapskartet) kort.
+### 0:20–0:50 | Enkel ungdomsskoleapp med 1-klikks Drive-lagring
+- **Skjerm og handling:** Bytt til fane 2 (`/?demo=laerer`). Vis de fem tydelige øvelsene på `Øv` (Gloser, Verb, Grammatikk, Lytting og Preposisjonsjakt). Skriv ett spansk eller norsk svar, vis aksenthjelp og lydknappen, og pek raskt på `Min fremgang` med 1-klikks Google Drive / OneDrive-lagring.
 - **Replikk:**
-  > «Appen er allerede ferdig fylt med 591 kvalitetssikrede gloser for ungdomsskolen, 636 ekstra for VGS, 78 verb i tretten tider, 24 grammatikktemaer og korte innføringsleksjoner. Du kan gi det i lekse, og elevene kan øve så mye de vil uten konto. I stedet for bare å trykke på fire alternativer, skriver eleven svaret selv begge veier med tydelig spansk uttale. Systemet henter automatisk tilbake stoffet fra 8. trinn i 9. og 10. akkurat før det glemmes.»
+  > «Appen er skreddersydd for ungdomsskolen: 591 gloser med tydelig spansk uttale, kun de tre kjernetidene i verb, kjernegrammatikk, lyttehistorier og Preposisjonsjakt. Elevene skriver svaret selv uten konto, og etter økten lagrer de fremgangen i sin egen Google Drive eller OneDrive med ett klikk, så ingenting blir borte om Chromebooken nullstilles.»
 
-### 0:50–1:12 | Egen lærebok, Eksamensverkstedet og ferdige timer
-- **Skjerm og handling:** Bytt til fane 3 (`/laerer/#kapittel-qr`). Trykk `Fyll inn eksempel` og vis QR-koden som dukker opp på ett klikk. Bytt raskt til fane 4 (`/eksamen/?spor=10-trinn`) og scroll forbi Svarløft-eksemplene (eventuelt et 3-sekunders glimt av Tavlemodus i `/undervisning/jul-spania-chile/`).
+### 0:50–1:12 | Egen lærebok og 46 ferdige undervisningstimer
+- **Skjerm og handling:** Bytt til fane 3 (`/laerer/#kapittel-qr`). Trykk `Fyll inn eksempel` og vis QR-koden som dukker opp på ett klikk. Bytt raskt til fane 4 (`/undervisning/jul-spania-chile/`) og vis Tavlemodus og samtalekort i tre sekunder.
 - **Replikk:**
-  > «Du trenger heller ikke bytte lærebok. På tjue sekunder kan du lime inn egne gloser fra *Amigos, Gente, Spansk 8–10, Encuentros, Pasos* eller *NDLA* og få en QR-kode opp på tavla. I tillegg ligger hele Eksamensverkstedet for 10. trinn og VGS åpent, pluss 46 ferdige 45-minutters timer.»
+  > «Du trenger heller ikke bytte lærebok. På tjue sekunder kan du lime inn egne gloser fra *Amigos, Gente, Spansk 8–10* eller *¿Sabes?* og vise en ferdig QR-kode på tavla. I tillegg ligger 46 komplette 45-minutters undervisningstimer klare med lyd, elevark og A/B-samtalekort, låst opp med en enkel skolekode.»
 
 ### 1:12–1:30 | Lavterskel utfordring til kolleger
 - **Skjerm og handling:** Gå tilbake til toppen av `/laerer/` eller bli stående på QR-visningen mens du ser i kameraet.
@@ -68,24 +68,24 @@ Spansk på 1-2-3 automatiserer repetisjonen for deg,
 både for gloser, verbbøying og grammatikk.
 
 00:20.000 --> 00:28.500
-Alt ligger klart: 591 ungdomsskolegloser, 636 for VGS,
-78 verb i tretten tider, 24 grammatikktemaer og innføringsleksjoner.
+Alt er spisset for ungdomsskolen: 591 gloser med spansk uttale,
+tre kjernetider i verb, grammatikk, lytting og Preposisjonsjakt.
 
 00:28.500 --> 00:36.500
-Du kan gi det i lekse uten konto,
-og elevene kan øve så mye de vil med tydelig spansk uttale.
+Elevene skriver svaret selv helt uten konto,
+og lagrer fremgangen i sin egen Drive eller OneDrive med ett klikk.
 
 00:36.500 --> 00:46.000
-Stoffet fra 8. trinn blir automatisk repetert videre i 9. og 10.,
-akkurat når hver enkelt elev holder på å glemme det.
+Da mister de ikke arbeidet når skole-Chromebooken nullstilles,
+og stoffet fra 8. trinn holdes levende i 9. og 10.
 
 00:46.000 --> 00:56.000
 Du trenger ikke bytte lærebok. Lim inn egne gloser
 og vis en ferdig QR-kode på tavla på tjue sekunder.
 
 00:56.000 --> 01:06.000
-I tillegg ligger Eksamensverkstedet for 10. trinn og VGS åpent,
-samt 46 ferdige 45-minutters undervisningstimer.
+I tillegg ligger 46 ferdige 45-minutters undervisningstimer klare
+med lyd, elevark og A/B-samtalekort via enkel skolekode.
 
 01:06.000 --> 01:17.000
 Prøv det som lekse eller de siste fem minuttene av én time.
