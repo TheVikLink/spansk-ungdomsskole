@@ -1,5 +1,8 @@
-import path from 'node:path';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { FREE_SAMPLE_LESSON_IDS } from '../src/domain/school-license.js';
+
+const OG_IMAGE_BUFFER = readFileSync(fileURLToPath(new URL('../images/og-image.png', import.meta.url)));
 
 export const PUBLIC_CANONICAL_ORIGIN = 'https://www.spansk123.no';
 
@@ -425,11 +428,11 @@ export function renderPrivacyHtml() {
   });
 }
 
-export function attachAgentReadinessRoutes(app, { projectRoot, infoCsp }) {
+export function attachAgentReadinessRoutes(app, { infoCsp }) {
   app.get('/og-image.png', (_req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=86400');
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    return res.sendFile(path.join(projectRoot, 'images/og-image.png'));
+    return res.status(200).type('image/png').send(OG_IMAGE_BUFFER);
   });
 
   app.get('/llms.txt', (req, res) => {
