@@ -157,7 +157,7 @@ test('tucks Gloser and Verb customization controls behind collapsed Tilpass økt
 
   await openNavItem(page, '#navVocab');
   await expect(page.locator('#vocabCustomizeDisclosure')).not.toHaveAttribute('open', '');
-  await expect(page.locator('#vocabCustomizeSummary')).toContainText('10 nye ord, maks 50 repetisjoner');
+  await expect(page.locator('#vocabCustomizeSummary')).toContainText('10 nye ord, maks 20 repetisjoner');
   await expect(page.locator('#newCardsLimit')).toBeHidden();
   await page.locator('#vocabCustomizeDisclosure > summary').click();
   await expect(page.locator('#newCardsLimit')).toBeVisible();

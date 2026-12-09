@@ -341,3 +341,67 @@ test('teacher page and lesson catalog focus cleanly on ungdomsskole with statele
     await server.close();
   }
 });
+
+test('SM-2 vacation backlog protection paces large post-holiday queues gently without mutating card schedules', async ({ page }) => {
+  const server = await startStaticServer();
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${server.url}/`);
+    await page.fill('#studentNameInput', 'Ferie-Elev');
+    await page.getByRole('button', { name: 'Start øving' }).click();
+
+    const snapshotBefore = await page.evaluate(() => {
+      const overdueIso = new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString();
+      const allowed = cards.filter(c => isCardAllowedForLevel(c, 'ungdomsskole')).slice(0, 40);
+      for (const card of allowed) {
+        card.noEs = { ...card.noEs, repetitions: 2, interval: 4, nextReview: overdueIso };
+        card.esNo = { ...card.esNo, repetitions: 2, interval: 4, nextReview: overdueIso };
+        card.reviews = 4;
+      }
+      const oldDate = new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      practiceHistory.push({
+        sessionId: 'before-christmas',
+        date: oldDate,
+        timestamp: overdueIso,
+        area: 'vocabulary',
+        durationMinutes: 6,
+        xp: 20
+      });
+      saveData();
+      renderHomePage();
+      return JSON.stringify(cards.map(c => [c.id, c.noEs.nextReview, c.esNo.nextReview]));
+    });
+
+    // Home feed shows calm welcome-back message
+    await expect(page.locator('#homePrimaryContent')).toContainText('Velkommen tilbake!');
+
+    // Open Gloser: backlog banner appears and recommends a 15-item calm batch out of 80 due items
+    await page.locator('.home-shortcut-card[data-shortcut="vocab"]').click();
+    await expect(page.locator('#statDue')).toHaveText('80');
+    await expect(page.locator('#vocabBacklogBanner')).toBeVisible();
+    await expect(page.locator('#vocabBacklogBanner')).toContainText('Velkommen tilbake etter pausen!');
+    await expect(page.locator('#vocabBacklogBanner')).toContainText('Vi tar 15 i dag');
+    await expect(page.locator('#reviewModeMeta')).toContainText('15 i dagens bolk (80 venter totalt)');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    // Clicking 1-click calm batch starts a 15-card session (NOT 50 or 80) and does not mutate card schedules
+    await page.locator('#startVocabBacklogBatchBtn').click();
+    await expect(page.locator('#vocabStudy')).toBeVisible();
+    const batchLength = await page.evaluate(() => sessionCards.length);
+    expect(batchLength).toBe(15);
+    const snapshotAfter = await page.evaluate(() => JSON.stringify(cards.map(c => [c.id, c.noEs.nextReview, c.esNo.nextReview])));
+    expect(snapshotAfter).toBe(snapshotBefore);
+
+    // Explicit student override of reviewCardsLimit is honored
+    await page.locator('#vocabStudy').getByRole('button', { name: '✕ Avslutt' }).click();
+    await page.locator('#buttonArea').getByRole('button', { name: '← Tilbake' }).click();
+    await expect(page.locator('#vocabSettings')).toBeVisible();
+    await page.locator('#vocabCustomizeDisclosure > summary').click();
+    await page.locator('#reviewCardsLimit').fill('30');
+    await expect(page.locator('#reviewModeMeta')).toContainText('30 av 80 klare');
+    await page.locator('[data-vocab-mode="review"]').click();
+    expect(await page.evaluate(() => sessionCards.length)).toBe(30);
+  } finally {
+    await server.close();
+  }
+});

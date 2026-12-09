@@ -297,7 +297,7 @@ export async function buildEksamenSite({
   const output = path.resolve(outputDir);
   const eksamenDir = path.join(root, 'eksamen');
   const audioDir = path.join(root, 'audio', 'eksamen');
-  const ogSource = path.join(root, 'images', 'og-image.png');
+  const ogSource = path.join(root, 'images', 'og-eksamen.png');
 
   const requiredFiles = [
     path.join(eksamenDir, 'index.html'),

@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="4f234ca9035d7362">
+    <meta name="app-build" content="6bb901f08c3baadf">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -233,6 +233,8 @@
                         </div>
                     </div>
 
+                    <section class="vocab-backlog-banner" id="vocabBacklogBanner" aria-live="polite" hidden></section>
+
                     <div class="vocab-mode-grid" aria-label="Velg gloseøkt">
                         <button type="button" class="vocab-mode-card review" data-vocab-mode="review" aria-pressed="false" onclick="startVocabSession('review')">
                             <span class="vocab-mode-icon">🔁</span>
@@ -258,7 +260,7 @@
                     </div>
 
                     <details class="settings-section vocab-customize-disclosure" id="vocabCustomizeDisclosure">
-                        <summary>⚙️ Tilpass økt <span class="customize-summary-hint" id="vocabCustomizeSummary">10 nye ord, maks 50 repetisjoner</span></summary>
+                        <summary>⚙️ Tilpass økt <span class="customize-summary-hint" id="vocabCustomizeSummary">10 nye ord, maks 20 repetisjoner</span></summary>
                         <div class="vocab-limits-grid">
                             <label class="vocab-limit-card">
                                 <span class="setting-label">Nye ord</span>
@@ -267,8 +269,8 @@
                             </label>
                             <label class="vocab-limit-card">
                                 <span class="setting-label">Maks repetisjoner</span>
-                                <span class="setting-hint">For repetisjonsøkter</span>
-                                <input type="number" id="reviewCardsLimit" min="0" max="200" value="50">
+                                <span class="setting-hint">Rolig bolk på 15 ved ferie-kø</span>
+                                <input type="number" id="reviewCardsLimit" min="0" max="200" value="20">
                             </label>
                             <label class="vocab-limit-card">
                                 <span class="setting-label">Maks minutter</span>
@@ -37995,7 +37997,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         }
 
         function getHomeVocabularyReviewGuidance(reviewWordCount) {
-            if (reviewWordCount) return 'Økten starter med opptil 50 oppgaver.';
+            if (reviewWordCount) return 'Økten tar en rolig bolk på opptil 20 oppgaver om gangen.';
             const nextDate = getNextVocabularyReviewDate();
             if (nextDate) return `Neste repetisjon: ${nextDate.toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' })}. Du kan øve på nye ord under Gloser i mellomtiden.`;
             const hasPractised = cards.some(card => card.reviews > 0 || card.lastReview ||
@@ -38027,9 +38029,15 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const diagnosisGapIds = new Set(diagnosisState?.status === 'complete' ? (diagnosisState.recommendedSkillIds || []) : []);
 
             const reviewPool = getHomeVocabularyReviewPool(cards, level);
+            const allAllowedDueCount = getDueCards(
+                cards.filter(card => !card.assignmentId && (typeof isCardAllowedForLevel !== 'function' || isCardAllowedForLevel(card, level)))
+            ).length;
+            const homeReviewBacklog = typeof getActiveVocabBacklogPlan === 'function'
+                ? getActiveVocabBacklogPlan(allAllowedDueCount)
+                : { isBacklog: false, homeFeedReason: 'Disse ordene er klare for repetisjon.' };
             if (reviewPool.length) feed.push({
                 id: 'review', area: 'words', title: `Repeter ${reviewPool.length} ord`,
-                reason: 'Disse ordene er klare for repetisjon.',
+                reason: homeReviewBacklog.isBacklog ? homeReviewBacklog.homeFeedReason : 'Disse ordene er klare for repetisjon.',
                 estimatedSeconds: getDueCards(reviewPool).length * 10,
                 cefrRank: targetRank,
                 fineCefrRank: targetFineRank,
@@ -52291,7 +52299,10 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             updateStats();
             ['newCardsLimit', 'reviewCardsLimit', 'sessionTimeLimit'].forEach(id => {
                 const input = document.getElementById(id);
-                if (input) input.addEventListener('input', updateStats);
+                if (input) input.addEventListener('input', () => {
+                    if (id === 'reviewCardsLimit') vocabReviewLimitUserAdjusted = true;
+                    updateStats();
+                });
             });
             setupKeyboardShortcuts();
             if (selectedVerbs.size === 0) rebuildSelectedVerbsFromFocuses();
@@ -53858,12 +53869,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const mastered = filtered.filter(c => c.noEs.repetitions >= 3 && c.esNo.repetitions >= 3).length;
             const due = getDueCards(currentCultureSetId ? filtered : cards.filter(c => isCardAllowedForLevel(c))).length;
             const newLimit = getLimitValue('newCardsLimit', 10);
-            const reviewLimit = getLimitValue('reviewCardsLimit', 50);
+            const reviewLimit = getLimitValue('reviewCardsLimit', DEFAULT_DAILY_REVIEW_LIMIT);
             const timeLimit = getLimitValue('sessionTimeLimit', 0);
+            const backlogPlan = getActiveVocabBacklogPlan(due);
             const selectedNewItems = getNewCards(filtered);
             const selectedCategoryCount = selectedCategories.size;
             const newWordCount = Math.min(newLimit, Math.ceil(selectedNewItems.length / 2));
-            const dueReviewCount = Math.min(reviewLimit, due);
+            const dueReviewCount = backlogPlan.todayCount;
 
             setText('vocabCustomizeSummary', `${newLimit} nye ord, maks ${reviewLimit} repetisjoner${timeLimit > 0 ? `, maks ${timeLimit} min` : ''}`);
             setText('statTotal', total);
@@ -53873,9 +53885,15 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             setText('statAdvancedNew', newCards);
             setText('statAdvancedDue', due);
             setText('statAdvancedMastered', mastered);
-            setText('reviewModeMeta', `${dueReviewCount} av ${due} klare`);
+            setText(
+                'reviewModeMeta',
+                backlogPlan.isBacklog && !backlogPlan.userAdjustedLimit
+                    ? `${dueReviewCount} i dagens bolk (${due} venter totalt)`
+                    : `${dueReviewCount} av ${due} klare`
+            );
             setText('mixedModeMeta', `${dueReviewCount} repetisjoner + ${newWordCount} nye ord`);
             setText('newModeMeta', `${newWordCount} nye ord fra ${selectedCategoryCount} ${selectedCategoryCount === 1 ? 'kategori' : 'kategorier'}`);
+            renderVocabBacklogBanner(backlogPlan);
             const recommendedMode = dueReviewCount > 0 ? 'review' : newWordCount > 0 ? 'mixed' : 'new';
             document.querySelectorAll('[data-vocab-mode]').forEach(card => {
                 const isRec = card.dataset.vocabMode === recommendedMode;
@@ -54066,6 +54084,127 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return options.sort((a, b) => mixedQuizSeedScore(a.label, seed) - mixedQuizSeedScore(b.label, seed) || a.label.localeCompare(b.label, 'es'));
         }
 
+        const DEFAULT_DAILY_REVIEW_LIMIT = 20;
+        const VACATION_BACKLOG_THRESHOLD = 25;
+        const VACATION_CATCHUP_BATCH_LIMIT = 15;
+        const VACATION_GAP_DAYS = 5;
+        let vocabReviewLimitUserAdjusted = false;
+
+        function getDaysSinceLastPractice(history = practiceHistory, now = new Date()) {
+            if (!Array.isArray(history) || history.length === 0) return 0;
+            const todayMid = new Date(now);
+            todayMid.setHours(0, 0, 0, 0);
+            let latestDayMs = null;
+
+            for (const entry of history) {
+                if (!entry || typeof entry !== 'object') continue;
+                let parsed = null;
+                if (typeof entry.date === 'string' && /^\d{4}-\d{2}-\d{2}$/u.test(entry.date)) {
+                    const [y, m, d] = entry.date.split('-').map(Number);
+                    parsed = new Date(y, m - 1, d);
+                } else if (entry.timestamp) {
+                    const candidate = new Date(entry.timestamp);
+                    if (Number.isFinite(candidate.getTime())) {
+                        parsed = new Date(candidate.getFullYear(), candidate.getMonth(), candidate.getDate());
+                    }
+                }
+                if (!parsed || !Number.isFinite(parsed.getTime())) continue;
+                const ms = parsed.getTime();
+                if (latestDayMs === null || ms > latestDayMs) latestDayMs = ms;
+            }
+
+            if (latestDayMs === null) return 0;
+            return Math.max(0, Math.floor((todayMid.getTime() - latestDayMs) / (24 * 60 * 60 * 1000)));
+        }
+
+        function getReviewBacklogPlan({
+            totalDueItems = 0,
+            configuredReviewLimit = DEFAULT_DAILY_REVIEW_LIMIT,
+            daysSinceLastPractice = 0,
+            userAdjustedLimit = false
+        } = {}) {
+            const safeTotal = Math.max(0, Math.floor(Number(totalDueItems) || 0));
+            const safeLimit = Math.max(0, Math.floor(Number(configuredReviewLimit) || 0));
+            const safeGapDays = Math.max(0, Math.floor(Number(daysSinceLastPractice) || 0));
+            const hasReturnGap = safeGapDays >= VACATION_GAP_DAYS;
+            const isBacklog = safeTotal > VACATION_BACKLOG_THRESHOLD
+                || (hasReturnGap && safeTotal > VACATION_CATCHUP_BATCH_LIMIT);
+
+            const effectiveReviewLimit = userAdjustedLimit
+                ? safeLimit
+                : (isBacklog ? Math.min(safeLimit, VACATION_CATCHUP_BATCH_LIMIT) : safeLimit);
+            const todayCount = Math.min(effectiveReviewLimit, safeTotal);
+            const deferredCount = Math.max(0, safeTotal - todayCount);
+            const estimatedCatchupDays = todayCount > 0 ? Math.ceil(safeTotal / todayCount) : 0;
+
+            let bannerTitle = '';
+            let bannerBody = '';
+            let homeFeedReason = 'Disse ordene er klare for repetisjon.';
+
+            if (isBacklog) {
+                if (userAdjustedLimit) {
+                    bannerTitle = 'Rolig opphenting er tilpasset';
+                    bannerBody = deferredCount > 0
+                        ? `Du har valgt ${todayCount} av ${safeTotal} ventende repetisjoner i denne økten. Resten blir stående klar til neste gang.`
+                        : `Du har valgt å ta alle ${safeTotal} ventende repetisjoner i denne økten. Du kan når som helst senke grensen under Tilpass økt.`;
+                } else {
+                    bannerTitle = hasReturnGap
+                        ? 'Velkommen tilbake etter pausen!'
+                        : 'Rolig opphenting av repetisjoner';
+                    bannerBody = `Du har ${safeTotal} repetisjoner som venter. Vi tar ${todayCount} i dag og fordeler resten rolig over ca. ${estimatedCatchupDays} økter, så du kommer lett inn i rytmen igjen.`;
+                }
+                homeFeedReason = hasReturnGap
+                    ? 'Velkommen tilbake! Vi tar dagens rolige bolk først og fordeler resten utover uka.'
+                    : 'Rolig opphenting: vi tar dagens bolk først og fordeler resten over flere økter.';
+            }
+
+            return {
+                isBacklog,
+                hasReturnGap,
+                userAdjustedLimit: Boolean(userAdjustedLimit),
+                totalDueItems: safeTotal,
+                effectiveReviewLimit,
+                todayCount,
+                deferredCount,
+                estimatedCatchupDays,
+                bannerTitle,
+                bannerBody,
+                homeFeedReason
+            };
+        }
+
+        function getActiveVocabBacklogPlan(totalDueItems) {
+            const configuredReviewLimit = getLimitValue('reviewCardsLimit', DEFAULT_DAILY_REVIEW_LIMIT);
+            const userAdjustedLimit = vocabReviewLimitUserAdjusted || configuredReviewLimit !== DEFAULT_DAILY_REVIEW_LIMIT;
+            return getReviewBacklogPlan({
+                totalDueItems,
+                configuredReviewLimit,
+                daysSinceLastPractice: getDaysSinceLastPractice(),
+                userAdjustedLimit
+            });
+        }
+
+        function renderVocabBacklogBanner(plan) {
+            const el = document.getElementById('vocabBacklogBanner');
+            if (!el) return;
+            if (!plan || !plan.isBacklog) {
+                el.hidden = true;
+                el.innerHTML = '';
+                return;
+            }
+            el.hidden = false;
+            const ctaLabel = plan.todayCount > 0
+                ? `Start dagens bolk (${plan.todayCount} repetisjoner)`
+                : 'Start repetisjon';
+            el.innerHTML = `
+                <div class="vocab-backlog-copy">
+                    <p class="vocab-backlog-title">☀️ ${escapeHtml(plan.bannerTitle)}</p>
+                    <p class="vocab-backlog-body">${escapeHtml(plan.bannerBody)}</p>
+                </div>
+                ${plan.todayCount > 0 ? `<button type="button" class="btn btn-primary btn-sm vocab-backlog-cta" id="startVocabBacklogBatchBtn" onclick="startVocabSession('review')">${escapeHtml(ctaLabel)}</button>` : ''}
+            `;
+        }
+
         function getDueCards(cardList) {
             const today = new Date();
             today.setHours(0, 0, 0, 0);
@@ -54226,7 +54365,11 @@ Vil du øve på ${pronoun} likevel?`
 
             const availableCards = Array.isArray(cardPool) ? cardPool : cards;
             const newCards = Array.isArray(cardPool) ? availableCards : getFilteredCards();
-            const dueCards = markTypedReviewItems(getDueCards(availableCards).slice(0, reviewLimit));
+            const allDueItems = getDueCards(availableCards);
+            const effectiveReviewLimit = options.reviewLimit !== undefined
+                ? options.reviewLimit
+                : getActiveVocabBacklogPlan(allDueItems.length).effectiveReviewLimit;
+            const dueCards = markTypedReviewItems(allDueItems.slice(0, effectiveReviewLimit));
             const filteredNewCards = getNewCards(newCards).slice(0, newLimit * 2);
 
             if (mode === 'review') {

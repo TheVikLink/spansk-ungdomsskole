@@ -31,6 +31,11 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     for (const rel of requiredRelativePaths) {
       await access(path.join(out, rel), constants.R_OK);
     }
+    const [stagedOg, sourceEksamenOg] = await Promise.all([
+      readFile(path.join(out, 'og-image.png')),
+      readFile(path.resolve('images/og-eksamen.png')),
+    ]);
+    assert.equal(Buffer.compare(stagedOg, sourceEksamenOg), 0, 'spanskeksamen.no must stage dedicated images/og-eksamen.png');
 
     const indexHtml = await readFile(path.join(out, 'index.html'), 'utf8');
     assert.match(indexHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/">`, 'u'));
