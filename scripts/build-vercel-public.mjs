@@ -71,11 +71,16 @@ export async function buildVercelPublic({ rootDir = repositoryRoot, outputDir = 
     await Promise.all([writeFile(path.join(output, 'index.html'), html), writeFile(path.join(output, 'sw.js'), worker)]);
   }
 
-  try {
-    await access(path.join(root, 'googleda8e06f12dba466d.html'), constants.R_OK);
-    await copyFile('googleda8e06f12dba466d.html');
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
+  for (const [source, destination] of [
+    ['googleda8e06f12dba466d.html', 'googleda8e06f12dba466d.html'],
+    ['images/og-image.png', 'og-image.png'],
+  ]) {
+    try {
+      await access(path.join(root, source), constants.R_OK);
+      await copyFile(source, destination);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
   }
   return output;
 }

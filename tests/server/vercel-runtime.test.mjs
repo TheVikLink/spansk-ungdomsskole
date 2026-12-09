@@ -169,6 +169,7 @@ test('Vercel public build stages only the explicit public assets and keeps priva
       put('server/content-catalog.json', '{"private":"do not publish"}'), put('README.md', 'internal'),
       put('Certificate of incorporation .pdf', 'private business document'), put('.env', 'secret'),
       put('googleda8e06f12dba466d.html', 'verification'),
+      put('images/og-image.png', 'png-bytes'),
     ]);
 
     await buildVercelPublic({ rootDir: root, outputDir: output });
@@ -180,7 +181,7 @@ test('Vercel public build stages only the explicit public assets and keeps priva
     const staged = (await files(output)).sort();
     assert.deepEqual(staged, [
       'audio/listening/test.wav', 'audio/school-content/abc.wav', 'dist/tailwind.css',
-      'eksamen/index.html', 'googleda8e06f12dba466d.html', 'index.html', 'laerer/index.html', 'manifest.webmanifest', 'school.css', 'school.js', 'sw.js', 'undervisning/index.html',
+      'eksamen/index.html', 'googleda8e06f12dba466d.html', 'index.html', 'laerer/index.html', 'manifest.webmanifest', 'og-image.png', 'school.css', 'school.js', 'sw.js', 'undervisning/index.html',
     ]);
     assert.equal(await readFile(path.join(output, 'index.html'), 'utf8'), '<h1>Local app</h1>');
   } finally {
