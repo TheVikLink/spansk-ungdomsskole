@@ -139,6 +139,7 @@ export async function attachMonitoringGuards(
     secrets = [],
     allowStatuses = [],
     allowUnauthSession401 = false,
+    ignoreThirdPartyPageErrors = false,
     checkAnalyticsHygiene = true,
     checkTypography = true,
   } = {},
@@ -147,6 +148,15 @@ export async function attachMonitoringGuards(
   const pageErrors = [];
   const networkFailures = [];
   const analyticsRequests = [];
+
+  const isOnTargetOrigin = () => {
+    if (!targetOrigin) return true;
+    try {
+      return new URL(page.url()).origin === targetOrigin;
+    } catch {
+      return true;
+    }
+  };
 
   await page.addInitScript((enforcePrivacy) => {
     window.__spanskMonitorTtsCalls = [];
@@ -177,6 +187,7 @@ export async function attachMonitoringGuards(
 
   page.on('console', (msg) => {
     if (msg.type() !== 'error') return;
+    if (ignoreThirdPartyPageErrors && !isOnTargetOrigin()) return;
     const text = msg.text();
     if (classifyConsoleError({ text, allowUnauthSession401 }).isFailure) {
       consoleErrors.push(redactSecrets(text, secrets));
@@ -184,6 +195,7 @@ export async function attachMonitoringGuards(
   });
 
   page.on('pageerror', (err) => {
+    if (ignoreThirdPartyPageErrors && !isOnTargetOrigin()) return;
     pageErrors.push(redactSecrets(err?.message || String(err), secrets));
   });
 
@@ -246,9 +258,11 @@ export async function attachMonitoringGuards(
       );
     }
     if (consoleErrors.length > 0 || pageErrors.length > 0 || networkFailures.length > 0) {
-      throw new Error(
-        `${phaseLabel}: kjøretidsfeil (${consoleErrors.length} konsoll, ${pageErrors.length} sidefeil, ${networkFailures.length} HTTP: ${JSON.stringify(networkFailures)})`,
-      );
+      const parts = [];
+      if (consoleErrors.length > 0) parts.push(`konsoll=${JSON.stringify(consoleErrors)}`);
+      if (pageErrors.length > 0) parts.push(`sidefeil=${JSON.stringify(pageErrors)}`);
+      if (networkFailures.length > 0) parts.push(`HTTP=${JSON.stringify(networkFailures)}`);
+      throw new Error(`${phaseLabel}: kjøretidsfeil (${parts.join(', ')})`);
     }
   };
 

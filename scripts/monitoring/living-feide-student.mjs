@@ -278,6 +278,7 @@ async function main() {
       targetOrigin: options.target,
       secrets,
       allowUnauthSession401: true,
+      ignoreThirdPartyPageErrors: true,
       checkAnalyticsHygiene: true,
       checkTypography: true,
     });
