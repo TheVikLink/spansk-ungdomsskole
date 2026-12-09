@@ -10,7 +10,7 @@ test('uses a compact welcome hint at 390px', async ({ page }) => {
   await page.goto(appUrl);
 
   await expect(page.locator('label[for="studentNameInput"]')).toHaveText('Fornavn eller elevkode');
-  await expect(page.locator('#studentNameInput')).toHaveAttribute('placeholder', 'Navn eller elevkode');
+  await expect(page.locator('#studentNameInput')).toHaveAttribute('placeholder', 'Fornavn eller elevkode (valgfritt)');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
@@ -84,7 +84,7 @@ test('places the available mixed quiz before vocabulary practice', async ({ page
 });
 
 for (const width of [390, 1440]) {
-  test(`keeps secondary navigation behind Utforsk at ${width}px`, async ({ page }) => {
+  test(`keeps clean two-tab navigation and five practice shortcuts at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(appUrl);
     await page.locator('#studentNameInput').fill('Test');
@@ -92,17 +92,12 @@ for (const width of [390, 1440]) {
 
     await expect(page.locator('.nav-links > .nav-link')).toHaveCount(2);
     await expect(page.locator('#navHome')).toHaveText('Øv');
-    await expect(page.locator('#navBrainmap')).toHaveText('Mitt nivå');
+    await expect(page.locator('#navBrainmap')).toHaveText('Min fremgang');
     await expect(page.locator('#navTeacher')).toHaveAttribute('href', 'laerer/index.html');
+    await expect(page.locator('#navExploreMenu')).toHaveCount(0);
+    await expect(page.locator('#practiceLevelPill')).toHaveCount(0);
     await expect(page.getByRole('navigation').getByRole('link', { name: 'Undervisningstimer' })).toHaveCount(0);
-
-    const more = page.locator('.nav-more');
-    await expect(more).not.toHaveAttribute('open', '');
-    await expect(more.locator('> summary')).toContainText('Utforsk');
-    await more.locator('> summary').click();
-    await expect(page.locator('#navGrammar')).toBeVisible();
-    await expect(page.locator('#navHomework')).toBeVisible();
-    await expect(page.locator('#navExam')).toBeVisible();
+    await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(5);
   });
 }
 
@@ -141,26 +136,18 @@ test('keeps technical build information out of the student home page', async ({ 
   await expect(page.getByText(/^Versjon /)).toHaveCount(0);
 });
 
-test('closes Utforsk after choosing an item, on Escape, and marks active child', async ({ page }) => {
+test('navigates cleanly from Øv shortcut to Grammatikk and back to Øv', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 844 });
   await page.goto(appUrl);
   await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
 
-  const more = page.locator('#navExploreMenu');
-  await more.locator('> summary').click();
-  await expect(more).toHaveAttribute('open', '');
-  await page.keyboard.press('Escape');
-  await expect(more).not.toHaveAttribute('open', '');
-  await expect(page.locator('#navExploreSummary')).toBeFocused();
-
   await openNavItem(page, '#navGrammar');
-  await expect(more).not.toHaveAttribute('open', '');
-  await expect(more).toHaveClass(/has-active-child/);
-  await expect(page.locator('#navExploreHint')).toHaveText('Grammatikk');
+  await expect(page.locator('#grammarPage')).toBeVisible();
+  await expect(page.locator('#navHome')).toHaveAttribute('aria-current', 'page');
 
-  await page.locator('#navHome').click();
-  await expect(more).not.toHaveClass(/has-active-child/);
+  await page.locator('#grammarSettings').getByRole('button', { name: /Tilbake til Øv/ }).click();
+  await expect(page.locator('#homePage')).toBeVisible();
 });
 
 test('tucks Gloser and Verb customization controls behind collapsed Tilpass økt disclosures', async ({ page }) => {

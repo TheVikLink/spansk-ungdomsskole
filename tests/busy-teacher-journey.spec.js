@@ -58,8 +58,8 @@ for (const viewport of [
 
       // 1. Start på /laerer/ -> 1-klikks elevforhåndsvisning (/?demo=laerer) -> /undervisning/
       await page.goto(`${server.url}/laerer/`);
-      await expect(page.getByRole('heading', { name: /Smart repetisjon i spansk/ })).toBeVisible();
-      await page.getByRole('link', { name: 'Test øvingsappen som elev (1 klikk)' }).click();
+      await expect(page.getByRole('heading', { name: /Enkel spanskøving og 46 ferdige timer/ })).toBeVisible();
+      await page.getByRole('link', { name: 'Test elevappen (1 klikk)' }).click();
       await expect(page).toHaveURL(/\/\?demo=laerer|\/index\.html\?demo=laerer/);
       await expect(page.locator('#mainApp')).toBeVisible();
       await expect(page.locator('#teacherDemoBanner')).toBeVisible();

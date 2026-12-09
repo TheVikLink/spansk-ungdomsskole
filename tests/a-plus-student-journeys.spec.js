@@ -130,32 +130,15 @@ test.describe('A+ student journeys (Journeys 1–4)', () => {
     await expect(page.locator('#homeLearningFeed')).toContainText('Bruke gustar med én ting eller aktivitet');
   });
 
-  test('Journey 3 (VGS III): Lag 3 visible without Vis flere, verb cues, Shift+letter & ü toolbar, choice focus, and B1 listening order/completion', async ({ page }) => {
+  test('Journey 3 (9.–10. trinn): clean home shortcuts, Shift+letter & ü toolbar, choice focus, and A0–A1 listening completion', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto(server.url);
-    await page.locator('#studentNameInput').fill('VGS III Elev');
-    await page.locator('.welcome-track-card[data-welcome-track="vgs3"]').click();
+    await page.locator('#studentNameInput').fill('Tiende Elev');
+    await page.locator('.welcome-track-card[data-welcome-track="a1"]').click();
     await page.locator('.login-btn-primary').click();
 
-    // Lag 3 card is visible in initial 4 cards without clicking "Vis flere"
-    await expect(page.locator('#homeLearningFeed article')).toHaveCount(4);
-    await expect(page.locator('#homeLearningFeed')).toContainText('Eksamensverkstedet for VGS III');
-
-    // #navExam displays Eksamensverkstedet
-    await expect(page.locator('#navExam')).toContainText('Eksamensverkstedet');
-
-    // buildFrontierVerbQuizCandidates includes time cues
-    const verbCandidateCheck = await page.evaluate(() => {
-      const cands = buildFrontierVerbQuizCandidates({ level: 'vgs3', learningProgress: normalizeLearningProgress(null) });
-      return {
-        indefinidoPrompt: cands.find(c => c.primaryConstruct === 'verb_indefinido')?.prompt || '',
-        subjuntivoPrompt: cands.find(c => c.primaryConstruct === 'verb_subjuntivo')?.prompt || '',
-        condicionalPrompt: cands.find(c => c.primaryConstruct === 'verb_condicional')?.prompt || '',
-      };
-    });
-    expect(verbCandidateCheck.indefinidoPrompt).toContain('Ayer:');
-    expect(verbCandidateCheck.subjuntivoPrompt).toContain('Es importante que:');
-    expect(verbCandidateCheck.condicionalPrompt).toContain('Con más tiempo:');
+    await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(5);
+    await expect(page.locator('#navExam')).toHaveCount(0);
 
     // Multiple-choice Dagens quiz focuses first [data-mixed-answer] + Shift+letter long-press + roving ü toolbar
     await page.locator('#homeStartMixedQuizBtn').click();
@@ -171,18 +154,17 @@ test.describe('A+ student journeys (Journeys 1–4)', () => {
       await expect(page.locator('[data-mixed-answer]').first()).toBeFocused();
     }
 
-    // Open #verb -> verify dynamic #verbPageSubtitle + time cue without feedRecall + Shift+A -> Á + ü toolbar
+    // Open #verb -> verify 3-tense subtitle + Shift+A -> Á + ü toolbar
     await page.evaluate(() => {
       if (activeSessionType) abandonActiveSession();
       showPage('verbs');
     });
-    await expect(page.locator('#verbPageSubtitle')).toContainText('kondisjonalis');
+    await expect(page.locator('#verbPageSubtitle')).toContainText('presens');
     await page.evaluate(() => {
-      selectedVerbs = new Set(['decidir']);
-      selectedTense = 'indefinido';
+      selectedVerbs = new Set(['hablar']);
+      selectedTense = 'presente';
       startVerbSession();
     });
-    await expect(page.locator('#verbExerciseArea .conjugation-prompt')).toContainText('Ayer');
 
     // Hold Shift+A for 450ms -> Á
     const verbInput = page.locator('#verbInput');
@@ -204,13 +186,13 @@ test.describe('A+ student journeys (Journeys 1–4)', () => {
     await expect(verbInput).toHaveValue('Áü');
     await expect(verbInput).toBeFocused();
 
-    // Listening overview sorts B1 first for VGS II, focuses h2 on open, and clears activeSessionType on completion
+    // Listening overview shows A0-A1 stories, focuses h2 on open, and clears activeSessionType on completion
     await page.evaluate(() => {
       abandonActiveSession();
       showPage('dictation');
     });
     const firstListeningMeta = await page.locator('#listeningStoryList .listening-story-card .dictation-meta').first().innerText();
-    expect(firstListeningMeta).toMatch(/^B1/);
+    expect(firstListeningMeta).toMatch(/^A[01]/);
 
     await page.locator('#listeningStoryList .listening-story-card button').first().click();
     await expect(page.locator('#listeningExercise h2')).toBeFocused();

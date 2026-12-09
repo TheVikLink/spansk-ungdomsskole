@@ -54,14 +54,13 @@ async function openApp(page) {
   await page.locator('.login-btn-primary').click();
 }
 
-test('F09: cached shell explains missing audio offline, and missing media never returns HTML', async ({ page, context }) => {
+test('F09: cached shell explains missing listening audio offline, and missing media never returns HTML', async ({ page, context }) => {
   await openApp(page);
   server.setOffline(true);
   await context.setOffline(true); await page.reload();
   await openNavItem(page, '#navDictation');
-  await page.locator('#dictationOverview').getByRole('button', { name: 'Start diktat', exact: true }).first().click();
-  await expect(page.locator('#dictationAudioError')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start øvelsen', exact: true })).toBeDisabled();
+  await page.locator('#listeningOverview').getByRole('button', { name: /Start/i }).first().click();
+  await expect(page.locator('#listeningStoryAudioError')).toBeVisible();
   const response = await page.evaluate(async () => {
     const result = await fetch('audio/diktat/missing.wav');
     return { status: result.status, type: result.headers.get('content-type'), body: await result.text() };
@@ -71,34 +70,6 @@ test('F09: cached shell explains missing audio offline, and missing media never 
   expect(response.body).not.toContain('<html');
   server.setOffline(false);
   await context.setOffline(false);
-  await page.getByRole('button', { name: 'Prøv lyden igjen', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Start øvelsen', exact: true })).toBeEnabled();
-});
-
-test('F09: explicit complete-story download supports real audio and ranges after going offline', async ({ page, context }) => {
-  await openApp(page);
-  await openNavItem(page, '#navDictation');
-  await page.locator('#dictationOverview').getByRole('button', { name: 'Start diktat', exact: true }).first().click();
-  await page.getByRole('button', { name: 'Last ned lyd til bruk uten nett' }).click();
-  await expect(page.locator('#dictationDownloadStatus')).toContainText('Hele historien er lastet ned');
-  server.setOffline(true);
-  await context.setOffline(true); await page.reload();
-  await openNavItem(page, '#navDictation');
-  await page.locator('#dictationOverview').getByRole('button', { name: 'Start diktat', exact: true }).first().click();
-  await page.getByRole('button', { name: 'Start øvelsen', exact: true }).click();
-  await expect.poll(() => page.locator('#dictationSegmentAudio').evaluate(audio => audio.readyState)).toBeGreaterThanOrEqual(1);
-  const range = await page.evaluate(async () => {
-    const response = await fetch(document.getElementById('dictationSegmentAudio').src, { headers: { Range: 'bytes=0-99' } });
-    return { status: response.status, length: (await response.arrayBuffer()).byteLength, range: response.headers.get('content-range') };
-  });
-  expect(range).toMatchObject({ status: 206, length: 100 });
-  expect(range.range).toMatch(/^bytes 0-99\//);
-  for (let i = 0; i < 8; i++) {
-    await page.locator('#dictationAnswer').fill(await page.evaluate(() => dictationState.story.segments[dictationState.index][0]));
-    await page.getByRole('button', { name: 'Sjekk svar', exact: true }).click();
-    await page.getByRole('button', { name: 'Neste segment', exact: true }).click();
-  }
-  await expect(page.locator('#dictationExercise')).toContainText('8 av 8');
 });
 
 test('F12: same used profile receives build B and keeps answers through update and offline reload', async ({ page, context }) => {
@@ -147,7 +118,7 @@ test('CSS self-healing reloads once on stale CSS, clears guard on recovery, and 
     cssVersion: getComputedStyle(document.documentElement).getPropertyValue('--app-css-version').trim().replace(/^["']|["']$/g, ''),
     guard: sessionStorage.getItem('spansk123_cssHealAttempt')
   }))).toEqual({
-    cssVersion: '2026-12-04-ux4',
+    cssVersion: '2026-12-09-vianegativa',
     guard: null
   });
 

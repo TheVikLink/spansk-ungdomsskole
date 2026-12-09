@@ -14,10 +14,7 @@ async function completePresentChallenges(page, notebook, groups, history) {
     const seen = new Set();
     // Læringskartet gir fem oppgaver per besøk og tar usette former først.
     for (let start = 0; start < expected.length; start += 5) {
-      await page.locator('#navBrainmap').click();
-      const node = page.locator(`[onclick="activateBrainmapSkill('a1.verbs.${skill}.present')"]`);
-      await page.locator('details.brainmap-group').filter({ has: node }).locator('summary').click();
-      await node.click();
+      await page.evaluate(id => activateBrainmapSkill(id), `a1.verbs.${skill}.present`);
       await expect(exercise.locator('#verbPracticeGoal')).toContainText('Skriv personordet og verbformen');
       for (let i = 0; i < 5; i++) {
         const verb = await exercise.locator('.conjugation-verb').innerText();

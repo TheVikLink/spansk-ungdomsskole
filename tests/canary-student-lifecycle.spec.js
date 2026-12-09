@@ -53,41 +53,18 @@ test.describe('Lag 4: Akselerert 14-dagers Kanari-elev', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const guards = await attachRuntimeGuards(page);
 
-    await test.step('Dag 1: Førstegangsregistrering, nivåsjekk og Dagens quiz', async () => {
-    // ===== DAG 1: Førstegangsregistrering + nivåsjekk + Dagens quiz =====
+    await test.step('Dag 1: Førstegangsregistrering og Dagens quiz', async () => {
+    // ===== DAG 1: Førstegangsregistrering + Dagens quiz =====
     await page.clock.setFixedTime(new Date('2026-12-01T08:15:00Z'));
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'showOpenFilePicker', { value: undefined, configurable: true });
+    });
     await page.goto(server.url);
     await expect(page.locator('#welcomeScreen')).toBeVisible();
 
     await page.locator('.welcome-track-card[data-welcome-track="a1"]').click();
     await page.locator('#studentNameInput').fill('Kanari Elev');
-    await page.locator('#welcomeDiagnosisBtn').click();
-    await expect(page.locator('#diagnosisPanel')).toBeVisible();
-
-    for (let step = 0; step < 25; step++) {
-      if ((await page.locator('#homePage').isVisible()) && (await page.locator('#diagnosisPanel').isHidden())) {
-        break;
-      }
-      const panel = page.locator('#diagnosisPanel');
-      if (await panel.locator('[data-diagnosis-feedback]').isVisible().catch(() => false)) {
-        await panel.locator('[data-feedback-next]').click();
-        continue;
-      }
-      const mode = await panel.getAttribute('data-response-mode');
-      const accepted = await panel.getAttribute('data-accepted-answer');
-      if (mode === 'typed') {
-        const input = page.locator('#diagnosisAnswerInput');
-        await input.fill(accepted || 'hola');
-        await input.press('Enter');
-      } else if (accepted) {
-        const matching = panel.getByRole('button', { name: accepted, exact: true });
-        if (await matching.count()) await matching.first().click();
-        else await panel.locator('[data-option-id]').first().click();
-      } else {
-        await panel.locator('[data-option-id]').first().click();
-      }
-      await panel.locator('[data-feedback-next]').click();
-    }
+    await page.locator('.login-btn-primary').click();
 
     await expect(page.locator('#homePage')).toBeVisible();
     await page.locator('#homeStartMixedQuizBtn').click();
@@ -100,11 +77,11 @@ test.describe('Lag 4: Akselerert 14-dagers Kanari-elev', () => {
 
     const day1Snapshot = await page.evaluate(() => ({
       name: localStorage.getItem('spansk123_studentName'),
-      diagnosis: JSON.parse(localStorage.getItem('spansk123_diagnosis_v2') || 'null'),
+      starterBand: localStorage.getItem('spansk123_starterBand'),
       learning: JSON.parse(localStorage.getItem('spansk123_learningProgress_v1') || 'null'),
     }));
     expect(day1Snapshot.name).toBe('Kanari Elev');
-    expect(day1Snapshot.diagnosis?.status).toBe('complete');
+    expect(day1Snapshot.starterBand).toBe('A1');
     expect(day1Snapshot.learning?.schemaVersion).toBe(1);
     });
 
@@ -192,10 +169,9 @@ test.describe('Lag 4: Akselerert 14-dagers Kanari-elev', () => {
     await openNavItem(page, '.logout-btn');
     const modal = page.locator('.settings-modal');
     await expect(modal).toBeVisible({ timeout: 5000 });
-    await modal.locator('details summary:has-text("Sikkerhetskopi")').click({ timeout: 5000 });
 
     const downloadPromise = page.waitForEvent('download', { timeout: 5000 });
-    await modal.getByRole('button', { name: /Last ned fremgang/ }).click({ timeout: 5000 });
+    await modal.getByRole('button', { name: /Last ned JSON/ }).click({ timeout: 5000 });
     const download = await downloadPromise;
     const downloadPath = await download.path();
     const exportedJson = await readFile(downloadPath, 'utf8');
@@ -209,7 +185,7 @@ test.describe('Lag 4: Akselerert 14-dagers Kanari-elev', () => {
     await expect(page.locator('#welcomeScreen')).toBeVisible({ timeout: 5000 });
 
     const fileChooserPromise = page.waitForEvent('filechooser', { timeout: 5000 });
-    await page.locator('#welcomeSecondarySection button:has-text("Importer fremgang fra fil")').click({ timeout: 5000 });
+    await page.locator('#welcomeCloudOpenBtn').click({ timeout: 5000 });
     const fileChooser = await fileChooserPromise;
     await fileChooser.setFiles({
       name: 'spansk123-kanari-backup.json',
@@ -238,11 +214,11 @@ test.describe('Lag 4: Akselerert 14-dagers Kanari-elev', () => {
     await expect(page.locator('#mainApp')).toBeVisible();
     const day14State = await page.evaluate(() => ({
       name: localStorage.getItem('spansk123_studentName'),
-      diagnosisStatus: JSON.parse(localStorage.getItem('spansk123_diagnosis_v2') || '{}').status,
+      starterBand: localStorage.getItem('spansk123_starterBand'),
       examDrafts: localStorage.getItem('spansk123_exam_drafts_v1'),
     }));
     expect(day14State.name).toBe('Kanari Elev');
-    expect(day14State.diagnosisStatus).toBe('complete');
+    expect(day14State.starterBand).toBe('A1');
     expect(day14State.examDrafts).toContain('Me llamo Kanari');
     });
 

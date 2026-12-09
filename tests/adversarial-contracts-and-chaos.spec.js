@@ -42,42 +42,10 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       const guards = await attachRuntimeGuards(page);
 
-      // 1. Nivåsjekk (Diagnose): test repeat-Enter, feil svar og [data-feedback-next]-fokus
+      // 1. Start rett inn i forenklet ungdomsskoleapp uten påtvunget plasseringstest
       await page.goto(server.url);
       await page.locator('#studentNameInput').fill(`Diagnose ${viewport.name}`);
-      await page.locator('#welcomeDiagnosisBtn').click();
-      await expect(page.locator('#diagnosisPanel')).toBeVisible();
-
-      let testedTypedDiagnosis = false;
-      for (let step = 0; step < 8; step++) {
-        const panel = page.locator('#diagnosisPanel');
-        const mode = await panel.getAttribute('data-response-mode');
-        if (mode === 'typed') {
-          const input = page.locator('#diagnosisAnswerInput');
-          await expect(input).toBeVisible();
-          await input.fill('ugyldig');
-          await dispatchRepeatKey(page, '#diagnosisAnswerInput', 'Enter', 3);
-          await expect(page.locator('[data-diagnosis-feedback]')).toHaveCount(0);
-          await input.press('Enter');
-          const nextBtn = page.locator('#diagnosisPanel [data-feedback-next]');
-          await expect(nextBtn).toBeVisible();
-          await expect(nextBtn).toBeFocused();
-          await dispatchRepeatKey(page, '#diagnosisPanel [data-feedback-next]', 'Enter', 3);
-          await expect(page.locator('[data-diagnosis-feedback]')).toBeVisible();
-          testedTypedDiagnosis = true;
-          break;
-        }
-        await panel.locator('[data-option-id]').first().click();
-        const nextBtn = page.locator('#diagnosisPanel [data-feedback-next]');
-        await expect(nextBtn).toBeVisible();
-        await expect(nextBtn).toBeFocused();
-        await nextBtn.click();
-      }
-      expect(testedTypedDiagnosis, 'should reach at least one typed diagnosis question').toBe(true);
-
-      // Avbryt diagnosen via UI for å teste resten av appen fra ren onboarding
-      page.once('dialog', (dialog) => dialog.accept());
-      await page.locator('#diagnosisCancelBtn').click();
+      await page.locator('.login-btn-primary').click();
       await expect(page.locator('#homePage')).toBeVisible();
 
       // 2. Dagens quiz: tom Enter, feil svar, repeat-Space og autolyd av
@@ -267,67 +235,22 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
     await guards.assertClean('Kontrakt B (skitten lagring + reload + Tilbake)');
   });
 
-  test('Kontrakt C: seeded tilfeldig adaptiv nivåsjekk + gyldig læringsfeed uten duplikater', async ({ page }) => {
+  test('Kontrakt C: seeded tilfeldig trinnstart + gyldig ungdomsskole-læringsfeed uten duplikater', async ({ page }) => {
     const rng = createSeededRng();
     const seedNote = `Seed=${rng.seed}`;
     await page.setViewportSize({ width: 390, height: 844 });
     const guards = await attachRuntimeGuards(page);
 
-    const track = rng.pick(['a0', 'a1', 'vgs1', 'vgs2', 'vgs3']);
+    const track = rng.pick(['a0', 'a1']);
     await page.goto(server.url);
     await page.locator(`.welcome-track-card[data-welcome-track="${track}"]`).click();
     await page.locator('#studentNameInput').fill(`Kaos-${rng.seed}`);
-    await page.locator('#welcomeDiagnosisBtn').click();
-    await expect(page.locator('#diagnosisPanel')).toBeVisible();
-
-    let steps = 0;
-    while (steps < 25) {
-      const homeVisible = await page.locator('#homePage').isVisible();
-      if (homeVisible && (await page.locator('#diagnosisPanel').isHidden())) break;
-
-      const panel = page.locator('#diagnosisPanel');
-      await expect(panel, `${seedNote}: diagnosis panel disappeared early`).toBeVisible();
-
-      if (await panel.locator('[data-diagnosis-feedback]').isVisible().catch(() => false)) {
-        await panel.locator('[data-feedback-next]').click();
-        steps++;
-        continue;
-      }
-
-      const mode = await panel.getAttribute('data-response-mode');
-      const accepted = await panel.getAttribute('data-accepted-answer');
-      const roll = rng.next();
-
-      if (roll < 0.15) {
-        await page.locator('#diagnosisSkipBtn').click();
-      } else if (mode === 'typed') {
-        const input = page.locator('#diagnosisAnswerInput');
-        const answer = roll < 0.65 && accepted ? accepted : rng.pick(['español', 'águila', 'feil']);
-        await input.fill(answer);
-        await input.press('Enter');
-      } else {
-        const options = panel.locator('[data-option-id]');
-        const count = await options.count();
-        expect(count, `${seedNote}: expected options for choice question`).toBeGreaterThan(0);
-        if (roll < 0.65 && accepted) {
-          const matching = panel.getByRole('button', { name: accepted, exact: true });
-          if (await matching.count()) await matching.first().click();
-          else await options.nth(rng.int(0, count - 1)).click();
-        } else {
-          await options.nth(rng.int(0, count - 1)).click();
-        }
-      }
-
-      await expect(panel.locator('[data-diagnosis-feedback]'), `${seedNote}: missing feedback`).toBeVisible();
-      await panel.locator('[data-feedback-next]').click();
-      steps++;
-    }
-
-    expect(steps, `${seedNote}: diagnosis exceeded 25 questions (possible loop)`).toBeLessThan(25);
-    await expect(page.locator('#homePage'), `${seedNote}: did not return to homePage`).toBeVisible();
+    await page.locator('.login-btn-primary').click();
+    await expect(page.locator('#homePage'), `${seedNote}: did not land on homePage`).toBeVisible();
 
     const feedCards = page.locator('#homeLearningFeed article');
     expect(await feedCards.count(), `${seedNote}: homeLearningFeed must have cards`).toBeGreaterThanOrEqual(1);
+    await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(5);
 
     const cardIds = await page.locator('#homeFeedCards [data-home-feed-skill]').evaluateAll((els) =>
       els.map((el) => el.getAttribute('data-home-feed-skill')),
@@ -351,7 +274,7 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
 
     // 2. /laerer/
     await page.goto(`${server.url}/laerer/index.html`);
-    const demoLink = page.getByRole('link', { name: 'Test øvingsappen som elev (1 klikk)' });
+    const demoLink = page.getByRole('link', { name: 'Test elevappen (1 klikk)' });
     await expect(demoLink).toBeVisible();
     await expect(demoLink).toHaveAttribute('href', /\?demo=laerer/);
     await guards.assertClean('Kontrakt D (/laerer/)');
@@ -408,59 +331,16 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
     await guards.assertClean('Kontrakt E (Tavlemodus)');
   });
 
-  test('Kontrakt F (390px): skjult footer, koordinat-spam-klikk uten avbrudd/hopp, tom Svar-validering og én synlig hovedvisning', async ({ page }) => {
+  test('Kontrakt F (390px): skjult footer, koordinat-spam-klikk uten avbrudd/hopp og én synlig hovedvisning', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const guards = await attachRuntimeGuards(page);
 
     await page.goto(server.url);
     await page.locator('#studentNameInput').fill('Spam Mobil');
-    await page.locator('#welcomeDiagnosisBtn').click();
-    await expect(page.locator('#diagnosisPanel')).toBeVisible();
-    await expect(page.locator('.app-footer')).toBeHidden();
-    await assertSingleVisibleMainView(page, 'Kontrakt F (Nivåsjekk start)');
-
-    // Tom innsending på tekstfelt i Nivåsjekken skal gi valideringsmelding, ikke hoppe/feile
-    for (let step = 0; step < 8; step++) {
-      const panel = page.locator('#diagnosisPanel');
-      const mode = await panel.getAttribute('data-response-mode');
-      if (mode === 'typed') {
-        const answerBtn = panel.getByRole('button', { name: 'Svar', exact: true });
-        await answerBtn.click();
-        await expect(page.locator('#diagnosisInputHint')).toBeVisible();
-        await expect(panel.locator('[data-diagnosis-feedback]')).toHaveCount(0);
-
-        await page.locator('#diagnosisAnswerInput').fill('feil');
-        await page.locator('#diagnosisAnswerInput').press('Enter');
-        break;
-      }
-      await panel.locator('[data-option-id]').first().click();
-      await panel.locator('[data-feedback-next]').click();
-    }
-
-    // Koordinatbasert spam-klikk (4 raske klikk på samme (x,y)) på «Neste»-knappen
-    const nextBtn = page.locator('#diagnosisPanel [data-feedback-next]');
-    await expect(nextBtn).toBeVisible();
-    const counterBefore = await page.locator('#diagnosisPanel .card-counter').innerText();
-    const beforeNum = Number.parseInt(counterBefore, 10);
-    const box = await nextBtn.boundingBox();
-    expect(box).not.toBeNull();
-    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
-
-    // Skal ikke ha forlatt appen eller hoppet forbi neste spørsmål
-    expect(new URL(page.url()).pathname).toBe('/');
-    await expect(page.locator('.app-footer')).toBeHidden();
-    const counterAfter = await page.locator('#diagnosisPanel .card-counter').innerText();
-    const afterNum = Number.parseInt(counterAfter, 10);
-    expect(afterNum - beforeNum).toBeLessThanOrEqual(1);
-    await expect(page.locator('#diagnosisPanel [data-diagnosis-feedback]')).toHaveCount(0);
-
-    // Avbryt diagnosen og sjekk at nøyaktig én visning i #mainContent er synlig
-    page.once('dialog', (dialog) => dialog.accept());
-    await page.locator('#diagnosisCancelBtn').click();
+    await page.locator('.login-btn-primary').click();
     await expect(page.locator('#homePage')).toBeVisible();
     await expect(page.locator('.app-footer')).toBeVisible();
-    await assertSingleVisibleMainView(page, 'Kontrakt F (etter avbrutt Nivåsjekk)');
+    await assertSingleVisibleMainView(page, 'Kontrakt F (Home)');
 
     // Spam-klikk på «Bra» i Gloser skal ikke treffe bunnlenker
     await openNavItem(page, '#navVocab');
@@ -485,17 +365,18 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
     await guards.assertClean('Kontrakt F (mobil spam-klikk & én visning)');
   });
 
-  test('Kontrakt G: ekte sikkerhetskopi-round-trip, nivåarv på /eksamen/ og unike resultatknapper i Grammatikk', async ({ page }) => {
+  test('Kontrakt G: ekte sikkerhetskopi-round-trip, frittstående /eksamen/ og unike resultatknapper i Grammatikk', async ({ page }) => {
     test.setTimeout(90000);
     await page.setViewportSize({ width: 1280, height: 800 });
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'showOpenFilePicker', { value: undefined, configurable: true });
+    });
     const guards = await attachRuntimeGuards(page);
 
-    // 1. Onboard som VGS III og fullfør en grammatikkøkt (inkl. kontroll av unike knappenavn)
-    await onboardViaUi(page, 'Kontrakt VGS', 'vgs3');
+    // 1. Onboard som 9.–10. trinn (A1) og fullfør en grammatikkøkt (inkl. kontroll av unike knappenavn)
+    await onboardViaUi(page, 'Kontrakt Ungdomsskole', 'a1');
     await openNavItem(page, '#navGrammar');
-    const konjunktivBtn = page.locator('#grammarTopicGrid button', { hasText: 'Konjunktiv' }).first();
-    if (await konjunktivBtn.count()) await konjunktivBtn.click();
-    else await page.locator('#grammarTopicGrid button').last().click();
+    await page.locator('#grammarTopicGrid button').first().click();
     await page.locator('#grammarExerciseArea button:has-text("Start øvelser")').click();
     await expect(page.locator('#grammarExerciseArea .grammar-exercise')).toBeVisible();
 
@@ -525,17 +406,16 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
     await openNavItem(page, '.logout-btn');
     const modal = page.locator('.settings-modal');
     await expect(modal).toBeVisible();
-    await modal.locator('details summary:has-text("Sikkerhetskopi")').click();
 
     const downloadPromise = page.waitForEvent('download');
-    await modal.getByRole('button', { name: /Last ned fremgang/ }).click();
+    await modal.getByRole('button', { name: /Last ned JSON/ }).click();
     const download = await downloadPromise;
     expect(await download.failure()).toBeNull();
     const downloadPath = await download.path();
     expect(downloadPath).toBeTruthy();
     const exportedJson = await readFile(downloadPath, 'utf8');
     const parsedExport = JSON.parse(exportedJson);
-    expect(parsedExport.studentName).toBe('Kontrakt VGS');
+    expect(parsedExport.studentName).toBe('Kontrakt Ungdomsskole');
 
     page.once('dialog', (dialog) => dialog.accept());
     await modal.getByRole('button', { name: /Slett all data/ }).click();
@@ -544,20 +424,19 @@ test.describe('Lag 1: Tverrgående kontrakter og kaos-E2E', () => {
     await expect(page.locator('#welcomeScreen')).toBeVisible();
 
     const fileChooserPromise = page.waitForEvent('filechooser');
-    await page.locator('#welcomeSecondarySection button:has-text("Importer fremgang fra fil")').click();
+    await page.locator('#welcomeCloudOpenBtn').click();
     const fileChooser = await fileChooserPromise;
     await fileChooser.setFiles(downloadPath);
 
     await expect(page.locator('#mainApp')).toBeVisible({ timeout: 10000 });
     await page.reload();
     await expect(page.locator('#mainApp')).toBeVisible();
-    await expect(page.locator('#userName')).toHaveText('Kontrakt VGS');
-    await expect(page.locator('#practiceLevelPill')).toContainText('VGS III');
+    await expect(page.locator('#userName')).toHaveText('Kontrakt Ungdomsskole');
 
-    // 3. /eksamen/ uten ?spor= skal arve VGS III fra lagret nivå
+    // 3. Frittstående /eksamen/ uten ?spor= åpner rent på 10. trinn
     await page.goto(`${server.url}/eksamen/index.html`);
-    const vgs3Tab = page.locator('.track-tab[data-track="vgs-3"]');
-    await expect(vgs3Tab).toHaveAttribute('aria-pressed', 'true');
-    await guards.assertClean('Kontrakt G (backup round-trip, eksamen-arv & grammatikk-knapper)');
+    const tenTrinnTab = page.locator('.track-tab[data-track="10-trinn"]');
+    await expect(tenTrinnTab).toHaveAttribute('aria-pressed', 'true');
+    await guards.assertClean('Kontrakt G (backup round-trip, eksamen & grammatikk-knapper)');
   });
 });

@@ -104,7 +104,7 @@ test.describe('frontend audit fixes', () => {
     await expect(page.locator('#buttonArea .rating-btn')).toHaveCount(2);
   });
 
-  test('exposes Brainmap status in each node accessible name', async ({ page }) => {
+  test('exposes clear accessible controls on unified Min fremgang page', async ({ page }) => {
     await page.goto(appUrl);
     await page.evaluate(diagnosis => {
       localStorage.clear();
@@ -114,8 +114,7 @@ test.describe('frontend audit fixes', () => {
       showPage('brainmap');
     }, completedDiagnosis);
 
-    const names = await page.locator('[data-brainmap-skill-action]').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')));
-    expect(names.length).toBeGreaterThan(0);
-    expect(names.every(name => /Ikke startet|Trenger øving|På vei|God kontroll|Svært sterk/.test(name))).toBe(true);
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-save]')).toBeVisible();
+    await expect(page.locator('#minFremgangAreas .min-fremgang-card')).toHaveCount(4);
   });
 });

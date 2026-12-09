@@ -47,7 +47,7 @@ for (const viewport of [
       await expect(page.locator('#for-spansklaereren')).toBeVisible();
       await expect(page.locator('#examTeacherBridgeTitle')).toContainText('Bruker du Eksamensverkstedet med klassen?');
       await expect(page.locator('#for-spansklaereren').getByRole('link', { name: 'Send tilbakemelding til ole@spansk123.no' })).toHaveAttribute('href', /^mailto:ole@spansk123\.no\?/);
-      await expect(page.locator('#for-spansklaereren').getByRole('link', { name: 'Se Skolepakke med Feide og DBA' })).toHaveAttribute('href', '../laerer/index.html#til-avdelingsleder');
+      await expect(page.locator('#for-spansklaereren')).not.toContainText('Feide');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
       // Verify outline builder with accents, long-press, hint, phrase bank, persistence, print mirror, two-step clear, and random draw
@@ -208,15 +208,15 @@ for (const viewport of [
 
       // 4. Lærersiden (/laerer/)
       await page.goto(`${server.url}/laerer/`);
-      await expect(page.getByRole('heading', { name: /Smart repetisjon i spansk/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Enkel spanskøving og 46 ferdige timer/ })).toBeVisible();
       await expect(page.locator('#packagesTitle')).toContainText('To enkle valg');
-      await expect(page.locator('main')).toContainText('Skolepakke med Feide');
+      await expect(page.locator('main')).toContainText('Skolelisens: 46 undervisningstimer');
+      await expect(page.locator('main')).not.toContainText('Skolepakke med Feide');
       await expect(page.locator('main')).not.toContainText('Undervisningspakken');
       await expect(page.locator('main')).not.toContainText('3 490');
       await expect(page.locator('#smartRepetitionTitle')).toBeVisible();
       await expect(page.locator('#forgettingCurveSvg')).toBeVisible();
       await expect(page.locator('#forgettingCurveSvg')).toHaveAttribute('role', 'img');
-      await expect(page.locator('#compassProofTitle')).toBeVisible();
       await expect(page.locator('#adminTitle')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
@@ -253,12 +253,13 @@ for (const viewport of [
       await expect(page.locator('#teacherDemoBanner')).toBeVisible();
       await expect(page.locator('#teacherDemoBanner').getByRole('link', { name: 'Tilbake til lærersiden' })).toHaveAttribute('href', 'laerer/index.html');
       await expect(page.locator('#userName')).toHaveText('Lærer (forhåndsvisning)');
-      await page.locator('#navExploreSummary').click();
-      await expect(page.locator('#navExam')).toHaveAttribute('href', 'eksamen/index.html');
+      await expect(page.locator('#navHome')).toHaveText('Øv');
+      await expect(page.locator('#navBrainmap')).toHaveText('Min fremgang');
+      await expect(page.locator('#navExploreSummary')).toHaveCount(0);
 
-      // Verify Verb page links to Utvidede tider
+      // Verify Verb page opens cleanly from Øv shortcut with 3 ungdomsskole tenses
       await openNavItem(page, '#navVerbs');
-      await expect(page.getByRole('link', { name: 'Åpne Utvidede tider' })).toHaveAttribute('href', 'eksamen/index.html?spor=tider');
+      await expect(page.locator('#verbPage')).toBeVisible();
 
       // 6. Open shared #kapittel= URL from /laerer/ and verify direct entry without intermediate welcome screen
       await page.evaluate(() => localStorage.clear());

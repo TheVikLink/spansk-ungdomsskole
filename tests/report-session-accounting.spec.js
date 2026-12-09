@@ -94,13 +94,12 @@ for (const mode of ['verbs', 'grammar']) {
   }
 }
 
-test('F08/F17: local identity and separate backup contents are explained where used', async ({ page }) => {
+test('F08/F17: local identity and backup privacy are explained where used', async ({ page }) => {
   await page.goto(appUrl);
-  await expect(page.locator('#welcomeForm')).toContainText('Elevkoden gjenoppretter ikke data');
+  await expect(page.locator('#welcomeForm')).toContainText('lagres lokalt på enheten og sendes aldri til oss');
   await boot(page);
-  await page.evaluate(() => showPage('homework'));
-  await expect(page.locator('#homeworkPage')).toContainText('Filen inneholder elevkode/kallenavn, øvingshistorikk og aktiv leksepakke');
-  await expect(page.locator('#feedbackBackupNotice')).toContainText('Eksporter dem separat');
+  await page.evaluate(() => showPage('brainmap'));
+  await expect(page.locator('[data-cloud-backup-card]')).toContainText('sendes aldri til våre servere');
   await page.evaluate(() => showFeedbackDialog({ prompt: 'Test', studentAnswer: 'a', expectedAnswer: 'b', itemRef: 'test', source: 'test' }));
   await expect(page.getByRole('dialog')).toContainText('Ingen mottar det automatisk');
   await expect(page.getByRole('dialog')).toContainText('poengsummen endres ikke');
@@ -117,33 +116,6 @@ test('F06/F07: zero answers give no time and local midnight belongs to the corre
   expect(await page.evaluate(() => practiceHistory[0].date)).toBe('2026-09-14');
   expect(await page.evaluate(() => getWeekDays()[0])).toMatchObject({ dateStr: '2026-09-14', practiced: true, isToday: true });
   await context.close();
-});
-
-test('F07: package minutes exclude past and independent practice and all grammar topics can start', async ({ page }) => {
-  await boot(page); page.on('dialog', d => d.accept());
-  await page.evaluate(() => {
-    practiceHistory = [{ date: getLocalDateString(), words: 30, correct: 20, activity: 'grammar', minutes: 30, sessions: 1 }];
-    importAssignmentPackage({ schemaVersion: 'assignment-v1', id: 'package-a', assignmentTitle: 'Pakke A', grammarTopics: ['articles', 'gustar'], verbFocuses: ['ar'], minuteTargets: { grammar: 10, verbs: 5 } });
-    showPage('homework');
-  });
-  expect(await page.evaluate(() => getAssignmentMinuteProgress().progress.grammar)).toBe(0);
-  const grammarButtons = page.locator('#activeAssignmentPanel button').filter({ hasText: 'Start grammatikk' });
-  await expect(grammarButtons).toHaveCount(2);
-  for (const topic of ['articles', 'gustar']) {
-    await page.evaluate(() => showPage('homework'));
-    await grammarButtons.nth(topic === 'articles' ? 0 : 1).click();
-    if (await page.locator('.grammar-lesson-actions button').first().isVisible()) await page.locator('.grammar-lesson-actions button').first().click();
-    else if (await page.getByRole('button', { name: '▶️ Start øvelser', exact: true }).isVisible()) await page.getByRole('button', { name: '▶️ Start øvelser', exact: true }).click();
-    expect(await page.evaluate(() => currentGrammarTopic.id)).toBe(topic);
-    await page.evaluate(() => { grammarSessionStartTime = new Date(Date.now() - 120000); });
-    await answer(page, 'grammar');
-    await page.evaluate(() => endGrammarSession());
-  }
-  expect(await page.evaluate(() => getAssignmentMinuteProgress().progress.grammar)).toBeGreaterThanOrEqual(4);
-  await page.evaluate(() => { importAssignmentPackage({ schemaVersion: 'assignment-v1', id: 'package-b', assignmentTitle: 'Pakke B', grammarTopics: ['articles'], minuteTargets: { grammar: 10 } }); });
-  expect(await page.evaluate(() => getAssignmentMinuteProgress().progress.grammar)).toBe(0);
-  await start(page, 'grammar'); await answer(page, 'grammar'); await page.evaluate(() => endGrammarSession());
-  expect(await page.evaluate(() => getAssignmentMinuteProgress().progress.grammar)).toBe(0);
 });
 
 test('F07/F18: reimport, local calendar, export to clean profile and undo retain accurate history', async ({ page, browser }) => {
@@ -166,18 +138,15 @@ test('F07/F18: reimport, local calendar, export to clean profile and undo retain
   expect(await page.evaluate(() => getWeekDays().map(d => d.dateStr).includes(getLocalDateString()))).toBe(true);
 });
 
-test('F07: general weekly work is separated from a newly imported package in the report', async ({page}) => {
+test('F07: general weekly work is separated from a newly imported package in report data', async ({page}) => {
   await page.goto(appUrl);
   const result=await page.evaluate(()=>{
     localStorage.clear();showMainApp();
     activeAssignment={id:'package-B',assignmentTitle:'Ny pakke',importedAt:new Date().toISOString(),requiredPracticeDays:3,minuteTargets:{},grammarTopics:[],vocabulary:[]};
     practiceHistory=[{date:getLocalDateString(),words:4,correct:3,sessions:1,activity:'verbs',assignmentId:'package-A',minutes:4}];
-    showPage('homework');
-    return {report:buildWeeklyReportData(), summary:document.getElementById('homeworkSummary').textContent};
+    return {report:buildWeeklyReportData()};
   });
   expect(result.report.totalWords).toBe(4);
   expect(result.report.activeAssignment.totalWords).toBe(0);
   expect(result.report.activeAssignment.practiceDayCount).toBe(0);
-  expect(result.summary).toContain('0 av 3');
-  expect(result.summary).toContain('All øving');
 });

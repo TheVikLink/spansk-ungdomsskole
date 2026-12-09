@@ -50,9 +50,9 @@ test('elev fullfører alle grammatikkleksjoner og mestrer hvert tema over flere 
   await page.getByLabel('Fornavn eller elevkode').fill('Grammatikkreisen');
   await page.locator('#welcomeForm').getByRole('button', { name: /Start/ }).click();
   const openGrammar = async () => {
-    const grammar = page.locator('#navGrammar');
-    if (!(await grammar.isVisible())) await page.locator('.nav-more summary').click();
-    await grammar.click();
+    const grammarShortcut = page.locator('.home-shortcut-card[data-shortcut="grammar"]');
+    if (!(await grammarShortcut.isVisible())) await page.locator('#navHome').click();
+    await grammarShortcut.click();
   };
   await openGrammar();
 

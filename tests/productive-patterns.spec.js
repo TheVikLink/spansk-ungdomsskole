@@ -201,46 +201,4 @@ test.describe('productive expression patterns (spansk-ungdomsskole-63l)', () => 
     expect(result.meGustaDesc).toEqual({ kind: 'grammar', topicId: 'patterns', practiceSkillId: 'a1.patterns.me_gusta', label: 'Øv på uttrykk med me gusta' });
     expect(result.voyADesc).toEqual({ kind: 'grammar', topicId: 'patterns', practiceSkillId: 'a1.patterns.voy_a', label: 'Øv på uttrykk med voy a' });
   });
-
-  test('sentence puzzle includes patterns level and can be solved', async ({ page }) => {
-    await page.goto(appUrl);
-
-    await page.evaluate(() => {
-      localStorage.clear();
-      studentName = 'Elev Mønster';
-      showMainApp();
-      showPage('games');
-    });
-
-    await page.getByRole('button', { name: /Setningspuslespill/ }).click();
-    await expect(page.locator('#sentencePuzzleSetup')).toBeVisible();
-
-    // Select the new 'patterns' level
-    const patternsOption = page.locator('button[data-sp-level="patterns"]');
-    await expect(patternsOption).toBeVisible();
-    await patternsOption.click();
-    await expect(patternsOption).toHaveClass(/active/);
-
-    await page.getByRole('button', { name: /Start puslespillet/ }).click();
-    await expect(page.locator('#sentencePuzzleGame')).toBeVisible();
-
-    // Solve one puzzle correctly
-    const result = await page.evaluate(() => {
-      const expected = spCurrentPuzzle.words;
-      expected.forEach(word => {
-        const btn = document.querySelector(`[data-sp-word="${word.replaceAll('"', '\\"')}"]`);
-        if (btn) btn.click();
-      });
-      checkSentencePuzzle();
-      return {
-        solved: spSolved,
-        feedback: document.getElementById('spFeedback')?.textContent,
-        currentPoolLength: spQuestionPool.length
-      };
-    });
-
-    expect(result.solved).toBe(1);
-    expect(result.feedback).toContain('Riktig');
-    expect(result.currentPoolLength).toBe(14);
-  });
 });

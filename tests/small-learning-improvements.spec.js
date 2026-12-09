@@ -5,90 +5,10 @@ let server;
 test.beforeAll(async () => { server = await startStaticAppServer(); });
 test.afterAll(async () => server.close());
 
-async function enter(page, area = 'homework') {
+async function enter(page, area = 'home') {
   await page.goto(server.url);
   await page.evaluate(area => { studentName = 'Lokal test'; showMainApp(); showPage(area); }, area);
 }
-
-async function openBuilder(page) {
-  await enter(page);
-  await page.locator('#assignmentBuilder > summary').click();
-}
-
-async function downloadPackage(page) {
-  const pending = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Last ned leksepakke', exact: true }).click();
-  const download = await pending;
-  const stream = await download.createReadStream();
-  const chunks = [];
-  for await (const chunk of stream) chunks.push(chunk);
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
-}
-
-test('builder starts with explicit empty choices and keeps teacher choices when reopened', async ({ page }) => {
-  await openBuilder(page);
-  await expect(page.locator('#assignmentBuilder input[type=checkbox]:checked')).toHaveCount(0);
-  for (const id of ['Vocab', 'Verb', 'Grammar']) await expect(page.locator(`#builder${id}Minutes`)).toHaveValue('0');
-  await page.getByLabel(/Hilsener \(/).check();
-  await page.locator('#builderVocabMinutes').fill('12');
-  await page.evaluate(() => { showPage('home'); showPage('homework'); });
-  await expect(page.getByLabel(/Hilsener \(/)).toBeChecked();
-  await expect(page.locator('#builderVocabMinutes')).toHaveValue('12');
-});
-
-for (const areas of [['vocabulary'], ['verbs'], ['grammar'], ['vocabulary', 'verbs', 'grammar']]) {
-  test(`builder exports and pupil imports ${areas.join('+')} with zero or explicit targets`, async ({ page, browser }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await openBuilder(page);
-    if (areas.includes('vocabulary')) await page.getByLabel(/Hilsener \(/).check();
-    if (areas.includes('verbs')) await page.getByLabel('Vanlige -ar-verb', { exact: true }).check();
-    if (areas.includes('grammar')) await page.locator('#builderGrammarTopics').getByLabel('❤️ Gustar').check();
-    // Selected content with no time requirement remains valid, including all three areas.
-    const assignment = await downloadPackage(page);
-    expect(assignment.minuteTargets).toEqual({ vocabulary: 0, verbs: 0, grammar: 0 });
-    expect(assignment.vocabulary.length > 0).toBe(areas.includes('vocabulary'));
-    expect(assignment.verbFocuses).toEqual(areas.includes('verbs') ? ['ar'] : []);
-    expect(assignment.grammarTopics).toEqual(areas.includes('grammar') ? ['gustar'] : []);
-    const instructions = await page.locator('#assignmentPupilInstructions').inputValue();
-    expect(instructions).toContain('https://www.spansk123.no');
-    expect(instructions).toContain('Hent leksepakke fra lærer');
-    expect(instructions).toContain('Utforsk');
-    for (const [area, action] of [['vocabulary', 'Start gloser'], ['verbs', 'Start verb'], ['grammar', 'Start grammatikk']]) {
-      expect(instructions.includes(action)).toBe(areas.includes(area));
-    }
-    const pupilContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const pupil = await pupilContext.newPage();
-    await pupil.goto(server.url);
-    await pupil.locator('#studentNameInput').fill('Lokal elev');
-    await pupil.locator('.login-btn-primary').click();
-    if (!await pupil.locator('#navHomework').isVisible()) await pupil.locator('.nav-more > summary').click();
-    await pupil.locator('#navHomework').click();
-    await pupil.locator('#assignmentFileInput').setInputFiles({ name: 'lekse.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(assignment)) });
-    await expect(pupil.locator('#assignmentImportStatus')).toContainText('importert');
-    expect(await pupil.evaluate(() => activeAssignment.schemaVersion)).toBe('assignment-v1');
-    for (const [area, action] of [['vocabulary', 'Start gloser'], ['verbs', 'Start verb'], ['grammar', 'Start grammatikk']]) {
-      if (areas.includes(area)) await expect(pupil.locator('#activeAssignmentPanel').getByRole('button', { name: action, exact: true })).toBeVisible();
-    }
-    await pupilContext.close();
-    await page.locator('#assignmentPupilHandoff').screenshot({ path: `output/small-improvements/handoff-${areas.join('-')}-390.png` });
-  });
-}
-
-test('builder announces section errors and focuses the missing choice without rewriting targets', async ({ page }) => {
-  await openBuilder(page);
-  await page.locator('#builderVocabMinutes').fill('10');
-  await page.locator('#builderGrammarMinutes').fill('5');
-  await page.getByRole('button', { name: 'Last ned leksepakke', exact: true }).click();
-  await expect(page.locator('#builderVocabError')).toContainText('Velg minst én glosekategori');
-  await expect(page.locator('#builderGrammarError')).toContainText('Velg minst én grammatikkoppgave');
-  await expect(page.locator('[data-builder-vocab-category]').first()).toBeFocused();
-  await expect(page.locator('#assignmentBuilderStatus')).toHaveAttribute('role', 'status');
-  await expect(page.locator('#builderVocabMinutes')).toHaveValue('10');
-  await page.locator('#builderVocabMinutes').fill('0');
-  await page.locator('#builderGrammarMinutes').fill('0');
-  await page.getByRole('button', { name: 'Last ned leksepakke', exact: true }).click();
-  await expect(page.locator('#assignmentBuilderStatus')).toContainText('Velg minst én');
-});
 
 for (const width of [390, 1280]) {
   test(`listening replays without losing answers and stops on navigation at ${width}px`, async ({ page }) => {
@@ -244,52 +164,3 @@ test.describe('truthful next review dates', () => {
     expect(await page.evaluate(() => getNextVocabularyReviewDate(cards))).toBeNull();
   });
 });
-
-test('teacher handoff copies only on request and keeps selectable text if clipboard is denied', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await openBuilder(page);
-  await page.getByLabel(/Hilsener \(/).check();
-  await downloadPackage(page);
-  await expect(page.locator('#assignmentPupilInstructions')).toHaveAttribute('readonly', '');
-  await page.getByRole('button', { name: 'Kopier elevinstruksen', exact: true }).click();
-  const text = await page.locator('#assignmentPupilInstructions').inputValue();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
-  await expect(page.locator('#assignmentInstructionsStatus')).toContainText('kopiert');
-  // Clipboard is a browser boundary, not app logic. Denial must leave a manual copy path.
-  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('denied'); } } }));
-  await page.getByRole('button', { name: 'Kopier elevinstruksen', exact: true }).click();
-  await expect(page.locator('#assignmentInstructionsStatus')).toContainText('kopier den manuelt');
-  await expect(page.locator('#assignmentPupilInstructions')).toBeFocused();
-  expect(await page.locator('#assignmentPupilInstructions').evaluate(input => input.selectionEnd - input.selectionStart)).toBe(text.length);
-});
-
-for (const kind of ['existing', 'new', 'mixed']) {
-  test(`homework import explains ${kind} words and repeated imports preserve progress`, async ({ page }) => {
-    await enter(page);
-    const { assignment, before, count } = await page.evaluate(kind => {
-      const existing = cards.find(card => card.no === 'hei' && card.es === 'hola');
-      existing.noEs = { ...existing.noEs, repetitions: 3, nextReview: '2030-01-01T00:00:00Z' };
-      existing.reviews = 5; existing.correct = 4; saveData();
-      const existingRow = { norsk: existing.no, spansk: existing.es, category: existing.category };
-      const newRow = { norsk: 'egen testfrase', spansk: 'frase de prueba', category: 'test-lokal' };
-      const vocabulary = kind === 'existing' ? [existingRow] : kind === 'new' ? [newRow] : [existingRow, newRow];
-      return {
-        assignment: { schemaVersion: 'assignment-v1', id: 'local-import-test', assignmentTitle: 'Lokal prøve', vocabulary },
-        before: JSON.stringify(existing), count: cards.length
-      };
-    }, kind);
-    const upload = () => page.locator('#assignmentFileInput').setInputFiles({ name: 'lekse.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(assignment)) });
-    await upload();
-    const status = page.locator('#assignmentImportStatus');
-    await expect(status).toContainText(kind === 'mixed' ? '2 gloser i leksepakken er klare' : '1 glose i leksepakken er klar');
-    if (kind !== 'new') await expect(status).toContainText('finnes allerede i ordlisten');
-    if (kind !== 'existing') await expect(status).toContainText('1 ny glose lagt til');
-    await expect(status).not.toContainText('0 gloser lagt til');
-    await upload();
-    await expect(status).toContainText('finnes allerede i ordlisten');
-    const after = await page.evaluate(() => ({ existing: JSON.stringify(cards.find(card => card.no === 'hei' && card.es === 'hola')), count: cards.length, resolved: resolveAssignmentVocabularyCards().length }));
-    expect(after.existing).toBe(before);
-    expect(after.count).toBe(count + (kind === 'existing' ? 0 : 1));
-    expect(after.resolved).toBe(kind === 'mixed' ? 2 : 1);
-  });
-}

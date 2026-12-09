@@ -60,7 +60,7 @@ test.describe('PWA and UI smoke checks', () => {
     }
   });
 
-  test('Brainmap categories are keyboard-accessible buttons', async ({ page }) => {
+  test('Min fremgang practice buttons are keyboard-accessible', async ({ page }) => {
     await page.goto(appUrl);
 
     await page.evaluate(() => {
@@ -70,12 +70,11 @@ test.describe('PWA and UI smoke checks', () => {
       showPage('brainmap');
     });
 
-    const numbersCategory = page.getByRole('button', { name: /Tall.*0 av 58 mestret/i });
-    await expect(numbersCategory).toBeVisible();
-    await numbersCategory.focus();
+    const vocabAction = page.locator('#minFremgangAreas').getByRole('button', { name: 'Øv gloser' });
+    await expect(vocabAction).toBeVisible();
+    await vocabAction.focus();
     await page.keyboard.press('Enter');
 
-    await expect(page.locator('#vocabStudy')).toBeVisible();
     await expect(page.locator('#vocabPage')).toBeVisible();
   });
 
@@ -115,8 +114,8 @@ test.describe('PWA and UI smoke checks', () => {
     await expect(page.locator('#navHome')).toHaveAttribute('aria-current', 'page');
 
     await page.evaluate(() => showPage('homework'));
-    await expect(page.locator('#navVocab')).not.toHaveAttribute('aria-current', 'page');
-    await expect(page.locator('#navHomework')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#navHome')).not.toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#navBrainmap')).toHaveAttribute('aria-current', 'page');
 
     await page.evaluate(() => {
       showPage('vocab');

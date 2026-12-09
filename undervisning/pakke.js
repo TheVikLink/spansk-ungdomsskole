@@ -178,7 +178,7 @@ function showLockedLessonBanner(lessonId) {
   badge.className = 'locked-preview-badge';
   badge.textContent = `Smakebit, 45 min (${level})`;
   const heading = document.createElement('strong');
-  heading.textContent = `«${fullLabel}» inngår i Skolepakke med Feide.`;
+  heading.textContent = `«${fullLabel}» inngår i Skolelisensen (46 undervisningstimer).`;
   headingWrap.append(badge, heading);
 
   const closeBtn = document.createElement('button');
@@ -243,8 +243,8 @@ function showLockedLessonBanner(lessonId) {
 
   const orderLink = document.createElement('a');
   orderLink.className = 'btn-secondary';
-  const subject = encodeURIComponent(`Skolepakke med Feide eller prøvekode (${fullLabel})`);
-  const body = encodeURIComponent(`Hei Ole Henrik,\n\nSkolen vår ønsker informasjon om Skolepakke med Feide eller en prøvekode (så på timen «${fullLabel}»).\n\nSkolenavn:\nKontaktperson:`);
+  const subject = encodeURIComponent(`Skolelisens eller prøvekode (${fullLabel})`);
+  const body = encodeURIComponent(`Hei Ole Henrik,\n\nSkolen vår ønsker informasjon om skolelisens eller en prøvekode til de 46 undervisningstimene (så på timen «${fullLabel}»).\n\nSkolenavn:\nKontaktperson:`);
   orderLink.href = `mailto:ole@spansk123.no?subject=${subject}&body=${body}`;
   orderLink.textContent = 'Be om skolelisens eller prøvekode';
 

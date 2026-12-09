@@ -182,7 +182,7 @@ function formatTopicLabel(topic) {
 const GRADE_LABELS = {
   '8': '8. trinn',
   '9': '9. trinn',
-  '10-vgs1': '10. trinn og VGS I',
+  '10-vgs1': '10. trinn',
 };
 
 const LESSON_GRADE_BY_ID = {
@@ -399,10 +399,9 @@ ${list(lesson.questions.map(([question]) => question))}
 <p role="status">Klar for avspilling i klasserommet.</p>
 ${audioSpeedControls}</section>
 <section id="steg-4" data-step-minutes="15" data-board-phrases="${escape(JSON.stringify(lesson.infoGap.phrases))}"><h2>4. Snakk i par (15 min)</h2><p><a href="partnerkort.pdf">Skriv ut partnerkortene (A4)</a> for papirbruk (ett ark per par, klipp mellom A og B), eller del digitale enkeltkort i Classroom: <a href="partnerkort-a.pdf">Samtalekort A (PDF)</a> og <a href="partnerkort-b.pdf">Samtalekort B (PDF)</a> (<a href="partnerkort.html">vis begge i nettleseren</a>).</p></section>
-<section id="steg-5" data-step-minutes="5"><h2>5. Hent fram ordene igjen (5 min)</h2><p>Legg bort kortene. Elevene sier én ny setning med to av ordene og lar partneren stille et spørsmål. Neste spansktime kan elevene åpne spansk123.no i samme nettleser og bruke «Repeter gloser» på Start – fremgangen lagres lokalt på elevens enhet, uten konto.</p></section>
+<section id="steg-5" data-step-minutes="5"><h2>5. Hent fram ordene igjen (5 min)</h2><p>Legg bort kortene. Elevene sier én ny setning med to av ordene og lar partneren stille et spørsmål. Etter timen kan elevene lagre fremgangen i sin egen Google Drive eller OneDrive med ett klikk, helt uten konto.</p></section>
 <details><summary>For læreren: manus, fasit og forberedelse</summary><p>Skriv ut partnerkortene før timen (og elevarket hvis klassen jobber på papir). Elevsiden inneholder ikke denne seksjonen, ikke lyttemanuset og ikke partnerkortene.</p>
 <details class="transcript-details"><summary>Vis lyttemanus her</summary><pre class="transcript-box" lang="es">${escape(script)}</pre><p><a href="lyttemanus.txt" target="_blank" rel="noopener">Åpne lyttemanus som ren tekstfil (ny fane)</a></p></details>
-<p><a href="/school?activity=${encodeURIComponent(schoolActivityId)}&amp;lesson=${encodeURIComponent(id)}&amp;title=${encodeURIComponent(lesson.title)}">Gi temaet som digital skolelekse (Skolepakke med Feide)</a>.</p>
 <h3>Fasit til lytteøvelsen</h3>
 ${list(lesson.questions.map(([, answer]) => answer))}
 <p>Lytt etter om begge kan stille et spørsmål, forstå partnerens svar og bruke opplysningen til å løse oppgaven.</p></details>
@@ -453,23 +452,22 @@ const sections = [
   renderCatalogSection('Kultur og hverdagsliv', paidCulture),
 ];
 
-const orderSubject = encodeURIComponent('Demo eller prøvekode: Spansk på 1-2-3 (Skolepakke med Feide)');
-const orderBody = encodeURIComponent('Hei Ole Henrik,\n\nSkolen vår ønsker en kort demo eller prøvekode for de 46 undervisningstimene og Skolepakke med Feide.\n\nSkolenavn:\nKontaktperson:\nAntall spanskgrupper:');
-save('index.html', document('Undervisningstimer i spansk', 'time.css', `<div class="brand-topbar"><a class="brand-wordmark" href="../index.html">Spansk på 1-2-3</a><nav class="top-nav" aria-label="Hovednavigasjon"><a href="../index.html">Øvingsapp</a><a href="../laerer/index.html">For lærere</a><a href="../eksamen/index.html">Eksamensverkstedet</a><a href="index.html" aria-current="page">Undervisningstimer</a><a href="../school">Skolepakke med Feide</a></nav></div>
-<header class="portal-header"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg med gloseøkt, skriving, lytteøvelse, utskrivbart elevark og A4-samtalekort med informasjonskløft. Dekker 8., 9. og 10. trinn samt VGS Spansk I (A0–A1).</p></header>
+const orderSubject = encodeURIComponent('Demo eller prøvekode: Spansk på 1-2-3 (46 undervisningstimer)');
+const orderBody = encodeURIComponent('Hei Ole Henrik,\n\nSkolen vår ønsker en prøvekode eller kort demo for de 46 undervisningstimene i spansk for ungdomsskolen.\n\nSkolenavn:\nKontaktperson:\nAntall spanskgrupper:');
+save('index.html', document('Undervisningstimer i spansk for ungdomsskolen', 'time.css', `<div class="brand-topbar"><a class="brand-wordmark" href="../index.html">Spansk på 1-2-3</a><nav class="top-nav" aria-label="Hovednavigasjon"><a href="../index.html">Øvingsapp</a><a href="../laerer/index.html">For lærere</a><a href="index.html" aria-current="page">Undervisningstimer</a></nav></div>
+<header class="portal-header"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg for ungdomsskolen (8., 9. og 10. trinn, A0–A1) med gloseøkt, skriving, lytteøvelse, utskrivbart elevark og A4-samtalekort med informasjonskløft.</p></header>
 <section class="package-hero" aria-labelledby="packageTitle">
-<h2 id="packageTitle">46 ferdige undervisningstimer – inkludert i Skolepakke med Feide</h2>
+<h2 id="packageTitle">46 ferdige undervisningstimer – låses opp med skolekode uten elevkontoer</h2>
 <ul class="package-highlights">
-<li>46 komplette 45-minutters timer (lærer- og elevside, 8.–10. trinn og VGS I)</li>
+<li>46 komplette 45-minutters timer (lærer- og elevside for 8.–10. trinn)</li>
 <li>46 lyttedialoger med 1x, 0,75x og 0,5x hastighet</li>
 <li>46 utskrivbare elevark og A4-samtalekort (PDF) med Tavlemodus</li>
-<li>Koblet direkte til smart repetisjon og digital leksetildeling i Spansk på 1-2-3</li>
+<li>Null elevdata på våre servere – ingen Feide-oppsett eller kontoer trengs</li>
 </ul>
-<p class="package-price"><strong>Fire prøvetimer er åpne for alle.</strong> Alle 46 undervisningstimer inngår i <a href="../school">Skolepakke med Feide (4 995 kr første år, deretter 4 995 kr per år for små skoler inntil 50 spanskelever eller 7 900 kr per år for større skoler, uten mva.)</a>. De 42 låste timene låses opp med skolens skolekode (eller prøvekode) i feltet nedenfor, uten elevkontoer.</p>
+<p class="package-price"><strong>Fire prøvetimer er åpne for alle.</strong> Hele samlingen på 46 undervisningstimer koster <strong>4 995 kr første år</strong> (deretter 4 995 kr per år for små skoler inntil 50 spanskelever eller 7 900 kr per år for større skoler, uten mva.). De 42 låste timene låses opp umiddelbart med skolens skolekode i feltet nedenfor.</p>
 <div class="package-actions">
 <a class="btn-primary" href="wordkeys-recognizable/index.html">Prøv gratis time nå</a>
-<a class="btn-secondary" href="../school">Se Skolepakke med Feide</a>
-<a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Be om demo eller prøvekode</a>
+<a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Be om prøvekode eller demo</a>
 </div>
 </section>
 <div id="lockedNotice" class="notice-banner" role="status" hidden></div>
@@ -487,7 +485,7 @@ save('index.html', document('Undervisningstimer i spansk', 'time.css', `<div cla
 <button type="button" class="filter-btn" data-grade-filter="all" aria-pressed="true">Alle trinn</button>
 <button type="button" class="filter-btn" data-grade-filter="8" aria-pressed="false">8. trinn</button>
 <button type="button" class="filter-btn" data-grade-filter="9" aria-pressed="false">9. trinn</button>
-<button type="button" class="filter-btn" data-grade-filter="10-vgs1" aria-pressed="false">10. trinn / VGS I</button>
+<button type="button" class="filter-btn" data-grade-filter="10-vgs1" aria-pressed="false">10. trinn</button>
 </div>
 <div class="filter-row filter-row-spaced" role="group" aria-label="Filtrer etter læreboktema">
 <button type="button" class="filter-btn" data-topic-filter="all" aria-pressed="true">Alle temaer</button>
@@ -500,6 +498,6 @@ save('index.html', document('Undervisningstimer i spansk', 'time.css', `<div cla
 <div id="catalogEmpty" class="catalog-empty" role="status" hidden><p>Ingen undervisningstimer matchet søket.</p><button type="button" class="btn-secondary" id="catalogResetBtn">Nullstill søk og filter</button></div>
 </section>
 ${sections.join('\n')}
-<footer class="portal-footer"><a href="/laerer/">For lærere</a> | <a href="/eksamen/">Eksamensverkstedet</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a> | <a href="/besoksstatistikk.html">Besøksstatistikk</a></footer>
+<footer class="portal-footer"><a href="/laerer/">For lærere</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a> | <a href="/besoksstatistikk.html">Besøksstatistikk</a></footer>
 <script src="analytics.js" defer></script>
 <script src="pakke.js" defer></script>`));

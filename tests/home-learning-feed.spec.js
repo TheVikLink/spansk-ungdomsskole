@@ -21,7 +21,7 @@ for (const width of [390, 1440]) {
         await expect(feed.getByText(/^Opptil \d+ XP$/)).toHaveCount(expanded.length);
         await expect(feed.locator('article').first()).toContainText('Opptil 10 XP');
         await expect(feed.locator('article').nth(initial.length).getByRole('button')).toBeFocused();
-        await expect(page.locator('#homePrimaryContent > section')).toHaveCount(2);
+        await expect(page.locator('#homePrimaryContent > section')).toHaveCount(3);
         await expect(page.locator('#homePage')).not.toContainText(/Velg tema selv|Grammatikkart|Ingen registrert øving/);
         await expect(page.getByRole('navigation').getByRole('link', { name: 'For lærere' })).toHaveAttribute('href', 'laerer/index.html');
         await expect(page.getByRole('navigation').getByRole('link', { name: 'Undervisningstimer' })).toHaveCount(0);

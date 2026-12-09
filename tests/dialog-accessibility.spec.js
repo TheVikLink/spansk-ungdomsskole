@@ -25,7 +25,7 @@ async function assertDialogKeyboardContract(page, open, name, initialFocus) {
   await expect(trigger).toBeFocused();
 }
 
-test('v2p: settings, feedback, import and brainmap dialogs have a keyboard contract', async ({ page }) => {
+test('v2p: settings, feedback and import dialogs have a keyboard contract', async ({ page }) => {
   await page.goto(appUrl);
   await page.evaluate(() => {
     document.body.insertAdjacentHTML('beforeend', '<button id="dialog-a11y-trigger">Åpne</button>');
@@ -35,20 +35,6 @@ test('v2p: settings, feedback, import and brainmap dialogs have a keyboard contr
   await assertDialogKeyboardContract(page, () => showSettings(), /Innstillinger/, '#settingsNameInput');
   await assertDialogKeyboardContract(page, () => showFeedbackView(), /Tilbakemeldinger/, '#feedbackViewClose');
   await assertDialogKeyboardContract(page, () => showChapterTextImport(), /Importer kapittelord/, '#chapterImportCategory');
-
-  const brainmapState = await page.evaluate(() => {
-    showPage('brainmap');
-    const skillId = Object.keys(getBrainmapSkillActionDescriptors())[0];
-    showBrainmapSkillDetail(skillId);
-    return { skillId, container: Boolean(document.getElementById('brainmapSkillDetail')), hidden: document.getElementById('brainmapSkillDetail')?.className, html: document.getElementById('brainmapSkillDetail')?.innerHTML };
-  });
-  const brainmapDialog = page.getByRole('dialog', { name: /.+/ });
-  await expect(brainmapDialog).toBeVisible();
-  await expect(brainmapDialog).toHaveAttribute('aria-modal', 'true');
-  await expect(brainmapDialog.locator('button').first()).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(brainmapDialog).toHaveCount(0);
-  await expect(page.locator('#dialog-a11y-trigger')).toBeFocused();
 });
 
 test('xm3: central identity and import fields expose accessible names', async ({ page }) => {

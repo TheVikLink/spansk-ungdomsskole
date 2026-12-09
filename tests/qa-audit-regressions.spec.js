@@ -18,10 +18,10 @@ async function openStudentApp(page, startPage = 'home') {
 }
 
 test.describe('QA audit regressions', () => {
-  test('uses Kunnskapskart label, keeps Gloser filter clean, hides Vis flere at end, and renders Statistics modal', async ({ page }) => {
+  test('uses Min fremgang label, hides Vis flere at end, and renders Statistics modal', async ({ page }) => {
     await openStudentApp(page, 'home');
 
-    await expect(page.locator('#navBrainmap')).toContainText('Mitt nivå');
+    await expect(page.locator('#navBrainmap')).toContainText('Min fremgang');
 
     // Clicking "Vis flere" repeatedly should eventually hide the button without duplicating cards
     const moreBtn = page.locator('#homeFeedMore');
@@ -42,21 +42,17 @@ test.describe('QA audit regressions', () => {
     });
     expect(porSupuestoCategory).toBe('ord og uttrykk');
 
-    // Open Kunnskapskart, open a vocabulary category, verify selectedCategories is NOT mutated
+    // Open Min fremgang, verify heading and jump to Gloser without mutating selectedCategories
     await page.locator('#navBrainmap').click();
-    await expect(page.locator('#brainmapPage h2').first()).toContainText('Kunnskapskart');
+    await expect(page.locator('#brainmapPage h2').first()).toContainText('Min fremgang');
 
     const beforeCategories = await page.evaluate(() => Array.from(selectedCategories));
-    await page.locator('#brainmapPage button.brainmap-vocabulary-card').first().click();
-    await expect(page.locator('#vocabStudy')).toBeVisible();
+    await page.locator('#minFremgangAreas').getByRole('button', { name: 'Øv gloser' }).click();
+    await expect(page.locator('#vocabSettings')).toBeVisible();
     const afterCategories = await page.evaluate(() => Array.from(selectedCategories));
     expect(afterCategories).toEqual(beforeCategories);
 
     // Statistics opens accessible modal (not window.alert) and closes on Escape
-    page.once('dialog', dialog => dialog.accept());
-    await page.locator('#vocabStudy button:has-text("Avslutt")').click();
-    await page.locator('#vocabStudy button:has-text("Tilbake")').click();
-    await expect(page.locator('#vocabSettings')).toBeVisible();
     await page.locator('#vocabSettings details').last().evaluate(el => { el.open = true; });
     let dialogTriggered = false;
     page.on('dialog', async dialog => {
@@ -145,13 +141,11 @@ test.describe('QA audit regressions', () => {
     await expect(llReset).toBeDisabled();
   });
 
-  test('keeps Kunnskapskart detail modal and partner cards overflow-free on 390px mobile and handles catalog edge cases', async ({ page }) => {
+  test('keeps Min fremgang and partner cards overflow-free on 390px mobile and handles catalog edge cases', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openStudentApp(page, 'brainmap');
-
-    await page.locator('#brainmapPage details summary').first().click();
-    await page.locator('[data-brainmap-skill-action]').first().click();
-    await expect(page.locator('.brainmap-detail-close')).toBeVisible();
+    await expect(page.locator('[data-cloud-backup-card]')).toBeVisible();
+    await expect(page.locator('#minFremgangAreas')).toBeVisible();
 
     const mobileOverflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,

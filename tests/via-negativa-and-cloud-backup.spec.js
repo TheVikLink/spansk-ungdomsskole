@@ -1,0 +1,343 @@
+import { test, expect } from '@playwright/test';
+import express from 'express';
+import { createServer } from 'node:http';
+import { attachLocalStaticAssets } from '../server/local-static-assets.js';
+
+async function startStaticServer() {
+  const app = express();
+  attachLocalStaticAssets(app);
+  const server = createServer(app);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  return {
+    url: `http://127.0.0.1:${port}`,
+    close: () => new Promise((resolve) => server.close(resolve)),
+  };
+}
+
+for (const viewport of [
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'mobile', width: 390, height: 844 },
+]) {
+  test(`standalone Eksamensverkstedet has clean branding and zero ungdomsskole/Feide cross-clutter (${viewport.name})`, async ({ page }) => {
+    const server = await startStaticServer();
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    try {
+      await page.setViewportSize(viewport);
+      await page.goto(`${server.url}/eksamen/`);
+
+      await expect(page.getByRole('heading', { name: 'Eksamensverksted i spansk' })).toBeVisible();
+      await expect(page.locator('.brand-wordmark')).toHaveText('Eksamensverksted i spansk');
+      await expect(page.locator('.top-nav')).toHaveCount(0);
+      await expect(page.locator('a[href*="/school"]')).toHaveCount(0);
+      await expect(page.locator('a[href*="undervisning"]')).toHaveCount(0);
+      await expect(page.locator('a[href*="laerer"]')).toHaveCount(0);
+      await expect(page.locator('#for-spansklaereren')).not.toContainText('Feide');
+      await expect(page.locator('#for-spansklaereren')).not.toContainText('DBA');
+
+      for (const track of ['10. trinn (muntlig)', 'VGS Spansk I', 'VGS Spansk II', 'VGS Spansk III', 'Utvidede tider']) {
+        await expect(page.getByRole('button', { name: track, exact: true })).toBeVisible();
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+      expect(errors).toEqual([]);
+    } finally {
+      await server.close();
+    }
+  });
+
+  test(`simplified ungdomsskole app keeps 2-track start, 2-tab nav, 3 tenses, A0-A1 listening, and direct Preposisjonsjakt (${viewport.name})`, async ({ page }) => {
+    const server = await startStaticServer();
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    try {
+      await page.setViewportSize(viewport);
+      await page.goto(`${server.url}/`);
+
+      // Welcome screen: 2 ungdomsskole tracks, Drive/OneDrive restore, no VGS/placement/Madrigal/Feide
+      await expect(page.locator('[data-welcome-track]')).toHaveCount(2);
+      await expect(page.locator('[data-welcome-track="a0"]')).toBeVisible();
+      await expect(page.locator('[data-welcome-track="a1"]')).toBeVisible();
+      await expect(page.locator('#welcomeDiagnosisBtn')).toHaveCount(0);
+      await expect(page.locator('#welcomeMadrigalPreview')).toHaveCount(0);
+      await expect(page.locator('#welcomeCloudOpenBtn')).toBeVisible();
+      await expect(page.locator('#welcomeScreen a[href*="/school"]')).toHaveCount(0);
+      await expect(page.locator('#welcomeScreen a[href*="eksamen"]')).toHaveCount(0);
+
+      await page.locator('[data-welcome-track="a1"]').click();
+      await page.fill('#studentNameInput', 'Sofia');
+      await page.getByRole('button', { name: 'Start øving' }).click();
+
+      // Top navigation: clean Øv + Min fremgang + For lærere + Innstillinger, no dropdown or VGS pill
+      await expect(page.locator('#navExploreMenu')).toHaveCount(0);
+      await expect(page.locator('#practiceLevelPill')).toHaveCount(0);
+      await expect(page.locator('#navHome')).toHaveAttribute('aria-current', 'page');
+      await expect(page.locator('#navBrainmap')).toHaveText('Min fremgang');
+      await expect(page.locator('.app-footer a[href*="/school"]')).toHaveCount(0);
+
+      // Home shortcuts: exactly 5 practice areas including Preposisjonsjakt
+      await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(5);
+      for (const key of ['vocab', 'verbs', 'grammar', 'listening', 'prepo']) {
+        await expect(page.locator(`.home-shortcut-card[data-shortcut="${key}"]`)).toBeVisible();
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+
+      // Verbs: strictly 3 ungdomsskole tenses visible
+      await page.locator('.home-shortcut-card[data-shortcut="verbs"]').click();
+      await page.locator('#verbCustomizeDisclosure > summary').click();
+      const visibleTenses = await page.locator('#verbTenseSelector .tense-btn:visible').evaluateAll((els) =>
+        els.map((el) => el.dataset.tense),
+      );
+      expect(visibleTenses).toEqual(['presente', 'futuro', 'perfecto']);
+      await page.locator('#verbSettings').getByRole('button', { name: /Tilbake til Øv/ }).click();
+
+      // Listening: A0-A1 stories visible, Diktat hidden
+      await page.locator('.home-shortcut-card[data-shortcut="listening"]').click();
+      await expect(page.locator('#listeningOverview')).toBeVisible();
+      await expect(page.locator('#dictationOverview')).toBeHidden();
+      await page.locator('#listeningOverview').getByRole('button', { name: /Tilbake til Øv/ }).click();
+
+      // Preposisjonsjakt: launches straight into Prepo Invaders setup without 4-game menu
+      await page.locator('.home-shortcut-card[data-shortcut="prepo"]').click();
+      await expect(page.locator('#prepoInvadersSetup')).toBeVisible();
+      await expect(page.locator('#gamesMenu')).toBeHidden();
+      await page.locator('#prepoInvadersSetup').getByRole('button', { name: /Tilbake til Øv/ }).click();
+
+      // Min fremgang: unified Drive/OneDrive + weekly summary + 4 area cards
+      await page.locator('#navBrainmap').click();
+      await expect(page.locator('#navBrainmap')).toHaveAttribute('aria-current', 'page');
+      await expect(page.locator('[data-cloud-backup-card]')).toBeVisible();
+      await expect(page.locator('#minFremgangWeek')).toBeVisible();
+      await expect(page.locator('#minFremgangAreas .min-fremgang-card')).toHaveCount(4);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+
+      expect(errors).toEqual([]);
+    } finally {
+      await server.close();
+    }
+  });
+}
+
+test('1-click Google Drive / OneDrive save, reuse, abort, fallback, and Chromebook-wipe restore with VGS migration', async ({ page }) => {
+  const server = await startStaticServer();
+  try {
+    await page.addInitScript(() => {
+      window.__fsState = {
+        savePickerCalls: 0,
+        writes: [],
+        permissionState: 'granted',
+        requestPermissionCalls: 0,
+        saveMode: 'ok',
+        openPayload: null,
+        openFileSizeOverride: null,
+      };
+
+      const makeHandle = (name) => ({
+        name,
+        async queryPermission() {
+          return window.__fsState.permissionState;
+        },
+        async requestPermission() {
+          window.__fsState.requestPermissionCalls += 1;
+          window.__fsState.permissionState = 'granted';
+          return 'granted';
+        },
+        async createWritable() {
+          if (window.__fsState.saveMode === 'write-fail') {
+            const err = new Error('Deleted');
+            err.name = 'NotFoundError';
+            throw err;
+          }
+          return {
+            async write(text) {
+              window.__fsState.writes.push({ name, text });
+            },
+            async close() {},
+          };
+        },
+        async getFile() {
+          const text = window.__fsState.openPayload || '{}';
+          return {
+            name,
+            size: window.__fsState.openFileSizeOverride ?? text.length,
+            async text() {
+              return text;
+            },
+          };
+        },
+      });
+
+      window.showSaveFilePicker = async (opts) => {
+        window.__fsState.savePickerCalls += 1;
+        if (window.__fsState.saveMode === 'abort') {
+          const err = new Error('User cancelled');
+          err.name = 'AbortError';
+          throw err;
+        }
+        if (window.__fsState.saveMode === 'security-error') {
+          const err = new Error('Blocked by ChromeOS policy');
+          err.name = 'SecurityError';
+          throw err;
+        }
+        return makeHandle(opts?.suggestedName || 'spansk123-fremgang.json');
+      };
+
+      window.showOpenFilePicker = async () => [makeHandle('min-chromebook-backup.json')];
+    });
+
+    await page.goto(`${server.url}/`);
+    await page.fill('#studentNameInput', 'Emil');
+    await page.getByRole('button', { name: 'Start øving' }).click();
+
+    // Open Min fremgang and test 1st save (opens picker) + 2nd save (1-click overwrite, NO picker!)
+    await page.locator('#navBrainmap').click();
+    const saveBtn = page.locator('[data-cloud-backup-card] [data-cloud-backup-save]');
+    await saveBtn.click();
+
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Lagret i spansk123-fremgang.json');
+    let fsState = await page.evaluate(() => ({
+      calls: window.__fsState.savePickerCalls,
+      writes: window.__fsState.writes.length,
+      parsed: JSON.parse(window.__fsState.writes[0].text),
+    }));
+    expect(fsState.calls).toBe(1);
+    expect(fsState.writes).toBe(1);
+    expect(fsState.parsed.studentName).toBe('Emil');
+    expect(fsState.parsed.version).toBe('spansk123_export_v1');
+
+    // Second click overwrites same handle directly without reopening picker
+    await saveBtn.click();
+    fsState = await page.evaluate(() => ({
+      calls: window.__fsState.savePickerCalls,
+      writes: window.__fsState.writes.length,
+    }));
+    expect(fsState.calls).toBe(1);
+    expect(fsState.writes).toBe(2);
+
+    // Permission 'prompt' after browser restart triggers 1 permission request and still avoids picker
+    await page.evaluate(() => { window.__fsState.permissionState = 'prompt'; });
+    await saveBtn.click();
+    fsState = await page.evaluate(() => ({
+      calls: window.__fsState.savePickerCalls,
+      writes: window.__fsState.writes.length,
+      reqCalls: window.__fsState.requestPermissionCalls,
+    }));
+    expect(fsState.calls).toBe(1);
+    expect(fsState.reqCalls).toBe(1);
+    expect(fsState.writes).toBe(3);
+
+    // AbortError on forcePicker shows friendly Norwegian cancel message
+    await page.evaluate(() => { window.__fsState.saveMode = 'abort'; });
+    await page.locator('[data-cloud-backup-rechoose]').click();
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Lagring avbrutt');
+
+    // ChromeOS SecurityError falls back cleanly to standard file download
+    await page.evaluate(async () => {
+      await window.CloudBackup.clearHandle();
+      window.__fsState.saveMode = 'security-error';
+    });
+    const downloadPromise = page.waitForEvent('download');
+    await saveBtn.click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^spansk-fremgang-\d{4}-\d{2}-\d{2}\.json$/);
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('lastet ned som fil');
+
+    // Simulate Chromebook wipe: clear storage, restore legacy VGS backup from Google Drive, verify non-destructive migration + relink
+    const legacyVgsBackup = JSON.stringify({
+      version: 'spansk123_export_v1',
+      studentName: 'Nora',
+      practiceLevel: 'vgs2',
+      starterBand: 'B1',
+      vocabData: [],
+      practiceHistory: [{ date: '2026-12-08', words: 12, correct: 10, sessions: 1 }],
+    });
+    await page.evaluate((payload) => {
+      localStorage.clear();
+      window.__fsState.openPayload = payload;
+      window.__fsState.saveMode = 'ok';
+    }, legacyVgsBackup);
+    await page.reload();
+    await expect(page.locator('#welcomeCloudOpenBtn')).toBeVisible();
+
+    // Oversized (> 5 MiB) file rejected cleanly
+    await page.evaluate((payload) => {
+      window.__fsState.openPayload = payload;
+      window.__fsState.openFileSizeOverride = 6 * 1024 * 1024;
+    }, legacyVgsBackup);
+    await page.locator('#welcomeCloudOpenBtn').click();
+    await expect(page.locator('#welcomeScreen [data-cloud-backup-status]')).toContainText('5 MB');
+
+    // Valid Chromebook restore imports progress, normalizes legacy VGS level to ungdomsskole A1, and relinks filename
+    await page.evaluate((payload) => {
+      window.__fsState.openPayload = payload;
+      window.__fsState.openFileSizeOverride = null;
+    }, legacyVgsBackup);
+    await Promise.all([
+      page.waitForNavigation(),
+      page.locator('#welcomeCloudOpenBtn').click(),
+    ]);
+    await expect(page.locator('#userName')).toHaveText('Nora');
+    const migrated = await page.evaluate(() => ({
+      level: localStorage.getItem('spansk123_practiceLevel'),
+      band: localStorage.getItem('spansk123_starterBand'),
+      meta: window.CloudBackup.getMeta(),
+    }));
+    expect(migrated.level).toBe('ungdomsskole');
+    expect(migrated.band).toBe('A1');
+    expect(migrated.meta?.fileName).toBe('min-chromebook-backup.json');
+
+    // Session completion shows 1-click Drive/OneDrive prompt without stealing focus
+    await page.locator('#navHome').click();
+    await page.locator('.home-shortcut-card[data-shortcut="vocab"]').click();
+    await page.locator('#startMixedQuizBtn').click();
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.locator('#mixedQuizStudy .study-header button').click();
+    await expect(page.locator('#mixedQuizQuestion [data-cloud-backup-prompt]')).toBeVisible();
+    await expect(page.locator('#mixedQuizQuestion [data-cloud-backup-save]')).not.toBeFocused();
+    await page.locator('#mixedQuizQuestion [data-cloud-backup-save]').click();
+    await expect(page.locator('#mixedQuizQuestion [data-cloud-backup-status]')).toContainText('Lagret i min-chromebook-backup.json');
+  } finally {
+    await server.close();
+  }
+});
+
+test('browsers without File System Access API fall back cleanly to JSON download', async ({ page }) => {
+  const server = await startStaticServer();
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'showSaveFilePicker', { value: undefined, configurable: true });
+      Object.defineProperty(window, 'showOpenFilePicker', { value: undefined, configurable: true });
+    });
+    await page.goto(`${server.url}/`);
+    await page.fill('#studentNameInput', 'Lukas');
+    await page.getByRole('button', { name: 'Start øving' }).click();
+    await page.locator('#navBrainmap').click();
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('[data-cloud-backup-card] [data-cloud-backup-save]').click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^spansk-fremgang-\d{4}-\d{2}-\d{2}\.json$/);
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Fremgangsfil lastet ned');
+  } finally {
+    await server.close();
+  }
+});
+
+test('teacher page and lesson catalog focus cleanly on ungdomsskole with stateless school code and no Feide/DBA clutter', async ({ page }) => {
+  const server = await startStaticServer();
+  try {
+    await page.goto(`${server.url}/laerer/`);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('ungdomsskolen');
+    await expect(page.locator('a[href*="/school"]')).toHaveCount(0);
+    await expect(page.locator('body')).not.toContainText('Skolepakke med Feide');
+    await expect(page.locator('#chapterQrVerbTense option')).toHaveCount(4); // Ingen + 3 core tenses
+
+    await page.goto(`${server.url}/undervisning/`);
+    await expect(page.locator('.top-nav a[href*="/school"]')).toHaveCount(0);
+    await expect(page.locator('.top-nav a[href*="eksamen"]')).toHaveCount(0);
+    await expect(page.locator('.package-hero')).not.toContainText('Skolepakke med Feide');
+  } finally {
+    await server.close();
+  }
+});

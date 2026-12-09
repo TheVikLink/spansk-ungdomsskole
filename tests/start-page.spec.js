@@ -62,8 +62,8 @@ test.describe('daily quiz start page', () => {
     await expect(page.locator('#vocabPage')).toBeVisible();
     await page.locator('#navBrainmap').click();
     await expect(page.locator('#brainmapPage')).toBeVisible();
-    await openNavItem(page, '#navHomework');
-    await expect(page.locator('#homeworkPage')).toBeVisible();
+    await openNavItem(page, '#navVerbs');
+    await expect(page.locator('#verbPage')).toBeVisible();
   });
 
   test('Start and daily quiz remain usable on a narrow viewport', async ({ page }) => {

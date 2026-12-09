@@ -9,11 +9,10 @@ test.describe('privacy wording and local backup reminder', () => {
     await page.goto(appUrl);
 
     await expect(page.locator('label[for="studentNameInput"]')).toHaveText('Fornavn eller elevkode');
-    await expect(page.locator('#studentNameInput')).toHaveAttribute('placeholder', 'Navn eller elevkode');
-    await expect(page.locator('.login-hint').first()).toContainText('lagres bare i nettleseren');
-    await expect(page.locator('.login-hint').first()).toContainText('lokale oppsummeringen');
-    await expect(page.locator('#welcomeForm')).toContainText('nettleserdata slettes');
-    await expect(page.locator('#welcomeForm')).toContainText('Importer fremgang fra fil');
+    await expect(page.locator('#studentNameInput')).toHaveAttribute('placeholder', 'Fornavn eller elevkode (valgfritt)');
+    await expect(page.locator('#welcomeForm')).toContainText('lagres lokalt på enheten');
+    await expect(page.locator('#welcomeForm')).toContainText('sendes aldri til oss');
+    await expect(page.locator('#welcomeForm')).toContainText('Hent fremgang fra Google Drive eller OneDrive');
 
     // One-tap start works without forcing the student to invent a code first
     await page.locator('.login-btn-primary').click();
@@ -31,14 +30,14 @@ test.describe('privacy wording and local backup reminder', () => {
       showPage('homework');
     });
 
-    await expect(page.locator('#backupStatus')).toContainText('Ingen sikkerhetskopi');
-    await expect(page.locator('#backupStatus')).toContainText('Last ned fremgang');
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Ingen sikkerhetskopi');
 
     await page.evaluate(() => {
       markProgressExported();
+      renderBrainmap();
     });
 
-    await expect(page.locator('#backupStatus')).toContainText('Sikkerhetskopi tatt i dag');
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Sikkerhetskopi tatt i dag');
   });
 
   test('keeps incomplete homework instructions readable', async ({ page }) => {
@@ -51,9 +50,10 @@ test.describe('privacy wording and local backup reminder', () => {
       showMainApp();
       showPage('homework');
 
-      const button = document.getElementById('submitHomeworkBtn');
-      const hint = document.getElementById('homeworkHint');
-      const summary = document.getElementById('homeworkSummary');
+      const section = document.getElementById('minFremgangWeek');
+      const button = section.querySelector('button[onclick="submitHomework()"]');
+      const hint = section.querySelector('.login-hint');
+      const summary = section.querySelector('p');
       const buttonStyles = getComputedStyle(button);
       const hintStyles = getComputedStyle(hint);
       const summaryStyles = getComputedStyle(summary);
@@ -72,7 +72,7 @@ test.describe('privacy wording and local backup reminder', () => {
     expect(styles.disabled).toBe(false);
     expect(styles.buttonOpacity).toBe('1');
     expect(styles.buttonColor).not.toBe(styles.buttonBackground);
-    expect(styles.hintText).toContain('Ingen data er sendt');
+    expect(styles.hintText).toContain('Ingen elevdata sendes');
     expect(styles.hintColor).not.toBe('rgb(255, 255, 255)');
     expect(styles.summaryColor).not.toBe('rgb(255, 255, 255)');
   });
@@ -104,14 +104,14 @@ test.describe('privacy wording and local backup reminder', () => {
       return {
         submitResult,
         openedUrls,
-        hint: document.getElementById('homeworkHint').textContent,
+        hint: document.querySelector('#minFremgangWeek .login-hint').textContent,
         externalSubmissionHelper: typeof isHomeworkExternalSubmissionConfigured
       };
     });
 
     expect(result.submitResult).toMatchObject({ submittedExternally: false });
     expect(result.openedUrls).toEqual([]);
-    expect(result.hint).toContain('Ingen data er sendt');
+    expect(result.hint).toContain('Ingen elevdata sendes');
     expect(result.externalSubmissionHelper).toBe('undefined');
   });
 

@@ -79,8 +79,7 @@ test('lærer åpner timekatalogen og eleven bruker riktig glosesett, skriving, l
     await expect(teacherDetails).not.toContainText('Legg ferdig opptak i samme mappe');
     await teacherDetails.locator('> summary').click();
     await expect(teacherDetails.getByText('Vis lyttemanus her')).toBeVisible();
-    const schoolLink = page.getByRole('link', { name: 'Gi temaet som digital skolelekse (Skolepakke med Feide)' });
-    await expect(schoolLink).toHaveAttribute('href', `/school?activity=${encodeURIComponent('vocabulary.tall.v1')}&lesson=tall&title=${encodeURIComponent(lesson.title)}`);
+    await expect(teacherDetails).not.toContainText('Skolepakke med Feide');
 
     // Student page separates answers, transcript, and A/B cards, and provides web inputs + accents
     await page.getByRole('link', { name: 'Åpne elevsiden' }).click();

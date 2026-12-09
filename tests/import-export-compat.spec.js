@@ -504,8 +504,8 @@ test.describe('progress import/export compatibility', () => {
       teacherFocus: loadTeacherFocus(),
       unoReviews: cards.find(c => c.es === 'uno')?.reviews || 0
     }));
-    expect(reloadedPreDec4.level).toBe('vgs1');
-    expect(reloadedPreDec4.starterBand).toBe('A2');
+    expect(reloadedPreDec4.level).toBe('ungdomsskole');
+    expect(reloadedPreDec4.starterBand).toBe('A1');
     expect(reloadedPreDec4.learning.skillProgress['a2.prepositions.por_para']).toMatchObject({ strength: 3, attempts: 2 });
     expect(reloadedPreDec4.teacherFocus).toBeNull();
     expect(reloadedPreDec4.unoReviews).toBe(5);
@@ -567,8 +567,8 @@ test.describe('progress import/export compatibility', () => {
     });
 
     expect(roundtrip.exportedHasNewKeys).toEqual({
-      practiceLevel: 'vgs1',
-      starterBand: 'A2',
+      practiceLevel: 'ungdomsskole',
+      starterBand: 'A1',
       hasPlacementBaseline: true,
       hasTeacherFocus: true
     });
@@ -580,11 +580,11 @@ test.describe('progress import/export compatibility', () => {
     });
     expect(roundtrip.reimported.imported).toBe(true);
     expect(roundtrip.restored.studentName).toBe('Elev Gammel');
-    expect(roundtrip.restored.level).toBe('vgs1');
-    expect(roundtrip.restored.starterBand).toBe('A2');
-    expect(roundtrip.restored.placementBaseline).toMatchObject({ band: 'A2', practiceLevel: 'vgs1', assumedMasteredThroughRank: 1 });
+    expect(roundtrip.restored.level).toBe('ungdomsskole');
+    expect(roundtrip.restored.starterBand).toBe('A1');
+    expect(roundtrip.restored.placementBaseline).toMatchObject({ band: 'A2', practiceLevel: 'ungdomsskole', assumedMasteredThroughRank: 1 });
     expect(roundtrip.restored.porParaStrength).toBe(4);
-    expect(roundtrip.restored.teacherFocus).toMatchObject({ title: 'Kap 4: Fortid', level: 'vgs1', grammarTopicId: 'pastContrast' });
+    expect(roundtrip.restored.teacherFocus).toMatchObject({ title: 'Kap 4: Fortid', level: 'ungdomsskole', grammarTopicId: 'pastContrast' });
     expect(roundtrip.restored.unoReviews).toBe(5);
   });
 });

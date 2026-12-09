@@ -76,6 +76,13 @@ body {
   color: var(--accent-dark);
 }
 
+.brand-tagline {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 nav.top-nav {
   display: flex;
   flex-wrap: wrap;

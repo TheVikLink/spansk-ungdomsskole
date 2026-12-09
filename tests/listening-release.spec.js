@@ -58,16 +58,12 @@ for (const width of [1280, 390]) {
   });
 }
 
-test('diktat skjuler lytteoversikten og kan ikke starte den gamle delte lytteflyten', async ({ page }) => {
+test('lytteoversikten holder diktat skjult og skiller lytting fra gammel diktatflyt', async ({ page }) => {
   await openApp(page);
-  await page.locator('#dictationStoryList').getByRole('button', { name: 'Start diktat', exact: true }).first().click();
-  await expect(page.locator('#listeningOverview')).toBeHidden();
-  await page.evaluate(() => startListeningStory('carmen-madrid-a0'));
-  expect(await page.evaluate(() => listeningState)).toBeNull();
+  await expect(page.locator('#listeningOverview')).toBeVisible();
+  await expect(page.locator('#dictationOverview')).toBeHidden();
   expect(await page.evaluate(() => typeof startListeningComprehension)).toBe('undefined');
   expect(await page.evaluate(() => DICTATION_STORIES.some(story => 'listeningQuestions' in story))).toBe(false);
-  await page.getByRole('button', { name: '✕ Tilbake', exact: true }).click();
-  await expect(page.locator('#listeningOverview')).toBeVisible();
 });
 
 test('introduksjoner røper ikke Diegos svar eller påstår at Mateo har dårlig tid', async ({ page }) => {

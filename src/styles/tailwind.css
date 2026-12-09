@@ -99,7 +99,7 @@
 }
 
 :root {
-    --app-css-version: "2026-12-04-ux4";
+    --app-css-version: "2026-12-09-vianegativa";
     --primary: #173a32;
     --primary-dark: #0f2b25;
     --primary-soft: #edf4f1;
@@ -6884,4 +6884,227 @@ body:has(
 
 .grammar-cloze-actions {
     margin-top: 4px;
+}
+
+/* Via Negativa: Simplified Ungdomsskole shortcuts, Min fremgang & Cloud Backup */
+.subpage-back-row {
+    margin-bottom: 10px;
+}
+
+.home-shortcuts-section {
+    margin-top: 24px;
+}
+
+.home-shortcuts-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 12px;
+}
+
+.home-shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.home-shortcut-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-height: 92px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--gray-200);
+    background: #ffffff;
+    color: var(--gray-900);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.home-shortcut-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    transform: translateY(-1px);
+}
+
+.home-shortcut-card strong {
+    font-size: 0.98rem;
+    color: var(--primary-dark);
+}
+
+.home-shortcut-card span:last-child {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--gray-600);
+}
+
+.home-shortcut-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.cloud-backup-prompt {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1.5px solid #b8c2b6;
+    background: var(--primary-soft);
+    text-align: left;
+}
+
+.cloud-backup-prompt-title {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+}
+
+.cloud-backup-prompt-text {
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: var(--gray-700);
+    margin: 0 0 10px;
+}
+
+.cloud-backup-prompt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cloud-backup-card {
+    padding: 18px;
+    border-radius: 14px;
+    border: 1.5px solid #b8c2b6;
+    background: var(--primary-soft);
+    margin-bottom: 20px;
+}
+
+.cloud-backup-card h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+}
+
+.cloud-backup-card-desc {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--gray-700);
+    margin-bottom: 10px;
+}
+
+.cloud-backup-card-actions {
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+.cloud-backup-status {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.cloud-backup-status:empty {
+    display: none;
+}
+
+.cloud-backup-status.is-success {
+    color: #065f46;
+}
+
+.cloud-backup-status.is-warning {
+    color: #92400e;
+}
+
+.cloud-backup-status.is-error {
+    color: #991b1b;
+}
+
+.min-fremgang-section {
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid var(--gray-200);
+    background: #ffffff;
+    margin-bottom: 18px;
+}
+
+.min-fremgang-section h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+}
+
+.min-fremgang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.min-fremgang-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--gray-200);
+    background: var(--gray-50);
+}
+
+.min-fremgang-card h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.min-fremgang-metric {
+    font-size: 0.92rem;
+    color: var(--gray-900);
+}
+
+.min-fremgang-sub {
+    font-size: 0.82rem;
+    color: var(--gray-600);
+    flex: 1;
+}
+
+.min-fremgang-history {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--gray-200);
+    background: #ffffff;
+}
+
+.min-fremgang-history summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.min-fremgang-history-list {
+    list-style: none;
+    margin-top: 10px;
+    display: grid;
+    gap: 6px;
+}
+
+.min-fremgang-history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--gray-50);
+    font-size: 0.88rem;
+}
+
+.min-fremgang-history-empty {
+    font-size: 0.88rem;
+    color: var(--gray-600);
 }

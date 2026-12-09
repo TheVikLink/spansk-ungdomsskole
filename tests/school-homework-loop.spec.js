@@ -36,10 +36,8 @@ test('lukket Feide-leksesløyfe fra undervisningstime til /school, Lag 1 på / m
   const className = 'Spansk 9B Sløyfe';
 
   try {
-    // 1. Uinnlogget lærer starter fra undervisningstime (/undervisning/hilsener/index.html)
-    await teacher.goto(`${school.origin}/undervisning/hilsener/index.html`);
-    await teacher.locator('details summary', { hasText: 'For læreren: manus, fasit og forberedelse' }).click();
-    await teacher.getByRole('link', { name: 'Gi temaet som digital skolelekse (Skolepakke med Feide)' }).click();
+    // 1. Frosset Feide-skolerute støtter fortsatt direkte temaparametere (selv uten synlig Feide-lenke i offentlig time-UI)
+    await teacher.goto(`${school.origin}/school?activity=${encodeURIComponent('vocabulary.hilsener.v1')}&lesson=hilsener&title=${encodeURIComponent('Møt den nye naboen')}`);
 
     // Logger inn via lokal OIDC-provider og beholder forhåndsvalgt tema + tittel
     await teacher.getByRole('link', { name: 'Åpne lokal testinnlogging' }).click();
@@ -95,10 +93,8 @@ test('lukket Feide-leksesløyfe fra undervisningstime til /school, Lag 1 på / m
     await teacher.getByRole('button', { name: 'Godkjenn elev', exact: true }).click();
     await expect(teacher.getByText('Ingen ventende elevforespørsler.')).toBeVisible();
 
-    // 3. Innlogget lærer klikker «Gi temaet som digital skolelekse» fra timen, publiserer og fester i Lag 1
-    await teacher.goto(`${school.origin}/undervisning/hilsener/index.html`);
-    await teacher.locator('details summary', { hasText: 'For læreren: manus, fasit og forberedelse' }).click();
-    await teacher.getByRole('link', { name: 'Gi temaet som digital skolelekse (Skolepakke med Feide)' }).click();
+    // 3. Innlogget lærer åpner forhåndsvalgt tema på /school, publiserer og fester i Lag 1
+    await teacher.goto(`${school.origin}/school?activity=${encodeURIComponent('vocabulary.hilsener.v1')}&lesson=hilsener&title=${encodeURIComponent('Møt den nye naboen')}`);
     await expect(teacher.getByRole('heading', { name: 'Læreroversikt', exact: true })).toBeVisible();
     await expect(teacher.getByLabel('Øvingsområde og tema')).toHaveValue('vocabulary.hilsener.v1');
     await expect(teacher.getByLabel('Tittel på lekse', { exact: true })).toHaveValue('Møt den nye naboen');

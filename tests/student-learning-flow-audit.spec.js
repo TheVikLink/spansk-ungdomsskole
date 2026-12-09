@@ -204,7 +204,7 @@ test.describe('student learning flow audit', () => {
     await expect(page.locator('text=Kapittel 8')).toHaveCount(0);
   });
 
-  test('explains all Brainmap colors and keeps strength hidden for unstarted nodes', async ({ page }) => {
+  test('shows simplified Min fremgang without 91-node color legend clutter', async ({ page }) => {
     await page.goto(appUrl);
     await page.evaluate(() => {
       localStorage.clear();
@@ -213,11 +213,8 @@ test.describe('student learning flow audit', () => {
       showPage('brainmap');
     });
 
-    await expect(page.locator('.brainmap-legend')).toContainText('Mørkegrønn = sitter svært godt');
-    const firstNode = page.locator('.brainmap-node-gray').first();
-    await expect(firstNode).toContainText('Ikke startet');
-    await expect(firstNode).not.toContainText('/ 5');
-    await expect(firstNode).not.toHaveAttribute('aria-label', /av 5/);
+    await expect(page.locator('#minFremgangAreas .min-fremgang-card')).toHaveCount(4);
+    await expect(page.locator('[data-cloud-backup-card]')).toBeVisible();
   });
 
   test('separates vocabulary rating labels from their intervals', async ({ page }) => {

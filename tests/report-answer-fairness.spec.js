@@ -8,11 +8,11 @@ test('F03: quiz builders retain every approved vocabulary answer in both directi
   const result = await page.evaluate(() => {
     studentName = 'Test';
     showMainApp();
-    setPracticeLevel('vgs3', { syncSelections: false, render: false });
-    const candidates = buildMixedQuizCandidates({ cards, learningProgress: loadLearningProgress(), diagnosis: { answers: [] } });
+    const ungdomsskoleCards = cards.filter(card => !card.cultureSetId && isCardAllowedForLevel(card, 'ungdomsskole'));
+    const candidates = buildMixedQuizCandidates({ cards: ungdomsskoleCards, learningProgress: loadLearningProgress(), diagnosis: { answers: [] } });
     const failures = [];
     let checked = 0;
-    for (const card of cards) {
+    for (const card of ungdomsskoleCards) {
       for (const [direction, label, primary] of [['noToEs', 'no-es', card.es], ['esToNo', 'es-no', card.no]]) {
         const candidate = candidates.find(item => item.questionId === `mixed.vocab.${card.id}.${direction}`);
         for (const answer of getVocabularyAcceptedAnswers(card, label, primary)) {

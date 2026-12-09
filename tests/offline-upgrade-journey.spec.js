@@ -164,7 +164,7 @@ for (const viewport of [
       swBuild: navigator.serviceWorker.controller?.scriptURL
     })).catch(() => null), { timeout: 15000 }).toMatchObject({
       build: 'test-deploy-2',
-      cssVersion: '2026-12-04-ux4',
+      cssVersion: '2026-12-09-vianegativa',
       guard: null
     });
     await page.waitForTimeout(250);
@@ -293,16 +293,7 @@ for (const viewport of [
     await expect(page.locator('#verbExerciseArea .session-complete')).toBeVisible();
     await page.locator('#verbExerciseArea').getByRole('button', { name: '← Tilbake' }).click();
 
-    // 7. Attempt uncached audio offline in Uttale and Lytteøvelser -> calm Norwegian error, no TTS
-    await openNavItem(page, '#navPronunciation');
-    await expect(page.locator('#pronunciationPage')).toBeVisible();
-    await page.locator('[data-pron-start]').first().click();
-    await page.locator('[data-pron-play="word"]').click();
-    await expect(page.locator('#pronunciationAudioStatus.pron-status-error')).toContainText(
-      'Lydopptaket er ikke tilgjengelig. Koble til nettet og prøv igjen, eller velg en annen øvelse.'
-    );
-    await page.locator('[data-pron-action="exit"]').click();
-
+    // 7. Attempt uncached audio offline in Lytteøvelser -> calm Norwegian error, no TTS
     await openNavItem(page, '#navDictation');
     await expect(page.locator('#dictationPage')).toBeVisible();
     await page.evaluate(() => startListeningStory('carmen-madrid-a0'));
@@ -346,7 +337,7 @@ for (const viewport of [
 
     expect(finalState.studentName).toBe('Eksisterende Elev');
     expect(finalState.build).toBe('test-deploy-2');
-    expect(finalState.cssVersion).toBe('2026-12-04-ux4');
+    expect(finalState.cssVersion).toBe('2026-12-09-vianegativa');
     expect(finalState.healGuard).toBeNull();
     expect(finalState.overflow).toBe(false);
     expect(finalState.historyLength).toBeGreaterThanOrEqual(5);
@@ -385,7 +376,7 @@ test('missing stylesheet (503) heals once when recovered and never reload-loops 
     guard: sessionStorage.getItem('spansk123_cssHealAttempt')
   }))).toEqual({
     hasSheet: true,
-    cssVersion: '2026-12-04-ux4',
+    cssVersion: '2026-12-09-vianegativa',
     guard: null
   });
 

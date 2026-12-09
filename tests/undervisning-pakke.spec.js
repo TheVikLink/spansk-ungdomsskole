@@ -39,7 +39,8 @@ for (const viewport of [
       await page.goto(`${server.url}/undervisning/`);
 
       await expect(page.getByRole('heading', { name: 'Undervisningstimer i spansk' })).toBeVisible();
-      await expect(page.locator('main')).toContainText('Skolepakke med Feide');
+      await expect(page.locator('main')).toContainText('skolekode uten elevkontoer');
+      await expect(page.locator('main')).not.toContainText('Skolepakke med Feide');
       await expect(page.locator('main')).not.toContainText('Undervisningspakken');
       await expect(page.locator('main')).not.toContainText('3 490');
       await expect(page.locator('.catalog-section h2').first()).toHaveText('Gratis prøvetimer');

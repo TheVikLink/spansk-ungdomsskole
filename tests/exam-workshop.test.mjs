@@ -186,12 +186,8 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
     );
   }
   const laererHtml = await readFile('laerer/index.html', 'utf8');
-  const compassSectionMatch = laererHtml.match(/<section class="compass-proof"[\s\S]*?<\/section>/i);
-  assert.ok(compassSectionMatch, 'expected compass-proof section in laerer/index.html');
-  const compassSectionText = compassSectionMatch[0].toLowerCase();
-  assert.equal(compassSectionText.includes('gerundium'), false, 'laerer/index.html compass-proof must not mention gerundium');
-  assert.equal(compassSectionText.includes('jugando'), false, 'laerer/index.html compass-proof must not contain jugando');
-  assert.equal(compassSectionText.includes('tocando'), false, 'laerer/index.html compass-proof must not contain tocando');
+  assert.equal(laererHtml.includes('compass-proof'), false, 'laerer/index.html should stay decoupled from Eksamensverkstedet');
+  assert.equal(/Skolepakke med Feide/i.test(laererHtml), false, 'laerer/index.html should not promote Feide/DBA package');
 
   for (const file of ['eksamen/exam-data.js', 'eksamen/eksamen.js', 'eksamen/index.html', 'laerer/index.html']) {
     const content = await readFile(file, 'utf8');

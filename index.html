@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spansk på 1-2-3 | Spansk læringsapp for ungdomsskolen og VGS</title>
-    <meta name="description" content="Interaktiv spansk læringsapp med smart repetisjon (SM-2) for ungdomsskolen (8.–10. trinn) og VGS Spansk I, II og III. Gratis øving uten innlogging med gloser, verb, grammatikk, lytting, uttale, Eksamensverkstedet og 46 undervisningstimer.">
-    <meta name="keywords" content="Spansk på 1-2-3, spansk læringsapp, smart repetisjon, spansk ungdomsskole, spansk nivå 1, spansk nivå 2, spansk nivå 3, spansk gloser, spansk grammatikk, spansk verbøving, undervisningstimer i spansk">
+    <title>Spansk på 1-2-3 | Ungdomsskole (8.–10. trinn)</title>
+    <meta name="description" content="Enkel spansk øvingsapp med smart repetisjon (SM-2) for ungdomsskolen (8.–10. trinn). Øv på gloser med spansk lyd, tre kjernetider i verb, grammatikk, lytting og Preposisjonsjakt uten innlogging, med 1-klikks lagring til Google Drive eller OneDrive.">
+    <meta name="keywords" content="Spansk på 1-2-3, spansk ungdomsskole, spansk 8. trinn, spansk 9. trinn, spansk 10. trinn, smart repetisjon, spansk gloser, spansk grammatikk, spansk verbøving, undervisningstimer i spansk">
     <link rel="canonical" href="https://www.spansk123.no/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Spansk på 1-2-3">
     <meta property="og:locale" content="nb_NO">
     <meta property="og:url" content="https://www.spansk123.no/">
-    <meta property="og:title" content="Spansk på 1-2-3 | Spansk læringsapp for ungdomsskolen og VGS">
-    <meta property="og:description" content="Gratis spansk øvingsapp med smart repetisjon (SM-2) uten innlogging for ungdomsskolen og VGS Spansk I, II og III, med Kapittel-QR, Eksamensverkstedet og 46 undervisningstimer.">
+    <meta property="og:title" content="Spansk på 1-2-3 | Spansk for ungdomsskolen (8.–10. trinn)">
+    <meta property="og:description" content="Enkel spansk øvingsapp med smart repetisjon (SM-2) for ungdomsskolen uten innlogging, med 1-klikks Google Drive/OneDrive-lagring, Kapittel-QR og 46 undervisningstimer.">
     <meta property="og:image" content="https://www.spansk123.no/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Spansk på 1-2-3 – spansk læringsapp med smart repetisjon for ungdomsskolen og VGS">
+    <meta property="og:image:alt" content="Spansk på 1-2-3 – spansk øvingsapp med smart repetisjon for ungdomsskolen">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="724ae8fa16e53ac9">
+    <meta name="app-build" content="4f234ca9035d7362">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -63,9 +63,6 @@
             "smart repetisjon",
             "spansk læringsapp",
             "spansk ungdomsskole",
-            "spansk nivå I videregående",
-            "spansk nivå II videregående",
-            "spansk nivå III videregående",
             "undervisningstimer i spansk"
           ]
         },
@@ -88,8 +85,8 @@
           "inLanguage": ["nb", "es"],
           "url": "https://www.spansk123.no/",
           "image": "https://www.spansk123.no/og-image.png",
-          "description": "Interaktiv spansk læringsapp med smart repetisjon (SM-2) for ungdomsskolen (8.–10. trinn) og VGS Spansk I, II og III, med Kapittel-QR til egen lærebok, Eksamensverkstedet og 46 ferdige 45-minutters undervisningstimer.",
-          "keywords": "Spansk på 1-2-3, spansk læringsapp, smart repetisjon, spansk ungdomsskole, spansk nivå 1, spansk nivå 2, spansk nivå 3, spansk gloser, spansk grammatikk, spansk verbøving",
+          "description": "Enkel spansk øvingsapp med smart repetisjon (SM-2) for ungdomsskolen (8.–10. trinn), med 1-klikks Google Drive/OneDrive-lagring, Kapittel-QR og 46 ferdige 45-minutters undervisningstimer.",
+          "keywords": "Spansk på 1-2-3, spansk ungdomsskole, smart repetisjon, spansk gloser, spansk grammatikk, spansk verbøving",
           "author": {
             "@id": "https://www.spansk123.no/#organization"
           },
@@ -106,10 +103,10 @@
             },
             {
               "@type": "Offer",
-              "name": "Skolepakke med Feide (inkludert 46 undervisningstimer)",
+              "name": "Skolelisens for ungdomsskolen (46 undervisningstimer med skolekode)",
               "price": "4995",
               "priceCurrency": "NOK",
-              "url": "https://www.spansk123.no/school"
+              "url": "https://www.spansk123.no/undervisning/"
             }
           ]
         }
@@ -122,76 +119,43 @@
     <!-- Welcome Screen -->
     <div id="welcomeScreen" class="login-screen">
         <h1 class="login-title">Spansk på 1-2-3</h1>
-        <p class="login-subtitle">Gratis spanskøving uten innlogging. Fremgangen lagres lokalt på enheten din.</p>
+        <p class="login-subtitle">Enkel spanskøving for ungdomsskolen (8.–10. trinn) uten innlogging.</p>
 
         <section id="cultureWelcomeContext" aria-label="Valgt kulturopplegg" hidden></section>
 
         <div id="welcomeForm">
             <div id="welcomeTrackPicker" class="welcome-track-picker" role="group" aria-labelledby="welcomeTrackLabel">
-                <p id="welcomeTrackLabel" class="welcome-track-label">Hvor starter du?</p>
+                <p id="welcomeTrackLabel" class="welcome-track-label">Hvilket trinn går du på?</p>
                 <div class="welcome-track-grid">
                     <button type="button" class="welcome-track-card is-selected" data-welcome-track="a0" aria-pressed="true" onclick="selectWelcomeTrack('a0')">
-                        <strong>8. trinn eller helt ny</strong>
-                        <span>Nivå A0, nybegynner</span>
+                        <strong>8. trinn (nybegynner)</strong>
+                        <span>Nivå A0, helt ny i spansk</span>
                     </button>
                     <button type="button" class="welcome-track-card" data-welcome-track="a1" aria-pressed="false" onclick="selectWelcomeTrack('a1')">
                         <strong>9.–10. trinn</strong>
-                        <span>Nivå A1, ungdomsskole</span>
-                    </button>
-                    <button type="button" class="welcome-track-card" data-welcome-track="vgs1" aria-pressed="false" onclick="selectWelcomeTrack('vgs1')">
-                        <strong>VGS Spansk I</strong>
-                        <span>Nivå A1–A2, videregående</span>
-                    </button>
-                    <button type="button" class="welcome-track-card" data-welcome-track="vgs2" aria-pressed="false" onclick="selectWelcomeTrack('vgs2')">
-                        <strong>VGS Spansk II</strong>
-                        <span>Nivå A2, videregående</span>
-                    </button>
-                    <button type="button" class="welcome-track-card" data-welcome-track="vgs3" aria-pressed="false" onclick="selectWelcomeTrack('vgs3')">
-                        <strong>VGS Spansk III</strong>
-                        <span>Nivå B1, utvidede tider og konjunktiv</span>
+                        <span>Grunnleggende spansk (A1)</span>
                     </button>
                 </div>
             </div>
 
             <label for="studentNameInput" class="sr-only">Fornavn eller elevkode</label>
-            <input type="text" id="studentNameInput" class="login-input" placeholder="Navn eller elevkode" maxlength="50">
+            <input type="text" id="studentNameInput" class="login-input" placeholder="Fornavn eller elevkode (valgfritt)" maxlength="50">
             <button type="button" class="login-btn login-btn-primary" onclick="startApp()">Start øving</button>
-            <button type="button" id="welcomeDiagnosisBtn" class="login-btn login-btn-outline" onclick="startAppWithDiagnosis()">Ta 3-minutters nivåsjekk</button>
-            <p class="login-hint mt-2">Navn er valgfritt. Det lagres bare i nettleseren og står i den lokale oppsummeringen.</p>
-
-            <section id="welcomeMadrigalPreview" class="welcome-madrigal-card" aria-labelledby="welcomeMadrigalTitle"></section>
 
             <div id="welcomeSecondarySection" class="welcome-secondary-section mt-4">
-                <div class="login-divider">Har du brukt appen før?</div>
-                <button type="button" class="login-btn login-btn-secondary" onclick="importProgressFile()">Importer fremgang fra fil</button>
-                <details class="login-hint mt-2">
-                    <summary>Om sikkerhetskopi og bytte av enhet</summary>
-                    <p class="mt-1">
-                        Støtter både ny og gammel versjon av appen. Hvis nettleserdata slettes, kan fremgangen bare hentes tilbake fra en sikkerhetskopi. Elevkoden gjenoppretter ikke data. Velg «Importer fremgang fra fil» på denne eller en ny enhet.
-                    </p>
-                </details>
-                <details class="login-hint mt-3">
-                    <summary>For lærere, eksamen og undervisningstimer</summary>
-                    <div class="welcome-quick-links" aria-label="Snarveier for lærere og eksamen">
-                        <a class="welcome-quick-card" href="eksamen/index.html">
-                            <strong>Eksamensverkstedet</strong>
-                            <span>10. trinn muntlig, VGS I og VGS II</span>
-                        </a>
-                        <a class="welcome-quick-card" href="laerer/index.html">
-                            <strong>For spansklærere</strong>
-                            <span>Oversikt etter klassetrinn, QR-gloser og 1-klikks demo</span>
-                        </a>
-                        <a class="welcome-quick-card" href="undervisning/index.html">
-                            <strong>46 undervisningstimer</strong>
-                            <span>45-min opplegg med lyd og A/B-kort</span>
-                        </a>
-                    </div>
-                </details>
-                <p class="login-hint mt-2">
-                    <a href="laerer/index.html">Spansklærer? Gå til lærersiden</a>
+                <div class="login-divider">Har du øvd før eller fått nullstilt Chromebook?</div>
+                <button type="button" id="welcomeCloudOpenBtn" class="login-btn login-btn-outline" onclick="openProgressFromCloudDrive()">
+                    <span aria-hidden="true">📂</span> Hent fremgang fra Google Drive eller OneDrive
+                </button>
+                <p class="cloud-backup-status" role="status" aria-live="polite" data-cloud-backup-status></p>
+                <p class="login-hint mt-1">
+                    Fremgangen lagres lokalt på enheten og sendes aldri til oss. Lagre i din egen Drive eller OneDrive med ett klikk etter hver økt.
+                </p>
+                <p class="login-hint mt-4">
+                    <a href="laerer/index.html">For spansklærere</a> &nbsp;|&nbsp; <a href="undervisning/index.html">46 undervisningstimer</a>
                 </p>
                 <p class="login-hint mt-2">
-                    <a href="/school">Skolepakke med Feide</a> &nbsp;|&nbsp; <a href="/about">Om oss</a> &nbsp;|&nbsp; <a href="/contact">Kontakt</a> &nbsp;|&nbsp; <a href="/privacy">Personvern</a> &nbsp;|&nbsp; <a href="/besoksstatistikk.html">Besøksstatistikk</a>
+                    <a href="/about">Om oss</a> &nbsp;|&nbsp; <a href="/contact">Kontakt</a> &nbsp;|&nbsp; <a href="/privacy">Personvern</a> &nbsp;|&nbsp; <a href="/besoksstatistikk.html">Besøksstatistikk</a>
                 </p>
             </div>
         </div>
@@ -211,27 +175,13 @@
         <nav class="nav-bar" aria-label="Hovedmeny">
             <div class="nav-brand">Spansk på 1-2-3</div>
             <div class="nav-links">
-                <button class="nav-link" onclick="showPage('home')" id="navHome">Øv</button>
-                <details class="nav-more" id="navExploreMenu">
-                    <summary id="navExploreSummary">Utforsk <span class="nav-more-hint" id="navExploreHint">Gloser, verb og flere øvelser</span></summary>
-                    <div class="nav-more-links" role="group" aria-label="Utforsk øvingsområder">
-                        <button class="nav-link" onclick="showPage('vocab')" id="navVocab">Gloser</button>
-                        <button class="nav-link" onclick="showPage('verbs')" id="navVerbs">Verb</button>
-                        <button class="nav-link" onclick="showPage('grammar')" id="navGrammar">Grammatikk</button>
-                        <button class="nav-link" onclick="showPage('dictation')" id="navDictation">Lytteøvelser</button>
-                        <button class="nav-link" onclick="showPage('pronunciation')" id="navPronunciation"><span aria-hidden="true">🔊</span> Uttale</button>
-                        <button class="nav-link" onclick="showPage('games')" id="navGames">Spill</button>
-                        <button class="nav-link homework-nav" onclick="showPage('homework')" id="navHomework">Lekse</button>
-                        <a class="nav-link nav-exam-link" id="navExam" href="eksamen/index.html">Eksamensverkstedet <span class="nav-exam-badge" id="navExamBadge" hidden>Anbefalt for VGS</span></a>
-                    </div>
-                </details>
-                <button class="nav-link" onclick="showPage('brainmap')" id="navBrainmap">Mitt nivå</button>
+                <button type="button" class="nav-link" onclick="showPage('home')" id="navHome">Øv</button>
+                <button type="button" class="nav-link" onclick="showPage('brainmap')" id="navBrainmap">Min fremgang</button>
             </div>
             <div class="user-info" id="userInfo">
-                <button type="button" id="practiceLevelPill" class="practice-level-pill" onclick="showSettings('level')" aria-label="Aktivt nivå: Ungdomsskole (A0–A1). Endre nivå">Nivå: Ungdomsskole</button>
                 <a class="nav-teacher-link" id="navTeacher" href="laerer/index.html">For lærere</a>
                 <span class="user-name" id="userName"></span>
-                <button class="logout-btn" onclick="showSettings()" title="Innstillinger" aria-label="Innstillinger">Innstillinger</button>
+                <button type="button" class="logout-btn" onclick="showSettings()" title="Innstillinger" aria-label="Innstillinger">Innstillinger</button>
             </div>
         </nav>
 
@@ -250,9 +200,9 @@
             <!-- Settings View -->
             <div id="vocabSettings">
                 <div class="page-header">
-                    <h2>📚 Gloselæring</h2>
-                    <p>Lær ordforråd med repetisjon over tid – begge veier!</p>
-                    <p class="practice-level-notice" data-practice-level-status>Viser innhold for <strong>Ungdomsskole (A0–A1)</strong>. <button type="button" class="btn-link-inline" onclick="showSettings('level')">Endre nivå</button></p>
+                    <div class="subpage-back-row"><button type="button" class="btn btn-sm btn-outline" onclick="showPage('home')">← Tilbake til Øv</button></div>
+                    <h2>📚 Gloser</h2>
+                    <p>Lær ordforråd med smart repetisjon over tid – begge veier!</p>
                 </div>
 
                 <section class="recognition-launcher" aria-labelledby="recognitionLaunchTitle">
@@ -462,8 +412,8 @@
         <!-- ==================== -->
         <div id="brainmapPage" class="panel hidden">
             <div class="page-header">
-                <h2>🧠 Kunnskapskart</h2>
-                <p>Se svarene dine på øvde oppgaver og velg neste mål. Fargene er øvingsforslag, ikke en sikker vurdering av hele ferdigheten.</p>
+                <h2>📊 Min fremgang</h2>
+                <p>Følg med på ukens øving, vis oppsummering til læreren og lagre fremgangen i Google Drive eller OneDrive.</p>
             </div>
             <div id="brainmapContent"></div>
         </div>
@@ -475,9 +425,9 @@
             <!-- Verb Settings View -->
             <div id="verbSettings">
                 <div class="page-header">
-                    <h2>🏃 Verbbøying</h2>
-                    <p id="verbPageSubtitle">Øv på å bøye verb i presens, fremtid og presens perfektum</p>
-                    <p class="practice-level-notice" data-practice-level-status>Viser innhold for <strong>Ungdomsskole (A0–A1)</strong>. <button type="button" class="btn-link-inline" onclick="showSettings('level')">Endre nivå</button></p>
+                    <div class="subpage-back-row"><button type="button" class="btn btn-sm btn-outline" onclick="showPage('home')">← Tilbake til Øv</button></div>
+                    <h2>🏃 Verb</h2>
+                    <p id="verbPageSubtitle">Øv på å bøye verb i presens, fremtid (ir a) og presens perfektum</p>
                 </div>
 
                 <section class="recommended-practice" aria-labelledby="recommendedVerbPracticeTitle">
@@ -497,7 +447,7 @@
                                 <button class="tense-btn active" data-tense="presente" data-min-level="A1" onclick="selectTense('presente')" id="tensePresente">Presens</button>
                                 <button class="tense-btn" data-tense="futuro" data-min-level="A1" onclick="selectTense('futuro')" id="tenseFuturo">Fremtid (ir a)</button>
                                 <button class="tense-btn" data-tense="perfecto" data-min-level="A1" onclick="selectTense('perfecto')" id="tensePerfecto">Presens perfektum</button>
-                                <button class="tense-btn" data-tense="gerundio" data-min-level="A1" onclick="selectTense('gerundio')" id="tenseGerundio">Gerundium</button>
+                                <button class="tense-btn" data-tense="gerundio" data-min-level="A1" onclick="selectTense('gerundio')" id="tenseGerundio" hidden>Gerundium</button>
                                 <button class="tense-btn" data-tense="indefinido" data-min-level="A2" onclick="selectTense('indefinido')" id="tenseIndefinido" hidden>Preteritum (indefinido)</button>
                                 <button class="tense-btn" data-tense="imperfecto" data-min-level="A2" onclick="selectTense('imperfecto')" id="tenseImperfecto" hidden>Imperfektum (imperfecto)</button>
                                 <button class="tense-btn" data-tense="futuroSimple" data-min-level="B1" onclick="selectTense('futuroSimple')" id="tenseFuturoSimple" hidden>Fremtid (futuro simple)</button>
@@ -596,9 +546,9 @@
             <!-- Grammar Topic Selection -->
             <div id="grammarSettings">
                 <div class="page-header">
+                    <div class="subpage-back-row"><button type="button" class="btn btn-sm btn-outline" onclick="showPage('home')">← Tilbake til Øv</button></div>
                     <h2>📖 Grammatikk</h2>
-                    <p>Lær grammatikkregler med adaptive øvelser</p>
-                    <p class="practice-level-notice" data-practice-level-status>Viser innhold for <strong>Ungdomsskole (A0–A1)</strong>. <button type="button" class="btn-link-inline" onclick="showSettings('level')">Endre nivå</button></p>
+                    <p>Korte grammatikkregler og øvelser for ungdomsskolen</p>
                 </div>
 
                 <div id="grammarLessonCatalog" class="grammar-lesson-links" aria-label="Grammatikkleksjoner"></div>
@@ -789,11 +739,14 @@
         <section id="pronunciationPage" class="panel hidden" aria-label="Uttaleskolen"></section>
         <div id="dictationPage" class="panel hidden">
             <div id="listeningOverview">
-                <div class="page-header"><h2>🎧 Lyttehistorier</h2><p>Lytt til en litt lengre historie før du svarer på spørsmålene.</p></div>
-                <p class="practice-level-notice" data-practice-level-status></p>
+                <div class="page-header">
+                    <div class="subpage-back-row"><button type="button" class="btn btn-sm btn-outline" onclick="showPage('home')">← Tilbake til Øv</button></div>
+                    <h2>🎧 Lytting</h2>
+                    <p>Lytt til spanske historier for ungdomsskolen og svar på spørsmålene.</p>
+                </div>
                 <div id="listeningStoryList" class="dictation-story-list"></div>
             </div>
-            <div id="dictationOverview">
+            <div id="dictationOverview" class="hidden" hidden>
                 <div class="page-header"><h2>✍️ Diktat</h2><p>Lytt til korte setninger og skriv det du hører.</p></div>
                 <div class="dictation-filters">
                     <label>Nivå <select id="dictationLevelFilter" onchange="renderDictationOverview()"><option value="all">Alle nivåer</option><option>A0</option><option>A1</option><option>A1+</option></select></label>
@@ -963,8 +916,9 @@
             <!-- Prepo Invaders Setup -->
             <div id="prepoInvadersSetup" class="hidden">
                 <div class="page-header">
+                    <div class="subpage-back-row"><button type="button" class="btn btn-sm btn-outline" onclick="showPage('home')">← Tilbake til Øv</button></div>
                     <h2>🧭 Preposisjonsjakt</h2>
-                    <p>Øv på spanske preposisjoner før de lander</p>
+                    <p>Skyt riktig spansk preposisjon før den lander!</p>
                 </div>
 
                 <div class="game-setup-section">
@@ -992,7 +946,6 @@
 
                 <div class="button-group mt-6">
                     <button class="btn btn-primary btn-large" onclick="startPrepoInvaders()">🚀 Start spillet!</button>
-                    <button class="btn btn-secondary" onclick="showGamesMenu()">← Tilbake</button>
                 </div>
             </div>
 
@@ -1068,8 +1021,9 @@
                     <div class="button-group">
                         <button class="btn btn-primary btn-large" onclick="startPrepoInvaders()">🔄 Spill igjen</button>
                         <button class="btn btn-secondary" onclick="showGameSetup('prepo-invaders')">⚙️ Se info</button>
-                        <button class="btn btn-outline" onclick="showGamesMenu()">← Tilbake til spill</button>
+                        <button class="btn btn-outline" onclick="showPage('home')">← Tilbake til Øv</button>
                     </div>
+                    <div id="prepoBackupPrompt" class="mt-4"></div>
                 </div>
             </div>
 
@@ -1275,8 +1229,8 @@
         </div>
         </main>
         <footer class="app-footer" aria-label="Bunnlenker">
-            <a href="undervisning/index.html">Undervisningstimer</a>
-            <a href="/school">Skolepakke med Feide</a>
+            <a href="laerer/index.html">For lærere</a>
+            <a href="undervisning/index.html">46 undervisningstimer</a>
             <a href="/about">Om oss</a>
             <a href="/contact">Kontakt</a>
             <a href="/privacy">Personvern</a>
@@ -5157,7 +5111,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         function submitListeningStoryAnswer(){ const state=listeningState, question=state?.story?.questions[state.questionIndex]; if(!question||!state.selectedOptionId||state.submitted)return; state.submitted=true; state.answers[state.questionIndex]=state.selectedOptionId; const correct=state.selectedOptionId===question.correctOptionId, answer=question.options.find(option=>option.id===question.correctOptionId); const feedback=document.getElementById('listeningStoryFeedback'); feedback.innerHTML=`<strong>${correct?'Riktig':'Ikke helt'}</strong><p>Riktig svar: ${escapeHtml(answer.text)}</p><p>${escapeHtml(question.explanation)}</p>`; feedback.classList.remove('hidden'); document.querySelectorAll('input[name="listeningStoryAnswer"]').forEach(input=>input.disabled=true); const button=document.getElementById('listeningStoryCheckBtn'); button.textContent=state.questionIndex===state.story.questions.length-1?'Se resultatet':'Neste spørsmål'; button.onclick=nextListeningStoryQuestion; button.removeAttribute('disabled'); }
         function nextListeningStoryQuestion(){ if(!listeningState?.submitted)return; document.querySelector('#listeningExercise audio')?.pause(); if(listeningState.questionIndex<listeningState.story.questions.length-1){ listeningState.questionIndex++; listeningState.selectedOptionId=''; renderListeningStoryQuestion(); } else renderListeningStoryCompletion(); }
         function renderListeningStoryCompletion(){ const state=listeningState, correct=state.answers.filter((answer,index)=>answer===state.story.questions[index].correctOptionId).length; homeFeedStarted.set(`listening:${state.story.id}`, Date.now()); if (activeHomeFeedCard && activeHomeFeedCard.session === practiceSessions.listening) checkpointPracticeSession('listening', state.answers.length, correct, null, true, false, state.story.questions.length); if (activeSessionType === 'listening') activeSessionType = null; document.getElementById('listeningExercise').innerHTML=`<div class="completion-screen mx-auto max-w-5xl px-4 py-8 sm:px-8"><div class="study-header"><button class="btn btn-outline btn-sm" onclick="endListeningStory()">✕ Tilbake</button></div><h2>Lytteforståelsen er ferdig!</h2><p id="listeningStoryResult" aria-live="polite">Du fikk ${correct} av ${state.story.questions.length} riktige.</p>${renderHomeFeedResult('listening')}<details id="listeningStoryTextSupport"><summary>Vis tekststøtte og oversettelse</summary><div class="completion-reading"><section><h3>Spansk tekst</h3><p>${escapeHtml(state.story.transcript)}</p></section><section><h3>Norsk oversettelse</h3><p>${escapeHtml(state.story.translation)}</p></section></div></details></div>`; syncPracticeSessionBodyClass(); }
-        function endListeningStory(){ if (activeHomeFeedCard?.area === 'listening') activeHomeFeedCard = null; document.querySelector('#listeningExercise audio')?.pause(); listeningState=null; if(activeSessionType==='listening') activeSessionType=null; document.getElementById('listeningExercise').replaceChildren(); document.getElementById('listeningExercise').classList.add('hidden'); document.getElementById('listeningOverview').classList.remove('hidden'); document.getElementById('dictationOverview').classList.remove('hidden'); renderListeningOverview(); syncPracticeSessionBodyClass(); }
+        function endListeningStory(){ if (activeHomeFeedCard?.area === 'listening') activeHomeFeedCard = null; document.querySelector('#listeningExercise audio')?.pause(); listeningState=null; if(activeSessionType==='listening') activeSessionType=null; document.getElementById('listeningExercise').replaceChildren(); document.getElementById('listeningExercise').classList.add('hidden'); document.getElementById('listeningOverview').classList.remove('hidden'); renderListeningOverview(); syncPracticeSessionBodyClass(); }
         function dictationAudioErrorMarkup() {
             return '<p id="dictationAudioError" class="hidden" role="alert">Lyden er ikke tilgjengelig. Koble til internett og prøv igjen, eller velg en historie du har lastet ned. <button class="btn btn-outline btn-sm" onclick="retryDictationAudio()">Prøv lyden igjen</button></p>';
         }
@@ -32826,10 +32780,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         function normalizePracticeLevel(value) {
             const raw = String(value || '').trim().toLowerCase();
             if (!raw) return null;
-            if (raw === 'ungdomsskole' || raw === 'a0-a1' || raw === 'a0_a1' || raw === 'a0' || raw === 'a1') return 'ungdomsskole';
-            if (raw === 'vgs1' || raw === 'vgs-1' || raw === 'a1-a2' || raw === 'a1_a2') return 'vgs1';
-            if (raw === 'vgs2' || raw === 'vgs-2' || raw === 'a2') return 'vgs2';
-            if (raw === 'vgs3' || raw === 'vgs-3' || raw === 'b1' || raw === 'b1-b2' || raw === 'b1_b2' || raw === 'b2') return 'vgs3';
+            if (raw === 'ungdomsskole' || raw === 'a0-a1' || raw === 'a0_a1' || raw === 'a0' || raw === 'a1'
+                || raw === 'vgs1' || raw === 'vgs-1' || raw === 'a1-a2' || raw === 'a1_a2'
+                || raw === 'vgs2' || raw === 'vgs-2' || raw === 'a2'
+                || raw === 'vgs3' || raw === 'vgs-3' || raw === 'b1' || raw === 'b1-b2' || raw === 'b1_b2' || raw === 'b2') {
+                return 'ungdomsskole';
+            }
             return null;
         }
 
@@ -32872,19 +32828,21 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             return 'A0';
         }
 
-        function getStarterBand(level = getPracticeLevel()) {
-            if (level === 'vgs3') return 'B1';
-            if (level === 'vgs2' || level === 'vgs1') return 'A2';
+        function getStarterBand() {
             try {
                 const stored = normalizeStarterBand(localStorage.getItem(STARTER_BAND_KEY));
-                return stored === 'A1' ? 'A1' : 'A0';
+                if (stored === 'A1' || stored === 'A2' || stored === 'B1') return 'A1';
+                const storedLevel = String(localStorage.getItem(PRACTICE_LEVEL_KEY) || '').trim().toLowerCase();
+                if (/^(?:vgs|a2|b1|b2)/.test(storedLevel)) return 'A1';
+                return 'A0';
             } catch {
                 return 'A0';
             }
         }
 
         function setStarterBand(band, { persist = true } = {}) {
-            const normalized = normalizeStarterBand(band) || 'A0';
+            const raw = normalizeStarterBand(band);
+            const normalized = (raw === 'A1' || raw === 'A2' || raw === 'B1') ? 'A1' : 'A0';
             if (persist) {
                 try { localStorage.setItem(STARTER_BAND_KEY, normalized); } catch {}
             }
@@ -33327,22 +33285,18 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         const WELCOME_TRACKS = {
             a0: { level: 'ungdomsskole', starterBand: 'A0' },
-            a1: { level: 'ungdomsskole', starterBand: 'A1' },
-            vgs1: { level: 'vgs1', starterBand: 'A2' },
-            vgs2: { level: 'vgs2', starterBand: 'A2' },
-            vgs3: { level: 'vgs3', starterBand: 'B1' }
+            a1: { level: 'ungdomsskole', starterBand: 'A1' }
         };
 
         const WELCOME_TRACK_ALIASES = {
-            a2: 'vgs2',
-            b1: 'vgs3'
+            vgs1: 'a1',
+            vgs2: 'a1',
+            vgs3: 'a1',
+            a2: 'a1',
+            b1: 'a1'
         };
 
         function getActiveWelcomeTrackId() {
-            const level = getPracticeLevel();
-            if (level === 'vgs3') return 'vgs3';
-            if (level === 'vgs2') return 'vgs2';
-            if (level === 'vgs1') return 'vgs1';
             return getStarterBand('ungdomsskole') === 'A1' ? 'a1' : 'a0';
         }
 
@@ -33416,13 +33370,17 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         function showSettings(focusSection = null) {
             Pronunciation.clearRecording();
             stopApprovedWordAudio();
-            const currentLevel = getPracticeLevel();
-            const levelOptionsHtml = Object.values(PRACTICE_LEVELS).map(item => `
+            const currentBand = getStarterBand('ungdomsskole');
+            const gradeChoices = [
+                { id: 'A0', label: '8. trinn (nybegynner)', desc: 'Helt fra start (A0) med de vanligste ordene og setningene.' },
+                { id: 'A1', label: '9.–10. trinn', desc: 'Ungdomsskole (A1) med hverdagstemaer, tre kjernetider i verb og grammatikk.' }
+            ];
+            const levelOptionsHtml = gradeChoices.map(item => `
                 <label class="settings-level-option">
-                    <input type="radio" name="settingsPracticeLevel" value="${item.id}"${currentLevel === item.id ? ' checked' : ''}>
+                    <input type="radio" name="settingsStarterBand" value="${item.id}"${currentBand === item.id ? ' checked' : ''}>
                     <span>
                         <strong>${escapeHtml(item.label)}</strong>
-                        <span class="settings-level-desc">${escapeHtml(item.description)}</span>
+                        <span class="settings-level-desc">${escapeHtml(item.desc)}</span>
                     </span>
                 </label>
             `).join('');
@@ -33436,9 +33394,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     </div>
                     <label for="settingsNameInput" class="mb-2 block text-gray-700">Fornavn eller elevkode:</label>
                     <input type="text" id="settingsNameInput" value="${escapeHtml(studentName).replaceAll('"', '&quot;')}" placeholder="Fornavn eller elevkode">
-                    <p class="login-hint mt-2 text-xs">Lagres lokalt og står i oppsummeringer og fremgangsfiler. Koden er ikke en konto og gjenoppretter ikke slettede data. Bruk samme nettleser, eller importer sikkerhetskopien på en ny enhet.</p>
+                    <p class="login-hint mt-2 text-xs">Lagres bare lokalt på enheten og står i oppsummeringer og fremgangsfiler. Ingen data sendes til oss.</p>
                     <fieldset class="settings-level-fieldset" id="settingsLevelFieldset">
-                        <legend>Velg nivå</legend>
+                        <legend>Klassetrinn</legend>
                         ${levelOptionsHtml}
                     </fieldset>
                     <label class="setting-checkbox-row mt-4">
@@ -33449,13 +33407,14 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         <button class="btn btn-primary" onclick="saveSettings()">Lagre</button>
                         <button class="btn btn-secondary" onclick="closeSettings()">Avbryt</button>
                     </div>
-                    <details class="mt-4">
-                        <summary class="text-sm font-medium text-gray-700 cursor-pointer">💾 Sikkerhetskopi av lokal fremgang</summary>
-                        <div class="button-group mt-3">
-                            <button type="button" class="btn btn-secondary btn-sm" onclick="exportAllProgress()">📥 Last ned fremgang</button>
-                            <button type="button" class="btn btn-secondary btn-sm" onclick="importProgressFile()">📂 Importer fremgang</button>
+                    <div class="mt-4">
+                        <p class="text-sm font-semibold text-gray-800 mb-2">☁️ Lagring i Google Drive eller OneDrive</p>
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="saveProgressToCloudDrive()">☁️ Sikkerhetskopier til Drive / OneDrive (1 klikk)</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="openProgressFromCloudDrive()">📂 Hent fremgang</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="exportAllProgress()">📥 Last ned JSON</button>
                         </div>
-                    </details>
+                    </div>
                     <hr class="my-5 border-0 border-t border-gray-200">
                     <button class="btn btn-outline w-full mb-3" onclick="closeSettings(); showFeedbackView();">📢 Tilbakemeldinger</button>
                     <button class="btn btn-outline w-full text-red-500" onclick="resetAllData()">🗑️ Slett all data</button>
@@ -33465,7 +33424,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             setupSettingsModalAccessibility(
                 modal,
                 'settingsDialogTitle',
-                focusSection === 'level' ? 'input[name="settingsPracticeLevel"]:checked' : '#settingsNameInput'
+                focusSection === 'level' ? 'input[name="settingsStarterBand"]:checked' : '#settingsNameInput'
             );
         }
 
@@ -33520,9 +33479,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             if (audioToggle) {
                 setCorrectAnswerAudioEnabled(audioToggle.checked);
             }
-            const selectedLevel = document.querySelector('input[name="settingsPracticeLevel"]:checked')?.value;
-            if (selectedLevel) {
-                setPracticeLevel(selectedLevel);
+            const selectedBand = document.querySelector('input[name="settingsStarterBand"]:checked')?.value;
+            if (selectedBand) {
+                setPracticeLevel('ungdomsskole', { persist: true, refresh: true, starterBand: selectedBand });
             }
             const name = document.getElementById('settingsNameInput').value.trim();
             if (name) {
@@ -33567,6 +33526,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 'spansk123_practiceHistory',
                 ACTIVE_ASSIGNMENT_KEY,
                 LAST_EXPORT_KEY,
+                CLOUD_BACKUP_META_KEY,
                 'spansk123_oldImportDone',
                 PRACTICE_LEVEL_KEY,
                 STARTER_BAND_KEY,
@@ -33589,6 +33549,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     localStorage.removeItem(key);
                 }
             });
+            clearStoredCloudBackupHandle();
         }
 
         function renderStudentFeedbackButton(context) {
@@ -36809,8 +36770,14 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     studentName = data.studentName;
                     localStorage.setItem('spansk123_studentName', studentName);
                 }
+                const rawPracticeLevel = String(data.practiceLevel || '').trim().toLowerCase();
                 const importedPracticeLevel = normalizePracticeLevel(data.practiceLevel) || 'ungdomsskole';
-                const importedStarterBand = normalizeStarterBand(data.starterBand) || getDefaultStarterBandForLevel(importedPracticeLevel);
+                const rawImportedStarter = normalizeStarterBand(data.starterBand);
+                const importedStarterBand = (rawImportedStarter === 'A0' || rawImportedStarter === 'A1')
+                    ? rawImportedStarter
+                    : (/^(?:vgs|a2|b1|b2)/.test(rawPracticeLevel) || rawImportedStarter === 'A2' || rawImportedStarter === 'B1')
+                        ? 'A1'
+                        : 'A0';
                 setPracticeLevel(importedPracticeLevel, { persist: true, refresh: false, starterBand: importedStarterBand });
                 if (Array.isArray(data.vocabData)) {
                     localStorage.setItem('spansk123Data_v4', JSON.stringify(data.vocabData));
@@ -36977,6 +36944,493 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 };
             }
         }
+
+        const CLOUD_BACKUP_DB_NAME = 'spansk123_cloud_backup_v1';
+        const CLOUD_BACKUP_STORE = 'handles';
+        const CLOUD_BACKUP_KEY = 'primary';
+        const CLOUD_BACKUP_META_KEY = 'spansk123_cloudBackupMeta_v1';
+        const CLOUD_BACKUP_DEFAULT_FILENAME = 'spansk123-fremgang.json';
+        let activeCloudBackupHandle = null;
+
+        function supportsCloudFileSave() {
+            return typeof window !== 'undefined' && typeof window.showSaveFilePicker === 'function';
+        }
+
+        function supportsCloudFileOpen() {
+            return typeof window !== 'undefined' && typeof window.showOpenFilePicker === 'function';
+        }
+
+        function readCloudBackupMeta() {
+            try {
+                const raw = localStorage.getItem(CLOUD_BACKUP_META_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return null;
+                const fileName = typeof parsed.fileName === 'string' && parsed.fileName.trim() ? parsed.fileName.trim() : null;
+                const savedAt = typeof parsed.savedAt === 'string' && parsed.savedAt.trim() ? parsed.savedAt.trim() : null;
+                if (!fileName && !savedAt) return null;
+                return { fileName, savedAt };
+            } catch {
+                return null;
+            }
+        }
+
+        function writeCloudBackupMeta(meta) {
+            try {
+                if (!meta) {
+                    localStorage.removeItem(CLOUD_BACKUP_META_KEY);
+                    return;
+                }
+                localStorage.setItem(CLOUD_BACKUP_META_KEY, JSON.stringify({
+                    fileName: meta.fileName || CLOUD_BACKUP_DEFAULT_FILENAME,
+                    savedAt: meta.savedAt || new Date().toISOString()
+                }));
+            } catch {}
+        }
+
+        function openCloudBackupDb() {
+            return new Promise((resolve, reject) => {
+                if (typeof indexedDB === 'undefined') {
+                    resolve(null);
+                    return;
+                }
+                try {
+                    const request = indexedDB.open(CLOUD_BACKUP_DB_NAME, 1);
+                    request.onupgradeneeded = () => {
+                        const db = request.result;
+                        if (!db.objectStoreNames.contains(CLOUD_BACKUP_STORE)) {
+                            db.createObjectStore(CLOUD_BACKUP_STORE);
+                        }
+                    };
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error || new Error('Kunne ikke åpne lokal filkobling'));
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }
+
+        async function loadCloudBackupHandleRecord() {
+            if (activeCloudBackupHandle) {
+                const meta = readCloudBackupMeta();
+                return {
+                    handle: activeCloudBackupHandle,
+                    fileName: meta?.fileName || activeCloudBackupHandle.name || CLOUD_BACKUP_DEFAULT_FILENAME,
+                    savedAt: meta?.savedAt || null
+                };
+            }
+            try {
+                const db = await openCloudBackupDb();
+                if (!db) return null;
+                return await new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(CLOUD_BACKUP_STORE, 'readonly');
+                        const req = tx.objectStore(CLOUD_BACKUP_STORE).get(CLOUD_BACKUP_KEY);
+                        req.onsuccess = () => {
+                            const rec = req.result || null;
+                            if (rec?.handle) activeCloudBackupHandle = rec.handle;
+                            resolve(rec);
+                        };
+                        req.onerror = () => resolve(null);
+                        tx.oncomplete = () => db.close();
+                        tx.onabort = () => db.close();
+                    } catch {
+                        db.close();
+                        resolve(null);
+                    }
+                });
+            } catch {
+                return null;
+            }
+        }
+
+        async function saveCloudBackupHandleRecord(handle, fileName, savedAt = new Date().toISOString()) {
+            activeCloudBackupHandle = handle || null;
+            const safeName = (typeof fileName === 'string' && fileName.trim())
+                ? fileName.trim()
+                : (handle?.name || CLOUD_BACKUP_DEFAULT_FILENAME);
+            writeCloudBackupMeta({ fileName: safeName, savedAt });
+            try {
+                const db = await openCloudBackupDb();
+                if (!db) return false;
+                return await new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(CLOUD_BACKUP_STORE, 'readwrite');
+                        tx.objectStore(CLOUD_BACKUP_STORE).put({ handle, fileName: safeName, savedAt }, CLOUD_BACKUP_KEY);
+                        tx.oncomplete = () => { db.close(); resolve(true); };
+                        tx.onerror = () => { db.close(); resolve(false); };
+                        tx.onabort = () => { db.close(); resolve(false); };
+                    } catch {
+                        db.close();
+                        resolve(false);
+                    }
+                });
+            } catch {
+                return false;
+            }
+        }
+
+        async function clearStoredCloudBackupHandle() {
+            activeCloudBackupHandle = null;
+            writeCloudBackupMeta(null);
+            try {
+                const db = await openCloudBackupDb();
+                if (!db) return;
+                await new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(CLOUD_BACKUP_STORE, 'readwrite');
+                        tx.objectStore(CLOUD_BACKUP_STORE).delete(CLOUD_BACKUP_KEY);
+                        tx.oncomplete = () => { db.close(); resolve(); };
+                        tx.onerror = () => { db.close(); resolve(); };
+                        tx.onabort = () => { db.close(); resolve(); };
+                    } catch {
+                        db.close();
+                        resolve();
+                    }
+                });
+            } catch {}
+        }
+
+        function formatCloudBackupTimestamp(isoString, now = new Date()) {
+            if (!isoString) return '';
+            const parsed = new Date(isoString);
+            if (Number.isNaN(parsed.getTime())) return '';
+            const hh = String(parsed.getHours()).padStart(2, '0');
+            const mm = String(parsed.getMinutes()).padStart(2, '0');
+            const todayKey = getLocalDateString(now);
+            const dateKey = getLocalDateString(parsed);
+            if (dateKey === todayKey) return `i dag kl. ${hh}:${mm}`;
+            const yesterday = new Date(now);
+            yesterday.setDate(yesterday.getDate() - 1);
+            if (dateKey === getLocalDateString(yesterday)) return `i går kl. ${hh}:${mm}`;
+            return `${parsed.getDate()}.${parsed.getMonth() + 1}. kl. ${hh}:${mm}`;
+        }
+
+        function downloadProgressJsonBlob(jsonText, filename = CLOUD_BACKUP_DEFAULT_FILENAME) {
+            const blob = new Blob([jsonText], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+
+        function buildCloudBackupUiState() {
+            const meta = readCloudBackupMeta();
+            const fsSupported = supportsCloudFileSave();
+            const fileName = meta?.fileName || null;
+            const timeLabel = meta?.savedAt ? formatCloudBackupTimestamp(meta.savedAt) : '';
+            const lastExport = localStorage.getItem(LAST_EXPORT_KEY);
+            return { meta, fsSupported, fileName, timeLabel, lastExport };
+        }
+
+        function renderCloudBackupSessionPrompt() {
+            const { fsSupported, fileName, timeLabel } = buildCloudBackupUiState();
+            const buttonLabel = fileName
+                ? `Lagre i ${fileName} (1 klikk)`
+                : fsSupported
+                    ? 'Lagre i Google Drive eller OneDrive (1 klikk)'
+                    : 'Lagre fremgangsfil';
+            const helperText = fileName
+                ? `Koblet til filen din${timeLabel ? ` (sist lagret ${timeLabel})` : ''}. Ett klikk oppdaterer samme fil.`
+                : fsSupported
+                    ? 'Velg Google Drive eller OneDrive første gang, så oppdaterer ett klikk samme fil etter neste økt hvis Chromebooken nullstilles.'
+                    : 'Lagre en kopi i Filer, Google Drive eller OneDrive slik at fremgangen tåler nullstilling av enheten.';
+            return `
+                <section class="cloud-backup-prompt" data-cloud-backup-prompt aria-label="Lagre fremgang i Google Drive eller OneDrive">
+                    <div class="cloud-backup-prompt-copy">
+                        <strong class="cloud-backup-prompt-title">Ta vare på fremgangen din</strong>
+                        <p class="cloud-backup-prompt-text" data-cloud-backup-hint>${escapeHtml(helperText)}</p>
+                    </div>
+                    <div class="cloud-backup-prompt-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" data-cloud-backup-save onclick="saveProgressToCloudDrive()">
+                            <span aria-hidden="true">☁️</span> <span data-cloud-backup-save-label>${escapeHtml(buttonLabel)}</span>
+                        </button>
+                    </div>
+                    <p class="cloud-backup-status" role="status" aria-live="polite" data-cloud-backup-status></p>
+                </section>
+            `;
+        }
+
+        function renderCloudBackupCard() {
+            const { fsSupported, fileName, timeLabel } = buildCloudBackupUiState();
+            const backupStatus = getBackupStatus();
+            const statusText = fileName
+                ? `Koblet til ${fileName}${timeLabel ? ` (sist lagret ${timeLabel})` : ''}.`
+                : backupStatus.text;
+            const saveLabel = fileName
+                ? `Lagre i ${fileName} (1 klikk)`
+                : fsSupported
+                    ? 'Lagre i Google Drive eller OneDrive (1 klikk)'
+                    : 'Lagre fremgangsfil';
+            const rechooseBtn = fsSupported && fileName
+                ? `<button type="button" class="btn btn-outline btn-sm" data-cloud-backup-rechoose onclick="saveProgressToCloudDrive({ forcePicker: true })">Velg annen fil</button>`
+                : '';
+            return `
+                <section class="cloud-backup-card" data-cloud-backup-card aria-labelledby="cloudBackupCardTitle">
+                    <div class="cloud-backup-card-header">
+                        <h3 id="cloudBackupCardTitle">Lagring i Google Drive eller OneDrive</h3>
+                        <p class="cloud-backup-card-desc">Fremgangen din lagres lokalt på denne enheten og sendes aldri til våre servere. Lagre én fil i din egen Google Drive eller OneDrive, så kommer du rett tilbake på 5 sekunder hvis Chromebooken nullstilles.</p>
+                    </div>
+                    <p class="cloud-backup-status ${fileName || backupStatus.tone === 'success' ? 'is-success' : 'is-warning'}" role="status" aria-live="polite" data-cloud-backup-status>${escapeHtml(statusText)}</p>
+                    <div class="button-group cloud-backup-card-actions">
+                        <button type="button" class="btn btn-primary btn-sm" data-cloud-backup-save onclick="saveProgressToCloudDrive()">
+                            <span aria-hidden="true">☁️</span> <span data-cloud-backup-save-label>${escapeHtml(saveLabel)}</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-cloud-backup-open onclick="openProgressFromCloudDrive()">
+                            <span aria-hidden="true">📂</span> Hent fra Google Drive eller OneDrive
+                        </button>
+                        ${rechooseBtn}
+                    </div>
+                </section>
+            `;
+        }
+
+        function refreshCloudBackupUi(statusMessage = '', tone = 'neutral') {
+            const { fsSupported, fileName, timeLabel } = buildCloudBackupUiState();
+            const saveLabel = fileName
+                ? `Lagre i ${fileName} (1 klikk)`
+                : fsSupported
+                    ? 'Lagre i Google Drive eller OneDrive (1 klikk)'
+                    : 'Lagre fremgangsfil';
+            document.querySelectorAll('[data-cloud-backup-save-label]').forEach(el => {
+                el.textContent = saveLabel;
+            });
+            document.querySelectorAll('[data-cloud-backup-hint]').forEach(el => {
+                el.textContent = fileName
+                    ? `Koblet til filen din${timeLabel ? ` (sist lagret ${timeLabel})` : ''}. Ett klikk oppdaterer samme fil.`
+                    : fsSupported
+                        ? 'Velg Google Drive eller OneDrive første gang, så oppdaterer ett klikk samme fil etter neste økt hvis Chromebooken nullstilles.'
+                        : 'Lagre en kopi i Filer, Google Drive eller OneDrive slik at fremgangen tåler nullstilling av enheten.';
+            });
+            document.querySelectorAll('[data-cloud-backup-card]').forEach(card => {
+                const actions = card.querySelector('.cloud-backup-card-actions');
+                if (actions && fsSupported && fileName && !actions.querySelector('[data-cloud-backup-rechoose]')) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn btn-outline btn-sm';
+                    btn.dataset.cloudBackupRechoose = '';
+                    btn.textContent = 'Velg annen fil';
+                    btn.addEventListener('click', () => saveProgressToCloudDrive({ forcePicker: true }));
+                    actions.appendChild(btn);
+                }
+            });
+            if (statusMessage) {
+                document.querySelectorAll('[data-cloud-backup-status]').forEach(el => {
+                    el.textContent = statusMessage;
+                    el.classList.remove('is-success', 'is-warning', 'is-error');
+                    if (tone === 'success') el.classList.add('is-success');
+                    else if (tone === 'warning') el.classList.add('is-warning');
+                    else if (tone === 'error') el.classList.add('is-error');
+                });
+            }
+            renderBackupStatus();
+        }
+
+        async function verifyWritableFileHandle(handle) {
+            if (!handle || typeof handle.createWritable !== 'function') return false;
+            try {
+                if (typeof handle.queryPermission === 'function') {
+                    const current = await handle.queryPermission({ mode: 'readwrite' });
+                    if (current === 'granted') return true;
+                    if (current === 'prompt' && typeof handle.requestPermission === 'function') {
+                        const requested = await handle.requestPermission({ mode: 'readwrite' });
+                        return requested === 'granted';
+                    }
+                    return false;
+                }
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        async function writeJsonToFileHandle(handle, jsonText) {
+            const writable = await handle.createWritable();
+            try {
+                await writable.write(jsonText);
+                await writable.close();
+            } catch (error) {
+                if (typeof writable.abort === 'function') {
+                    try { await writable.abort(); } catch {}
+                }
+                throw error;
+            }
+        }
+
+        async function saveProgressToCloudDrive({ forcePicker = false } = {}) {
+            let data;
+            const warnings = [];
+            try {
+                data = buildProgressExportData({ warnings });
+            } catch (error) {
+                showToast(error.message, 'error');
+                refreshCloudBackupUi(error.message, 'error');
+                return { saved: false, method: 'error' };
+            }
+
+            const jsonText = JSON.stringify(data, null, 2);
+            const nowIso = new Date().toISOString();
+
+            if (supportsCloudFileSave()) {
+                let handle = null;
+                let reusedHandle = false;
+
+                if (!forcePicker) {
+                    const record = await loadCloudBackupHandleRecord();
+                    if (record?.handle) {
+                        const permitted = await verifyWritableFileHandle(record.handle);
+                        if (permitted) {
+                            try {
+                                await writeJsonToFileHandle(record.handle, jsonText);
+                                handle = record.handle;
+                                reusedHandle = true;
+                            } catch (error) {
+                                if (error?.name === 'AbortError') {
+                                    refreshCloudBackupUi('Lagring avbrutt. Ingen fil ble endret.', 'warning');
+                                    return { saved: false, aborted: true, method: 'fs-handle' };
+                                }
+                                await clearStoredCloudBackupHandle();
+                            }
+                        } else {
+                            await clearStoredCloudBackupHandle();
+                        }
+                    }
+                }
+
+                if (!reusedHandle) {
+                    try {
+                        handle = await window.showSaveFilePicker({
+                            suggestedName: readCloudBackupMeta()?.fileName || CLOUD_BACKUP_DEFAULT_FILENAME,
+                            types: [{
+                                description: 'Spansk på 1-2-3 fremgang (JSON)',
+                                accept: { 'application/json': ['.json'] }
+                            }]
+                        });
+                        await writeJsonToFileHandle(handle, jsonText);
+                    } catch (error) {
+                        if (error?.name === 'AbortError') {
+                            refreshCloudBackupUi('Lagring avbrutt. Ingen fil ble endret.', 'warning');
+                            return { saved: false, aborted: true, method: 'fs-picker' };
+                        }
+                        downloadProgressJsonBlob(jsonText, buildProgressExportFilename(studentName));
+                        markProgressExported();
+                        const fallbackMsg = 'Fremgangen ble lastet ned som fil. Flytt den gjerne til Google Drive eller OneDrive.';
+                        refreshCloudBackupUi(fallbackMsg, 'warning');
+                        showToast(fallbackMsg, 'success');
+                        return { saved: true, method: 'download-fallback' };
+                    }
+                }
+
+                const savedFileName = handle?.name || CLOUD_BACKUP_DEFAULT_FILENAME;
+                await saveCloudBackupHandleRecord(handle, savedFileName, nowIso);
+                markProgressExported();
+                const timeLabel = formatCloudBackupTimestamp(nowIso);
+                const message = reusedHandle
+                    ? `Lagret i ${savedFileName} (${timeLabel}).`
+                    : `Lagret i ${savedFileName} (${timeLabel}). Neste gang holder det med ett klikk.`;
+                refreshCloudBackupUi(message, 'success');
+                showToast(message, 'success');
+                return { saved: true, method: reusedHandle ? 'fs-handle' : 'fs-picker', fileName: savedFileName };
+            }
+
+            const filename = buildProgressExportFilename(studentName);
+            const isCoarsePointer = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+            if (isCoarsePointer && typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function') {
+                try {
+                    const shareFile = new File([jsonText], filename, { type: 'application/json' });
+                    if (!navigator.canShare || navigator.canShare({ files: [shareFile] })) {
+                        await navigator.share({
+                            title: 'Spansk på 1-2-3 fremgang',
+                            files: [shareFile]
+                        });
+                        writeCloudBackupMeta({ fileName: filename, savedAt: nowIso });
+                        markProgressExported();
+                        const shareMsg = `Delt fremgangsfil (${formatCloudBackupTimestamp(nowIso)}).`;
+                        refreshCloudBackupUi(shareMsg, 'success');
+                        showToast(shareMsg, 'success');
+                        return { saved: true, method: 'web-share', fileName: filename };
+                    }
+                } catch (error) {
+                    if (error?.name === 'AbortError') {
+                        refreshCloudBackupUi('Deling avbrutt. Ingen fil ble lagret.', 'warning');
+                        return { saved: false, aborted: true, method: 'web-share' };
+                    }
+                }
+            }
+
+            downloadProgressJsonBlob(jsonText, filename);
+            writeCloudBackupMeta({ fileName: filename, savedAt: nowIso });
+            markProgressExported();
+            const downloadMsg = `Fremgangsfil lastet ned (${formatCloudBackupTimestamp(nowIso)}). Lagre den i Google Drive eller OneDrive.`;
+            refreshCloudBackupUi(downloadMsg, 'success');
+            showToast('Fremgang lastet ned!', 'success');
+            return { saved: true, method: 'download', fileName: filename };
+        }
+
+        async function openProgressFromCloudDrive() {
+            if (!supportsCloudFileOpen()) {
+                importProgressFile();
+                return { opened: false, method: 'file-input' };
+            }
+
+            let handle;
+            try {
+                const picked = await window.showOpenFilePicker({
+                    multiple: false,
+                    types: [{
+                        description: 'Spansk på 1-2-3 fremgang (JSON)',
+                        accept: { 'application/json': ['.json'] }
+                    }]
+                });
+                handle = Array.isArray(picked) ? picked[0] : picked;
+                if (!handle) return { opened: false, aborted: true };
+            } catch (error) {
+                if (error?.name === 'AbortError') {
+                    return { opened: false, aborted: true };
+                }
+                importProgressFile();
+                return { opened: false, method: 'file-input-fallback' };
+            }
+
+            try {
+                const file = await handle.getFile();
+                const sizeError = localJsonImportSizeError(file);
+                if (sizeError) {
+                    showToast(sizeError, 'error');
+                    refreshCloudBackupUi(sizeError, 'error');
+                    return { opened: false, error: 'file-too-large' };
+                }
+                const text = await file.text();
+                const result = importProgressText(text);
+                if (result.imported) {
+                    const fileName = handle.name || file.name || CLOUD_BACKUP_DEFAULT_FILENAME;
+                    await saveCloudBackupHandleRecord(handle, fileName, new Date().toISOString());
+                    markProgressExported();
+                    showToast(`${result.message} Koblet til ${fileName}. Laster på nytt...`, 'success');
+                    setTimeout(() => location.reload(), 1200);
+                    return { opened: true, imported: true, fileName };
+                }
+                showToast(result.message, 'error');
+                refreshCloudBackupUi(result.message, 'error');
+                return { opened: false, imported: false };
+            } catch {
+                showToast('Kunne ikke lese valgt fil fra Google Drive eller OneDrive.', 'error');
+                return { opened: false, error: 'read-failed' };
+            }
+        }
+
+        globalThis.CloudBackup = {
+            supportsSave: supportsCloudFileSave,
+            supportsOpen: supportsCloudFileOpen,
+            getMeta: readCloudBackupMeta,
+            save: saveProgressToCloudDrive,
+            open: openProgressFromCloudDrive,
+            clearHandle: clearStoredCloudBackupHandle
+        };
 
         function exportAllProgress() {
             let data;
@@ -37824,11 +38278,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function renderHomeFeedResult(activity) {
             const session = practiceSessions[activity];
-            if (!session || activeHomeFeedCard?.session !== session) return '';
+            const backupPrompt = renderCloudBackupSessionPrompt();
+            if (!session || activeHomeFeedCard?.session !== session) return backupPrompt;
             const result = practiceHistory.find(entry => entry.sessionId === session.sessionId);
             const award = result?.xp;
             return `${award === undefined ? '' : `<p class="home-feed-xp-result" data-feed-xp>+${award} XP${award === activeHomeFeedCard.maxXp ? ` (inkludert ${PRACTICE_XP_BONUS} XP for alt riktig)` : ''}</p>`}
-                ${renderHomeFeedContinuation()}`;
+                ${renderHomeFeedContinuation()}
+                ${backupPrompt}`;
         }
 
         function appendHomeFeedCards(container, moveFocus = false) {
@@ -38059,6 +38515,36 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     <div id="homeLearningFeed" class="home-feed"></div>
                     <button type="button" class="btn btn-outline" id="homeFeedMore">Vis flere</button>
                 </section>
+                <section class="home-shortcuts-section" id="homePracticeShortcuts" aria-labelledby="homeShortcutsTitle">
+                    <h2 id="homeShortcutsTitle" class="home-shortcuts-heading">Velg øvelse selv</h2>
+                    <div class="home-shortcuts-grid">
+                        <button type="button" class="home-shortcut-card" data-shortcut="vocab" onclick="showPage('vocab')">
+                            <span class="home-shortcut-icon" aria-hidden="true">📚</span>
+                            <strong>Gloser</strong>
+                            <span>Smart repetisjon med spansk lyd</span>
+                        </button>
+                        <button type="button" class="home-shortcut-card" data-shortcut="verbs" onclick="showPage('verbs')">
+                            <span class="home-shortcut-icon" aria-hidden="true">🏃</span>
+                            <strong>Verb</strong>
+                            <span>Presens, fremtid (ir a) og perfektum</span>
+                        </button>
+                        <button type="button" class="home-shortcut-card" data-shortcut="grammar" onclick="showPage('grammar')">
+                            <span class="home-shortcut-icon" aria-hidden="true">📖</span>
+                            <strong>Grammatikk</strong>
+                            <span>Korte regler og øvelser for 8.–10. trinn</span>
+                        </button>
+                        <button type="button" class="home-shortcut-card" data-shortcut="listening" onclick="showPage('dictation')">
+                            <span class="home-shortcut-icon" aria-hidden="true">🎧</span>
+                            <strong>Lytting</strong>
+                            <span>Lyttehistorier på A0–A1-nivå</span>
+                        </button>
+                        <button type="button" class="home-shortcut-card" data-shortcut="prepo" onclick="showPage('games')">
+                            <span class="home-shortcut-icon" aria-hidden="true">🧭</span>
+                            <strong>Preposisjonsjakt</strong>
+                            <span>Skyt riktig preposisjon før den lander</span>
+                        </button>
+                    </div>
+                </section>
                 ${renderHomeProgress(today, quizStats)}
             `;
             const feed = content.querySelector('#homeLearningFeed');
@@ -38267,64 +38753,62 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             });
 
             // Show selected page
+            const highlightNavHome = () => {
+                const navHome = document.getElementById('navHome');
+                navHome?.classList.add('active');
+                navHome?.setAttribute('aria-current', 'page');
+            };
+            const highlightNavProgress = () => {
+                const navProgress = document.getElementById('navBrainmap');
+                navProgress?.classList.add('active');
+                navProgress?.setAttribute('aria-current', 'page');
+            };
             if (page === 'home') {
                 document.getElementById('homePage').classList.remove('hidden');
-                document.getElementById('navHome').classList.add('active');
-                document.getElementById('navHome').setAttribute('aria-current', 'page');
+                highlightNavHome();
                 renderHomePage();
             } else if (page === 'vocab') {
                 document.getElementById('vocabPage').classList.remove('hidden');
-                document.getElementById('navVocab').classList.add('active');
-                document.getElementById('navVocab').setAttribute('aria-current', 'page');
+                highlightNavHome();
                 document.getElementById('vocabSettings').classList.remove('hidden');
                 document.getElementById('vocabStudy').classList.add('hidden');
                 document.getElementById('mixedQuizStudy').classList.add('hidden');
                 renderMixedQuizLauncher();
                 updateStats();
-            } else if (page === 'brainmap') {
+            } else if (page === 'brainmap' || page === 'homework') {
+                page = 'brainmap';
                 document.getElementById('brainmapPage').classList.remove('hidden');
-                document.getElementById('navBrainmap').classList.add('active');
-                document.getElementById('navBrainmap').setAttribute('aria-current', 'page');
+                highlightNavProgress();
                 renderBrainmap();
             } else if (page === 'verbs') {
                 document.getElementById('verbPage').classList.remove('hidden');
-                document.getElementById('navVerbs').classList.add('active');
-                document.getElementById('navVerbs').setAttribute('aria-current', 'page');
+                highlightNavHome();
                 document.getElementById('verbSettings').classList.remove('hidden');
                 document.getElementById('verbExercise').classList.add('hidden');
                 renderVerbSelector();
                 renderRecommendedVerbPractice();
             } else if (page === 'grammar') {
                 document.getElementById('grammarPage').classList.remove('hidden');
-                document.getElementById('navGrammar').classList.add('active');
-                document.getElementById('navGrammar').setAttribute('aria-current', 'page');
+                highlightNavHome();
                 document.getElementById('grammarSettings').classList.remove('hidden');
                 document.getElementById('grammarExercise').classList.add('hidden');
                 renderGrammarTopics();
-            } else if (page === 'homework') {
-                document.getElementById('homeworkPage').classList.remove('hidden');
-                document.getElementById('navHomework').classList.add('active');
-                document.getElementById('navHomework').setAttribute('aria-current', 'page');
-                renderHomeworkPage();
             } else if (page === 'pronunciation') {
                 document.getElementById('pronunciationPage').classList.remove('hidden');
-                document.getElementById('navPronunciation').classList.add('active');
-                document.getElementById('navPronunciation').setAttribute('aria-current', 'page');
+                highlightNavHome();
                 Pronunciation.open();
             } else if (page === 'dictation') {
                 document.getElementById('dictationPage').classList.remove('hidden');
-                document.getElementById('navDictation').classList.add('active');
-                document.getElementById('navDictation').setAttribute('aria-current', 'page');
-                document.getElementById('dictationOverview').classList.remove('hidden');
+                highlightNavHome();
+                document.getElementById('dictationOverview').classList.add('hidden');
                 document.getElementById('dictationExercise').classList.add('hidden');
                 document.getElementById('listeningOverview').classList.remove('hidden');
                 document.getElementById('listeningExercise').classList.add('hidden');
-                renderDictationOverview();
+                renderListeningOverview();
             } else if (page === 'games') {
                 document.getElementById('gamesPage').classList.remove('hidden');
-                document.getElementById('navGames').classList.add('active');
-                document.getElementById('navGames').setAttribute('aria-current', 'page');
-                showGamesMenu();
+                highlightNavHome();
+                showGameSetup('prepo-invaders');
             }
             const explorePageLabels = {
                 vocab: 'Gloser',
@@ -52133,7 +52617,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         ${focusedNextStepHtml}
                         <div class="mixed-quiz-result-actions-top" aria-label="Neste steg">
                             <button type="button" class="btn btn-primary" onclick="startMixedQuizFromUi()">▶️ Ta en ny quiz</button>
-                            <button type="button" class="btn btn-secondary" onclick="showPage('brainmap')">🧠 Se Kunnskapskart</button>
+                            <button type="button" class="btn btn-secondary" onclick="showPage('brainmap')">📊 Se Min fremgang</button>
                         </div>
                         ${results.length ? '<p class="mixed-quiz-review-intro">Åpne et svar for å se forklaring og godkjente svar.</p>' : ''}
                         <div class="mixed-quiz-review" aria-label="Gjennomgang av quizsvar">
@@ -52147,7 +52631,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                         </div>
                         ${showBottomActions ? `<div class="button-group mixed-quiz-result-actions-bottom">
                             <button type="button" class="btn btn-primary" onclick="startMixedQuizFromUi()">▶️ Ta en ny quiz</button>
-                            <button type="button" class="btn btn-secondary" onclick="showPage('brainmap')">🧠 Se Kunnskapskart</button>
+                            <button type="button" class="btn btn-secondary" onclick="showPage('brainmap')">📊 Se Min fremgang</button>
                         </div>` : ''}
                     </div>
                 `;
@@ -54345,7 +54829,13 @@ Vil du øve på ${pronoun} likevel?`
             if (currentActivePage === 'brainmap') renderBrainmap();
         }
 
-        function renderLevelUpgradeBanner(container, { progress = loadLearningProgress(), level = getPracticeLevel() } = {}) {
+        function renderLevelUpgradeBanner(container) {
+            if (!container) return;
+            container.replaceChildren();
+            container.hidden = true;
+        }
+
+        function _unusedLegacyLevelUpgradeBanner(container, { progress = loadLearningProgress(), level = getPracticeLevel() } = {}) {
             if (!container) return;
             const suggestion = getLevelUpgradeSuggestion(progress, level);
             if (!suggestion) {
@@ -54821,6 +55311,124 @@ Vil du øve på ${pronoun} likevel?`
         }
 
         function renderBrainmap() {
+            const container = document.getElementById('brainmapContent');
+            if (!container) return;
+            const progress = loadLearningProgress();
+            const days = getWeekDays();
+            const practicedDays = days.filter(day => day.practiced).length;
+            const requiredDays = getHomeworkRequiredDays();
+            const targetReached = practicedDays >= requiredDays;
+
+            const ungdomsskoleCards = cards.filter(card => !card.cultureSetId && isCardAllowedForLevel(card, 'ungdomsskole'));
+            const masteredWords = ungdomsskoleCards.filter(card => card.noEs?.repetitions >= 3 && card.esNo?.repetitions >= 3).length;
+            const dueWords = getDueCards(ungdomsskoleCards).length;
+
+            const readySkills = learningCatalog.skills.filter(skill =>
+                skill.contentStatus !== 'planned' && isCefrAllowedForLevel(skill.level || 'A1', 'ungdomsskole')
+            );
+            const verbSkills = readySkills.filter(skill => skill.group === 'Verb, tid og bøying' && skill.id !== 'a1.verbs.gerundio');
+            const grammarSkills = readySkills.filter(skill => skill.group !== 'Verb, tid og bøying');
+            const isMasteredSkill = skill => (Number(progress.skillProgress?.[skill.id]?.strength) || 0) >= 3;
+            const masteredVerbs = verbSkills.filter(isMasteredSkill).length;
+            const masteredGrammar = grammarSkills.filter(isMasteredSkill).length;
+
+            const listeningStories = typeof getVisibleListeningStories === 'function'
+                ? getVisibleListeningStories('ungdomsskole')
+                : LISTENING_STORIES.filter(story => isCefrAllowedForLevel(story.level || 'A1', 'ungdomsskole'));
+            const completedListeningCount = new Set(
+                practiceHistory
+                    .filter(entry => !entry.inProgress && !entry.interrupted && (entry.listening || entry.activity === 'listening'))
+                    .map(entry => entry.sessionId || entry.date)
+            ).size;
+
+            const recentHistory = [...practiceHistory]
+                .filter(entry => !entry.inProgress)
+                .slice(-10)
+                .reverse();
+
+            const weekDaysHtml = days.map(day => {
+                let classes = 'homework-day';
+                if (day.practiced) classes += ' practiced';
+                if (day.isToday) classes += ' today';
+                return `
+                    <div class="${classes}">
+                        <div class="homework-day-name">${day.name}</div>
+                        <div class="homework-day-date">${day.date}</div>
+                        <div class="homework-day-icon">${day.practiced ? '✅' : ''}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const historyRowsHtml = recentHistory.length
+                ? recentHistory.map(entry => {
+                    const parts = [];
+                    if (entry.words) parts.push(`${entry.words} gloser`);
+                    if (entry.verbs) parts.push(`${entry.verbs} verb`);
+                    if (entry.grammar) parts.push(`${entry.grammar} grammatikk`);
+                    if (entry.listening) parts.push('lytting');
+                    const summary = parts.length ? parts.join(', ') : `${entry.sessions || 1} økt`;
+                    return `<li class="min-fremgang-history-item"><span>${escapeHtml(entry.date || '')}</span><strong>${escapeHtml(summary)}</strong></li>`;
+                }).join('')
+                : '<li class="min-fremgang-history-empty">Ingen fullførte økter ennå. Start din første økt på Øv!</li>';
+
+            container.innerHTML = `
+                ${renderCloudBackupCard()}
+
+                <section class="min-fremgang-section" id="minFremgangWeek" aria-labelledby="minFremgangWeekTitle">
+                    <div class="min-fremgang-section-head">
+                        <div>
+                            <h3 id="minFremgangWeekTitle">Denne uken</h3>
+                            <p class="${targetReached ? 'text-emerald-700' : 'text-gray-600'}">
+                                ${practicedDays} av ${requiredDays} øvingsdager denne uken${targetReached ? ' (ukemål nådd!)' : ''}.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="homework-week">${weekDaysHtml}</div>
+                    <div class="button-group mt-4">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="submitHomework()">Vis ukens oppsummering til læreren</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="showWeeklyReportForPrint('today')">Vis dagens oppsummering</button>
+                    </div>
+                    <p class="login-hint mt-2">Oppsummeringen vises lokalt på skjermen din. Ingen elevdata sendes til noen server.</p>
+                </section>
+
+                <section class="min-fremgang-section" id="minFremgangAreas" aria-labelledby="minFremgangAreasTitle">
+                    <h3 id="minFremgangAreasTitle">Fremgang i ungdomsskolen</h3>
+                    <div class="min-fremgang-grid">
+                        <article class="min-fremgang-card">
+                            <h4>📚 Gloser</h4>
+                            <p class="min-fremgang-metric"><strong>${masteredWords}</strong> av ${ungdomsskoleCards.length} ord mestret</p>
+                            <p class="min-fremgang-sub">${dueWords > 0 ? `${dueWords} ord klare for repetisjon nå` : 'Ingen ventende repetisjoner nå'}</p>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="showPage('vocab')">Øv gloser</button>
+                        </article>
+                        <article class="min-fremgang-card">
+                            <h4>🏃 Verb (3 tider)</h4>
+                            <p class="min-fremgang-metric"><strong>${masteredVerbs}</strong> av ${verbSkills.length} mål mestret</p>
+                            <p class="min-fremgang-sub">Presens, fremtid (ir a) og presens perfektum</p>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="showPage('verbs')">Øv verb</button>
+                        </article>
+                        <article class="min-fremgang-card">
+                            <h4>📖 Grammatikk</h4>
+                            <p class="min-fremgang-metric"><strong>${masteredGrammar}</strong> av ${grammarSkills.length} mål mestret</p>
+                            <p class="min-fremgang-sub">Kjernegrammatikk for 8.–10. trinn (A0–A1)</p>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="showPage('grammar')">Øv grammatikk</button>
+                        </article>
+                        <article class="min-fremgang-card">
+                            <h4>🎧 Lytting</h4>
+                            <p class="min-fremgang-metric"><strong>${completedListeningCount}</strong> lytteøkter fullført</p>
+                            <p class="min-fremgang-sub">${listeningStories.length} lyttehistorier på A0–A1-nivå</p>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="showPage('dictation')">Øv lytting</button>
+                        </article>
+                    </div>
+                </section>
+
+                <details class="min-fremgang-history mt-4">
+                    <summary>Siste øvingsøkter</summary>
+                    <ul class="min-fremgang-history-list">${historyRowsHtml}</ul>
+                </details>
+            `;
+        }
+
+        function _unusedLegacyRenderBrainmap() {
             const categories = getCategories();
             const progress = loadLearningProgress();
             const practiceLevel = getPracticeLevel();
@@ -55195,11 +55803,12 @@ Vil du øve på ${pronoun} likevel?`
             return String(type || '').replace(/^regular\s+-/i, 'regelrett -');
         }
 
+        const UNGDOMSSKOLE_ALLOWED_TENSES = new Set(['presente', 'futuro', 'perfecto']);
+
         function renderVerbSelector() {
             const level = getPracticeLevel();
             document.querySelectorAll('#verbTenseSelector .tense-btn').forEach(btn => {
-                const minLevel = btn.dataset.minLevel || 'A1';
-                const allowed = isCefrAllowedForLevel(minLevel, level);
+                const allowed = UNGDOMSSKOLE_ALLOWED_TENSES.has(btn.dataset.tense);
                 btn.hidden = !allowed;
                 if (!allowed && btn.dataset.tense === selectedTense) {
                     selectTense('presente');
@@ -65967,19 +66576,7 @@ Vil du øve på ${pronoun} likevel?`
         const viPronounKeys = ["yo", "tú", "él/ella", "nosotros", "vosotros", "ellos"];
 
         function showGamesMenu() {
-            document.getElementById('gamesMenu').classList.remove('hidden');
-            document.getElementById('verboInvadersSetup').classList.add('hidden');
-            document.getElementById('verboInvadersGame').classList.add('hidden');
-            document.getElementById('verboInvadersGameOver').classList.add('hidden');
-            document.getElementById('prepoInvadersSetup').classList.add('hidden');
-            document.getElementById('prepoInvadersGame').classList.add('hidden');
-            document.getElementById('prepoInvadersGameOver').classList.add('hidden');
-            document.getElementById('sentencePuzzleSetup').classList.add('hidden');
-            document.getElementById('sentencePuzzleGame').classList.add('hidden');
-            document.getElementById('sentencePuzzleComplete').classList.add('hidden');
-            document.getElementById('lingoLinksSetup').classList.add('hidden');
-            document.getElementById('lingoLinksGame').classList.add('hidden');
-            document.getElementById('lingoLinksComplete').classList.add('hidden');
+            showGameSetup('prepo-invaders');
         }
 
         function showGameSetup(game) {
@@ -66932,13 +67529,15 @@ Vil du øve på ${pronoun} likevel?`
             document.getElementById('piFinalScore').textContent = `${piScore} POENG`;
             document.getElementById('piFinalStats').innerHTML =
                 `${piTotalCorrect} av ${piTotalAnswered} riktige (${pct}%)<br>Maks combo: ${piMaxCombo}x – Nivå: ${piLevel}`;
+            const piBackupEl = document.getElementById('prepoBackupPrompt');
+            if (piBackupEl) piBackupEl.innerHTML = renderCloudBackupSessionPrompt();
         }
 
         function quitPrepoInvaders() {
             if (confirm('Er du sikker på at du vil avslutte spillet?')) {
                 piGameActive = false;
                 piStopFalling();
-                showGamesMenu();
+                showPage('home');
             }
         }
 
@@ -66948,7 +67547,7 @@ Vil du øve på ${pronoun} likevel?`
 
 
         // Initialize app
-        const EXPECTED_CSS_VERSION = '2026-12-04-ux4';
+        const EXPECTED_CSS_VERSION = '2026-12-09-vianegativa';
         const CSS_HEAL_GUARD_KEY = 'spansk123_cssHealAttempt';
         let appRegistration = null;
         let latestSwAppBuild = null;

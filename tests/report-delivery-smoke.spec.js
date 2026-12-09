@@ -12,17 +12,20 @@ test('real download and file import in a clean profile preserve activity and ver
   await page.evaluate(()=>{showPage('verbs');selectedVerbs=new Set(['hablar']);selectedTense='presente';startVerbSession();});
   const form=await page.locator('#verbInput').getAttribute('data-expected');
   await page.locator('#verbInput').fill(form);await page.getByRole('button',{name:'✓ Sjekk svar',exact:true}).click();
-  await page.evaluate(()=>endVerbSession());await openNavItem(page, '#navHomework');
-  await page.locator('#progressBackupDisclosure > summary').click();
-  const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'📥 Last ned fremgang',exact:true}).click();
+  await page.evaluate(()=>endVerbSession());
+  await page.getByRole('button', { name: 'Innstillinger' }).click();
+  const downloaded=page.waitForEvent('download');await page.getByRole('button',{name:'📥 Last ned JSON',exact:true}).click();
   const download=await downloaded;const file=await download.path();
   expect(download.suggestedFilename()).not.toContain('lokal');
   const expected=await page.evaluate(()=>({history:practiceHistory,progress:loadLearningProgress()}));
   const clean=await browser.newContext();const recovered=await clean.newPage();
   try {
+    await recovered.addInitScript(() => {
+      Object.defineProperty(window, 'showOpenFilePicker', { value: undefined, configurable: true });
+    });
     await recovered.goto(server.url);
     expect(await recovered.evaluate(()=>localStorage.getItem('spansk123_studentName'))).toBeNull();
-    const choosing=recovered.waitForEvent('filechooser');await recovered.getByRole('button',{name:'Importer fremgang fra fil',exact:true}).click();
+    const choosing=recovered.waitForEvent('filechooser');await recovered.locator('#welcomeCloudOpenBtn').click();
     await (await choosing).setFiles(file);
     await expect(recovered.locator('#mainApp')).toBeVisible();
     expect(await recovered.evaluate(()=>practiceHistory)).toEqual(expected.history);

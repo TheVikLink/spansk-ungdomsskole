@@ -87,18 +87,12 @@ test.describe('visual frontend audit fixes', () => {
     expect(ordinary).toMatchObject({ background: 'rgb(255, 255, 255)', borderColor: 'rgb(229, 231, 235)', boxShadow: 'none' });
   });
 
-  test('separates Brainmap sections and quiets unstarted nodes', async ({ page }) => {
+  test('separates unified Min fremgang sections cleanly', async ({ page }) => {
     await openReturningStudent(page, 'brainmap');
-    await expect(page.locator('#brainmapMicroskills')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Ferdigheter' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Ordforråd' })).toBeVisible();
-    await expect(page.locator('.brainmap-legend')).toBeVisible();
-
-    const styles = await page.locator('.brainmap-node-gray').first().evaluate(element => {
-      const computed = getComputedStyle(element);
-      return { borderWidth: computed.borderTopWidth, background: computed.backgroundColor };
-    });
-    expect(styles).toEqual({ borderWidth: '1px', background: 'rgb(249, 250, 251)' });
+    await expect(page.locator('[data-cloud-backup-card]')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Denne uken' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Fremgang i ungdomsskolen' })).toBeVisible();
+    await expect(page.locator('#minFremgangAreas .min-fremgang-card')).toHaveCount(4);
   });
 
   test('contains wrong mixed-quiz feedback and separates the next action', async ({ page }) => {
