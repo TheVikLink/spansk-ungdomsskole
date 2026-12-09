@@ -56,41 +56,52 @@ async function performFeideLogin(page, options, creds) {
   await feideLink.click();
 
   const orgSearchInput = page.locator('#org_selector_filter, input[name="select_org"]').first();
+  const orgDirectChoice = page
+    .locator('a.section-list, li.list-group-item, li.orglist_item.match, .orglist_item')
+    .filter({ hasText: creds.orgName })
+    .first();
   const passwordField = page.locator('input[type="password"]').first();
   const usernameByLabel = page.getByLabel(/brukernavn/i).first();
 
   await Promise.race([
+    orgDirectChoice.waitFor({ state: 'visible', timeout: 25_000 }),
     orgSearchInput.waitFor({ state: 'visible', timeout: 25_000 }),
     passwordField.waitFor({ state: 'visible', timeout: 25_000 }),
     usernameByLabel.waitFor({ state: 'visible', timeout: 25_000 }),
   ]);
 
-  if (await orgSearchInput.isVisible().catch(() => false)) {
-    await orgSearchInput.click();
-    await orgSearchInput.pressSequentially(creds.orgName, { delay: 25 });
-    const orgOption = page
-      .locator('li.orglist_item.match, .orglist_item')
-      .filter({ hasText: creds.orgName })
-      .first();
-    await orgOption.waitFor({ state: 'visible', timeout: 10_000 });
-    await orgOption.click();
+  if (!(await passwordField.isVisible().catch(() => false))) {
+    if (await orgDirectChoice.isVisible().catch(() => false)) {
+      await orgDirectChoice.click();
+    } else if (await orgSearchInput.isVisible().catch(() => false)) {
+      await orgSearchInput.click();
+      await orgSearchInput.pressSequentially(creds.orgName, { delay: 25 });
+      await orgDirectChoice.waitFor({ state: 'visible', timeout: 10_000 });
+      await orgDirectChoice.click();
+    }
     await page.waitForTimeout(300);
-
     const selectOrgBtn = page.locator('#selectorg_button').first();
     if (await selectOrgBtn.isVisible().catch(() => false)) {
       await selectOrgBtn.click();
-    } else {
-      await page.getByRole('button', { name: /fortsett/i }).first().click();
+    } else if (await page.getByRole('button', { name: /^fortsett$/i }).first().isVisible().catch(() => false)) {
+      await page.getByRole('button', { name: /^fortsett$/i }).first().click();
     }
   }
 
   await passwordField.waitFor({ state: 'visible', timeout: 25_000 });
-  const usernameField = (await usernameByLabel.isVisible().catch(() => false))
-    ? usernameByLabel
-    : page.locator('input[name="feidename"], input[name="username"], input[type="text"]').first();
+  const usernameField = (await page.locator('#username, input[name="feidename"]').first().isVisible().catch(() => false))
+    ? page.locator('#username, input[name="feidename"]').first()
+    : ((await usernameByLabel.isVisible().catch(() => false))
+      ? usernameByLabel
+      : page.locator('input[name="username"], input[type="text"]').first());
   await usernameField.fill(creds.username);
   await passwordField.fill(creds.password);
-  await page.getByRole('button', { name: /logg inn/i }).first().click();
+  const exactLoginBtn = page.getByRole('button', { name: 'Logg inn', exact: true }).first();
+  if (await exactLoginBtn.isVisible().catch(() => false)) {
+    await exactLoginBtn.click();
+  } else {
+    await page.getByRole('button', { name: /^logg inn$/i }).first().click();
+  }
 
   const consentBtn = page.getByRole('button', { name: /godta og fortsett/i }).first();
   const backToApp = page.waitForURL(
@@ -110,7 +121,11 @@ async function performFeideLogin(page, options, creds) {
 async function handleSchoolSelectionIfShown(page, preferredSchoolName) {
   await page.waitForLoadState('networkidle').catch(() => undefined);
   const selectHeading = page.getByRole('heading', { name: /Velg skole/i }).first();
-  if (!(await selectHeading.isVisible().catch(() => false))) return;
+  const appeared = await selectHeading
+    .waitFor({ state: 'visible', timeout: 4_000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!appeared) return;
 
   if (preferredSchoolName) {
     const preferredBtn = page
@@ -119,6 +134,7 @@ async function handleSchoolSelectionIfShown(page, preferredSchoolName) {
       .first();
     if (await preferredBtn.isVisible().catch(() => false)) {
       await preferredBtn.click();
+      await selectHeading.waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => undefined);
       await page.waitForLoadState('networkidle').catch(() => undefined);
       return;
     }
@@ -126,7 +142,30 @@ async function handleSchoolSelectionIfShown(page, preferredSchoolName) {
   const firstSchoolBtn = page.locator('main button').first();
   await firstSchoolBtn.waitFor({ state: 'visible', timeout: 10_000 });
   await firstSchoolBtn.click();
+  await selectHeading.waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => undefined);
   await page.waitForLoadState('networkidle').catch(() => undefined);
+}
+
+async function openAssignmentFromList(page, assignmentTitle) {
+  const row = page.locator('li').filter({ hasText: assignmentTitle }).first();
+  await row.waitFor({ state: 'visible', timeout: 12_000 });
+  await row.locator('button').first().click();
+  await page.locator('.homework-card, main h1').first().waitFor({ state: 'visible', timeout: 12_000 });
+}
+
+async function returnToMineLekser(page, targetOrigin) {
+  const backBtn = page
+    .getByRole('button', { name: /Tilbake til Mine lekser|← Mine lekser/i })
+    .first();
+  if (await backBtn.isVisible().catch(() => false)) {
+    await backBtn.click();
+  } else {
+    await page.goto(`${targetOrigin}/school?view=assignments`, { waitUntil: 'domcontentloaded' });
+  }
+  await page.getByRole('heading', { name: 'Mine lekser', exact: true }).waitFor({
+    state: 'visible',
+    timeout: 12_000,
+  });
 }
 
 async function main() {
@@ -276,9 +315,10 @@ async function main() {
     }
     loginVerified = true;
 
-    // 3. Verify /?school=start coexistence with local progress
+    // 3. Verify local app coexistence on /?school=start (works for both Move-4 redirect and older /school deploy)
     phaseReached = 'practice-coexistence';
-    if (!page.url().includes('/?school=start')) {
+    const landedOnPractice = page.url().includes('/?school=start');
+    if (!landedOnPractice) {
       await page.goto(`${options.target}/?school=start`, { waitUntil: 'domcontentloaded' });
     }
     await Promise.race([
@@ -290,7 +330,6 @@ async function main() {
       await page.locator('.login-btn-primary').click();
       await page.locator('#mainApp').waitFor({ state: 'visible', timeout: 12_000 });
     }
-    await page.getByRole('link', { name: 'Mine lekser' }).first().waitFor({ state: 'visible', timeout: 12_000 });
     await assertNoHorizontalOverflow(page, 'feide:school-start');
     await captureScreenshot(page, screenshotCtx, 'school-start', screenshots);
 
@@ -312,7 +351,12 @@ async function main() {
 
     // 4. Open Mine lekser (/school?view=assignments) and inspect homework bank
     phaseReached = 'mine-lekser';
-    await page.getByRole('link', { name: 'Mine lekser' }).first().click();
+    const mineLekserLink = page.getByRole('link', { name: 'Mine lekser' }).first();
+    if (await mineLekserLink.isVisible().catch(() => false)) {
+      await mineLekserLink.click();
+    } else {
+      await page.goto(`${options.target}/school?view=assignments`, { waitUntil: 'domcontentloaded' });
+    }
     await page.getByRole('heading', { name: 'Mine lekser', exact: true }).waitFor({ state: 'visible', timeout: 12_000 });
     await assertNoHorizontalOverflow(page, 'feide:mine-lekser');
 
@@ -342,7 +386,7 @@ async function main() {
     if (bankPlan.listeningAssignmentId) {
       const listeningMeta = assignmentList.find((a) => a.id === bankPlan.listeningAssignmentId);
       if (listeningMeta) {
-        await page.goto(`${options.target}/school?assignment=${listeningMeta.id}`, { waitUntil: 'domcontentloaded' });
+        await openAssignmentFromList(page, listeningMeta.title);
         const audioEl = page.locator('audio').first();
         await audioEl.waitFor({ state: 'visible', timeout: 10_000 });
         const audioSrc = await audioEl.getAttribute('src');
@@ -352,8 +396,7 @@ async function main() {
           throw new Error(`Lyttelekse-lydfil ${audioSrc} svarte HTTP ${audioResp.status()}`);
         }
         listeningAudioVerified = true;
-        await page.goto(`${options.target}/school?view=assignments`, { waitUntil: 'domcontentloaded' });
-        await page.getByRole('heading', { name: 'Mine lekser', exact: true }).waitFor({ state: 'visible', timeout: 12_000 });
+        await returnToMineLekser(page, options.target);
       }
     }
 
@@ -361,10 +404,7 @@ async function main() {
     if (options.maxAnswers > 0 && bankPlan.selected) {
       phaseReached = 'submit-answer';
       const targetItem = bankPlan.selected;
-      await page.goto(`${options.target}/school?assignment=${targetItem.assignmentId}`, {
-        waitUntil: 'domcontentloaded',
-      });
-      await page.locator('.homework-card').waitFor({ state: 'visible', timeout: 12_000 });
+      await openAssignmentFromList(page, targetItem.assignmentTitle);
 
       // Handle both completed-screen retry ("Øv igjen på feil svar") and inline receipt retry ("Prøv et nytt svar")
       const retryIncorrectBtn = page.getByRole('button', { name: 'Øv igjen på feil svar', exact: true });
@@ -406,17 +446,12 @@ async function main() {
         }
       }
       await captureScreenshot(page, screenshotCtx, 'homework-receipt', screenshots);
-      await page.goto(`${options.target}/school?view=assignments`, { waitUntil: 'domcontentloaded' });
-      await page.getByRole('heading', { name: 'Mine lekser', exact: true }).waitFor({ state: 'visible', timeout: 12_000 });
+      await returnToMineLekser(page, options.target);
     } else if (assignmentList.length > 0) {
       // Even if all assignments are 100% completed, verify historical completed assignment loads cleanly
       phaseReached = 'read-historical-assignment';
-      await page.goto(`${options.target}/school?assignment=${assignmentList[0].id}`, {
-        waitUntil: 'domcontentloaded',
-      });
-      await page.locator('.homework-card').waitFor({ state: 'visible', timeout: 12_000 });
-      await page.goto(`${options.target}/school?view=assignments`, { waitUntil: 'domcontentloaded' });
-      await page.getByRole('heading', { name: 'Mine lekser', exact: true }).waitFor({ state: 'visible', timeout: 12_000 });
+      await openAssignmentFromList(page, assignmentList[0].title);
+      await returnToMineLekser(page, options.target);
     }
 
     await captureScreenshot(page, screenshotCtx, 'mine-lekser', screenshots);
