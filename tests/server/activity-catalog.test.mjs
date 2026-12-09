@@ -174,9 +174,10 @@ test('exposes all 13 active verb tenses and all 9 local listening stories (A0–
   assert.equal(subjuntivo.questions.some((q) => /proteger/i.test(q.prompt)), true);
   assert.equal(subjuntivo.questions.some((q) => /tener/i.test(q.prompt)), true);
 
-  // Expanded A2/B1 grammar depth and 3 new B1 grammar topics are exposed in Feide
+  // Expanded A2/B1 grammar depth, neutralLo, and B1 grammar topics are exposed in Feide
   for (const grammarId of [
     'grammar.porPara.v1',
+    'grammar.neutralLo.v1',
     'grammar.indicativoVsSubjuntivo.v1',
     'grammar.pasivaSeImpersonal.v1',
     'grammar.perifrasisVerbales.v1',
@@ -185,6 +186,7 @@ test('exposes all 13 active verb tenses and all 9 local listening stories (A0–
     assert.ok(g, `missing grammar activity ${grammarId}`);
     assert.ok(g.questions.length >= 18, `expected >= 18 questions for ${grammarId}, got ${g.questions.length}`);
   }
+  assert.ok(getActivity('verbs.vgs.condicional.v1')?.title.includes('(A2–B1)'));
 
   // Imperatives use tú/usted/vosotros/ustedes and never yo/nosotros
   const impAf = getActivity('verbs.vgs.imperativo-afirmativo.v1');

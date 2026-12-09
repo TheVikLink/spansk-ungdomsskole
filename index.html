@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="ec576dc51219280b">
+    <meta name="app-build" content="724ae8fa16e53ac9">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -501,7 +501,7 @@
                                 <button class="tense-btn" data-tense="indefinido" data-min-level="A2" onclick="selectTense('indefinido')" id="tenseIndefinido" hidden>Preteritum (indefinido)</button>
                                 <button class="tense-btn" data-tense="imperfecto" data-min-level="A2" onclick="selectTense('imperfecto')" id="tenseImperfecto" hidden>Imperfektum (imperfecto)</button>
                                 <button class="tense-btn" data-tense="futuroSimple" data-min-level="B1" onclick="selectTense('futuroSimple')" id="tenseFuturoSimple" hidden>Fremtid (futuro simple)</button>
-                                <button class="tense-btn" data-tense="condicional" data-min-level="B1" onclick="selectTense('condicional')" id="tenseCondicional" hidden>Kondisjonalis</button>
+                                <button class="tense-btn" data-tense="condicional" data-min-level="A2" onclick="selectTense('condicional')" id="tenseCondicional" hidden>Kondisjonalis</button>
                                 <button class="tense-btn" data-tense="imperativoAfirmativo" data-min-level="B1" onclick="selectTense('imperativoAfirmativo')" id="tenseImperativoAfirmativo" hidden>Imperativ (bekreftende)</button>
                                 <button class="tense-btn" data-tense="imperativoNegativo" data-min-level="B1" onclick="selectTense('imperativoNegativo')" id="tenseImperativoNegativo" hidden>Imperativ (nektende)</button>
                                 <button class="tense-btn" data-tense="subjuntivo" data-min-level="B1" onclick="selectTense('subjuntivo')" id="tenseSubjuntivo" hidden>Presens konjunktiv (subjuntivo)</button>
@@ -5458,7 +5458,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 { id: 'a2.verbs.indefinido', level: 'A2', group: 'Verb, tid og bøying', label: 'Bøye verb i preteritum (indefinido)', contentStatus: 'ready', sourceNote: 'verb-database' },
                 { id: 'a2.verbs.imperfecto', level: 'A2', group: 'Verb, tid og bøying', label: 'Bøye verb i imperfektum (imperfecto)', contentStatus: 'ready', sourceNote: 'verb-database' },
                 { id: 'b1.verbs.futuro_simple', level: 'B1', group: 'Verb, tid og bøying', label: 'Bøye verb i fremtid (futuro simple)', contentStatus: 'ready', sourceNote: 'verb-database' },
-                { id: 'b1.verbs.condicional', level: 'B1', group: 'Verb, tid og bøying', label: 'Bøye verb i kondisjonalis', contentStatus: 'ready', sourceNote: 'verb-database' },
+                { id: 'b1.verbs.condicional', level: 'A2', group: 'Verb, tid og bøying', label: 'Bøye verb i kondisjonalis', contentStatus: 'ready', sourceNote: 'verb-database' },
                 { id: 'b1.verbs.imperativo_afirmativo', level: 'B1', group: 'Verb, tid og bøying', label: 'Bruke bekreftende imperativ', contentStatus: 'ready', sourceNote: 'verb-database' },
                 { id: 'b1.verbs.imperativo_negativo', level: 'B1', group: 'Verb, tid og bøying', label: 'Bruke nektende imperativ', contentStatus: 'ready', sourceNote: 'verb-database' },
                 { id: 'b1.verbs.subjuntivo', level: 'B1', group: 'Verb, tid og bøying', label: 'Bøye verb i presens konjunktiv (subjuntivo)', contentStatus: 'ready', sourceNote: 'verb-database' },
@@ -5503,6 +5503,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 { id: 'a2.pronouns.relatives', level: 'A2', group: 'Pronomen', label: 'Bruke relativpronomen (que, quien, donde, lo que)', contentStatus: 'ready', sourceNote: 'grammar-topic' },
                 { id: 'a2.adjectives.comparatives_superlatives', level: 'A2', group: 'Adjektiv og adverb', label: 'Lage komparativ og superlativ', contentStatus: 'ready', sourceNote: 'grammar-topic' },
                 { id: 'a2.verbs.indefinido_vs_imperfecto', level: 'A2', group: 'Verb, tid og bøying', label: 'Skille mellom preteritum (indefinido) og imperfektum', contentStatus: 'ready', sourceNote: 'grammar-topic' },
+                { id: 'a2.grammar.neutral_lo', level: 'A2', group: 'Artikler og substantiv', label: 'Bruke nøytralt lo (lo mejor, lo bueno es)', contentStatus: 'ready', sourceNote: 'grammar-topic' },
                 { id: 'b1.verbs.subjuntivo_present', level: 'B1', group: 'Verb, tid og bøying', label: 'Bruke presens konjunktiv (subjuntivo) etter ønske og tvil', contentStatus: 'ready', sourceNote: 'grammar-topic' },
                 { id: 'b1.grammar.pluscuamperfecto', level: 'B1', group: 'Verb, tid og bøying', label: 'Bruke pluskvamperfektum (había + partisipp) i kontekst', contentStatus: 'ready', sourceNote: 'grammar-topic' },
                 { id: 'b1.verbs.ser_estar_meaning_change', level: 'B1', group: 'Setninger og uttrykk', label: 'Skille betydningsendrende adjektiv med ser og estar', contentStatus: 'ready', sourceNote: 'grammar-topic' },
@@ -32809,7 +32810,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 badge: 'A2',
                 label: 'VGS Spansk II (A2)',
                 examTrack: 'vgs-2',
-                description: 'Alt på A2-nivå: preteritum og imperfektum, refleksive verb, A2-grammatikk og A2-ordforråd (uten konjunktiv og pluskvamperfektum).'
+                description: 'Alt på A2-nivå: preteritum, imperfektum, kondisjonalis, refleksive verb, objektspronomen, nøytralt lo og A2-ordforråd (uten konjunktivbøying og pluskvamperfektum).'
             },
             vgs3: {
                 id: 'vgs3',
@@ -32990,8 +32991,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 const tenseRanks = {
                     indefinido: 2,
                     imperfecto: 2,
+                    condicional: 2,
                     futuroSimple: 3,
-                    condicional: 3,
                     imperativoAfirmativo: 3,
                     imperativoNegativo: 3,
                     subjuntivo: 3,
@@ -35369,8 +35370,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             const vgsTenses = [
                 ['indefinido', 'A2'],
                 ['imperfecto', 'A2'],
+                ['condicional', 'A2'],
                 ['futuroSimple', 'B1'],
-                ['condicional', 'B1'],
                 ['subjuntivo', 'B1'],
                 ['pluscuamperfecto', 'B1'],
                 ['imperfectoSubjuntivo', 'B1']
@@ -53893,11 +53894,11 @@ Vil du øve på ${pronoun} likevel?`
                         <span class="direction-badge">
                             ${direction === 'no-es' ? '🇳🇴 → 🇪🇸' : '🇪🇸 → 🇳🇴'}
                         </span>
-                        <div class="card-word">${front}</div>
+                        <div class="card-word"${direction === 'es-no' ? ' lang="es"' : ''}>${front}</div>
                         ${getVocabularyFrontHint(item) ? `<div class="card-hint">${getVocabularyFrontHint(item)}</div>` : ''}
                         <div class="mt-4">
                             ${direction === 'no-es' ? renderAccentHint('typedVocabAccentHint', '', { targetId: 'typedVocabInput' }) : ''}
-                            <input type="text" class="conjugation-input" id="typedVocabInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv svaret" ${direction === 'no-es' ? 'aria-describedby="typedVocabAccentHint"' : ''}>
+                            <input type="text" class="conjugation-input" id="typedVocabInput"${direction === 'no-es' ? ' lang="es"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv svaret" ${direction === 'no-es' ? 'aria-describedby="typedVocabAccentHint"' : ''}>
                             <div class="conjugation-feedback" id="typedVocabFeedback"></div>
                         </div>
                         <span class="card-category">${getCategoryEmoji(card.category)} ${capitalizeFirst(card.category)}</span>
@@ -53921,10 +53922,10 @@ Vil du øve på ${pronoun} likevel?`
                     <div class="flashcard">
                         <span class="card-type-badge ${item.scaffoldedAfterError ? 'badge-retry' : 'badge-review'}">${item.scaffoldedAfterError ? '💡 Støtte etter feil' : 'Velg svaret'}</span>
                         <span class="direction-badge">${direction === 'no-es' ? '🇳🇴 → 🇪🇸' : '🇪🇸 → 🇳🇴'}</span>
-                        <div class="card-word">${front}</div>
+                        <div class="card-word"${direction === 'es-no' ? ' lang="es"' : ''}>${front}</div>
                         <div class="mt-4">
                             <label class="mixed-quiz-select-label" for="vocabSelect">Velg svar</label>
-                            <select id="vocabSelect" class="mixed-quiz-select" aria-label="Velg svar">
+                            <select id="vocabSelect" class="mixed-quiz-select"${direction === 'no-es' ? ' lang="es"' : ''} aria-label="Velg svar">
                                 <option value="">Velg et svar …</option>
                                 ${options.map(option => `<option value="${escapeHtml(option.optionId)}">${escapeHtml(option.label)}</option>`).join('')}
                             </select>
@@ -53947,7 +53948,7 @@ Vil du øve på ${pronoun} likevel?`
                     <span class="direction-badge">
                         ${direction === 'no-es' ? '🇳🇴 → 🇪🇸' : '🇪🇸 → 🇳🇴'}
                     </span>
-                    <div class="card-word">${front}</div>
+                    <div class="card-word"${direction === 'es-no' ? ' lang="es"' : ''}>${front}</div>
                     ${getVocabularyFrontHint(item) ? `<div class="card-hint">${getVocabularyFrontHint(item)}</div>` : ''}
                     <div class="card-hint">Trykk for å se svar<span class="shortcut-hint"> (mellomrom)</span></div>
                     <span class="card-category">${getCategoryEmoji(card.category)} ${capitalizeFirst(card.category)}</span>
@@ -53985,8 +53986,8 @@ Vil du øve på ${pronoun} likevel?`
                     <span class="direction-badge">
                         ${direction === 'no-es' ? '🇳🇴 → 🇪🇸' : '🇪🇸 → 🇳🇴'}
                     </span>
-                    <div class="card-word mb-2 text-lg text-gray-500">${front}</div>
-                    <div class="card-answer">${back}</div>
+                    <div class="card-word mb-2 text-lg text-gray-500"${direction === 'es-no' ? ' lang="es"' : ''}>${front}</div>
+                    <div class="card-answer"${direction === 'no-es' ? ' lang="es"' : ''}>${back}</div>
                     ${renderApprovedAudioRowHtml(flipAudioMatch, { showMissingNotice: true })}
                     <span class="card-category">${getCategoryEmoji(card.category)} ${capitalizeFirst(card.category)}</span>
                 </div>
@@ -55377,14 +55378,14 @@ Vil du øve på ${pronoun} likevel?`
                 [
                     ['a2.verbs.indefinido', 'indefinido', 'Bøy verb i preteritum (indefinido)'],
                     ['a2.verbs.imperfecto', 'imperfecto', 'Bøy verb i imperfektum (imperfecto)'],
-                    ['a2.verbs.reflexive', 'presente', 'Bøy refleksive verb i presens']
+                    ['a2.verbs.reflexive', 'presente', 'Bøy refleksive verb i presens'],
+                    ['b1.verbs.condicional', 'condicional', 'Bøy verb i kondisjonalis']
                 ]
             ],
             vgs3: [
                 [
                     ['b1.verbs.subjuntivo', 'subjuntivo', 'Bøy verb i presens konjunktiv'],
-                    ['b1.verbs.futuro_simple', 'futuroSimple', 'Bøy verb i fremtid (futuro simple)'],
-                    ['b1.verbs.condicional', 'condicional', 'Bøy verb i kondisjonalis']
+                    ['b1.verbs.futuro_simple', 'futuroSimple', 'Bøy verb i fremtid (futuro simple)']
                 ],
                 [
                     ['b1.verbs.pluscuamperfecto', 'pluscuamperfecto', 'Bøy verb i pluskvamperfektum'],
@@ -59187,10 +59188,10 @@ Vil du øve på ${pronoun} likevel?`
                 "name": "Objektspronomen",
                 "level": "A2",
                 "icon": "🎯",
-                "description": "Direkte og indirekte objekt, samt se lo og se la",
+                "description": "Direkte og indirekte objekt, meldingsfraser (te escribo, escribirme), samt se lo og se la",
                 "theory": {
                     "title": "Direkte og indirekte objektspronomen",
-                    "content": "\n                        <p>Pronomenet står normalt <strong>foran</strong> det bøyde verbet:</p>\n                        <ul>\n                            <li><strong>Direkte objekt</strong> (hva/hvem som får handlingen): <em>lo, la, los, las</em>.</li>\n                            <li><strong>Indirekte objekt</strong> (til/for hvem): <em>me, te, le, nos, os, les</em>.</li>\n                            <li><strong>To pronomen sammen:</strong> indirekte kommer alltid først, og <em>le/les</em> blir til <strong>se</strong> foran <em>lo/la/los/las</em> (<em>se lo doy</em>).</li>\n                        </ul>\n                    "
+                    "content": "\n                        <p>Når du velger pronomen, start alltid med å finne rollene i setningen:</p>\n                        <div class=\"pronoun-role-grid\">\n                            <div class=\"pronoun-role-card pronoun-role-subj\"><strong>Subjekt (hvem gjør?)</strong>Den som utfører handlingen (<em>yo, tú, Marta</em>).</div>\n                            <div class=\"pronoun-role-card pronoun-role-do\"><strong>Direkte objekt (hva / hvem?)</strong>Tingen eller personen som rammes direkte: <em>me, te, lo, la, nos, os, los, las</em>.</div>\n                            <div class=\"pronoun-role-card pronoun-role-io\"><strong>Indirekte objekt (til / for hvem?)</strong>Mottakeren av handlingen: <em>me, te, le, nos, os, les</em>.</div>\n                        </div>\n                        <div class=\"pronoun-example-strip\">\n                            <span class=\"pronoun-pill pronoun-pill-subj\">Yo</span> <span class=\"pronoun-pill pronoun-pill-io\">te</span> escribo <span class=\"pronoun-pill pronoun-pill-do\">un mensaje</span> → <span class=\"pronoun-pill pronoun-pill-io\">te</span> <span class=\"pronoun-pill pronoun-pill-do\">lo</span> escribo.<br>\n                            <em>Gracias por escribir<strong>me</strong></em> / <em><strong>Te</strong> recomiendo visitar<strong>lo</strong></em>.\n                        </div>\n                        <ul>\n                            <li><strong>Plassering:</strong> Normalt <strong>foran</strong> det bøyde verbet (<em>Te escribo, Te recomiendo este viaje, Lo tengo</em>), eller <strong>festet bakpå infinitiven</strong> (<em>Gracias por escribirme, Quiero visitarlo, Voy a mandarte el enlace</em>).</li>\n                            <li><strong>To pronomen sammen (B1):</strong> Indirekte objekt kommer alltid først, og <em>le/les</em> blir til <strong>se</strong> foran <em>lo/la/los/las</em> (<em>se lo doy, dárselo</em>).</li>\n                        </ul>\n                    "
                 },
                 "exercises": [
                     {
@@ -59506,6 +59507,84 @@ Vil du øve på ${pronoun} likevel?`
                         "hint": "Los tomates er hankjønn flertall -> direkte objekt los."
                     },
                     {
+                        "skillId": "a2.pronouns.direct_indirect",
+                        "sentence": "¡Hola, Lucía! Muchas gracias por escribir___ tan pronto.",
+                        "no": "Hei, Lucía! Tusen takk for at du skrev til meg så raskt.",
+                        "answer": "me",
+                        "options": [
+                            "me",
+                            "mi",
+                            "te",
+                            "le"
+                        ],
+                        "hint": "Pronomenet festes bakpå infinitiven etter «por»: escribirme («skrive til meg»)."
+                    },
+                    {
+                        "skillId": "a2.pronouns.direct_indirect",
+                        "sentence": "___ escribo este mensaje para invitarte a mi fiesta el sábado.",
+                        "no": "Jeg skriver denne meldingen til deg for å invitere deg på festen min på lørdag.",
+                        "answer": "Te",
+                        "options": [
+                            "Te",
+                            "Ti",
+                            "Lo",
+                            "Le"
+                        ],
+                        "hint": "«Til deg» som indirekte objekt foran det bøyde verbet heter Te: Te escribo."
+                    },
+                    {
+                        "skillId": "a2.pronouns.direct_indirect",
+                        "sentence": "Si vas a Andalucía este verano, ___ recomiendo viajar en tren.",
+                        "no": "Hvis du drar til Andalucía i sommer, anbefaler jeg deg å reise med tog.",
+                        "answer": "te",
+                        "options": [
+                            "te",
+                            "ti",
+                            "la",
+                            "se"
+                        ],
+                        "hint": "«Jeg anbefaler deg» bruker indirekte objekt te foran verbet: te recomiendo."
+                    },
+                    {
+                        "skillId": "a2.pronouns.direct_indirect",
+                        "sentence": "El Museo del Prado es famoso; el próximo mes quiero visitar___ con mi clase.",
+                        "no": "Prado-museet er berømt; neste måned vil jeg besøke det med klassen min.",
+                        "answer": "lo",
+                        "options": [
+                            "lo",
+                            "la",
+                            "le",
+                            "los"
+                        ],
+                        "hint": "El museo er hankjønn entall, og direkte objekt festes til infinitiven: visitarlo."
+                    },
+                    {
+                        "skillId": "a2.pronouns.direct_indirect",
+                        "sentence": "Voy a mandar___ las fotos del viaje esta noche.",
+                        "no": "Jeg skal sende deg bildene fra reisen i kveld.",
+                        "answer": "te",
+                        "options": [
+                            "te",
+                            "ti",
+                            "les",
+                            "lo"
+                        ],
+                        "hint": "Indirekte objekt «til deg» kan festes til infinitiven: mandarte (eller foran: te voy a mandar)."
+                    },
+                    {
+                        "skillId": "a2.pronouns.direct_indirect",
+                        "sentence": "Esta película española es excelente; ___ recomiendo a todos mis amigos.",
+                        "no": "Denne spanske filmen er kjempebra; jeg anbefaler den til alle vennene mine.",
+                        "answer": "la",
+                        "options": [
+                            "la",
+                            "lo",
+                            "le",
+                            "las"
+                        ],
+                        "hint": "Esta película er hunkjønn entall (hva anbefaler jeg?) -> direkte objekt la."
+                    },
+                    {
                         "skillId": "b1.pronouns.double_se_lo",
                         "sentence": "¿Le explicaste el ejercicio a Lucas? Sí, ___ expliqué ayer.",
                         "no": "Forklarte du øvelsen til Lucas? Ja, jeg forklarte den til ham i går.",
@@ -59741,21 +59820,21 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "objectPronouns-proyecto-b1",
                         "minLevel": "B1",
                         "title": "Compartir los apuntes del proyecto",
-                        "intro": "Kombiner direkte og indirekte objektspronomen i sammenheng (B1).",
-                        "clozeText": "Ayer terminé la presentación de historia y [[1]] envié a Marta antes de cenar. Ella revisó las fotos y [[2]] devolvió con buenas ideas esta mañana. Como Lucas no tenía el resumen, yo [[3]] presté durante el recreo. Después, el profesor pidió los borradores y nosotros [[4]] entregamos al final de la clase. Si tú necesitas el guion, [[5]] paso hoy mismo.",
+                        "intro": "Les den sammenhengende teksten og kombiner direkte og indirekte objektspronomen (B1).",
+                        "clozeText": "Esta semana preparamos una presentación en grupo sobre el turismo sostenible en España y América Latina. Ayer terminé las diapositivas de historia y [[1]] envié a Marta antes de cenar para que pudiera revisar el texto. Ella comprobó las fuentes, corrigió las fotografías y [[2]] devolvió con varias sugerencias muy útiles esta mañana.\n\nComo Lucas había faltado el lunes y no tenía el resumen de datos, yo [[3]] presté durante el recreo y le prometí explicár[[4]] después de clase. Al mediodía, el profesor pidió los borradores escritos a todo el grupo y nosotros [[5]] entregamos antes de salir del aula. Ahora solo nos falta ensayar la introducción oral: si tú necesitas la versión final del guion, [[6]] paso hoy mismo, y si tus padres quieren ver las gráficas, también podemos mostrárselas o enviár[[7]] por correo.",
                         "blanks": [
                             {
                                 "number": 1,
                                 "skillId": "b1.pronouns.double_se_lo",
-                                "grammarTag": "le + la -> se la",
-                                "answer": "se la",
+                                "grammarTag": "le + las -> se las",
+                                "answer": "se las",
                                 "options": [
-                                    "se la",
-                                    "le la",
-                                    "se lo",
-                                    "la se"
+                                    "se las",
+                                    "le las",
+                                    "se los",
+                                    "las se"
                                 ],
-                                "explanation": "Le (a Marta) + la (la presentación) blir se la."
+                                "explanation": "Le (a Marta) + las (las diapositivas) blir se las."
                             },
                             {
                                 "number": 2,
@@ -59768,7 +59847,7 @@ Vil du øve på ${pronoun} likevel?`
                                     "se las",
                                     "las me"
                                 ],
-                                "explanation": "Me + las (las fotos) -> me las devolvió."
+                                "explanation": "Me + las (las fotografías) -> me las devolvió."
                             },
                             {
                                 "number": 3,
@@ -59786,6 +59865,19 @@ Vil du øve på ${pronoun} likevel?`
                             {
                                 "number": 4,
                                 "skillId": "b1.pronouns.double_se_lo",
+                                "grammarTag": "Infinitiv + selo",
+                                "answer": "selo",
+                                "options": [
+                                    "selo",
+                                    "lelo",
+                                    "sela",
+                                    "lose"
+                                ],
+                                "explanation": "Festet til infinitiven blir le + lo (el resumen) til explicárselo."
+                            },
+                            {
+                                "number": 5,
+                                "skillId": "b1.pronouns.double_se_lo",
                                 "grammarTag": "le + los -> se los",
                                 "answer": "se los",
                                 "options": [
@@ -59797,17 +59889,30 @@ Vil du øve på ${pronoun} likevel?`
                                 "explanation": "Le (al profesor) + los (los borradores) blir se los."
                             },
                             {
-                                "number": 5,
+                                "number": 6,
                                 "skillId": "b1.pronouns.double_se_lo",
-                                "grammarTag": "te + lo",
-                                "answer": "te lo",
+                                "grammarTag": "te + la",
+                                "answer": "te la",
                                 "options": [
-                                    "te lo",
                                     "te la",
-                                    "se lo",
-                                    "lo te"
+                                    "te lo",
+                                    "se la",
+                                    "la te"
                                 ],
-                                "explanation": "Te + lo (el guion) -> te lo paso."
+                                "explanation": "Te + la (la versión final) -> te la paso."
+                            },
+                            {
+                                "number": 7,
+                                "skillId": "b1.pronouns.double_se_lo",
+                                "grammarTag": "Infinitiv + selas",
+                                "answer": "selas",
+                                "options": [
+                                    "selas",
+                                    "leslas",
+                                    "selos",
+                                    "lasse"
+                                ],
+                                "explanation": "Les (a tus padres) + las (las gráficas) festet på infinitiv blir enviárselas."
                             }
                         ]
                     }
@@ -60821,6 +60926,342 @@ Vil du øve på ${pronoun} likevel?`
                     }
                 ]
             },
+            "neutralLo": {
+                "id": "neutralLo",
+                "name": "Nøytralt lo",
+                "level": "A2",
+                "icon": "✨",
+                "description": "Lo mejor, lo peor, lo más importante og lo bueno es",
+                "theory": {
+                    "title": "Nøytralt «lo» på spansk",
+                    "content": "\n                        <p>Nøytralt <strong>lo</strong> brukes foran <strong>adjektiv i hankjønn entall</strong> (eller <em>que</em>) for å snakke om noe generelt, en idé eller en hel situasjon:</p>\n                        <ul>\n                            <li><strong>Vurderinger og argumenter:</strong> <em>lo mejor</em> (det beste), <em>lo peor</em> (det verste), <em>lo más importante</em> (det viktigste), <em>lo bueno es que...</em> (det gode er at...), <em>lo malo es que...</em> (det dumme er at...).</li>\n                            <li><strong>Aldri foran substantiv:</strong> Står det et substantiv etter adjektivet, må du bruke <strong>el / la / los / las</strong> (<em>el mejor viaje</em>, <em>la mejor idea</em>, ikke *lo mejor viaje*).</li>\n                            <li><strong>Lo que («det som»):</strong> <em>Lo que más me gusta es viajar en tren</em> (Det jeg liker best, er å reise med tog).</li>\n                        </ul>\n                    "
+                },
+                "exercises": [
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ mejor del viaje en tren fue ver las montañas por la ventana.",
+                        "no": "Det beste med togreisen var å se fjellene gjennom vinduet.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Los"
+                        ],
+                        "hint": "Foran adjektivet «mejor» uten substantiv brukes nøytralt lo («det beste»)."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ peor de usar el móvil por la noche es que duermes mal.",
+                        "no": "Det verste med å bruke mobilen om natta er at du sover dårlig.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Un"
+                        ],
+                        "hint": "«Det verste» om en situasjon heter alltid Lo peor."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "Para mí, ___ más importante es cuidar el medio ambiente.",
+                        "no": "For meg er det viktigste å ta vare på miljøet.",
+                        "answer": "lo",
+                        "options": [
+                            "lo",
+                            "el",
+                            "la",
+                            "los"
+                        ],
+                        "hint": "«Det viktigste» uttrykkes med nøytralt lo + más importante."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ bueno es que el tren llega directamente al centro de la ciudad.",
+                        "no": "Det gode er at toget kommer rett til sentrum av byen.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Los"
+                        ],
+                        "hint": "«Det gode er at...» heter Lo bueno es que..."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ malo de volar distancias cortas es que contamina mucho.",
+                        "no": "Det dumme med å fly korte strekninger er at det forurenser mye.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Un"
+                        ],
+                        "hint": "Foran adjektivet «malo» alene brukes nøytralt Lo («det dumme / dårlige»)."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "Aquel fue ___ mejor viaje de mi vida.",
+                        "no": "Det var den beste reisen i mitt liv.",
+                        "answer": "el",
+                        "options": [
+                            "el",
+                            "lo",
+                            "la",
+                            "los"
+                        ],
+                        "hint": "Her står substantivet «viaje» (hankjønn entall) rett etter mejor -> bruk el, aldri lo!"
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ difícil al principio fue entender a la gente cuando hablaba rápido.",
+                        "no": "Det vanskelige i starten var å forstå folk når de snakket fort.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Las"
+                        ],
+                        "hint": "«Det vanskelige» uten substantiv etter seg bruker nøytralt Lo."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ interesante de Córdoba es su mezcla de historia y vida tranquila.",
+                        "no": "Det interessante med Córdoba er blandingen av historie og rolig liv.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Un"
+                        ],
+                        "hint": "Nøytralt lo + adjektiv i hankjønn entall: Lo interesante."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ que más me gusta de España es la comida local.",
+                        "no": "Det jeg liker best med Spania, er den lokale maten.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Los"
+                        ],
+                        "hint": "«Det som» heter alltid lo que."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "Esta es ___ mejor idea para ahorrar energía en el instituto.",
+                        "no": "Dette er den beste ideen for å spare energi på skolen.",
+                        "answer": "la",
+                        "options": [
+                            "la",
+                            "lo",
+                            "el",
+                            "las"
+                        ],
+                        "hint": "Her står substantivet «idea» (hunkjønn entall) etter mejor -> la mejor idea."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ único que necesito para el viaje es una mochila pequeña.",
+                        "no": "Det eneste jeg trenger til reisen, er en liten ryggsekk.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Un"
+                        ],
+                        "hint": "«Det eneste» uttrykkes med nøytralt lo: Lo único que..."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "Lo ___ de trabajar el sábado es que ganas experiencia.",
+                        "no": "Det positive med å jobbe på lørdag er at du får erfaring.",
+                        "answer": "positivo",
+                        "options": [
+                            "positivo",
+                            "positiva",
+                            "positivos",
+                            "positivas"
+                        ],
+                        "hint": "Etter nøytralt lo står adjektivet alltid i hankjønn entall: lo positivo."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "Lo ___ es que no tuvimos que esperar en el aeropuerto.",
+                        "no": "Det gode er at vi ikke trengte å vente på flyplassen.",
+                        "answer": "bueno",
+                        "options": [
+                            "bueno",
+                            "buena",
+                            "buenos",
+                            "bien"
+                        ],
+                        "hint": "Nøytralt lo tar adjektiv i hankjønn entall: lo bueno (ikke buena eller bien)."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ normal en mi barrio es ir al colegio en bicicleta.",
+                        "no": "Det vanlige i nabolaget mitt er å sykle til skolen.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Los"
+                        ],
+                        "hint": "«Det vanlige» om en skikk eller situasjon heter Lo normal."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ increíble fue ver tantos animales en la reserva natural.",
+                        "no": "Det utrolige var å se så mange dyr i naturreservatet.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Un"
+                        ],
+                        "hint": "Nøytralt lo + adjektiv: Lo increíble («det utrolige»)."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "Lo más ___ antes de un examen es dormir bien.",
+                        "no": "Det viktigste før en prøve er å sove godt.",
+                        "answer": "importante",
+                        "options": [
+                            "importante",
+                            "importantes",
+                            "importancia",
+                            "importar"
+                        ],
+                        "hint": "Etter lo más brukes adjektiv i entall: lo más importante."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "No entiendo ___ que dices cuando hablas tan rápido.",
+                        "no": "Jeg forstår ikke det du sier når du snakker så fort.",
+                        "answer": "lo",
+                        "options": [
+                            "lo",
+                            "el",
+                            "la",
+                            "los"
+                        ],
+                        "hint": "«Det (som) du sier» oversettes med lo que dices."
+                    },
+                    {
+                        "skillId": "a2.grammar.neutral_lo",
+                        "sentence": "___ primero que hacemos al llegar al hotel es dejar las maletas.",
+                        "no": "Det første vi gjør når vi kommer til hotellet, er å sette fra oss koffertene.",
+                        "answer": "Lo",
+                        "options": [
+                            "Lo",
+                            "El",
+                            "La",
+                            "Los"
+                        ],
+                        "hint": "«Det første (som)» uttrykkes med nøytralt lo + hankjønn entall: Lo primero que."
+                    }
+                ],
+                "clozePassages": [
+                    {
+                        "id": "neutralLo-viaje-tren-a2",
+                        "minLevel": "A2",
+                        "title": "Lo mejor de viajar en tren",
+                        "intro": "Velg riktig form av nøytralt lo, artikkel (el/la) eller adjektiv i teksten om miljøvennlig reising.",
+                        "clozeText": "El verano pasado decidimos viajar en tren por el sur de España. [[1]] primero que hicimos fue reservar los billetes con tiempo. Para mí, [[2]] mejor del viaje fue mirar las montañas desde la ventana y hablar con otros pasajeros. [[3]] bueno es que el tren contamina mucho menos que el avión, aunque [[4]] malo es que el trayecto dura más horas. Sin embargo, [[5]] mejor recuerdo que tengo fue una cena tranquila en Granada. Al final, lo más [[6]] es disfrutar del camino de forma sostenible.",
+                        "blanks": [
+                            {
+                                "number": 1,
+                                "skillId": "a2.grammar.neutral_lo",
+                                "grammarTag": "Lo primero",
+                                "answer": "Lo",
+                                "options": [
+                                    "Lo",
+                                    "El",
+                                    "La",
+                                    "Los"
+                                ],
+                                "explanation": "«Det første vi gjorde» uten substantiv etter primero -> nøytralt Lo."
+                            },
+                            {
+                                "number": 2,
+                                "skillId": "a2.grammar.neutral_lo",
+                                "grammarTag": "Lo mejor",
+                                "answer": "lo",
+                                "options": [
+                                    "lo",
+                                    "el",
+                                    "la",
+                                    "los"
+                                ],
+                                "explanation": "«Det beste med reisen» uten substantiv bak mejor -> nøytralt lo."
+                            },
+                            {
+                                "number": 3,
+                                "skillId": "a2.grammar.neutral_lo",
+                                "grammarTag": "Lo bueno es",
+                                "answer": "Lo",
+                                "options": [
+                                    "Lo",
+                                    "El",
+                                    "La",
+                                    "Un"
+                                ],
+                                "explanation": "«Det gode er at...» uttrykkes med Lo bueno es que..."
+                            },
+                            {
+                                "number": 4,
+                                "skillId": "a2.grammar.neutral_lo",
+                                "grammarTag": "Lo malo es",
+                                "answer": "lo",
+                                "options": [
+                                    "lo",
+                                    "el",
+                                    "la",
+                                    "los"
+                                ],
+                                "explanation": "«Det dumme er at...» uttrykkes med lo malo es que..."
+                            },
+                            {
+                                "number": 5,
+                                "skillId": "a2.grammar.neutral_lo",
+                                "grammarTag": "Artikkel foran substantiv",
+                                "answer": "el",
+                                "options": [
+                                    "el",
+                                    "lo",
+                                    "la",
+                                    "los"
+                                ],
+                                "explanation": "Her følger substantivet «recuerdo» (hankjønn entall) rett etter mejor -> bruk el, aldri lo!"
+                            },
+                            {
+                                "number": 6,
+                                "skillId": "a2.grammar.neutral_lo",
+                                "grammarTag": "Hankjønn entall etter lo",
+                                "answer": "importante",
+                                "options": [
+                                    "importante",
+                                    "importantes",
+                                    "importancia",
+                                    "importó"
+                                ],
+                                "explanation": "Etter lo más står adjektivet i entall: lo más importante."
+                            }
+                        ]
+                    }
+                ]
+            },
             "subjuntivo": {
                 "id": "subjuntivo",
                 "name": "Konjunktiv (subjuntivo)",
@@ -61072,8 +61513,8 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "subjuntivo-consejos-estudios",
                         "minLevel": "B1",
                         "title": "Consejos antes de los exámenes",
-                        "intro": "Velg riktig form i presens konjunktiv (presente de subjuntivo).",
-                        "clozeText": "Querido amigo: Espero que [[1]] bien esta semana. Como pronto llegan los exámenes, te recomiendo que [[2]] un horario claro para que no [[3]] demasiado estrés. Es importante que tú [[4]] ocho horas cada noche y no creo que [[5]] buena idea estudiar hasta la madrugada. Ojalá todos [[6]] buenos resultados.",
+                        "intro": "Les begge avsnittene i sammenheng og velg riktig form i presens konjunktiv (presente de subjuntivo).",
+                        "clozeText": "Querido amigo: Espero que [[1]] bien esta semana y que ya estés disfrutando un poco de la primavera. Como dentro de diez días empiezan los exámenes finales, te recomiendo que [[2]] un horario claro por materias para que no [[3]] demasiado estrés la noche anterior. En mi experiencia, es importante que tú [[4]] al menos ocho horas cada noche, y no creo que [[5]] buena idea repasar apuntes hasta la madrugada.\n\nAdemás, nuestra profesora siempre aconseja que los estudiantes [[6]] sus dudas en voz alta y trabajen juntos en grupos pequeños. Antes de que [[7]] el primer examen escrito, podemos quedar en la biblioteca para practicar los textos largos y corregir los errores con calma. Ojalá todos [[8]] muy buenos resultados y podamos celebrar juntos el inicio del verano.",
                         "blanks": [
                             {
                                 "number": 1,
@@ -61142,6 +61583,32 @@ Vil du øve på ${pronoun} likevel?`
                             },
                             {
                                 "number": 6,
+                                "skillId": "b1.verbs.subjuntivo_present",
+                                "grammarTag": "Råd (aconseja que)",
+                                "answer": "expliquen",
+                                "options": [
+                                    "expliquen",
+                                    "explican",
+                                    "explicaron",
+                                    "explicarán"
+                                ],
+                                "explanation": "Aconsejar que utløser subjuntivo av explicar; husk c -> qu før e: expliquen."
+                            },
+                            {
+                                "number": 7,
+                                "skillId": "b1.verbs.subjuntivo_present",
+                                "grammarTag": "Antes de que",
+                                "answer": "llegue",
+                                "options": [
+                                    "llegue",
+                                    "llega",
+                                    "llegó",
+                                    "llegará"
+                                ],
+                                "explanation": "Antes de que krever alltid subjuntivo; husk g -> gu før e: llegue."
+                            },
+                            {
+                                "number": 8,
                                 "skillId": "b1.verbs.subjuntivo_present",
                                 "grammarTag": "Ojalá",
                                 "answer": "obtengamos",
@@ -61408,8 +61875,8 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "pluscuamperfecto-llegada-tarde",
                         "minLevel": "B1",
                         "title": "Un retraso en el aeropuerto",
-                        "intro": "Bruk pluskvamperfektum (había + partisipp) om det som allerede hadde skjedd.",
-                        "clozeText": "Cuando llegué a la puerta de embarque, vi que casi todos los pasajeros ya [[1]] al avión. Antes de salir de casa, yo [[2]] la maleta dos veces, pero me di cuenta de que me [[3]] los auriculares sobre la mesa. Por suerte, mi hermana ya [[4]] las tarjetas de embarque y nos [[5]] un mensaje con el número de puerta.",
+                        "intro": "Les fortellingen og bruk pluskvamperfektum (había + partisipp) om det som allerede hadde skjedd.",
+                        "clozeText": "Cuando llegué corriendo a la puerta de embarque tras un atasco inesperado en el tren, vi que casi todos los pasajeros ya [[1]] al avión y que la azafata estaba cerrando la lista. Antes de salir de casa aquella mañana, yo [[2]] la maleta dos veces para no olvidar nada importante, pero en el control de seguridad me di cuenta de que me [[3]] los auriculares y el cargador sobre la mesa del salón.\n\nPor suerte, mi hermana mayor ya [[4]] las tarjetas de embarque por internet la noche anterior y nos [[5]] un mensaje con el número exacto de la puerta. Cuando por fin me senté junto a la ventana, ella sonrió y me dijo que el piloto todavía no [[6]] las puertas porque otros dos viajeros tampoco [[7]] a tiempo tras el mismo retraso ferroviario.",
                         "blanks": [
                             {
                                 "number": 1,
@@ -61475,6 +61942,32 @@ Vil du øve på ${pronoun} likevel?`
                                     "escribía"
                                 ],
                                 "explanation": "Escribir har uregelrett partisipp escrito -> había escrito."
+                            },
+                            {
+                                "number": 6,
+                                "skillId": "b1.grammar.pluscuamperfecto",
+                                "grammarTag": "Før-fortid i 3. pers. entall",
+                                "answer": "había cerrado",
+                                "options": [
+                                    "había cerrado",
+                                    "ha cerrado",
+                                    "cerró",
+                                    "cerraba"
+                                ],
+                                "explanation": "Før hun sa det, hadde piloten ennå ikke lukket dørene -> había cerrado."
+                            },
+                            {
+                                "number": 7,
+                                "skillId": "b1.grammar.pluscuamperfecto",
+                                "grammarTag": "Før-fortid i flertall",
+                                "answer": "habían llegado",
+                                "options": [
+                                    "habían llegado",
+                                    "han llegado",
+                                    "llegaron",
+                                    "llegaban"
+                                ],
+                                "explanation": "Andre reisende (flertall) hadde heller ikke kommet frem ennå -> habían llegado."
                             }
                         ]
                     }
@@ -61731,8 +62224,8 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "serEstarB1-mercado-barrio",
                         "minLevel": "B1",
                         "title": "Una mañana en el mercado",
-                        "intro": "Skille mellom ser, estar og hay i betydningsendrende uttrykk.",
-                        "clozeText": "El mercado de mi barrio [[1]] muy seguro y siempre [[2]] un ambiente animado los sábados. Hoy los mangos todavía [[3]] un poco verdes, pero las fresas [[4]] riquísimas. El vendedor [[5]] una persona muy abierta y cuando los clientes [[6]] listos para pagar, siempre recomienda alguna receta nueva.",
+                        "intro": "Les begge avsnittene og skill mellom ser, estar og hay i betydningsendrende uttrykk.",
+                        "clozeText": "El mercado cubierto de mi barrio [[1]] muy seguro y siempre [[2]] un ambiente animado los sábados por la mañana, cuando las familias compran fruta de temporada y charlan con los comerciantes. Hoy, al pasar por el puesto de frutas tropicales, notamos que los mangos todavía [[3]] un poco verdes, pero en cambio las fresas locales [[4]] riquísimas y huelen de maravilla.\n\nEl vendedor, que lleva treinta años allí, [[5]] una persona muy abierta y atenta, aunque hoy su ayudante no ha podido venir porque [[6]] malo con gripe. Mientras esperamos nuestro turno, probamos un trozo de queso curado y comentamos las noticias del vecindario. Cuando los clientes [[7]] listos para pagar, él siempre recomienda alguna receta sencilla y recuerda que los puestos pequeños [[8]] muy importantes para mantener vivo el barrio.",
                         "blanks": [
                             {
                                 "number": 1,
@@ -61802,6 +62295,19 @@ Vil du øve på ${pronoun} likevel?`
                             {
                                 "number": 6,
                                 "skillId": "b1.verbs.ser_estar_meaning_change",
+                                "grammarTag": "estar malo (syk)",
+                                "answer": "está",
+                                "options": [
+                                    "está",
+                                    "es",
+                                    "hay",
+                                    "son"
+                                ],
+                                "explanation": "Estar malo betyr «å være syk» (mens ser malo betyr «slem / dårlig»)."
+                            },
+                            {
+                                "number": 7,
+                                "skillId": "b1.verbs.ser_estar_meaning_change",
                                 "grammarTag": "estar listo (klar)",
                                 "answer": "están",
                                 "options": [
@@ -61811,6 +62317,19 @@ Vil du øve på ${pronoun} likevel?`
                                     "es"
                                 ],
                                 "explanation": "Estar listo betyr «å være klar» (mens ser listo betyr «smart»)."
+                            },
+                            {
+                                "number": 8,
+                                "skillId": "b1.verbs.ser_estar_meaning_change",
+                                "grammarTag": "ser + egenskap i flertall",
+                                "answer": "son",
+                                "options": [
+                                    "son",
+                                    "están",
+                                    "hay",
+                                    "es"
+                                ],
+                                "explanation": "Generell egenskap ved los puestos pequeños (flertall) -> son muy importantes."
                             }
                         ]
                     }
@@ -62301,8 +62820,8 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "siClausesIndirect-plan-futuro",
                         "minLevel": "B1",
                         "title": "Planes y conversaciones después de clase",
-                        "intro": "Bruk riktig tid i betingelsessetninger (si) og indirekte tale.",
-                        "clozeText": "Ayer hablé con Clara sobre el próximo año. Me dijo que [[1]] estudiar en Valencia y me preguntó [[2]] yo también quería solicitar una beca. Le respondí que si [[3]] buenas notas en junio, [[4]] la solicitud. Además, añadí que si [[5]] suficiente dinero, [[6]] un verano entero recorriendo América Latina.",
+                        "intro": "Les begge avsnittene og velg riktig tid i betingelsessetninger (si) og indirekte tale.",
+                        "clozeText": "Ayer después de la clase de español me quedé charlando con Clara en la cafetería sobre nuestros planes para el próximo curso. Me dijo que [[1]] estudiar un semestre en Valencia porque le interesaba mucho la arquitectura mediterránea, y me preguntó [[2]] yo también quería solicitar una beca de intercambio. También me explicó que la semana anterior [[3]] con una exalumna que le recomendó vivir con una familia local.\n\nLe respondí que si [[4]] buenas notas en junio, [[5]] mi solicitud antes de que cierre el plazo oficial. Además, añadí que si [[6]] suficiente dinero ahorrado al terminar el bachillerato, [[7]] un verano entero recorriendo América Latina en autobús y tren. Al despedirnos, Clara me aseguró que me [[8]] todos los enlaces de la convocatoria en cuanto llegara a casa.",
                         "blanks": [
                             {
                                 "number": 1,
@@ -62332,6 +62851,19 @@ Vil du øve på ${pronoun} likevel?`
                             },
                             {
                                 "number": 3,
+                                "skillId": "b1.clauses.indirect_speech",
+                                "grammarTag": "Indirekte tale (fortid -> pluskvamperfektum)",
+                                "answer": "había hablado",
+                                "options": [
+                                    "había hablado",
+                                    "ha hablado",
+                                    "habla",
+                                    "hablaría"
+                                ],
+                                "explanation": "Når man i fortid gjengir noe som skjedde enda tidligere, brukes pluskvamperfektum (había hablado)."
+                            },
+                            {
+                                "number": 4,
                                 "skillId": "b1.clauses.si_conditions",
                                 "grammarTag": "Reell si-setning",
                                 "answer": "saco",
@@ -62344,7 +62876,7 @@ Vil du øve på ${pronoun} likevel?`
                                 "explanation": "I reelle betingelser bruker spansk si + presens (saco), aldri futuro."
                             },
                             {
-                                "number": 4,
+                                "number": 5,
                                 "skillId": "b1.clauses.si_conditions",
                                 "grammarTag": "Følge i fremtid",
                                 "answer": "enviaré",
@@ -62357,7 +62889,7 @@ Vil du øve på ${pronoun} likevel?`
                                 "explanation": "Reell betingelse i fremtid følges av futuro (enviaré)."
                             },
                             {
-                                "number": 5,
+                                "number": 6,
                                 "skillId": "b1.clauses.si_conditions",
                                 "grammarTag": "Hypotetisk si-setning",
                                 "answer": "tuviera",
@@ -62370,7 +62902,7 @@ Vil du øve på ${pronoun} likevel?`
                                 "explanation": "Hypotetisk betingelse (type 2): si + imperfecto de subjuntivo (tuviera)."
                             },
                             {
-                                "number": 6,
+                                "number": 7,
                                 "skillId": "b1.clauses.si_conditions",
                                 "grammarTag": "Hypotetisk følge",
                                 "answer": "pasaría",
@@ -62381,6 +62913,19 @@ Vil du øve på ${pronoun} likevel?`
                                     "pasara"
                                 ],
                                 "explanation": "Hovedsetningen i hypotetisk si-setning står i kondisjonalis (pasaría)."
+                            },
+                            {
+                                "number": 8,
+                                "skillId": "b1.clauses.indirect_speech",
+                                "grammarTag": "Indirekte tale (futuro -> condicional)",
+                                "answer": "mandaría",
+                                "options": [
+                                    "mandaría",
+                                    "mandará",
+                                    "manda",
+                                    "mandara"
+                                ],
+                                "explanation": "Etter fortidsverbet aseguró forskyves futuro (mandará) til condicional (mandaría)."
                             }
                         ]
                     }
@@ -62637,8 +63182,8 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "discourseConnectors-moviles-escuela",
                         "minLevel": "B1",
                         "title": "¿Móviles libres de clase?",
-                        "intro": "Bind sammen argumentene i denne korte drøftingsteksten.",
-                        "clozeText": "[[1]], el uso de móviles en el aula puede facilitar la búsqueda rápida de datos. [[2]], muchos profesores observan que las notificaciones distraen a los estudiantes; [[3]], varios institutos han decidido limitar su uso durante las clases. [[4]] estas normas, algunos alumnos temen perder una herramienta útil. [[5]], es necesario enseñar hábitos digitales sanos en vez de depender solo de prohibiciones.",
+                        "intro": "Les begge avsnittene i drøftingsteksten og bind argumentene presist sammen.",
+                        "clozeText": "En el debate educativo actual, el papel del teléfono móvil en los institutos despierta opiniones muy diversas. [[1]], el uso supervisado del dispositivo en el aula puede facilitar la consulta de diccionarios y la búsqueda rápida de datos verificados. [[2]], muchos profesores observan que las notificaciones constantes interrumpen la atención de los estudiantes; [[3]], varios centros han decidido restringir su presencia durante toda la jornada escolar.\n\n[[4]] estas nuevas normas, algunos alumnos defienden que prohibirlo todo no enseña a gestionar la tecnología fuera del centro. [[5]], otros estudiantes reconocen que descansan mejor durante los recreos cuando nadie mira la pantalla. [[6]], distintos especialistas señalan que conviene implicar a las familias en la conversación sobre el sueño y las redes sociales. [[7]], el verdadero objetivo debe ser educar hábitos digitales responsables en vez de depender únicamente de sanciones.",
                         "blanks": [
                             {
                                 "number": 1,
@@ -62690,10 +63235,36 @@ Vil du øve på ${pronoun} likevel?`
                                     "Debido a",
                                     "Por eso"
                                 ],
-                                "explanation": "Foran substantivet estas normas brukes A pesar de («til tross for»)."
+                                "explanation": "Foran substantivet estas nuevas normas brukes A pesar de («til tross for»)."
                             },
                             {
                                 "number": 5,
+                                "skillId": "b1.text.connectors",
+                                "grammarTag": "Kontrast mellom to grupper",
+                                "answer": "En cambio",
+                                "options": [
+                                    "En cambio",
+                                    "Por lo tanto",
+                                    "Es decir",
+                                    "Debido a"
+                                ],
+                                "explanation": "En cambio («derimot») setter to ulike elevoppfatninger opp mot hverandre."
+                            },
+                            {
+                                "number": 6,
+                                "skillId": "b1.text.connectors",
+                                "grammarTag": "Tilleggsargument",
+                                "answer": "Además",
+                                "options": [
+                                    "Además",
+                                    "No obstante",
+                                    "A pesar de",
+                                    "En cambio"
+                                ],
+                                "explanation": "Además («i tillegg / dessuten») legger til et nytt argument fra spesialistene."
+                            },
+                            {
+                                "number": 7,
                                 "skillId": "b1.text.connectors",
                                 "grammarTag": "Oppsummering",
                                 "answer": "En conclusión",
@@ -62960,8 +63531,8 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "indicativoVsSubjuntivo-ciudad-verde",
                         "minLevel": "B1",
                         "title": "Una ciudad más sostenible",
-                        "intro": "Avgjør om hver luke krever indikativ (fakta/sikkerhet) eller konjunktiv (tvil/fremtid/ukjent).",
-                        "clozeText": "Creo que nuestra ciudad [[1]] buenas rutas de autobús, pero no pienso que eso [[2]] suficiente para reducir el tráfico. Buscamos soluciones que [[3]] a más personas a usar la bicicleta. Aunque hoy [[4]] frío, muchos jóvenes van al instituto pedaleando. Cuando el ayuntamiento [[5]] los nuevos carriles bici el próximo año, es evidente que el centro [[6]] más limpio.",
+                        "intro": "Les begge avsnittene og avgjør om hver luke krever indikativ (fakta/sikkerhet) eller konjunktiv (tvil/fremtid/ukjent).",
+                        "clozeText": "Creo que nuestra ciudad [[1]] buenas rutas de autobús, pero no pienso que eso [[2]] suficiente para reducir el tráfico en las horas punta. Desde el consejo juvenil buscamos soluciones prácticas que [[3]] a más personas a usar la bicicleta todos los días. Aunque hoy [[4]] frío y llueve un poco, muchos jóvenes van al instituto pedaleando con ropa adecuada. Cuando el ayuntamiento [[5]] los nuevos carriles bici el próximo año, es evidente que el centro [[6]] más limpio y tranquilo.\n\nSin embargo, dudo que todos los comerciantes [[7]] la reducción de aparcamientos sin antes conocer los beneficios para las calles peatonales. A pesar de ese debate, está claro que una movilidad menos contaminante [[8]] mejorar la salud de todo el vecindario a largo plazo.",
                         "blanks": [
                             {
                                 "number": 1,
@@ -63040,6 +63611,32 @@ Vil du øve på ${pronoun} likevel?`
                                     "es"
                                 ],
                                 "explanation": "Es evidente que uttrykker visshet -> indikativ (fremtid: será)."
+                            },
+                            {
+                                "number": 7,
+                                "skillId": "b1.verbs.indicativo_vs_subjuntivo",
+                                "grammarTag": "Tvil (dudo que) -> konjunktiv",
+                                "answer": "apoyen",
+                                "options": [
+                                    "apoyen",
+                                    "apoyan",
+                                    "apoyaron",
+                                    "apoyarán"
+                                ],
+                                "explanation": "Dudo que uttrykker tvil og krever alltid konjunktiv (apoyen)."
+                            },
+                            {
+                                "number": 8,
+                                "skillId": "b1.verbs.indicativo_vs_subjuntivo",
+                                "grammarTag": "Está claro que -> indikativ",
+                                "answer": "podrá",
+                                "options": [
+                                    "podrá",
+                                    "pueda",
+                                    "pudiera",
+                                    "podía"
+                                ],
+                                "explanation": "Bekreftet visshet (está claro que) tar indikativ (podrá)."
                             }
                         ]
                     }
@@ -63296,8 +63893,8 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "pasivaSeImpersonal-museo-ciudad",
                         "minLevel": "B1",
                         "title": "Visita al museo histórico",
-                        "intro": "Velg riktig form av se pasiva refleja, upersonlig se eller handlingspassiv.",
-                        "clozeText": "El museo histórico de la ciudad [[1]] inaugurado en 1995 y fue diseñado [[2]] una arquitecta local. En sus salas [[3]] objetos antiguos de toda la región y [[4]] ofrecen visitas guiadas en tres idiomas. Dentro de la exposición no [[5]] sacar fotos con flash, pero el patio interior [[6]] abierto al público todos los días.",
+                        "intro": "Les begge avsnittene og velg riktig form av se pasiva refleja, upersonlig se eller handlingspassiv.",
+                        "clozeText": "El museo histórico de la ciudad [[1]] inaugurado en 1995 en una antigua fábrica textil y fue diseñado [[2]] una arquitecta local que quiso conservar los arcos originales de ladrillo. En sus salas luminosas [[3]] objetos cotidianos, mapas y fotografías de toda la región, y cada tarde [[4]] ofrecen visitas guiadas gratuitas en tres idiomas.\n\nDentro de las salas principales no [[5]] sacar fotos con flash para proteger los documentos más antiguos, pero el patio interior [[6]] abierto al público todos los días de la semana. Además, el año pasado las salas del segundo piso [[7]] renovadas para acoger talleres escolares, donde hoy [[8]] debate sobre la historia democrática y artística del país.",
                         "blanks": [
                             {
                                 "number": 1,
@@ -63336,7 +63933,7 @@ Vil du øve på ${pronoun} likevel?`
                                     "es expuesto",
                                     "están expone"
                                 ],
-                                "explanation": "Objetos antiguos er flertall -> se exponen."
+                                "explanation": "Objetos cotidianos er flertall -> se exponen."
                             },
                             {
                                 "number": 4,
@@ -63376,6 +63973,32 @@ Vil du øve på ${pronoun} likevel?`
                                     "se"
                                 ],
                                 "explanation": "Tilstanden «er åpent» uttrykkes med estar + partisipp (está abierto)."
+                            },
+                            {
+                                "number": 7,
+                                "skillId": "b1.grammar.pasiva_se",
+                                "grammarTag": "Handlingspassiv i flertall",
+                                "answer": "fueron",
+                                "options": [
+                                    "fueron",
+                                    "estuvieron",
+                                    "eran",
+                                    "fue"
+                                ],
+                                "explanation": "Las salas (flertall) + fullført handling i fjor -> fueron renovadas."
+                            },
+                            {
+                                "number": 8,
+                                "skillId": "b1.grammar.pasiva_se",
+                                "grammarTag": "Upersonlig se («man debatterer»)",
+                                "answer": "se",
+                                "options": [
+                                    "se",
+                                    "es",
+                                    "son",
+                                    "les"
+                                ],
+                                "explanation": "Upersonlig «hvor man debatterer» uttrykkes med se + 3. person entall: se debate."
                             }
                         ]
                     }
@@ -63632,8 +64255,8 @@ Vil du øve på ${pronoun} likevel?`
                         "id": "perifrasisVerbales-habitos-estudio",
                         "minLevel": "B1",
                         "title": "Cambiar de hábitos",
-                        "intro": "Velg riktig verbalperifrase for å uttrykke varighet, vane, slutt eller ny start.",
-                        "clozeText": "[[1]] dos meses intentando mejorar mis hábitos de sueño. Antes [[2]] mirar el teléfono hasta medianoche, pero hace unas semanas [[3]] de llevarlo a mi habitación. Al principio costaba dormirse, así que [[4]] a leer diez páginas de una novela cada noche. Ahora [[5]] practicando esta rutina y [[6]] de notar que me concentro mucho mejor en clase.",
+                        "intro": "Les begge avsnittene og velg riktig verbalperifrase for å uttrykke varighet, vane, slutt eller ny start.",
+                        "clozeText": "[[1]] dos meses intentando mejorar mis hábitos de sueño y mi organización antes de los exámenes de primavera. Antes [[2]] mirar el teléfono hasta medianoche para ver vídeos cortos, pero hace unas semanas [[3]] de llevarlo a mi habitación cuando me acostaba. Al principio costaba dormirse sin música ni pantalla, así que [[4]] a leer diez páginas de una novela histórica en español cada noche.\n\nAl cabo de unos días noté un cambio real y decidí [[5]] a entrenar dos tardes por semana con mis antiguos compañeros de atletismo. Ahora [[6]] practicando esta rutina con bastante constancia, y [[7]] de darme cuenta de que me concentro mucho mejor durante las clases de la mañana.",
                         "blanks": [
                             {
                                 "number": 1,
@@ -63690,6 +64313,19 @@ Vil du øve på ${pronoun} likevel?`
                             {
                                 "number": 5,
                                 "skillId": "b1.verbs.perifrasis",
+                                "grammarTag": "Gjenta / begynne igjen (volver a)",
+                                "answer": "volver",
+                                "options": [
+                                    "volver",
+                                    "dejar",
+                                    "acabar",
+                                    "seguir"
+                                ],
+                                "explanation": "Volver a + infinitiv betyr «å gjøre noe igjen» (decidí volver a entrenar)."
+                            },
+                            {
+                                "number": 6,
+                                "skillId": "b1.verbs.perifrasis",
                                 "grammarTag": "Fortsette (seguir + gerundium)",
                                 "answer": "sigo",
                                 "options": [
@@ -63701,7 +64337,7 @@ Vil du øve på ${pronoun} likevel?`
                                 "explanation": "Seguir + gerundium betyr «å fortsette å gjøre noe»."
                             },
                             {
-                                "number": 6,
+                                "number": 7,
                                 "skillId": "b1.verbs.perifrasis",
                                 "grammarTag": "Nettopp gjort (acabar de)",
                                 "answer": "acabo",
@@ -64001,6 +64637,11 @@ Vil du øve på ${pronoun} likevel?`
                     prompt: 'Skille mellom avsluttet handling (indefinido) og bakgrunn/vane (imperfecto).',
                     parts: ['ayer / de repente', 'indefinido', 'todos los días / mientras', 'imperfecto'],
                     micro: 'Spør: skjedde det én gang og ble ferdig, eller beskriver det bakgrunn og vane?'
+                },
+                neutralLo: {
+                    prompt: 'Bruk nøytralt lo foran adjektiv i hankjønn entall om noe generelt (aldri foran substantiv).',
+                    parts: ['lo mejor', 'det beste', 'lo peor', 'det verste', 'lo más importante', 'det viktigste', 'lo bueno es', 'det gode er'],
+                    micro: 'Står det et adjektiv alene (lo) eller et substantiv (el / la / los / las)?'
                 },
                 subjuntivo: {
                     prompt: 'Bruk subjuntivo etter ønske, vurdering eller tvil når det er to subjekter.',
@@ -64610,23 +65251,30 @@ Vil du øve på ${pronoun} likevel?`
         function renderGrammarClozeView() {
             if (!activeGrammarCloze) return;
             const { passage, passages, passageIndex, optionOrder, answers } = activeGrammarCloze;
-            const parts = String(passage.clozeText || '').split(/(\[\[\d+\]\])/g);
-            const passageHtml = parts.map(part => {
-                const match = part.match(/^\[\[(\d+)\]\]$/);
-                if (!match) return escapeHtml(part);
-                const num = Number(match[1]);
-                const blank = passage.blanks.find(item => item.number === num);
-                const chosen = answers[num];
-                let stateClass = '';
-                let label = `[${num}] ___`;
-                let aria = `Luke ${num}: ubesvart. Gå til oppgave ${num}`;
-                if (typeof chosen === 'string' && blank) {
-                    const isRight = chosen === blank.answer;
-                    stateClass = isRight ? ' is-correct' : ' is-wrong';
-                    label = `[${num}] ${isRight ? '✓' : '✗'} ${chosen}`;
-                    aria = `Luke ${num}: ${isRight ? 'riktig' : 'feil'}, ${chosen}`;
-                }
-                return `<button type="button" class="cloze-blank-btn${stateClass}" lang="es" data-cloze-blank="${num}" aria-label="${escapeHtml(aria)}" onclick="focusGrammarClozeQuestion(${num})">${escapeHtml(label)}</button>`;
+            const paragraphs = String(passage.clozeText || '')
+                .split(/\n\n+/)
+                .map(chunk => chunk.trim())
+                .filter(Boolean);
+            const passageHtml = paragraphs.map(paragraphText => {
+                const parts = paragraphText.split(/(\[\[\d+\]\])/g);
+                const inner = parts.map(part => {
+                    const match = part.match(/^\[\[(\d+)\]\]$/);
+                    if (!match) return escapeHtml(part);
+                    const num = Number(match[1]);
+                    const blank = passage.blanks.find(item => item.number === num);
+                    const chosen = answers[num];
+                    let stateClass = '';
+                    let label = `[${num}] ___`;
+                    let aria = `Luke ${num}: ubesvart. Gå til oppgave ${num}`;
+                    if (typeof chosen === 'string' && blank) {
+                        const isRight = chosen === blank.answer;
+                        stateClass = isRight ? ' is-correct' : ' is-wrong';
+                        label = `[${num}] ${isRight ? '✓' : '✗'} ${chosen}`;
+                        aria = `Luke ${num}: ${isRight ? 'riktig' : 'feil'}, ${chosen}`;
+                    }
+                    return `<button type="button" class="cloze-blank-btn${stateClass}" lang="es" data-cloze-blank="${num}" aria-label="${escapeHtml(aria)}" onclick="focusGrammarClozeQuestion(${num})">${escapeHtml(label)}</button>`;
+                }).join('');
+                return `<p class="grammar-cloze-body" lang="es">${inner}</p>`;
             }).join('');
 
             const total = passage.blanks.length;
@@ -64680,7 +65328,7 @@ Vil du øve på ${pronoun} likevel?`
                         ${passages.length > 1 ? `<span class="grammar-cloze-pager">Tekst ${passageIndex + 1} av ${passages.length}</span>` : ''}
                     </div>
                     <article class="grammar-cloze-passage" aria-label="Sammenhengende luketekst">
-                        <p class="grammar-cloze-body" lang="es">${passageHtml}</p>
+                        ${passageHtml}
                     </article>
                     <p class="grammar-cloze-score${answeredCount > 0 ? '' : ' hidden'}" role="status" aria-live="polite">
                         ${answeredCount > 0 ? `Resultat: ${correctCount} av ${total} riktige (${answeredCount} av ${total} besvart).` : ''}

@@ -6684,6 +6684,77 @@ body:has(
     overflow-wrap: anywhere;
 }
 
+.grammar-cloze-body + .grammar-cloze-body {
+    margin-top: 12px;
+}
+
+.pronoun-role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.pronoun-role-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--gray-200);
+    background: #ffffff;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.pronoun-role-card strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.pronoun-role-subj {
+    border-left: 4px solid #2563eb;
+    background: #eff6ff;
+}
+
+.pronoun-role-do {
+    border-left: 4px solid #059669;
+    background: #ecfdf5;
+}
+
+.pronoun-role-io {
+    border-left: 4px solid #d97706;
+    background: #fffbeb;
+}
+
+.pronoun-example-strip {
+    margin: 10px 0 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--gray-200);
+    font-size: 14px;
+}
+
+.pronoun-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.pronoun-pill-subj {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.pronoun-pill-do {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.pronoun-pill-io {
+    background: #fef3c7;
+    color: #92400e;
+}
+
 .cloze-blank-btn {
     display: inline-flex;
     align-items: center;

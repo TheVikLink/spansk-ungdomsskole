@@ -1,5 +1,7 @@
 # Første skolepakke – demo og tilbudsgrunnlag
 
+> **Historisk arbeidsutkast (delvis erstattet 9. desember 2026):** Gjeldende kommersiell linje følger [`laerer-forst-kampanje-2026-12.md`](laerer-forst-kampanje-2026-12.md) og eierbeslutningene av 9. desember 2026: én betalt Skolepakke med Feide (inkludert alle 46 undervisningstimer), `4 995 kr` første år og deretter størrelsesdifferensiert fornyelse (`4 995 kr` for små skoler inntil 50 spanskelever, `7 900 kr` for større skoler), priser uten mva. så lenge Oversikt AS er under 50 000 kr-grensen, avsender `ole@spansk123.no` og presis formulering om skoleeiers godkjenning etter Udirs råd.
+
 **Pilottilbud 24. november 2026.** Første skole får to måneder gratis fra bekreftet oppstart. Skolen kan deretter bestille videre bruk for 4 995 kr per skole per år. Uten bestilling stanses piloten ved utløp. Bruk [gjeldende tilbud](tilbud-forste-skole.md) og [pilotinvitasjonen med lærerveiledning](https://docs.google.com/document/d/1YWyFaiiw8Iq4SiNcU2MtsGq1KI_DWJH9kwzNP4aoURc/edit). Prisdrøftingen nedenfor dokumenterer det tidligere salgsgrunnlaget.
 
 Klargjort lokalt 12. november 2026. Oppdatert etter produkteierens prisinnspill 9. november: 4 995 kr som ny prishypotese. Ikke sendt, publisert eller endelig prisgodkjent. Til produkteierens første lærersamtale og tilbudsavklaring. Arbeidet følges i Beads: aua1, oroa og ze78. Utkastet erstattes av godkjent kundemateriell etter gjennomgangen.

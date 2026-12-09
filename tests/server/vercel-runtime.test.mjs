@@ -495,7 +495,14 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       const mdRes = await fetch(`${origin}${trustPath}`, { headers: { Accept: 'text/markdown' } });
       assert.equal(mdRes.status, 200);
       assert.match(mdRes.headers.get('content-type') || '', /^text\/markdown/u);
-      assert.ok((await mdRes.text()).length >= 500);
+      const mdBody = await mdRes.text();
+      assert.ok(mdBody.length >= 500);
+      if (trustPath === '/privacy') {
+        assert.match(html, /auth\.dataporten\.no/u);
+        assert.match(html, /elev\.html/u);
+        assert.match(mdBody, /auth\.dataporten\.no/u);
+        assert.match(mdBody, /elev\.html/u);
+      }
     }
 
     assert.equal(initializeCount, 0, 'public discovery and trust-anchor routes must not initialize school runtime');

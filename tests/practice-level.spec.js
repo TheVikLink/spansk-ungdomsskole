@@ -119,6 +119,7 @@ test.describe('cumulative practice level selector', () => {
     await expect(page.locator('#verbSettings .verb-card')).toHaveCount(41);
     await expect(page.locator('#tenseIndefinido')).toBeVisible();
     await expect(page.locator('#tenseImperfecto')).toBeVisible();
+    await expect(page.locator('#tenseCondicional')).toBeVisible();
     await expect(page.locator('#tenseSubjuntivo')).toBeHidden();
     await expect(page.locator('#tensePluscuamperfecto')).toBeHidden();
 
@@ -158,15 +159,17 @@ test.describe('cumulative practice level selector', () => {
     await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(10);
 
     await page.evaluate(() => setPracticeLevel('vgs1'));
-    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(15);
+    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(16);
 
     await page.evaluate(() => setPracticeLevel('vgs2'));
-    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(15);
+    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(16);
+    await expect(page.locator('#grammarTopicGrid [data-topic-id="neutralLo"]')).toHaveCount(1);
     await expect(page.locator('#grammarTopicGrid [data-topic-id="subjuntivo"]')).toHaveCount(0);
     await expect(page.locator('#grammarTopicGrid [data-topic-id="pluscuamperfecto"]')).toHaveCount(0);
 
-    // Objektspronomen on A2 (vgs2) must exclude B1 double pronouns (se lo / se la)
+    // Objektspronomen on A2 (vgs2) shows visual Subject/DO/IO breakdown and excludes B1 double pronouns (se lo / se la)
     await page.locator('#grammarTopicGrid [data-topic-id="objectPronouns"] .grammar-topic-main').click();
+    await expect(page.locator('#grammarTheoryArea .pronoun-role-grid')).toBeVisible();
     await page.getByRole('button', { name: /Start øvelser/ }).click();
     const vgs2ObjSkillIds = await page.evaluate(() => grammarExercises.map(ex => ex.skillId));
     expect(vgs2ObjSkillIds.length).toBeGreaterThanOrEqual(5);
@@ -185,7 +188,7 @@ test.describe('cumulative practice level selector', () => {
     await page.locator('#grammarExerciseArea').getByRole('button', { name: /Velg tema/ }).click();
 
     await page.evaluate(() => setPracticeLevel('vgs3'));
-    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(23);
+    await expect(page.locator('#grammarTopicGrid .grammar-topic-card')).toHaveCount(24);
     await page.locator('#grammarTopicGrid [data-topic-id="subjuntivo"] .grammar-topic-main').click();
     await page.getByRole('button', { name: /Start øvelser/ }).click();
     const b1First = await page.evaluate(() => grammarExercises[grammarCurrentIndex]);
@@ -1331,10 +1334,10 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
         showPage('brainmap');
       });
 
-      await expect(page.locator('#brainmapBandSummary')).toContainText('VGS Spansk I og II (A2): 1 av 8 ferdigheter mestret');
+      await expect(page.locator('#brainmapBandSummary')).toContainText('VGS Spansk I og II (A2): 1 av 10 ferdigheter mestret');
       await expect(page.locator('#brainmapBandSummary')).toContainText('Aktivt nivå');
       await expect(page.locator('#brainmapBandSwitcher [data-brainmap-band="A2"]')).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('[data-brainmap-skill-action]')).toHaveCount(8);
+      await expect(page.locator('[data-brainmap-skill-action]')).toHaveCount(10);
       expect(await page.locator('[data-brainmap-skill-action]').evaluateAll(nodes =>
         nodes.every(node => node.querySelector('.brainmap-node-level')?.textContent === 'A2')
       )).toBe(true);
@@ -1360,7 +1363,7 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
       // Peek up to B1 without mutating active practice level
       await page.locator('#brainmapBandSwitcher [data-brainmap-band="B1"]').click();
       await expect(page.locator('.brainmap-peek-notice')).toContainText('Du kikker på neste mål (VGS Spansk III (B1))');
-      await expect(page.locator('[data-brainmap-skill-action]')).toHaveCount(17);
+      await expect(page.locator('[data-brainmap-skill-action]')).toHaveCount(16);
       expect(await page.evaluate(() => getPracticeLevel())).toBe('vgs1');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
@@ -1510,14 +1513,14 @@ test.describe('Fase 4 level-first Mitt nivå, 0-5 session deltas, and upgrade pr
     await brainmapBanner.getByRole('button', { name: 'Prøv VGS Spansk II (A2)' }).click();
 
     await expect(page.locator('#practiceLevelPill')).toHaveText('Nivå: VGS II');
-    await expect(page.locator('#brainmapBandSummary')).toContainText('VGS Spansk I og II (A2): 0 av 8 ferdigheter mestret');
+    await expect(page.locator('#brainmapBandSummary')).toContainText('VGS Spansk I og II (A2): 0 av 10 ferdigheter mestret');
 
-    // Reach >= 80% on vgs2 (7 of 8 = 87.5%) and verify dismiss + clearAllLocalAppData()
+    // Reach >= 80% on vgs2 (8 of 10 = 80%) and verify dismiss + clearAllLocalAppData()
     await page.evaluate(() => {
       const nowIso = new Date().toISOString();
       const lp = loadLearningProgress(nowIso);
       const readyA2 = learningCatalog.skills.filter(s => s.contentStatus !== 'planned' && s.level === 'A2');
-      readyA2.slice(0, 7).forEach(s => {
+      readyA2.slice(0, 8).forEach(s => {
         lp.skillProgress[s.id] = { strength: 4, attempts: 3, correct: 3, lapses: 0, dueAt: null, lastSeenAt: nowIso };
       });
       saveLearningProgress(lp);

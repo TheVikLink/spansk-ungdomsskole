@@ -139,6 +139,7 @@
     'vgs-2': DATA.tracks['vgs-2'].sets[0].id,
     'vgs-3': DATA.tracks['vgs-3'].sets[0].id,
   };
+  const selectedWritingGenreBySet = {};
   let selectedTenseCategoryId = DATA.tenseTrainer.categories[0].id;
   let activeTextarea = null;
 
@@ -337,6 +338,14 @@
     }
   }
 
+  function appendChildren(parent, ...children) {
+    for (const child of children.flat(Infinity)) {
+      if (child === undefined || child === null || child === false) continue;
+      parent.append(typeof child === 'string' ? document.createTextNode(child) : child);
+    }
+    return parent;
+  }
+
   function el(tag, props, ...children) {
     const node = document.createElement(tag);
     if (props) {
@@ -353,11 +362,7 @@
         }
       }
     }
-    for (const child of children.flat()) {
-      if (child === undefined || child === null || child === false) continue;
-      node.append(typeof child === 'string' ? document.createTextNode(child) : child);
-    }
-    return node;
+    return appendChildren(node, ...children);
   }
 
   function insertTextAtCursor(textarea, text) {
@@ -384,7 +389,7 @@
     });
   }
 
-  function createAccentBar(defaultTextareaGetter) {
+  function createAccentBar(defaultTextareaGetter, { preferDefault = false } = {}) {
     const bar = el('div', { className: 'accent-bar no-print', role: 'toolbar', 'aria-label': 'Spanske spesialtegn' });
     const buttons = DATA.accentChars.map((ch, idx) =>
       el('button', {
@@ -406,7 +411,7 @@
           buttons[nextIdx].focus();
         },
         onClick: () => {
-          const target = activeTextarea && document.body.contains(activeTextarea)
+          const target = !preferDefault && activeTextarea && document.body.contains(activeTextarea)
             ? activeTextarea
             : defaultTextareaGetter();
           insertTextAtCursor(target, ch);
@@ -663,13 +668,16 @@
         textContent: `Norsk betydning: ${current.no}`,
       });
 
-      const tipBox = el('p', {
-        className: `quiz-feedback ok ${examinerState.showTip ? '' : 'hidden'}`.trim(),
-        lang: 'es',
-        role: 'status',
-        'aria-live': 'polite',
-        textContent: `Eksempelsvar: ${current.tipEs}`,
-      });
+      const tipBox = el(
+        'p',
+        {
+          className: `quiz-feedback ok ${examinerState.showTip ? '' : 'hidden'}`.trim(),
+          role: 'status',
+          'aria-live': 'polite',
+        },
+        document.createTextNode('Eksempelsvar: '),
+        el('span', { lang: 'es', textContent: current.tipEs }),
+      );
 
       const toggleEsBtn = hasAudio
         ? el('button', {
@@ -1163,7 +1171,8 @@
       id: sectionId || null,
     });
 
-    sectionEl.append(
+    appendChildren(
+      sectionEl,
       el('h3', { textContent: sectionData.title }),
       sectionData.examNote ? el('p', { className: 'exam-context-note', textContent: sectionData.examNote }) : null,
       el('p', { className: 'status-note', textContent: sectionData.instruction }),
@@ -1200,12 +1209,16 @@
         transcriptArticle,
       );
     } else if (sectionData.text) {
+      const paragraphs = String(sectionData.text)
+        .split(/\n\n+/)
+        .map((chunk) => chunk.trim())
+        .filter(Boolean);
       sectionEl.append(
         el(
           'article',
           { className: 'reading-passage' },
           sectionData.textTitle ? el('h4', { lang: 'es', className: 'mt-0', textContent: sectionData.textTitle }) : null,
-          el('p', { lang: 'es', className: 'mb-0', textContent: sectionData.text }),
+          paragraphs.map((para) => el('p', { lang: 'es', textContent: para })),
         ),
       );
     }
@@ -1247,7 +1260,29 @@
 
     shuffledQuestions.forEach(({ q, qIdx, answerKey, shuffled }) => {
       const qBox = el('div', { className: 'quiz-question' });
-      qBox.append(el('strong', { textContent: `${qIdx + 1}. ${q.prompt}` }));
+      const isLanguageSection = sectionId === 'section-sprak';
+      const promptStr = String(q.prompt || '');
+      const hasSpanishBlankPrompt = isLanguageSection && promptStr.includes('___');
+      const promptHeading = el('strong');
+      if (hasSpanishBlankPrompt) {
+        promptHeading.append(
+          document.createTextNode(`${qIdx + 1}. `),
+          el('span', { lang: 'es', textContent: promptStr }),
+        );
+      } else if (isLanguageSection && promptStr.includes('«')) {
+        promptHeading.append(document.createTextNode(`${qIdx + 1}. `));
+        const segments = promptStr.split(/(«[^»]+»)/gu);
+        for (const seg of segments) {
+          if (seg.startsWith('«') && seg.endsWith('»')) {
+            promptHeading.append(el('span', { lang: 'es', textContent: seg }));
+          } else if (seg) {
+            promptHeading.append(document.createTextNode(seg));
+          }
+        }
+      } else {
+        promptHeading.textContent = `${qIdx + 1}. ${promptStr}`;
+      }
+      qBox.append(promptHeading);
 
       const optsEl = el('div', { className: 'quiz-options' });
       const feedbackEl = el('div', { className: 'quiz-feedback hidden', role: 'status', 'aria-live': 'polite' });
@@ -1276,6 +1311,7 @@
         const btn = el('button', {
           type: 'button',
           className: 'quiz-option-btn',
+          ...(hasSpanishBlankPrompt ? { lang: 'es' } : {}),
           textContent: optText,
           onClick: () => {
             quizAnswers[answerKey] = oIdx;
@@ -1311,7 +1347,8 @@
       id: sectionId || null,
     });
 
-    sectionEl.append(
+    appendChildren(
+      sectionEl,
       el('h3', { textContent: sectionData.title }),
       sectionData.examNote ? el('p', { className: 'exam-context-note', textContent: sectionData.examNote }) : null,
       el('p', { className: 'status-note', textContent: sectionData.instruction }),
@@ -1331,42 +1368,49 @@
     const firstOptionByIndex = new Map();
     const cardElsByIndex = new Map();
 
-    const passageParagraph = el('p', { lang: 'es', className: 'mb-0 cloze-passage-body' });
-    const parts = String(sectionData.clozeText || '').split(/(\[\[\d+\]\])/g);
-    for (const part of parts) {
-      const match = part.match(/^\[\[(\d+)\]\]$/);
-      if (match) {
-        const blankNumber = Number(match[1]);
-        const qIdx = blankNumber - 1;
-        const blankBtn = el('button', {
-          type: 'button',
-          className: 'cloze-blank-btn',
-          lang: 'es',
-          dataset: { clozeBlank: String(blankNumber) },
-          textContent: `[${blankNumber}] ___`,
-          'aria-label': `Luke ${blankNumber}: ubesvart. Gå til oppgave ${blankNumber}`,
-          onClick: () => {
-            const cardEl = cardElsByIndex.get(qIdx);
-            if (cardEl && typeof cardEl.scrollIntoView === 'function') {
-              cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            const firstOpt = firstOptionByIndex.get(qIdx);
-            if (firstOpt) firstOpt.focus();
-          },
-        });
-        blankButtonsByIndex.set(qIdx, blankBtn);
-        passageParagraph.append(blankBtn);
-      } else if (part) {
-        passageParagraph.append(document.createTextNode(part));
+    const clozeParagraphs = String(sectionData.clozeText || '')
+      .split(/\n\n+/)
+      .map((chunk) => chunk.trim())
+      .filter(Boolean);
+    const passageNodes = clozeParagraphs.map((paraText) => {
+      const passageParagraph = el('p', { lang: 'es', className: 'cloze-passage-body' });
+      const parts = paraText.split(/(\[\[\d+\]\])/g);
+      for (const part of parts) {
+        const match = part.match(/^\[\[(\d+)\]\]$/);
+        if (match) {
+          const blankNumber = Number(match[1]);
+          const qIdx = blankNumber - 1;
+          const blankBtn = el('button', {
+            type: 'button',
+            className: 'cloze-blank-btn',
+            lang: 'es',
+            dataset: { clozeBlank: String(blankNumber) },
+            textContent: `[${blankNumber}] ___`,
+            'aria-label': `Luke ${blankNumber}: ubesvart. Gå til oppgave ${blankNumber}`,
+            onClick: () => {
+              const cardEl = cardElsByIndex.get(qIdx);
+              if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+              const firstOpt = firstOptionByIndex.get(qIdx);
+              if (firstOpt) firstOpt.focus();
+            },
+          });
+          blankButtonsByIndex.set(qIdx, blankBtn);
+          passageParagraph.append(blankBtn);
+        } else if (part) {
+          passageParagraph.append(document.createTextNode(part));
+        }
       }
-    }
+      return passageParagraph;
+    });
 
     sectionEl.append(
       el(
         'article',
         { className: 'reading-passage cloze-passage' },
         sectionData.clozeTitle ? el('h4', { lang: 'es', className: 'mt-0', textContent: sectionData.clozeTitle }) : null,
-        passageParagraph,
+        passageNodes,
       ),
     );
 
@@ -1488,21 +1532,239 @@
     return sectionEl;
   }
 
+  function renderWritingTaskSection({
+    trackId,
+    track,
+    activeSet,
+    writingData,
+    sectionId,
+    textareaId,
+    accentHintId,
+    wordCounterId,
+    printMirrorId,
+    draftKeyBase,
+    rows = 10,
+    partBadge = '',
+    fieldLabelText = 'Din tekst på spansk',
+  }) {
+    const drafts = loadDrafts();
+    const choices = Array.isArray(writingData.genreChoices) && writingData.genreChoices.length > 0
+      ? writingData.genreChoices
+      : null;
+    const choiceStateKey = `${trackId}:${activeSet.id}:${sectionId}`;
+    const activeChoice = choices
+      ? (choices.find((c) => c.id === selectedWritingGenreBySet[choiceStateKey]) || choices[0])
+      : null;
+
+    const effective = activeChoice
+      ? {
+          title: writingData.title,
+          prompt: activeChoice.prompt || writingData.prompt,
+          targetMin: activeChoice.targetMin ?? writingData.targetMin,
+          targetMax: activeChoice.targetMax ?? writingData.targetMax,
+          outline: activeChoice.outline || writingData.outline || [],
+          phraseBank: activeChoice.phraseBank || writingData.phraseBank || [],
+          checklist: activeChoice.checklist || writingData.checklist || [],
+          models: activeChoice.models || writingData.models || [],
+        }
+      : writingData;
+
+    const draftKey = activeChoice ? `${draftKeyBase}:${activeChoice.id}` : draftKeyBase;
+    const legacyFallback = activeChoice && activeChoice.id === choices[0].id && typeof drafts[draftKeyBase] === 'string'
+      ? drafts[draftKeyBase]
+      : '';
+    const initialWriting = typeof drafts[draftKey] === 'string' ? drafts[draftKey] : legacyFallback;
+
+    const writingMirror = el('div', {
+      className: 'print-mirror',
+      id: printMirrorId,
+      'aria-hidden': 'true',
+    });
+    const writingTextarea = el('textarea', {
+      rows: String(rows),
+      lang: 'es',
+      id: textareaId,
+      'aria-describedby': accentHintId,
+      placeholder:
+        'Skriv teksten din på spansk her. Hold inne a, e, i, o, u, n, ? eller ! for spanske tegn (a → á), eller bruk knappene og frasebanken over...',
+      onFocus: (e) => {
+        activeTextarea = e.target;
+      },
+    });
+    setupAccentInput(writingTextarea);
+    writingTextarea.value = initialWriting;
+    writingMirror.textContent = initialWriting.trim() ? initialWriting : '—';
+
+    const wordCounterBar = el('div', { className: 'word-counter-bar', id: wordCounterId });
+    const updateWordCounter = () => {
+      const words = countWords(writingTextarea.value);
+      if (words > effective.targetMax) {
+        wordCounterBar.className = 'word-counter-bar over-range';
+        wordCounterBar.textContent = `Antall ord: ${words} (over veiledende grense på ${effective.targetMax} ord, vurder å stramme inn teksten)`;
+      } else if (words >= effective.targetMin) {
+        wordCounterBar.className = 'word-counter-bar in-range';
+        wordCounterBar.textContent = `Antall ord: ${words} (god lengde, veiledende mål: ${effective.targetMin} til ${effective.targetMax} ord)`;
+      } else {
+        wordCounterBar.className = 'word-counter-bar';
+        wordCounterBar.textContent = `Antall ord: ${words} (mål: ${effective.targetMin} til ${effective.targetMax} ord)`;
+      }
+    };
+    updateWordCounter();
+
+    writingTextarea.addEventListener('input', () => {
+      saveDraftValue(draftKey, writingTextarea.value);
+      writingMirror.textContent = writingTextarea.value.trim() ? writingTextarea.value : '—';
+      updateWordCounter();
+    });
+
+    const writingFieldLabel = el(
+      'label',
+      { className: 'field-label', for: textareaId },
+      fieldLabelText,
+      writingTextarea,
+      writingMirror,
+    );
+
+    const genrePanel = choices
+      ? el(
+          'div',
+          { className: 'genre-choice-panel no-print' },
+          el('p', { className: 'genre-choice-label', textContent: 'Velg sjanger og stilnivå (formell eller uformell):' }),
+          el(
+            'div',
+            { className: 'genre-choice-grid', role: 'group', 'aria-label': 'Velg sjanger og stilnivå' },
+            choices.map((choice) =>
+              el(
+                'button',
+                {
+                  type: 'button',
+                  className: 'genre-choice-btn',
+                  dataset: { writingGenre: choice.id },
+                  'aria-pressed': choice.id === activeChoice.id ? 'true' : 'false',
+                  onClick: () => {
+                    if (selectedWritingGenreBySet[choiceStateKey] === choice.id) return;
+                    selectedWritingGenreBySet[choiceStateKey] = choice.id;
+                    render();
+                    const refocus = root.querySelector(`#${sectionId} [data-writing-genre="${choice.id}"]`);
+                    if (refocus) refocus.focus();
+                  },
+                },
+                choice.badge ? el('small', { textContent: choice.badge }) : null,
+                el('strong', { textContent: choice.label }),
+                choice.description ? el('span', { textContent: choice.description }) : null,
+              ),
+            ),
+          ),
+        )
+      : null;
+
+    const writingCard = el('section', { className: 'card', id: sectionId });
+    appendChildren(
+      writingCard,
+      el('p', { className: 'print-only eyebrow mb-0', textContent: `Spansk på 1-2-3 — ${track.label}: ${activeSet.title}` }),
+      partBadge ? el('span', { className: 'badge writing-part-badge no-print', textContent: partBadge }) : null,
+      el('h3', { textContent: effective.title }),
+      writingData.examNote ? el('p', { className: 'exam-context-note no-print', textContent: writingData.examNote }) : null,
+      genrePanel,
+      el('p', { className: 'font-semibold', textContent: effective.prompt }),
+      el('h4', { className: 'my-sm no-print', textContent: 'Foreslått disposisjon' }),
+      el('ul', { className: 'no-print' }, effective.outline.map((o) => el('li', { textContent: o }))),
+      createAccentHint(accentHintId),
+      createAccentBar(() => writingTextarea, { preferDefault: true }),
+      el(
+        'div',
+        { className: 'phrase-chips no-print mb-sm' },
+        effective.phraseBank.map((p) =>
+          el('button', {
+            type: 'button',
+            className: 'phrase-chip',
+            lang: 'es',
+            textContent: p,
+            onClick: () => insertTextAtCursor(writingTextarea, p),
+          }),
+        ),
+      ),
+      wordCounterBar,
+      writingFieldLabel,
+      el(
+        'div',
+        { className: 'toolbar-row no-print mt-sm mb-sm' },
+        createConfirmClearControl('Tøm skrivefelt', () => {
+          saveDraftValue(draftKey, '');
+          if (activeChoice && activeChoice.id === choices[0].id) {
+            saveDraftValue(draftKeyBase, '');
+          }
+          writingTextarea.value = '';
+          writingMirror.textContent = '—';
+          updateWordCounter();
+        }),
+        el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: 'Skriv ut tekst og oppgave',
+          onClick: () => window.print(),
+        }),
+      ),
+      el('h4', { className: 'my-md no-print', textContent: 'Egenvurdering etter UDIRs vurderingskriterier' }),
+      el(
+        'ul',
+        { className: 'udir-checklist no-print' },
+        effective.checklist.map((c) => {
+          if (c && typeof c === 'object' && c.criterion) {
+            return el('li', null, el('strong', { textContent: `${c.criterion}: ` }), document.createTextNode(c.detail || ''));
+          }
+          return el('li', { textContent: String(c) });
+        }),
+      ),
+      el(
+        'details',
+        { className: 'no-print mt-md' },
+        el('summary', { textContent: 'Sammenlign mønstertekster (grunnleggende vs. utdypet)' }),
+        el(
+          'div',
+          { className: 'models-stack' },
+          effective.models.map((m) =>
+            el(
+              'article',
+              { className: 'card-white mb-0' },
+              el('strong', { textContent: m.grade }),
+              el('p', { lang: 'es', className: 'compass-spanish mt-xs', textContent: m.text }),
+              Array.isArray(m.grammarHighlights) && m.grammarHighlights.length > 0
+                ? el(
+                    'div',
+                    { className: 'grammar-highlights' },
+                    m.grammarHighlights.map((gh) =>
+                      el('span', { className: 'grammar-chip', textContent: `${gh.category}: ${gh.examples}` }),
+                    ),
+                  )
+                : null,
+              el('p', { className: 'status-note', textContent: m.comment }),
+            ),
+          ),
+        ),
+      ),
+    );
+    return writingCard;
+  }
+
   function renderVgsTrack(trackId) {
     const track = DATA.tracks[trackId];
     const sets = track.sets;
     const activeId = selectedVgsSetByTrack[trackId] || sets[0].id;
     const activeSet = sets.find((s) => s.id === activeId) || sets[0];
-    const drafts = loadDrafts();
-    const draftKey = `${trackId}:${activeSet.id}:writing`;
 
     const container = el('div');
 
     const jumpLinks = [
       { id: 'section-lesing', label: 'Del 1A: Lesing' },
       { id: 'section-sprak', label: 'Del 1B: Språk' },
-      { id: 'section-skriving', label: 'Del 2: Skriving' },
     ];
+    if (activeSet.shortWritingTask) {
+      jumpLinks.push({ id: 'section-kortskriving', label: 'Del 2A: Kortsvar' });
+      jumpLinks.push({ id: 'section-skriving', label: 'Del 2B: Langsvar' });
+    } else {
+      jumpLinks.push({ id: 'section-skriving', label: 'Del 2: Skriving' });
+    }
     if (activeSet.listeningTask) jumpLinks.push({ id: 'section-lytting', label: 'Ekstra: Lytting' });
     if (activeSet.oralTask) jumpLinks.push({ id: 'section-muntlig', label: 'Muntlig' });
 
@@ -1592,138 +1854,43 @@
           }),
     );
 
-    const wt = activeSet.writingTask;
-    const writingMirror = el('div', {
-      className: 'print-mirror',
-      id: 'vgsWritingPrintMirror',
-      'aria-hidden': 'true',
-    });
-    const writingTextarea = el('textarea', {
-      rows: '10',
-      lang: 'es',
-      id: 'vgsWritingTextarea',
-      'aria-describedby': 'vgsWritingAccentHint',
-      placeholder:
-        'Skriv teksten din på spansk her. Hold inne a, e, i, o, u, n, ? eller ! for spanske tegn (a → á), eller bruk knappene og frasebanken over...',
-      onFocus: (e) => {
-        activeTextarea = e.target;
-      },
-    });
-    setupAccentInput(writingTextarea);
-    const initialWriting = typeof drafts[draftKey] === 'string' ? drafts[draftKey] : '';
-    writingTextarea.value = initialWriting;
-    writingMirror.textContent = initialWriting.trim() ? initialWriting : '—';
+    if (activeSet.shortWritingTask) {
+      container.append(
+        renderWritingTaskSection({
+          trackId,
+          track,
+          activeSet,
+          writingData: activeSet.shortWritingTask,
+          sectionId: 'section-kortskriving',
+          textareaId: 'vgsShortWritingTextarea',
+          accentHintId: 'vgsShortWritingAccentHint',
+          wordCounterId: 'vgsShortWordCounterBar',
+          printMirrorId: 'vgsShortWritingPrintMirror',
+          draftKeyBase: `${trackId}:${activeSet.id}:shortWriting`,
+          rows: 6,
+          partBadge: 'Kortsvarsoppgave (samhandling)',
+          fieldLabelText: 'Din korte melding på spansk',
+        }),
+      );
+    }
 
-    const wordCounterBar = el('div', { className: 'word-counter-bar', id: 'vgsWordCounterBar' });
-    const updateWordCounter = () => {
-      const words = countWords(writingTextarea.value);
-      if (words > wt.targetMax) {
-        wordCounterBar.className = 'word-counter-bar over-range';
-        wordCounterBar.textContent = `Antall ord: ${words} (over veiledende grense på ${wt.targetMax} ord, vurder å stramme inn teksten)`;
-      } else if (words >= wt.targetMin) {
-        wordCounterBar.className = 'word-counter-bar in-range';
-        wordCounterBar.textContent = `Antall ord: ${words} (god lengde, veiledende mål: ${wt.targetMin} til ${wt.targetMax} ord)`;
-      } else {
-        wordCounterBar.className = 'word-counter-bar';
-        wordCounterBar.textContent = `Antall ord: ${words} (mål: ${wt.targetMin} til ${wt.targetMax} ord)`;
-      }
-    };
-    updateWordCounter();
-
-    writingTextarea.addEventListener('input', () => {
-      saveDraftValue(draftKey, writingTextarea.value);
-      writingMirror.textContent = writingTextarea.value.trim() ? writingTextarea.value : '—';
-      updateWordCounter();
-    });
-
-    const writingFieldLabel = el(
-      'label',
-      { className: 'field-label', for: 'vgsWritingTextarea' },
-      'Din tekst på spansk',
-      writingTextarea,
-      writingMirror,
+    container.append(
+      renderWritingTaskSection({
+        trackId,
+        track,
+        activeSet,
+        writingData: activeSet.writingTask,
+        sectionId: 'section-skriving',
+        textareaId: 'vgsWritingTextarea',
+        accentHintId: 'vgsWritingAccentHint',
+        wordCounterId: 'vgsWordCounterBar',
+        printMirrorId: 'vgsWritingPrintMirror',
+        draftKeyBase: `${trackId}:${activeSet.id}:writing`,
+        rows: 10,
+        partBadge: activeSet.shortWritingTask ? 'Langsvarsoppgave' : '',
+        fieldLabelText: 'Din tekst på spansk',
+      }),
     );
-
-    const writingCard = el('section', { className: 'card', id: 'section-skriving' });
-    writingCard.append(
-      el('p', { className: 'print-only eyebrow mb-0', textContent: `Spansk på 1-2-3 — ${track.label}: ${activeSet.title}` }),
-      el('h3', { textContent: wt.title }),
-      el('p', { className: 'font-semibold', textContent: wt.prompt }),
-      el('h4', { className: 'my-sm no-print', textContent: 'Foreslått disposisjon' }),
-      el('ul', { className: 'no-print' }, wt.outline.map((o) => el('li', { textContent: o }))),
-      createAccentHint('vgsWritingAccentHint'),
-      createAccentBar(() => writingTextarea),
-      el(
-        'div',
-        { className: 'phrase-chips no-print mb-sm' },
-        wt.phraseBank.map((p) =>
-          el('button', {
-            type: 'button',
-            className: 'phrase-chip',
-            lang: 'es',
-            textContent: p,
-            onClick: () => insertTextAtCursor(writingTextarea, p),
-          }),
-        ),
-      ),
-      wordCounterBar,
-      writingFieldLabel,
-      el(
-        'div',
-        { className: 'toolbar-row no-print mt-sm mb-sm' },
-        createConfirmClearControl('Tøm skrivefelt', () => {
-          saveDraftValue(draftKey, '');
-          writingTextarea.value = '';
-          writingMirror.textContent = '—';
-          updateWordCounter();
-        }),
-        el('button', {
-          type: 'button',
-          className: 'btn-primary',
-          textContent: 'Skriv ut tekst og oppgave',
-          onClick: () => window.print(),
-        }),
-      ),
-      el('h4', { className: 'my-md no-print', textContent: 'Egenvurdering etter UDIRs vurderingskriterier' }),
-      el(
-        'ul',
-        { className: 'udir-checklist no-print' },
-        wt.checklist.map((c) => {
-          if (c && typeof c === 'object' && c.criterion) {
-            return el('li', null, el('strong', { textContent: `${c.criterion}: ` }), document.createTextNode(c.detail || ''));
-          }
-          return el('li', { textContent: String(c) });
-        }),
-      ),
-      el(
-        'details',
-        { className: 'no-print mt-md' },
-        el('summary', { textContent: 'Sammenlign mønstertekster (grunnleggende vs. utdypet)' }),
-        el(
-          'div',
-          { className: 'models-stack' },
-          wt.models.map((m) =>
-            el(
-              'article',
-              { className: 'card-white mb-0' },
-              el('strong', { textContent: m.grade }),
-              el('p', { lang: 'es', className: 'compass-spanish mt-xs', textContent: m.text }),
-              Array.isArray(m.grammarHighlights) && m.grammarHighlights.length > 0
-                ? el(
-                    'div',
-                    { className: 'grammar-highlights' },
-                    m.grammarHighlights.map((gh) =>
-                      el('span', { className: 'grammar-chip', textContent: `${gh.category}: ${gh.examples}` }),
-                    ),
-                  )
-                : null,
-              el('p', { className: 'status-note', textContent: m.comment }),
-            ),
-          ),
-        ),
-      ),
-    );
-    container.append(writingCard);
 
     if (activeSet.listeningTask) {
       container.append(

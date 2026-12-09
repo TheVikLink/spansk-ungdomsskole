@@ -3,11 +3,19 @@
 
   const ALLOWED_ORIGINS = new Set(['https://www.spansk123.no', 'https://spansk123.no']);
   const BLOCKED_PREFIXES = ['/school', '/auth/', '/api/'];
+  const STUDENT_LESSON_PATH_RE = /\/elev\.html$/u;
   const ALLOWED_EVENTS = new Set(['pdf_download', 'audio_play', 'license_activate']);
   const SLUG_RE = /^[a-z0-9-]+$/u;
   const PDF_PATH_RE = /^\/undervisning\/([a-z0-9-]+)\/([a-z0-9-]+\.pdf)$/u;
   const LESSON_PATH_RE = /^\/undervisning\/([a-z0-9-]+)\//u;
   const MP3_FILE_RE = /^([a-z0-9-]+\.mp3)$/u;
+
+  function isBlockedPath(pathname) {
+    return (
+      BLOCKED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix)) ||
+      STUDENT_LESSON_PATH_RE.test(pathname)
+    );
+  }
 
   function ensureVaQueue() {
     if (typeof window.va !== 'function') {
@@ -21,7 +29,7 @@
     try {
       const parsed = new URL(String(rawUrl || window.location.href), window.location.origin);
       const pathname = parsed.pathname || '/';
-      if (BLOCKED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix))) {
+      if (isBlockedPath(pathname)) {
         return null;
       }
       return `${parsed.origin}${pathname}`;
@@ -98,6 +106,7 @@
   function shouldInjectVercelScript() {
     if (isOptedOut()) return false;
     if (!ALLOWED_ORIGINS.has(window.location.origin)) return false;
+    if (isBlockedPath(window.location.pathname || '/')) return false;
     return Boolean(window.location.protocol === 'https:');
   }
 

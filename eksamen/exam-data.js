@@ -1425,10 +1425,10 @@
         badge: 'VGS Nivå II (A2, FSP6222)',
         title: 'VGS Spansk II: Skriftlig og muntlig eksamen (A2)',
         subtitle:
-          'Tilpasset Spansk nivå II på videregående (fagkode FSP6222): Del 1A med autentisk leseforståelse, Del 1B med grammatikk i sammenhengende luketekster (artikler, determinativer, presens, ir a + infinitiv, preteritum indefinido, imperfektum og preposisjoner), Del 2 langsvar (150–200 ord) og muntlig samtale.',
+          'Tilpasset Spansk nivå II på videregående (fagkode FSP6222): Del 1A med autentisk leseforståelse, Del 1B med grammatikk i sammenhengende luketekster (artikler, preposisjoner, presens, ir a + infinitiv, preteritum, imperfektum, enkel kondisjonalis, objektspronomen og nøytralt lo), Del 2A kortsvarsmelding (60–100 ord), Del 2B langsvar (150–200 ord) og muntlig samtale.',
         tensesRuleTitle: 'Nivåmål for Spansk II (A2)',
         tensesRuleBody:
-          'På nivå II skal du velge riktig artikkel og determinativ, bruke presens og enkel fremtid (ir a + infinitiv) sikkert, skille mellom preteritum (indefinido) og imperfektum i fortid, og bruke sentrale preposisjoner i sammenhengende tekst.',
+          'På nivå II skal du velge riktig artikkel og determinativ, bruke presens, enkel fremtid (ir a + infinitiv), preteritum (indefinido), imperfektum og enkel kondisjonalis (condicional simple, f.eks. me gustaría, sería, viajaría), samt direkte og indirekte objektspronomen (te escribo, te recomiendo, gracias por escribirme), nøytralt lo (lo mejor, lo peor, lo más importante, lo bueno es) og enkle faste meldingsfraser (Espero que estés bien).',
         sets: [
           {
             id: 'vgs2-digitale-vaner',
@@ -1506,25 +1506,18 @@
               instruction: 'Les den sammenhengende teksten og velg riktig ord eller verbform for hver luke.',
               clozeTitle: 'Un fin de semana sin móvil',
               clozeText:
-                'Cuando yo [[1]] (tener) catorce años, pasaba mucho tiempo en el parque. Sin embargo, el año pasado recibí [[2]] primer teléfono propio. El sábado pasado [[3]] (decidir) hacer [[4]] experimento sencillo en casa: dejé el móvil en la cocina y salí [[5]] mis amigos al cine. Ahora yo [[6]] (leer) más libros antes de dormir y me siento menos cansado. El próximo domingo [[7]] a repetir esta pausa [[8]] descansar mejor antes del lunes.',
+                'Cuando yo [[1]] (tener) catorce años, pasaba mucho tiempo en el parque sin teléfono. El sábado pasado [[2]] (decidir) hacer [[3]] experimento sencillo en casa: dejé el móvil en la cocina y salí [[4]] mis amigos al cine. [[5]] mejor de aquella tarde fue poder hablar sin interrupciones. Ahora yo [[6]] (leer) más libros antes de dormir y a ti [[7]] recomiendo probar lo mismo antes de un examen. El próximo domingo [[8]] a repetir esta pausa [[9]] descansar bien. También me [[10]] (gustar) organizar un día sin pantallas con toda la clase.',
               questions: [
                 {
                   prompt: '«Cuando yo ___ catorce años, pasaba mucho tiempo...»',
-                  options: ['tenía', 'tuve', 'tengo', 'tendré'],
+                  options: ['tenía', 'tuve', 'tengo', 'tendría'],
                   correctIndex: 0,
                   grammarTag: 'Imperfektum',
                   explanation: 'Alder og bakgrunnsbeskrivelse i fortid står i imperfektum: «tenía».',
                 },
                 {
-                  prompt: '«...el año pasado recibí ___ primer teléfono propio.» (eiendomsord: min)',
-                  options: ['mi', 'mis', 'tu', 'su'],
-                  correctIndex: 0,
-                  grammarTag: 'Determinativ',
-                  explanation: 'For «yo» med entallssubstantiv («primer teléfono») brukes determinativet «mi».',
-                },
-                {
                   prompt: '«El sábado pasado ___ hacer...» (avsluttet enkelthendelse)',
-                  options: ['decidí', 'decidía', 'decido', 'decidiré'],
+                  options: ['decidí', 'decidía', 'decido', 'decidiría'],
                   correctIndex: 0,
                   grammarTag: 'Preteritum (indefinido)',
                   explanation: '«El sábado pasado» markerer et avsluttet tidspunkt i fortid -> preteritum «decidí».',
@@ -1534,7 +1527,7 @@
                   options: ['un', 'una', 'el', 'unos'],
                   correctIndex: 0,
                   grammarTag: 'Artikkel',
-                  explanation: '«Experimento» er hankjønn entall, og her introduseres det for første gang: ubestemt artikkel «un».',
+                  explanation: '«Experimento» er hankjønn entall og introduseres for første gang -> «un».',
                 },
                 {
                   prompt: '«...y salí ___ mis amigos al cine.»',
@@ -1544,11 +1537,25 @@
                   explanation: '«Sammen med» vennene mine uttrykkes med preposisjonen «con».',
                 },
                 {
+                  prompt: '«___ mejor de aquella tarde fue poder hablar sin interrupciones.» (det beste)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: 'Foran adjektiv som beskriver noe generelt («det beste») brukes nøytralt «lo»: «Lo mejor».',
+                },
+                {
                   prompt: '«Ahora yo ___ más libros antes de dormir...»',
-                  options: ['leo', 'leí', 'leía', 'leeré'],
+                  options: ['leo', 'leí', 'leía', 'leería'],
                   correctIndex: 0,
                   grammarTag: 'Presens',
                   explanation: '«Ahora» viser til hva som skjer i nåtid -> presens 1. person entall «leo».',
+                },
+                {
+                  prompt: '«...y a ti ___ recomiendo probar lo mismo...» (deg, indirekte objekt)',
+                  options: ['te', 'ti', 'lo', 'le'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: '«Jeg anbefaler deg» bruker indirekte objektspronomen foran det bøyde verbet: «te recomiendo».',
                 },
                 {
                   prompt: '«El próximo domingo ___ a repetir esta pausa...»',
@@ -1558,50 +1565,120 @@
                   explanation: 'Nær fremtidsplan for «yo» uttrykkes med «voy a + infinitiv».',
                 },
                 {
-                  prompt: '«...esta pausa ___ descansar mejor antes del lunes.»',
+                  prompt: '«...esta pausa ___ descansar bien.»',
                   options: ['para', 'por', 'de', 'entre'],
                   correctIndex: 0,
                   grammarTag: 'Preposisjon',
-                  explanation: 'Formål eller hensikt («for å hvile bedre») bruker «para» + infinitiv.',
+                  explanation: 'Formål eller hensikt («for å hvile godt») bruker «para» + infinitiv.',
+                },
+                {
+                  prompt: '«También me ___ organizar un día sin pantallas...» (jeg ville likt)',
+                  options: ['gustaría', 'gustó', 'gustaba', 'gusta'],
+                  correctIndex: 0,
+                  grammarTag: 'Kondisjonalis',
+                  explanation: 'Høflig ønske eller hypotetisk idé («jeg ville likt») bruker condicional simple: «me gustaría».',
+                },
+              ],
+            },
+            shortWritingTask: {
+              title: 'Del 2A: Kortsvarsoppgave – Melding til en spansk venn (60–100 ord)',
+              examNote:
+                'På skriftlig eksamen i Spansk II er melding eller svar til en venn typisk en kortsvarsoppgave (samhandling), mens lengre tekster kommer i Del 2B.',
+              prompt:
+                'Din spanske venn Mateo sendte deg en melding og spurte hvordan du unngår å bli distrahert av mobilen før prøver. Skriv et vennlig svar (60–100 ord): takk for meldingen, fortell ett konkret råd som virket for deg forrige uke, si hva som er det beste med mobilpauser, og hva du ville gjort eller skal gjøre før neste prøve.',
+              targetMin: 60,
+              targetMax: 100,
+              outline: [
+                '1. Vennlig åpning med fast meldingsfrase (¡Hola, Mateo! Gracias por escribirme. Espero que estés bien.).',
+                '2. Kort råd med objektspronomen (te escribo / te recomiendo) og ett eksempel i fortid (preteritum).',
+                '3. Vurdering med nøytralt lo (lo mejor / lo más importante / lo bueno es).',
+                '4. Avslutning med ønske eller plan (me gustaría / voy a + infinitiv) og hilsen.',
+              ],
+              phraseBank: [
+                '¡Hola, Mateo! Gracias por escribirme.',
+                'Espero que estés bien.',
+                'Te escribo para contarte qué hago antes de un examen.',
+                'Te recomiendo dejar el móvil en otra habitación.',
+                'Lo mejor es que duermes y te concentras mucho más.',
+                'La semana pasada lo probé y funcionó muy bien.',
+                'Me gustaría estudiar sin distracciones esta semana.',
+                'Un abrazo,',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg svarer direkte på Mateos spørsmål med et konkret råd og holder meg innenfor 60–100 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Meldingen har naturlig åpning og avslutning og føles som et ekte svar til en venn.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker faste meldingsfraser (Gracias por escribirme, Espero que estés bien) og nøytralt lo (lo mejor, lo más importante).',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker objektspronomen (te recomiendo, lo probé), preteritum og enkel fremtid eller kondisjonalis riktig.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (kort utdrag)',
+                  text: 'Hola Mateo, gracias por tu mensaje. Yo también uso mucho el móvil. Antes de un examen pongo el móvil en mi mochila. Es bueno para estudiar. Adiós.',
+                  comment: 'Forståelig svar, men for kort (27 ord) og mangler konkrete råd med objektspronomen, nøytralt lo og fortid/kondisjonalis.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2 kortsvarslengde)',
+                  text: '¡Hola, Mateo! Gracias por escribirme. Espero que estés bien. Te escribo rápido porque yo tenía el mismo problema hace poco. La semana pasada apagué las notificaciones y dejé el teléfono en la cocina mientras estudiaba. Te recomiendo probarlo, porque lo mejor es que terminas los deberes mucho antes. Para mí, lo más importante es descansar bien por la noche. Antes del próximo examen voy a hacer lo mismo y me gustaría leer menos mensajes tarde. ¡Mucho ánimo! Un abrazo, Nora',
+                  grammarHighlights: [
+                    { category: 'Objektspronomen & meldingsfraser', examples: 'escribirme, te escribo, te recomiendo probarlo / Espero que estés bien' },
+                    { category: 'Nøytralt lo', examples: 'lo mejor, lo más importante' },
+                    { category: 'Preteritum, ir a & kondisjonalis', examples: 'apagué, dejé / voy a hacer / me gustaría' },
+                  ],
+                  comment:
+                    'Full kortsvarslengde (80 ord): personlig og naturlig melding som svarer på alt, med objektspronomen, nøytralt lo, preteritum, ir a + infinitiv og enkel kondisjonalis.',
                 },
               ],
             },
             writingTask: {
-              title: 'Del 2: Langsvar (150–200 ord)',
+              title: 'Del 2B: Langsvar (150–200 ord)',
               prompt:
-                'Skriv et blogginnlegg eller en melding til en spansk venn (150–200 ord) om mobilbruk og sosiale medier i hverdagen. Fortell hvordan du brukte mobilen før, hva du gjør nå, og drøft kort både fordeler og ulemper. På eksamen i Spansk II er dette typisk den lengste skriveoppgaven ved siden av kortere samhandlingsoppgaver.',
+                'Skriv et blogginnlegg eller en kort meningstekst (150–200 ord) om mobilbruk og sosiale medier i hverdagen. Fortell hvordan du brukte mobilen før, hva du gjorde i en konkret situasjon nylig, drøft kort fordeler og ulemper (gjerne med nøytralt lo), og fortell hva du skal gjøre eller ville gjort for å få en bedre digital balanse.',
               targetMin: 150,
               targetMax: 200,
               outline: [
-                '1. Åpning: Hilsen eller kort innledning om hvor mye unge bruker mobilen i dag.',
-                '2. Tilbakeblikk: Hva du pleide å gjøre før og én konkret ting du gjorde nylig (imperfektum + preteritum).',
-                '3. Meninger: Én fordel (por un lado) og én ulempe (por otro lado / sin embargo).',
-                '4. Avslutning: Hva du skal gjøre fremover (voy a + infinitiv).',
+                '1. Åpning: Innledning om hvor mye unge bruker mobilen i dag.',
+                '2. Tilbakeblikk: Hva du pleide å gjøre før (imperfektum) og én konkret opplevelse nylig (preteritum).',
+                '3. Meninger: Fordeler og ulemper med nøytralt lo (lo bueno es / lo peor es) og bindeord (por un lado / por otro lado).',
+                '4. Avslutning: Konkret plan (voy a + infinitiv) og et ønske eller råd i kondisjonalis (me gustaría / sería bueno).',
               ],
               phraseBank: [
                 '¡Hola, amigos! Hoy quiero hablar sobre...',
                 'Cuando tenía trece años, yo...',
                 'El mes pasado decidí...',
-                'Por un lado, el móvil es útil porque...',
-                'Por otro lado, muchas veces perdemos tiempo.',
+                'Lo bueno es que el móvil nos ayuda a...',
+                'Lo peor es que muchas veces perdemos tiempo.',
+                'Por un lado, ... / Por otro lado, ...',
                 'La próxima semana voy a...',
+                'En mi opinión, sería mejor...',
               ],
               checklist: [
                 {
                   criterion: 'Innhold og oppgaveløsning',
-                  detail: 'Jeg dekker alle punktene (før, nå, fordel og ulempe) og holder meg innenfor 150–200 ord.',
+                  detail: 'Jeg dekker alle punktene (før, nå, fordel/ulempe og fremtidsplan) og holder meg innenfor 150–200 ord.',
                 },
                 {
                   criterion: 'Struktur og sammenheng',
-                  detail: 'Teksten passer til blogg eller melding, har klare avsnitt og bruker bindeord som por un lado, por otro lado og sin embargo.',
+                  detail: 'Teksten har klare avsnitt, god bloggtone og bindeord som por un lado, por otro lado og sin embargo.',
                 },
                 {
                   criterion: 'Ordforråd og variasjon',
-                  detail: 'Jeg bruker varierte hverdags- og medieord uten å gjenta de samme enkle ordene i hver setning.',
+                  detail: 'Jeg bruker varierte hverdags- og medieord, inkludert nøytralt lo (lo bueno, lo peor, lo más importante).',
                 },
                 {
                   criterion: 'Språklig korrekthet',
-                  detail: 'Jeg kombinerer presens, enkel fremtid (ir a), preteritum indefinido og imperfektum med riktige artikler og preposisjoner.',
+                  detail: 'Jeg kombinerer presens, ir a + infinitiv, preteritum, imperfektum, enkel kondisjonalis og objektspronomen på en sikker måte.',
                 },
               ],
               models: [
@@ -1612,14 +1689,14 @@
                 },
                 {
                   grade: 'Utdypet eksempel (full A2-lengde)',
-                  text: '¡Hola a todos! Hoy quiero escribir sobre nuestras costumbres con el teléfono móvil. Cuando yo tenía trece años, no usaba redes sociales todos los días y pasaba las tardes jugando al fútbol o hablando con mis amigos en el barrio. Sin embargo, el año pasado descargué varias aplicaciones populares y empecé a mirar la pantalla antes de dormir.\n\nPor un lado, el móvil tiene muchas ventajas importantes. Podemos mandar mensajes rápidos a nuestra familia, escuchar música en español y aprender cosas nuevas con vídeos cortos. Por otro lado, las notificaciones constantes distraen mucho cuando hacemos los deberes. El mes pasado probé algo distinto: apagué las notificaciones durante una semana escolar y dejé el cargador en la cocina. Los primeros días fueron un poco difíciles, pero dormí mucho mejor y me concentré más en clase.\n\nAhora uso el móvil con más calma. La próxima semana voy a proponer a mis amigos una tarde sin pantallas para ir al cine juntos. ¿Y vosotros? ¿Cuántas horas pasáis cada día con el teléfono?',
+                  text: '¡Hola a todos! Hoy quiero escribir sobre nuestras costumbres con el teléfono móvil. Cuando yo tenía trece años, no usaba redes sociales todos los días y pasaba las tardes jugando al fútbol o hablando con mis amigos en el barrio. Sin embargo, el año pasado descargué varias aplicaciones populares y empecé a mirar la pantalla antes de dormir.\n\nPor un lado, lo bueno es que el móvil tiene muchas ventajas prácticas: podemos mandar mensajes rápidos a nuestra familia, escuchar música en español y aprender cosas nuevas. Por otro lado, lo peor es que las notificaciones constantes nos distraen mucho cuando hacemos los deberes. El mes pasado probé algo distinto: apagué las notificaciones durante una semana y dejé el cargador en la cocina. Los primeros días fueron difíciles, pero dormí mejor y me concentré más en clase.\n\nAhora uso el móvil con más calma. La próxima semana voy a proponer a mis amigos una tarde sin pantallas, porque en mi opinión sería genial pasar más tiempo juntos sin mirar el teléfono. ¿Y vosotros? ¿Cómo lo hacéis?',
                   grammarHighlights: [
-                    { category: 'Imperfektum', examples: 'tenía, usaba, pasaba' },
-                    { category: 'Preteritum (indefinido)', examples: 'descargué, empecé, probé, apagué, dejé, fueron, dormí, concentré' },
-                    { category: 'Presens og ir a + infinitiv', examples: 'quiero, tiene, hacemos, uso / voy a proponer' },
+                    { category: 'Imperfektum & Preteritum', examples: 'tenía, usaba, pasaba / descargué, empecé, probé, apagué, dejé, dormí' },
+                    { category: 'Nøytralt lo & Objektspronomen', examples: 'lo bueno es, lo peor es / nos distraen, lo hacéis' },
+                    { category: 'Ir a + inf. & Kondisjonalis', examples: 'voy a proponer / sería genial' },
                   ],
                   comment:
-                    'Full Spansk II-lengde (169 ord): naturlig bloggtone, tydelig kontrast mellom imperfektum (vaner før) og preteritum (konkret prøve), pluss ir a + infinitiv.',
+                    'Full Spansk II-lengde (175 ord): naturlig bloggtone, tydelig kontrast mellom imperfektum og preteritum, nøytralt lo, objektspronomen, ir a + infinitiv og enkel kondisjonalis.',
                 },
               ],
             },
@@ -1630,14 +1707,14 @@
                   es: '¿Qué ventajas y desventajas ves en el uso diario del móvil?',
                   no: 'Hvilke fordeler og ulemper ser du ved daglig mobilbruk?',
                   tipEs:
-                    'La ventaja es que podemos hablar con amigos y practicar español, pero la desventaja es la distracción y dormir menos.',
+                    'Lo bueno es que podemos hablar con amigos y practicar español, pero lo peor es la distracción y dormir menos.',
                   audioSrc: null,
                 },
                 {
                   es: '¿Cambiaste alguna vez tus hábitos digitales? ¿Qué hiciste?',
                   no: 'Har du noen gang endret egne digitale vaner? Hva gjorde du?',
                   tipEs:
-                    'Sí, el mes pasado apagué las notificaciones antes de un examen y estudié mucho mejor.',
+                    'Sí, el mes pasado apagué las notificaciones antes de un examen y estudié mucho mejor. Te recomiendo probarlo.',
                   audioSrc: null,
                 },
               ],
@@ -1645,13 +1722,13 @@
           },
           {
             id: 'vgs2-reiseliv-miljo',
-            title: 'Sett 2: Reiseliv, hverdag og miljø',
-            themeBadge: 'Reise og miljø (A2)',
+            title: 'Sett 2: Å reise mer miljøvennlig og bærekraft',
+            themeBadge: 'Reise og bærekraft (A2)',
             readingTask: {
               title: 'Del 1A: Leseforståelse (A2)',
-              instruction: 'Les reisehistorien fra Andalucía og svar på alle fem spørsmålene.',
-              textTitle: 'Un viaje en tren por Andalucía',
-              text: 'Cuando era niño, mi familia siempre viajaba en avión a la costa en julio porque nos parecía la opción más rápida. Sin embargo, el verano pasado decidimos probar una ruta distinta por el sur de España. Tomamos el tren desde Madrid hasta Córdoba y después continuamos hacia Granada. En el tren tuvimos tiempo para leer, mirar las montañas por la ventana y hablar con otros pasajeros españoles. En Córdoba caminamos por calles estrechas con flores y comimos salmorejo en una plaza tranquila. Como viajamos en septiembre, la ciudad no estaba llena de turistas y los precios eran más bajos. Ahora creemos que viajar en tren es más cómodo y contamina menos que volar distancias cortas. El próximo verano vamos a visitar Sevilla de la misma manera.',
+              instruction: 'Les reisehistorien fra Andalucía om miljøvennlig reising og svar på alle fem spørsmålene.',
+              textTitle: 'Un viaje sostenible en tren por Andalucía',
+              text: 'Cuando era niño, mi familia siempre viajaba en avión a la costa en julio porque nos parecía la opción más rápida. Sin embargo, el verano pasado decidimos probar una ruta distinta y más ecológica por el sur de España. Tomamos el tren desde Madrid hasta Córdoba y después continuamos hacia Granada. En el tren tuvimos tiempo para leer, mirar las montañas por la ventana y hablar con otros pasajeros españoles. Lo mejor del viaje fue llegar directamente al centro de cada ciudad sin largas colas en el aeropuerto. En Córdoba caminamos por calles estrechas con flores, compramos fruta en un mercado local y comimos salmorejo en una plaza tranquila. Como viajamos en septiembre, la ciudad no estaba llena de turistas y los precios eran más bajos. Ahora creemos que viajar en tren es más cómodo y contamina menos que volar distancias cortas. El próximo verano vamos a visitar Sevilla de la misma manera, y me gustaría pasar también unos días en un pueblo pequeño de la sierra.',
               questions: [
                 {
                   prompt: 'Hvordan pleide familien å reise da fortelleren var barn?',
@@ -1665,26 +1742,26 @@
                   explanation: '«Cuando era niño, mi familia siempre viajaba en avión a la costa en julio».',
                 },
                 {
-                  prompt: 'Hvilken rute tok de i fjor sommer?',
+                  prompt: 'Hva syntes fortelleren var det beste med togreisen?',
                   options: [
-                    'De tok tog fra Madrid til Córdoba og videre til Granada.',
-                    'De fløy direkte fra Bergen til Sevilla.',
-                    'De leide bil fra Barcelona til Valencia.',
-                    'De syklet langs kysten i Andalucía.',
+                    'Å komme rett til sentrum av hver by uten lange flyplasskøer.',
+                    'At togbillettene alltid var helt gratis for barn.',
+                    'At toget kjørte raskere enn et fly.',
+                    'At de slapp å gå ut av toget i Córdoba.',
                   ],
                   correctIndex: 0,
-                  explanation: '«Tomamos el tren desde Madrid hasta Córdoba y después continuamos hacia Granada».',
+                  explanation: '«Lo mejor del viaje fue llegar directamente al centro de cada ciudad sin largas colas en el aeropuerto».',
                 },
                 {
-                  prompt: 'Hva gjorde de om bord på toget?',
+                  prompt: 'Hva gjorde de på toget og i Córdoba?',
                   options: [
-                    'De leste, så på fjellene og snakket med andre spanske passasjerer.',
-                    'De sov hele veien uten å se ut.',
-                    'De hadde nettmøte med skolen.',
-                    'De kjøpte suvenirer av konduktøren.',
+                    'De leste, så på fjellene, gikk i trange gater og handlet på et lokalt marked.',
+                    'De sov hele veien og spiste bare på et stort flyplasshotell.',
+                    'De hadde nettmøte med skolen hver ettermiddag.',
+                    'De leide bil for å kjøre raskest mulig til stranden.',
                   ],
                   correctIndex: 0,
-                  explanation: '«tuvimos tiempo para leer, mirar las montañas por la ventana y hablar con otros pasajeros».',
+                  explanation: 'De leste, så på fjellene, snakket med passasjerer, gikk i gater med blomster og kjøpte frukt på et lokalt marked.',
                 },
                 {
                   prompt: 'Hvorfor var det roligere og billigere i Córdoba på denne turen?',
@@ -1698,24 +1775,24 @@
                   explanation: '«Como viajamos en septiembre, la ciudad no estaba llena de turistas y los precios eran más bajos».',
                 },
                 {
-                  prompt: 'Hva skal familien gjøre neste sommer?',
+                  prompt: 'Hva skal familien gjøre neste sommer, og hva ønsker fortelleren i tillegg?',
                   options: [
-                    'Besøke Sevilla med tog på samme måte.',
+                    'Besøke Sevilla med tog, og fortelleren kunne også tenke seg noen dager i en liten fjellandsby.',
                     'Fly tilbake til den samme stranden som før.',
-                    'Reise på vinterferie til Madrid.',
-                    'Ta båt til Latin-Amerika.',
+                    'Reise på vinterferie til Madrid alene.',
+                    'Ta cruiseskip langs hele kysten.',
                   ],
                   correctIndex: 0,
-                  explanation: '«El próximo verano vamos a visitar Sevilla de la misma manera».',
+                  explanation: '«vamos a visitar Sevilla de la misma manera, y me gustaría pasar también unos días en un pueblo pequeño de la sierra».',
                 },
               ],
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst',
-              instruction: 'Les den sammenhengende teksten og velg riktig ord eller verbform for hver luke.',
-              clozeTitle: 'Vacaciones más verdes',
+              instruction: 'Les den sammenhengende teksten om bærekraftig ferie og velg riktig ord eller verbform for hver luke.',
+              clozeTitle: 'Vacaciones más sostenibles',
               clozeText:
-                'Antes, [[1]] vacaciones de verano siempre eran iguales para nosotros: [[2]] (ir) al mismo hotel cerca del aeropuerto. El año pasado [[3]] familia decidió cambiar de plan. Nosotros [[4]] (elegir) viajar [[5]] tren por el norte de España. Hoy [[6]] (preferir) los viajes tranquilos porque conoces mejor [[7]] cultura local. El mes que viene [[8]] a organizar otra ruta parecida hacia Salamanca.',
+                'Antes, [[1]] vacaciones de verano siempre eran iguales para nosotros: [[2]] (ir) al mismo hotel cerca del aeropuerto. El año pasado [[3]] familia decidió cambiar de plan. Nosotros [[4]] (elegir) viajar [[5]] tren por el norte de España. [[6]] bueno es que conoces pueblos pequeños y contaminas mucho menos. Si buscas una ruta tranquila, yo [[7]] recomiendo visitar Asturias en septiembre. El mes que viene [[8]] a organizar otra ruta ecológica hacia Salamanca, y a mí también me [[9]] (gustar) alquilar una bicicleta para explorar [[10]] naturaleza local.',
               questions: [
                 {
                   prompt: '«Antes, ___ vacaciones de verano siempre eran iguales...»',
@@ -1726,7 +1803,7 @@
                 },
                 {
                   prompt: '«...siempre ___ al mismo hotel cerca del aeropuerto.»',
-                  options: ['íbamos', 'fuimos', 'vamos', 'iremos'],
+                  options: ['íbamos', 'fuimos', 'vamos', 'iríamos'],
                   correctIndex: 0,
                   grammarTag: 'Imperfektum',
                   explanation: 'Gjentatt vane før («Antes, siempre...») bruker imperfektum av «ir»: «íbamos».',
@@ -1753,52 +1830,129 @@
                   explanation: 'Transportmiddel i spansk bruker preposisjonen «en» («en tren», «en autobús»).',
                 },
                 {
-                  prompt: '«Hoy ___ los viajes tranquilos porque conoces mejor...»',
-                  options: ['preferimos', 'preferíamos', 'preferiremos', 'prefirieron'],
+                  prompt: '«___ bueno es que conoces pueblos pequeños...» (det gode er at)',
+                  options: ['Lo', 'El', 'La', 'Los'],
                   correctIndex: 0,
-                  grammarTag: 'Presens',
-                  explanation: '«Hoy» viser til nåtid for «nosotros» -> presens «preferimos».',
+                  grammarTag: 'Nøytralt lo',
+                  explanation: '«Det gode er at...» uttrykkes med nøytralt «lo» + hankjønn entall adjektiv: «Lo bueno es que».',
                 },
                 {
-                  prompt: '«...porque conoces mejor ___ cultura local.»',
-                  options: ['la', 'el', 'las', 'un'],
+                  prompt: '«...yo ___ recomiendo visitar Asturias en septiembre.» (deg, indirekte objekt)',
+                  options: ['te', 'ti', 'lo', 'la'],
                   correctIndex: 0,
-                  grammarTag: 'Artikkel',
-                  explanation: '«Cultura» er hunkjønn entall og tar bestemt artikkel «la».',
+                  grammarTag: 'Objektspronomen',
+                  explanation: '«Jeg anbefaler deg» bruker indirekte objektspronomen «te» foran det bøyde verbet: «te recomiendo».',
                 },
                 {
-                  prompt: '«El mes que viene ___ a organizar otra ruta parecida...»',
+                  prompt: '«El mes que viene ___ a organizar otra ruta ecológica...»',
                   options: ['vamos', 'fuimos', 'íbamos', 'hemos'],
                   correctIndex: 0,
                   grammarTag: 'Enkel fremtid (ir a + infinitiv)',
                   explanation: 'Fremtidsplan for «vi» uttrykkes med «vamos a + infinitiv».',
                 },
+                {
+                  prompt: '«...a mí también me ___ alquilar una bicicleta...» (jeg ville likt)',
+                  options: ['gustaría', 'gustó', 'gustaba', 'gusta'],
+                  correctIndex: 0,
+                  grammarTag: 'Kondisjonalis',
+                  explanation: 'Et ønske om hva man gjerne ville gjort uttrykkes med condicional simple: «me gustaría».',
+                },
+                {
+                  prompt: '«...para explorar ___ naturaleza local.»',
+                  options: ['la', 'el', 'las', 'un'],
+                  correctIndex: 0,
+                  grammarTag: 'Artikkel',
+                  explanation: '«Naturaleza» er hunkjønn entall og tar bestemt artikkel «la».',
+                },
               ],
             },
-            writingTask: {
-              title: 'Del 2: Langsvar (150–200 ord)',
+            shortWritingTask: {
+              title: 'Del 2A: Kortsvarsoppgave – Melding om miljøvennlig reise (60–100 ord)',
+              examNote:
+                'Passer rett inn i temaet miljøvennlig reising og bærekraft (f.eks. Encuentros 2): øv på en kort, naturlig svarmelding med objektspronomen, nøytralt lo og kondisjonalis.',
               prompt:
-                'Skriv en e-post til en spansk venn eller en kort meningstekst (150–200 ord) om hvordan man kan reise mer miljøvennlig. Fortell om en reise du gjorde tidligere, hvorfor tog eller roligere ferier kan være bedre enn masseturisme, og hva du planlegger neste ferie.',
-              targetMin: 150,
-              targetMax: 200,
+                'Din spanske venninne Lucía skal besøke Norge i sommer og sendte deg en melding fordi hun vil reise mer miljøvennlig. Skriv en svarmelding (60–100 ord): takk for meldingen og hils hyggelig, anbefal konkret transport eller et sted å besøke, si hva som er det beste eller viktigste med å reise bærekraftig, og fortell hva dere skal gjøre eller hva du ville likt å vise henne.',
+              targetMin: 60,
+              targetMax: 100,
               outline: [
-                '1. Åpning: Hilsen til vennen din eller innledning om hvor mye vi reiser i dag.',
-                '2. Tidligere erfaring: Beskriv kort en reise (imperfektum for bakgrunn + preteritum for det som skjedde).',
-                '3. Mening og drøfting: Hvorfor miljøvennlig reise er viktig (en mi opinión, por un lado / por otro lado).',
-                '4. Fremtidsplan og avslutning (voy a + infinitiv).',
+                '1. Åpning med fast meldingsfrase (¡Hola, Lucía! Gracias por escribirme. Espero que estés bien.).',
+                '2. Anbefaling med objektspronomen (te escribo / te recomiendo viajar en tren / visitarlo).',
+                '3. Bærekraftspoeng med nøytralt lo (lo mejor / lo bueno es / lo más importante).',
+                '4. Plan eller ønske (voy a / me gustaría enseñarte...) og vennlig hilsen.',
               ],
               phraseBank: [
-                '¡Hola, Pablo! ¿Cómo estás?',
-                'Antes, mi familia siempre viajaba...',
-                'El verano pasado fuimos en tren a...',
-                'En mi opinión, viajar en tren es...',
-                'Sin embargo, el avión es más rápido.',
-                'El próximo verano voy a...',
+                '¡Hola, Lucía! Gracias por escribirme.',
+                'Espero que estés bien.',
+                'Te escribo porque me alegra mucho tu visita.',
+                'Te recomiendo viajar en tren por Noruega.',
+                'Lo mejor es el paisaje y que contamina mucho menos.',
+                'Lo más importante es respetar la naturaleza.',
+                'Me gustaría enseñarte mi ciudad y un fiordo cercano.',
+                '¡Nos vemos pronto! Un abrazo,',
               ],
               checklist: [
                 {
                   criterion: 'Innhold og oppgaveløsning',
-                  detail: 'Jeg forteller om en tidligere reise, deler en mening om miljøvennlig reising og beskriver neste ferie innenfor 150–200 ord.',
+                  detail: 'Jeg svarer Lucía med minst ett konkret miljøvennlig reiseråd og en plan for besøket innenfor 60–100 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Meldingen har varm, personlig åpning og avslutning som passer mellom venner.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker faste meldingsfraser (Gracias por escribirme, Espero que estés bien), reiseord og nøytralt lo.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker objektspronomen (te recomiendo, enseñarte), enkel kondisjonalis (me gustaría) og ir a + infinitiv riktig.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (kort utdrag)',
+                  text: 'Hola Lucía, qué bien que vienes a Noruega. Puedes tomar el tren en Bergen. El tren es bueno para el medio ambiente. Vamos a caminar mucho. Hasta pronto.',
+                  comment: 'Hyggelig tone, men for kort (28 ord) og mangler objektspronomen, nøytralt lo og kondisjonalis.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2 kortsvarslengde)',
+                  text: '¡Hola, Lucía! Gracias por escribirme. Espero que estés bien. ¡Qué alegría saber que vienes a Noruega este verano! Te escribo para darte unas ideas ecológicas. Te recomiendo viajar en tren desde Oslo hasta Bergen: el año pasado lo hice con mi familia y fue increíble. Lo mejor es que ves montañas y fiordos preciosos sin contaminar tanto como el avión. Para mí, lo más importante es disfrutar sin prisa. Cuando llegues, vamos a ir en bicicleta al puerto y me gustaría enseñarte mi café favorito. ¡Un abrazo fuerte! Sara',
+                  grammarHighlights: [
+                    { category: 'Objektspronomen & meldingsfraser', examples: 'escribirme, te escribo, darte, te recomiendo, lo hice, enseñarte / Espero que estés bien' },
+                    { category: 'Nøytralt lo', examples: 'Lo mejor, lo más importante' },
+                    { category: 'Preteritum, ir a & kondisjonalis', examples: 'hice, fue / vamos a ir / me gustaría' },
+                  ],
+                  comment:
+                    'Full kortsvarslengde (89 ord): treffer alt i oppgaven med objektspronomen (både foran verb og på infinitiv), nøytralt lo, preteritum, ir a og enkel kondisjonalis.',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2B: Langsvar (150–200 ord)',
+              prompt:
+                'Skriv et blogginnlegg eller en meningstekst (150–200 ord) om hvordan ungdom og familier kan reise mer miljøvennlig og bærekraftig. Fortell om en reise du gjorde tidligere, vurder hva som er det beste og det mest utfordrende med å reise grønnere, og beskriv hva du skal gjøre eller ville valgt på din neste ferie.',
+              targetMin: 150,
+              targetMax: 200,
+              outline: [
+                '1. Åpning: Innledning om hvorfor miljøvennlig reising er et viktig tema i dag.',
+                '2. Tidligere erfaring: Beskriv kort hvordan dere reiste før (imperfektum) og én konkret tur (preteritum).',
+                '3. Mening og drøfting: Bruk nøytralt lo (lo mejor / lo bueno es / lo peor) og bindeord (por un lado / por otro lado).',
+                '4. Fremtidsplan og ønske: Kombiner ir a + infinitiv og enkel kondisjonalis (voy a / me gustaría / elegiría).',
+              ],
+              phraseBank: [
+                'Hoy en día muchas personas buscan viajar de forma más sostenible.',
+                'Antes, mi familia siempre viajaba...',
+                'El verano pasado fuimos en tren a...',
+                'Lo bueno es que viajar en tren contamina menos.',
+                'Lo más importante es apoyar a los negocios locales.',
+                'Sin embargo, el avión es más rápido para distancias largas.',
+                'El próximo verano voy a...',
+                'Si pudiera elegir, viajaría en tren por...',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg forteller om en tidligere reise, drøfter bærekraftig reising og beskriver neste ferie innenfor 150–200 ord.',
                 },
                 {
                   criterion: 'Struktur og sammenheng',
@@ -1806,47 +1960,47 @@
                 },
                 {
                   criterion: 'Ordforråd og variasjon',
-                  detail: 'Jeg bruker relevante ord om transport, natur, byer og ferie uten mange gjentakelser.',
+                  detail: 'Jeg bruker relevante ord om bærekraft, transport, natur og lokal kultur, samt nøytralt lo.',
                 },
                 {
                   criterion: 'Språklig korrekthet',
-                  detail: 'Jeg bruker presens, ir a + infinitiv, preteritum og imperfektum riktig, samt riktige preposisjoner ved transport (en tren, a España).',
+                  detail: 'Jeg bruker presens, ir a + infinitiv, preteritum, imperfektum, enkel kondisjonalis og objektspronomen riktig.',
                 },
               ],
               models: [
                 {
                   grade: 'Grunnleggende eksempel (utdrag)',
                   text: 'El verano pasado fui a España con mi familia. Viajamos en avión y estuvimos en un hotel grande. Fue divertido, pero había mucha gente en la playa. Creo que es mejor viajar en tren para cuidar el planeta.',
-                  comment: 'Grei start, men for kort og lite utviklet på detaljer og fremtidsplaner.',
+                  comment: 'Grei start, men for kort og lite utviklet på detaljer, bærekraftsråd og fremtidsplaner.',
                 },
                 {
                   grade: 'Utdypet eksempel (full A2-lengde)',
-                      text: '¡Hola, Pablo! ¿Qué tal estás? Hoy te escribo porque en clase hemos hablado mucho sobre el turismo y el medio ambiente. Cuando era más pequeño, mi familia siempre iba en avión a la costa en julio. Todo era muy rápido, pero las playas estaban demasiado llenas y casi no conocíamos la cultura local.\n\nSin embargo, el verano pasado probamos una idea diferente y viajamos en tren por el sur de Noruega. Al principio pensaba que el viaje iba a ser un poco lento, pero la verdad es que fue muy cómodo. Miramos montañas y lagos preciosos desde la ventana y paramos dos días en un pueblo pequeño cerca del mar. Comimos comida local y hablamos con gente muy simpática.\n\nEn mi opinión, viajar en tren o en autobús contamina mucho menos que tomar el avión para viajes cortos. Por eso, en las próximas vacaciones de verano voy a visitar Valencia en tren desde Madrid. ¿Has viajado alguna vez en tren de larga distancia? ¡Cuéntame pronto!',
+                  text: 'Hoy en día cada vez más jóvenes piensan en cómo viajar de una manera más sostenible. Cuando era más pequeño, mi familia siempre iba en avión a la costa en julio. Todo era muy rápido, pero las playas estaban demasiado llenas y casi no conocíamos la cultura local.\n\nSin embargo, el verano pasado probamos una idea diferente y viajamos en tren por el sur de Noruega. Al principio pensaba que el viaje iba a ser lento, pero la verdad es que fue muy cómodo. Miramos montañas y lagos preciosos desde la ventana, comimos productos locales y paramos dos días en un pueblo pequeño junto al mar.\n\nPor un lado, lo bueno es que viajar en tren o en autobús contamina mucho menos y te permite disfrutar del camino. Por otro lado, lo peor es que a veces cuesta más dinero o requiere más tiempo. Aun así, lo más importante es tomar decisiones responsables. El próximo verano voy a visitar Valencia en tren desde Madrid, y también me gustaría alojarme en un hostal ecológico. ¿Tú qué elegirías?',
                   grammarHighlights: [
-                    { category: 'Imperfektum', examples: 'era, iba, estaban, conocíamos, pensaba' },
-                    { category: 'Preteritum (indefinido)', examples: 'probamos, viajamos, fue, miramos, paramos, comimos, hablamos' },
-                    { category: 'Preposisjoner & ir a + inf.', examples: 'en tren, en julio, cerca del mar / voy a visitar' },
+                    { category: 'Imperfektum & Preteritum', examples: 'era, iba, estaban, conocíamos, pensaba / probamos, viajamos, fue, miramos, comimos, paramos' },
+                    { category: 'Nøytralt lo & Objektspronomen', examples: 'lo bueno es, lo peor es, lo más importante / te permite' },
+                    { category: 'Ir a + inf. & Kondisjonalis', examples: 'voy a visitar / me gustaría, elegirías' },
                   ],
                   comment:
-                    'Full Spansk II-lengde (165 ord): personlig e-post med sikker veksling mellom imperfektum og preteritum, riktige preposisjoner og tydelig avslutning med ir a + infinitiv.',
+                    'Full Spansk II-lengde (176 ord): moden A2-tekst om bærekraftig reise med sikker veksling mellom imperfektum og preteritum, nøytralt lo, ir a + infinitiv og enkel kondisjonalis.',
                 },
               ],
             },
             oralTask: {
-              prompt: 'Snakk om hvordan ungdom kan reise på en mer miljøvennlig og spennende måte.',
+              prompt: 'Snakk om hvordan ungdom kan reise på en mer miljøvennlig og bærekraftig måte.',
               questions: [
                 {
                   es: '¿Prefieres viajar en tren, en autobús o en avión? ¿Por qué?',
                   no: 'Foretrekker du å reise med tog, buss eller fly? Hvorfor?',
                   tipEs:
-                    'Prefiero viajar en tren para distancias cortas porque es cómodo, ves el paisaje y contamina menos.',
+                    'Prefiero viajar en tren para distancias cortas porque lo bueno es que ves el paisaje y contamina menos.',
                   audioSrc: null,
                 },
                 {
-                  es: '¿Qué hiciste en tus últimas vacaciones de verano?',
-                  no: 'Hva gjorde du i din siste sommerferie?',
+                  es: '¿Qué hiciste en tus últimas vacaciones y qué te gustaría hacer el próximo verano?',
+                  no: 'Hva gjorde du i din siste ferie, og hva ville du likt å gjøre neste sommer?',
                   tipEs:
-                    'El verano pasado fui a la montaña con mi familia, caminamos mucho y dormimos en una cabaña pequeña.',
+                    'El verano pasado fui a la montaña con mi familia y caminamos mucho. El próximo verano voy a viajar en tren y me gustaría conocer un pueblo nuevo.',
                   audioSrc: null,
                 },
               ],
@@ -1924,11 +2078,11 @@
               instruction: 'Les den sammenhengende teksten og velg riktig ord eller verbform for hver luke.',
               clozeTitle: 'Mi nuevo horario de la tarde',
               clozeText:
-                'El año pasado yo [[1]] (pasar) casi [[2]] los martes viendo la televisión después de clase. Pero en octubre [[3]] (empezar) a entrenar natación [[4]] [[5]] polideportivo del barrio. Al principio el agua estaba fría, pero el entrenador nos [[6]] (explicar) todos los ejercicios aquel primer día. Hoy [[7]] (tener) mucha más energía para estudiar por la noche, y el mes próximo mi equipo [[8]] a participar en un torneo escolar.',
+                'El año pasado yo [[1]] (pasar) casi [[2]] los martes viendo la televisión después de clase. Pero en octubre [[3]] (empezar) a entrenar natación [[4]] el polideportivo del barrio. El entrenador [[5]] explicó todos los ejercicios aquel primer día y nos ayudó muchísimo. Hoy [[6]] (tener) mucha más energía para estudiar por la noche: [[7]] más importante para mí es organizar bien la semana. El mes próximo mi equipo [[8]] a participar en un torneo escolar, y a mí me [[9]] (encantar) ganar [[10]] primera medalla.',
               questions: [
                 {
                   prompt: '«El año pasado yo ___ casi... viendo la televisión...» (gjentatt vane i fortid)',
-                  options: ['pasaba', 'pasé', 'paso', 'pasaré'],
+                  options: ['pasaba', 'pasé', 'paso', 'pasaría'],
                   correctIndex: 0,
                   grammarTag: 'Imperfektum',
                   explanation: 'Gjentatt vane over tid i fjor («pleide å tilbringe») står i imperfektum: «pasaba».',
@@ -1942,67 +2096,144 @@
                 },
                 {
                   prompt: '«Pero en octubre ___ a entrenar natación...» (konkret oppstart)',
-                  options: ['empecé', 'empezaba', 'empiezo', 'empezaré'],
+                  options: ['empecé', 'empezaba', 'empiezo', 'empezaría'],
                   correctIndex: 0,
                   grammarTag: 'Preteritum (indefinido)',
                   explanation: 'En konkret begynnelse på et bestemt tidspunkt («en octubre») -> preteritum «empecé».',
                 },
                 {
-                  prompt: '«...entrenar natación ___ ... polideportivo del barrio.» (i/på)',
+                  prompt: '«...entrenar natación ___ el polideportivo del barrio.» (i/på)',
                   options: ['en', 'por', 'para', 'entre'],
                   correctIndex: 0,
                   grammarTag: 'Preposisjon',
                   explanation: 'Sted hvor noe skjer («i idrettshallen») uttrykkes med «en».',
                 },
                 {
-                  prompt: '«...en ___ polideportivo del barrio.» (bestemt artikkel)',
-                  options: ['el', 'la', 'los', 'las'],
+                  prompt: '«El entrenador ___ explicó todos los ejercicios aquel primer día...» (oss, indirekte objekt)',
+                  options: ['nos', 'los', 'les', 'me'],
                   correctIndex: 0,
-                  grammarTag: 'Artikkel',
-                  explanation: '«Polideportivo» er hankjønn entall -> bestemt artikkel «el».',
-                },
-                {
-                  prompt: '«...pero el entrenador nos ___ todos los ejercicios aquel primer día.»',
-                  options: ['explicó', 'explicaba', 'explica', 'explicará'],
-                  correctIndex: 0,
-                  grammarTag: 'Preteritum (indefinido)',
-                  explanation: 'Konkret avsluttet handling den første dagen («aquel primer día») bruker preteritum «explicó».',
+                  grammarTag: 'Objektspronomen',
+                  explanation: '«Treneren forklarte oss» (sammen med «y nos ayudó») krever indirekte objektspronomen «nos».',
                 },
                 {
                   prompt: '«Hoy ___ mucha más energía para estudiar...»',
-                  options: ['tengo', 'tuve', 'tenía', 'tendré'],
+                  options: ['tengo', 'tuve', 'tenía', 'tendría'],
                   correctIndex: 0,
                   grammarTag: 'Presens',
                   explanation: '«Hoy» viser til nåtidstilstanden for «yo» -> presens «tengo».',
                 },
                 {
-                  prompt: '«...el mes próximo mi equipo ___ a participar en un torneo escolar.»',
+                  prompt: '«___ más importante para mí es organizar bien la semana.» (det viktigste)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: '«Det viktigste» uttrykkes med nøytralt «lo» foran superlativ/adjektiv: «Lo más importante».',
+                },
+                {
+                  prompt: '«El mes próximo mi equipo ___ a participar en un torneo escolar...»',
                   options: ['va', 'van', 'voy', 'fue'],
                   correctIndex: 0,
                   grammarTag: 'Enkel fremtid (ir a + infinitiv)',
                   explanation: '«Mi equipo» er 3. person entall -> «va a participar».',
                 },
+                {
+                  prompt: '«...y a mí me ___ ganar...» (jeg ville elsket)',
+                  options: ['encantaría', 'encantó', 'encantaba', 'encanta'],
+                  correctIndex: 0,
+                  grammarTag: 'Kondisjonalis',
+                  explanation: 'Et sterkt ønske eller drøm («jeg ville elsket») uttrykkes med condicional simple: «me encantaría».',
+                },
+                {
+                  prompt: '«...ganar ___ primera medalla.» (min)',
+                  options: ['mi', 'mis', 'tu', 'su'],
+                  correctIndex: 0,
+                  grammarTag: 'Determinativ',
+                  explanation: '«Primera medalla» er entall og eieren er «yo» («a mí») -> eiendomsordet «mi».',
+                },
+              ],
+            },
+            shortWritingTask: {
+              title: 'Del 2A: Kortsvarsoppgave – Melding om helgejobb og fritid (60–100 ord)',
+              examNote:
+                'Kort samhandlingsoppgave (melding til en venn) som typisk inngår sammen med langsvaret på eksamen i Spansk II.',
+              prompt:
+                'Din spanske venn Diego skrev til deg og spurte om han bør ta en helgejobb på kafé mens han går på videregående. Skriv en svarmelding (60–100 ord): takk for meldingen og hils, gi ett konkret råd med begrunnelse, nevn hva som er det beste eller vanskeligste med å jobbe ved siden av skolen, og fortell hva du selv ville gjort eller skal gjøre dette halvåret.',
+              targetMin: 60,
+              targetMax: 100,
+              outline: [
+                '1. Åpning med fast meldingsfrase (¡Hola, Diego! Gracias por escribirme. Espero que estés bien.).',
+                '2. Råd med objektspronomen (te escribo / te recomiendo probarlo) og kort erfaring.',
+                '3. Vurdering med nøytralt lo (lo mejor / lo peor / lo más importante).',
+                '4. Hva du ville gjort eller skal gjøre (yo trabajaría / voy a + infinitiv) og hilsen.',
+              ],
+              phraseBank: [
+                '¡Hola, Diego! Gracias por escribirme.',
+                'Espero que estés bien.',
+                'Te escribo para darte mi opinión sobre el trabajo.',
+                'Te recomiendo trabajar solo unas horas el sábado.',
+                'Lo bueno es que ganas tu propio dinero.',
+                'Lo más importante es tener tiempo para estudiar.',
+                'En tu lugar, yo probaría un mes primero.',
+                'Un abrazo,',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg gir Diego et tydelig og begrunnet råd om helgejobb innenfor 60–100 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Meldingen har naturlig hilsen, god flyt og personlig avslutning.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker meldingsfraser (Gracias por escribirme, Espero que estés bien) og nøytralt lo.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker objektspronomen (te recomiendo, darte), fortid og enkel kondisjonalis eller ir a riktig.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (kort utdrag)',
+                  text: 'Hola Diego. Trabajar el sábado es bueno porque tienes dinero. Pero tienes que estudiar mucho para el instituto. Yo creo que puedes probar. Saludos.',
+                  comment: 'For kort (24 ord) og mangler personlig meldingsåpning, objektspronomen, nøytralt lo og kondisjonalis.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2 kortsvarslengde)',
+                  text: '¡Hola, Diego! Gracias por escribirme. Espero que estés bien. Te escribo porque el otoño pasado empecé a trabajar los sábados en una cafetería y me gustó mucho. Te recomiendo aceptar el trabajo si son pocas horas. Lo bueno es que ahorras dinero y conoces a gente nueva, aunque lo peor es levantarse temprano el fin de semana. En tu lugar, yo probaría un par de meses para ver cómo te sientes. Este semestre voy a seguir trabajando solo cinco horas a la semana. ¡Mucha suerte! Un abrazo, Emil',
+                  grammarHighlights: [
+                    { category: 'Objektspronomen & meldingsfraser', examples: 'escribirme, te escribo, me gustó, te recomiendo / Espero que estés bien' },
+                    { category: 'Nøytralt lo', examples: 'Lo bueno es, lo peor es' },
+                    { category: 'Preteritum, kondisjonalis & ir a', examples: 'empecé, gustó / probaría / voy a seguir' },
+                  ],
+                  comment:
+                    'Full kortsvarslengde (88 ord): naturlig vennetone med konkrete råd, objektspronomen, nøytralt lo, preteritum, kondisjonalis og ir a + infinitiv.',
+                },
               ],
             },
             writingTask: {
-              title: 'Del 2: Langsvar (150–200 ord)',
+              title: 'Del 2B: Langsvar (150–200 ord)',
               prompt:
-                'Skriv en e-post til en spansk venn eller drøft påstanden (150–200 ord): «Es bueno para los jóvenes tener un trabajo de fin de semana durante el instituto.» Fortell hva du selv gjorde på fritiden før, hva du mener om deltidsjobb og skolearbeid, og hvilke planer du har dette halvåret.',
+                'Drøft påstanden i en kort meningstekst eller et blogginnlegg (150–200 ord): «Es bueno para los jóvenes tener un trabajo de fin de semana durante el instituto.» Fortell hva du selv pleide å gjøre på fritiden før, beskriv én konkret erfaring fra jobb, trening eller frivillig arbeid, vurder både fordeler og ulemper (gjerne med nøytralt lo), og fortell om planene dine dette halvåret.',
               targetMin: 150,
               targetMax: 200,
               outline: [
-                '1. Innledning: Presenter påstanden eller svar på spørsmålet til vennen din.',
-                '2. Tidligere og nåværende vaner: Hvordan fritiden din var før vs. nå (imperfektum + presens).',
-                '3. Drøfting: Fordel (penger, erfaring) og ulempe (tid til lekser og hvile).',
-                '4. Fremtidsplan og avslutning (voy a + infinitiv).',
+                '1. Innledning: Presenter påstanden og si kort hva du mener.',
+                '2. Tidligere og nåværende vaner: Hvordan fritiden din var før (imperfektum) og én konkret erfaring (preteritum).',
+                '3. Drøfting: Fordel og ulempe med nøytralt lo (lo mejor / lo peor / lo más importante).',
+                '4. Fremtidsplan og avslutning: Kombiner ir a + infinitiv og enkel kondisjonalis (voy a / me gustaría / sería).',
               ],
               phraseBank: [
                 'En mi opinión, trabajar los fines de semana...',
                 'Cuando estaba en noveno curso, yo...',
                 'El año pasado empecé a...',
-                'Por un lado, ganas dinero y experiencia.',
-                'Por otro lado, necesitas tiempo para estudiar.',
+                'Lo mejor es que ganas experiencia y dinero propio.',
+                'Lo peor es que a veces te falta tiempo para descansar.',
+                'Por un lado, ... / Por otro lado, ...',
                 'Este semestre voy a...',
+                'Me gustaría encontrar un buen equilibrio.',
               ],
               checklist: [
                 {
@@ -2015,11 +2246,11 @@
                 },
                 {
                   criterion: 'Ordforråd og variasjon',
-                  detail: 'Jeg bruker presise ord om skole, arbeid, tid og fritid.',
+                  detail: 'Jeg bruker presise ord om skole, arbeid, tid og fritid, inkludert nøytralt lo.',
                 },
                 {
                   criterion: 'Språklig korrekthet',
-                  detail: 'Jeg bruker presens, enkel fremtid (ir a), preteritum og imperfektum riktig uten å blande kjønn og tall.',
+                  detail: 'Jeg bruker presens, enkel fremtid (ir a), preteritum, imperfektum, enkel kondisjonalis og objektspronomen riktig.',
                 },
               ],
               models: [
@@ -2030,14 +2261,14 @@
                 },
                 {
                   grade: 'Utdypet eksempel (full A2-lengde)',
-                  text: '¡Hola, Carmen! Gracias por tu mensaje. En mi opinión, trabajar algunas horas el fin de semana es positivo para los jóvenes, pero depende mucho de cuánto tiempo necesitas para el instituto.\n\nCuando yo estaba en noveno curso, tenía casi todas las tardes libres y pasaba mucho tiempo jugando a videojuegos con mis amigos. Sin embargo, el otoño pasado empecé a ayudar en una cafetería pequeña los sábados por la mañana. El primer día estuve bastante nervioso porque tenía que hablar con muchos clientes nuevos, pero mis compañeros fueron muy amables.\n\nPor un lado, un trabajo de fin de semana te enseña a ser puntual, a hablar con gente diferente y a ahorrar dinero propio. Por otro lado, si trabajas demasiadas horas, te cansas mucho y no tienes energía para los deberes o para dormir bien. Para mí, seis horas a la semana es un buen equilibrio. Este semestre voy a ahorrar parte de mi sueldo para viajar a España en julio con dos amigos del colegio. ¿Tú trabajas o haces algún deporte en tu tiempo libre?',
+                  text: 'En mi opinión, tener un trabajo de fin de semana durante el instituto es una buena idea, pero depende mucho de cuántas horas trabajas y de cómo organizas tus estudios.\n\nCuando yo estaba en noveno curso, tenía casi todas las tardes libres y pasaba mucho tiempo jugando a videojuegos con mis amigos. Sin embargo, el otoño pasado empecé a ayudar en una cafetería pequeña los sábados por la mañana. El primer día estuve bastante nervioso porque tenía que hablar con muchos clientes nuevos, pero mis compañeros me ayudaron mucho y fueron muy amables.\n\nPor un lado, lo mejor de trabajar es que te enseña a ser puntual, a comunicarte con gente diferente y a ahorrar dinero propio. Por otro lado, lo peor es que te cansas más y tienes menos tiempo para los deberes o para dormir bien. Para mí, lo más importante es mantener el equilibrio. Este semestre voy a ahorrar parte de mi sueldo para viajar a España en julio, y también me gustaría seguir entrenando dos días a la semana.',
                   grammarHighlights: [
-                    { category: 'Imperfektum', examples: 'estaba, tenía, pasaba' },
-                    { category: 'Preteritum (indefinido)', examples: 'empecé, estuve, fueron' },
-                    { category: 'Presens & ir a + infinitiv', examples: 'depende, enseña, trabajas, tienes / voy a ahorrar' },
+                    { category: 'Imperfektum & Preteritum', examples: 'estaba, tenía, pasaba / empecé, estuve, ayudaron, fueron' },
+                    { category: 'Nøytralt lo & Objektspronomen', examples: 'lo mejor, lo peor, lo más importante / me ayudaron, te enseña' },
+                    { category: 'Ir a + inf. & Kondisjonalis', examples: 'voy a ahorrar / me gustaría seguir' },
                   ],
                   comment:
-                    'Full Spansk II-lengde (176 ord): naturlig e-post med balansert synspunkt, klar veksling mellom imperfektum og preteritum og tydelig fremtidsplan med ir a + infinitiv.',
+                    'Full Spansk II-lengde (173 ord): balansert meningstekst med sikker veksling mellom imperfektum og preteritum, nøytralt lo, objektspronomen, ir a + infinitiv og enkel kondisjonalis.',
                 },
               ],
             },
@@ -2048,14 +2279,14 @@
                   es: '¿Cómo organizas tu tiempo entre el instituto y tu tiempo libre?',
                   no: 'Hvordan fordeler du tiden din mellom skolen og fritiden?',
                   tipEs:
-                    'Intento hacer los deberes por la tarde para tener el fin de semana libre con mis amigos y mi familia.',
+                    'Lo más importante para mí es hacer los deberes por la tarde para tener el fin de semana libre con mis amigos y mi familia.',
                   audioSrc: null,
                 },
                 {
-                  es: '¿Qué prefieres hacer después de clase: deporte, música o descansar? ¿Por qué?',
-                  no: 'Hva foretrekker du å gjøre etter skolen: idrett, musikk eller å hvile? Hvorfor?',
+                  es: '¿Te gustaría tener un trabajo de fin de semana? ¿Por qué?',
+                  no: 'Kunne du tenke deg å ha en helgejobb? Hvorfor?',
                   tipEs:
-                    'Prefiero hacer deporte porque me da más energía y me ayuda a desconectar de las pantallas.',
+                    'Sí, me gustaría trabajar unas horas el sábado porque lo bueno es que ganas experiencia y ahorras dinero para viajar.',
                   audioSrc: null,
                 },
               ],
@@ -2069,10 +2300,10 @@
         badge: 'VGS Nivå III (B1–B2, PSP5830)',
         title: 'VGS Spansk III: Eksamenstrener (B1–B2)',
         subtitle:
-          'For programfaget Spansk nivå III (fagkode PSP5830): autentiske lesetekster, sammenhengende luketekster med artikler, preposisjoner, presens, begge preteritumsformene, pluskvamperfektum, kondisjonalis, futurum og konjunktiv i nåtid, samt Del 2 (220–320 ord) med e-post, blogginnlegg, sitatrefleksjon og drøftende tekst.',
+          'For programfaget Spansk nivå III (fagkode PSP5830): lengre autentiske lesetekster (265–330 ord, 6 flervalgsspørsmål), lengre sammenhengende grammatikk-luketekster (150–190 ord, 10–11 luker) som skiller tydelig fra Spansk II, valgfrihet mellom formell og uformell sjanger i Del 2 (220–320 ord) og 5 komplette temaer inkludert masseturisme, demokrati/politikk og kunst.',
         tensesRuleTitle: 'Nivåmål for Spansk III (B1–B2)',
         tensesRuleBody:
-          'På nivå III forventes selvstendighet, nyansering og presis grammatikk: sammenhengende bruk av preteritum (indefinido), imperfektum og pluskvamperfektum (había + participio), kondisjonalis og futurum, samt konjunktiv i nåtid (presente de subjuntivo).',
+          'På nivå III forventes selvstendighet, lengre leseforståelse i kontekst, nyansering og presis grammatikk: sammenhengende bruk av preteritum (indefinido), imperfektum og pluskvamperfektum (había + participio), kondisjonalis og futurum, konjunktiv i nåtid og fortid (subjuntivo), objektspronomen og sikker kontroll på både formell og uformell stil.',
         sets: [
           {
             id: 'vgs3-identitet-medier',
@@ -2080,78 +2311,90 @@
             themeBadge: 'Teknologi og ungdom (B1–B2)',
             readingTask: {
               title: 'Del 1A: Leseforståelse (B1–B2)',
-              instruction: 'Les kronikken og svar på alle fem spørsmålene.',
-              textTitle: 'El escaparate digital: identidad y debate en las redes',
-              text: 'Durante años, los adultos solían advertir a los adolescentes de que internet nos alejaría del mundo real, pero la realidad actual resulta bastante más compleja. Antes de que los vídeos cortos dominaran cada plataforma, las redes sociales funcionaban sobre todo como diarios sencillos donde compartíamos fotografías con amigos cercanos. Sin embargo, cuando los algoritmos empezaron a premiar las opiniones extremas y las imágenes editadas, muchos jóvenes comenzaron a sentir una presión constante por construir una identidad perfecta en línea.\n\nNo obstante, el debate público tampoco debería reducirse a prohibiciones simplistas. En un estudio reciente publicado en Madrid, varios institutos organizaron talleres donde el alumnado analizó cómo la publicidad encubierta y la comparación estética influyen en su autoestima. Una participante comentó que nunca antes había reflexionado sobre cuánto tiempo dedicaba a observar vidas ajenas sin cuestionar su autenticidad. Si los centros educativos ofrecieran una alfabetización digital crítica desde los primeros cursos, los jóvenes tendrían más herramientas para distinguir entre la conexión genuina y el ruido comercial. Ojalá el diálogo entre familias, docentes y estudiantes sustituya pronto al miedo.',
+              instruction: 'Les den lengre kronikken nøye og svar på alle seks spørsmålene.',
+              textTitle: 'El escaparate digital: identidad, algoritmos y debate público',
+              text: 'Durante años, muchos adultos advertían a los adolescentes de que internet nos alejaría del mundo real, pero la situación actual resulta bastante más compleja que aquella predicción sencilla. Antes de que los vídeos breves dominaran casi todas las plataformas, las redes sociales funcionaban sobre todo como diarios cotidianos donde compartíamos fotografías sin editar con amistades cercanas. Sin embargo, cuando los algoritmos empezaron a premiar las opiniones polarizadas, la indignación rápida y las imágenes cuidadosamente retocadas, miles de jóvenes comenzaron a percibir la red como un escaparate permanente en el que cualquier imperfección parecía inaceptable.\n\nNo obstante, reducir el debate público a prohibiciones absolutas tampoco resuelve el fondo del problema. En un proyecto educativo desarrollado recientemente en varios institutos de Madrid y Valencia, el alumnado participó durante un trimestre en talleres prácticos para analizar cómo funcionan los mecanismos de recomendación, la publicidad encubierta y la comparación estética constante. Una estudiante de diecisiete años explicó que nunca antes había reflexionado sobre cuánto tiempo invertía cada semana en observar vidas ajenas sin cuestionar qué intereses comerciales había detrás. Lo más revelador del proyecto fue comprobar que, cuando los propios jóvenes investigaban los datos, muchos decidían cambiar sus hábitos por iniciativa propia.\n\nAl mismo tiempo, diversos sociólogos subrayan que estas plataformas también abren oportunidades valiosas para quienes viven en pueblos pequeños o buscan comunidades culturales y lingüísticas más amplias. Gracias a los canales digitales, estudiantes de distintos países intercambian música, literatura y puntos de vista sobre temas sociales que antes apenas aparecían en los medios tradicionales. Si los centros educativos integraran una alfabetización digital crítica desde el comienzo de la secundaria, los adolescentes dispondrían de mejores herramientas para distinguir entre la conexión genuina y el ruido comercial. Ojalá el diálogo informado entre familias, docentes y estudiantes sustituya pronto tanto al miedo como a la indiferencia.',
               questions: [
                 {
                   prompt: 'Hvordan fungerte sosiale medier før korte videoer tok over plattformene, ifølge teksten?',
                   options: [
-                    'Som enkle dagbøker der man delte bilder med nære venner.',
+                    'Som hverdagsdagbøker der man delte uredigerte bilder med nære venner.',
                     'Som rene nyhetskanaler styrt av skolene.',
                     'Som anonyme forum der ingen delte personlige bilder.',
-                    'Som markedsplasser for reklamebyråer fra første dag.',
+                    'Som rene reklamekanaler helt fra starten av.',
                   ],
                   correctIndex: 0,
                   explanation:
-                    '«las redes sociales funcionaban sobre todo como diarios sencillos donde compartíamos fotografías con amigos cercanos».',
+                    '«las redes sociales funcionaban sobre todo como diarios cotidianos donde compartíamos fotografías sin editar con amistades cercanas».',
                 },
                 {
-                  prompt: 'Hva skjedde da algoritmene begynte å belønne sterke meninger og redigerte bilder?',
+                  prompt: 'Hva skjedde da algoritmene begynte å belønne polariserte meninger og retusjerte bilder?',
                   options: [
                     'Mange ungdommer sluttet helt å bruke internett.',
-                    'Mange unge kjente på et stadig press om å skape en perfekt digital identitet.',
-                    'Voksne begynte å dele flere bilder enn ungdommer.',
+                    'Mange unge begynte å oppleve nettet som et permanent utstillingsvindu der ufullkommenhet virket uakseptabelt.',
+                    'Voksne begynte å dele flere videoer enn ungdommer.',
                     'Reklamen forsvant fra de største plattformene.',
                   ],
                   correctIndex: 1,
                   explanation:
-                    '«cuando los algoritmos empezaron a premiar las opiniones extremas y las imágenes editadas, muchos jóvenes comenzaron a sentir una presión constante por construir una identidad perfecta en línea».',
+                    '«miles de jóvenes comenzaron a percibir la red como un escaparate permanente en el que cualquier imperfección parecía inaceptable».',
                 },
                 {
-                  prompt: 'Hva arbeidet elevene med i verkstedene ved flere skoler i Madrid?',
+                  prompt: 'Hva var det mest avslørende resultatet av skoleprosjektet i Madrid og Valencia?',
                   options: [
-                    'De lærte å redigere bilder for å få flere følgere.',
-                    'De undersøkte hvordan skjult reklame og sammenligning av utseende påvirker selvfølelsen.',
-                    'De lagde nye regler for å forby alle smarttelefoner.',
-                    'De skrev søknader til teknologiselskaper i Spania.',
+                    'At elevene krevde totalforbud mot smarttelefoner på skolen.',
+                    'At mange elever endret vanene sine på eget initiativ etter å ha undersøkt hvordan algoritmene virket.',
+                    'At elevene brukte mer tid på skjult reklame enn før.',
+                    'At bare lærere forsto hvordan anbefalingsmekanismer fungerer.',
                   ],
                   correctIndex: 1,
                   explanation:
-                    '«el alumnado analizó cómo la publicidad encubierta y la comparación estética influyen en su autoestima».',
+                    '«Lo más revelador del proyecto fue comprobar que, cuando los propios jóvenes investigaban los datos, muchos decidían cambiar sus hábitos por iniciativa propia».',
                 },
                 {
-                  prompt: 'Hva innså en av deltakerne gjennom verkstedet?',
+                  prompt: 'Hva innså den sytten år gamle deltakeren gjennom verkstedet?',
                   options: [
-                    'At hun aldri tidligere hadde tenkt over hvor mye tid hun brukte på å følge andres liv uten å stille spørsmål ved om det var ekte.',
+                    'At hun aldri tidligere hadde tenkt over hvor mye tid hun brukte på andres liv uten å spørre hvilke kommersielle interesser som sto bak.',
                     'At sosiale medier bare har fordeler for tenåringer.',
-                    'At foreldrene brukte mer tid på skjerm enn elevene.',
-                    'At korte videoer er den beste kilden til skolefaglig kunnskap.',
+                    'At foreldrene brukte mer tid på sosiale medier enn elevene.',
+                    'At tradisjonelle medier er helt overflødige i dag.',
                   ],
                   correctIndex: 0,
                   explanation:
-                    '«nunca antes había reflexionado sobre cuánto tiempo dedicaba a observar vidas ajenas sin cuestionar su autenticidad».',
+                    '«nunca antes había reflexionado sobre cuánto tiempo invertía cada semana en observar vidas ajenas sin cuestionar qué intereses comerciales había detrás».',
                 },
                 {
-                  prompt: 'Hva håper og mener artikkelen at skoler bør satse på fremover?',
+                  prompt: 'Hvilken positiv mulighet ved digitale plattformer fremhever sosiologene i siste avsnitt?',
                   options: [
-                    'Totalforbud mot sosiale medier frem til fylte atten år.',
-                    'Mer teknisk opplæring i markedsføring og algoritmer.',
-                    'Kritisk digital dannelse og åpen dialog mellom familier, lærere og elever i stedet for frykt.',
-                    'At elevene selv finansierer forskning på skjermbruk.',
+                    'At de gir unge i mindre lokalsamfunn tilgang til bredere kultur- og språkfellesskap på tvers av land.',
+                    'At de gjør det unødvendig å lese litteratur på skolen.',
+                    'At de fjerner all sosial uenighet blant ungdom.',
+                    'At de automatisk beskytter mot kommersiell påvirkning.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    'Sosiologene trekker frem «oportunidades valiosas para quienes viven en pueblos pequeños o buscan comunidades culturales y lingüísticas más amplias».',
+                },
+                {
+                  prompt: 'Hvilken overordnet holdning har artikkelen til hvordan samfunnet bør møte unges mediebruk?',
+                  options: [
+                    'Totalforbud og streng kontroll er den eneste løsningen.',
+                    'Foreldre og skoler bør overlate alt ansvar til ungdommene alene.',
+                    'Kritisk digital dannelse og informert dialog bør erstatte både frykt og likegyldighet.',
+                    'Teknologiselskapene bør selv ta over undervisningen i videregående skole.',
                   ],
                   correctIndex: 2,
                   explanation:
-                    '«alfabetización digital crítica» og «Ojalá el diálogo entre familias, docentes y estudiantes sustituya pronto al miedo».',
+                    'Teksten avviser «prohibiciones absolutas» og avslutter med «alfabetización digital crítica» og ønsket om at «el diálogo informado ... sustituya pronto tanto al miedo como a la indiferencia».',
                 },
               ],
             },
             languageTask: {
-              title: 'Del 1B: Grammatikk i sammenhengende tekst',
-              instruction: 'Les den sammenhengende teksten og velg riktig ord eller verbform for hver luke.',
-              clozeTitle: 'Un descanso digital necesario',
+              title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              instruction: 'Les hele den sammenhengende teksten nøye og velg riktig ord eller verbform for hver av de ti lukene.',
+              clozeTitle: 'Una semana fuera del ruido digital',
               clozeText:
-                'Antes de empezar [[1]] bachillerato, yo nunca [[2]] pasado un fin de semana entero sin mirar el teléfono. Sin embargo, el otoño pasado [[3]] (tomar) la decisión de apagar las notificaciones durante siete días. Al principio me [[4]] (sentir) un poco inquieta, pero al tercer día descubrí que tenía tiempo [[5]] leer y salir a caminar con mi hermana. Hoy [[6]] (pensar) que el equilibrio digital [[7]] (ser) un tema clave en los próximos años. Ojalá los centros educativos también [[8]] (organizar) debates abiertos sobre estos hábitos.',
+                'Antes de empezar [[1]] bachillerato, yo nunca [[2]] pasado un fin de semana entero sin mirar el teléfono. Sin embargo, el otoño pasado [[3]] (tomar) la decisión de apagar las notificaciones durante siete días seguidos porque notaba que no descansaba bien. Al principio me [[4]] (sentir) un poco inquieta cada vez que dejaba el móvil en otra habitación, ya que temía perderme algún mensaje importante del grupo de clase.\n\nCon el paso de los días, sin embargo, descubrí que tenía tiempo suficiente [[5]] leer novelas, tocar la guitarra y salir a caminar con mi hermana. [[6]] más sorprendente de la experiencia fue comprobar lo rápido que mejoró mi concentración. Cuando le conté el experimento a mi tutor, [[7]] pareció una idea excelente para comentar en clase. Hoy [[8]] (pensar) que el equilibrio digital [[9]] (ser) un desafío clave en los próximos años, y ojalá los centros educativos [[10]] (organizar) debates abiertos donde escuchen también a los jóvenes.',
               questions: [
                 {
                   prompt: '«Antes de empezar ___ bachillerato...»',
@@ -2175,96 +2418,230 @@
                   explanation: '«El otoño pasado» markerer en avsluttet enkelthendelse i fortid -> preteritum «tomé».',
                 },
                 {
-                  prompt: '«Al principio me ___ un poco inquieta...» (følelse/tilstand)',
+                  prompt: '«Al principio me ___ un poco inquieta...» (vedvarende følelse i fortid)',
                   options: ['sentía', 'sentí', 'siento', 'sentiré'],
                   correctIndex: 0,
                   grammarTag: 'Imperfektum',
-                  explanation: 'Følelse og bakgrunnstilstand i starten («følte meg») står i imperfektum: «sentía».',
+                  explanation: 'Gjentatt følelse og bakgrunnstilstand i starten («følte meg») står i imperfektum: «sentía».',
                 },
                 {
-                  prompt: '«...tenía tiempo ___ leer y salir a caminar...»',
+                  prompt: '«...tenía tiempo suficiente ___ leer novelas...»',
                   options: ['para', 'por', 'hacia', 'desde'],
                   correctIndex: 0,
                   grammarTag: 'Preposisjon',
-                  explanation: 'Hensikt og formål («tid til å lese») bruker preposisjonen «para» + infinitiv.',
+                  explanation: 'Hensikt og formål («nok tid til å lese») bruker preposisjonen «para» + infinitiv.',
+                },
+                {
+                  prompt: '«___ más sorprendente de la experiencia fue comprobar...» (det mest overraskende)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: 'Foran adjektiv som uttrykker et generelt begrep («det mest overraskende») brukes nøytralt «lo».',
+                },
+                {
+                  prompt: '«Cuando le conté el experimento a mi tutor, ___ pareció una idea excelente...» (for ham)',
+                  options: ['le', 'lo', 'la', 'se'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: 'Ved «parecer» brukes indirekte objektspronomen for personen («a mi tutor» -> «le pareció»).',
                 },
                 {
                   prompt: '«Hoy ___ que el equilibrio digital...»',
                   options: ['pienso', 'pensé', 'pensaba', 'piense'],
                   correctIndex: 0,
                   grammarTag: 'Presens',
-                  explanation: 'Nåtidssignal «Hoy» og meningsytring med indikativ -> presens «pienso».',
+                  explanation: 'Nåtidssignal «Hoy» og bekreftende meningsytring utløser indikativ presens: «pienso».',
                 },
                 {
-                  prompt: '«...el equilibrio digital ___ un tema clave en los próximos años.»',
+                  prompt: '«...el equilibrio digital ___ un desafío clave en los próximos años.»',
                   options: ['será', 'era', 'fue', 'sea'],
                   correctIndex: 0,
                   grammarTag: 'Futurum (futuro simple)',
                   explanation: 'Fremtidsvurdering («vil bli» i årene som kommer) bruker futuro simple: «será».',
                 },
                 {
-                  prompt: '«Ojalá los centros educativos también ___ debates abiertos...»',
+                  prompt: '«...ojalá los centros educativos ___ debates abiertos...»',
                   options: ['organicen', 'organizan', 'organizaron', 'organizarán'],
                   correctIndex: 0,
                   grammarTag: 'Konjunktiv i nåtid (subjuntivo)',
-                  explanation: 'Etter ønskeuttrykket «Ojalá» brukes presente de subjuntivo. Husk rettskrivingen z -> c før e: «organicen».',
+                  explanation: 'Etter ønskeuttrykket «ojalá» brukes presente de subjuntivo. Husk rettskrivingen z -> c før e: «organicen».',
                 },
               ],
             },
             writingTask: {
-              title: 'Del 2: Drøftende tekst eller elevkronikk (220–320 ord)',
-              prompt:
-                'Skriv en drøftende tekst eller elevkronikk (220–320 ord) om sosiale medier blant ungdom. Beskriv hvordan vaner har endret seg over tid, drøft både muligheter og utfordringer, og begrunn hva skoler og unge bør gjøre fremover.',
+              title: 'Del 2: Langsvar med sjangervalg (220–320 ord)',
+              examNote:
+                'På Spansk III velger du selv mellom en formell og en uformell sjanger. Tilpass tiltaleform, ordforråd, bindeord og avslutning konsekvent til valgt stilnivå.',
               targetMin: 220,
               targetMax: 320,
+              prompt:
+                'Skriv en formell elevkronikk eller drøftende artikkel (220–320 ord) om sosiale medier, identitet og skjermvaner blant ungdom. Drøft både muligheter og utfordringer og begrunn hvilke tiltak skoler og samfunn bør velge fremover.',
               outline: [
-                '1. Innledning: Fang leseren med en observasjon eller et spørsmål om digital kultur.',
-                '2. Tilbakeblikk: Sammenlign tidligere vaner med senere endringer (imperfektum, preteritum og gjerne pluskvamperfektum).',
-                '3. Drøfting: Fordeler (por un lado) mot ulemper (por otro lado / sin embargo).',
-                '4. Avslutning: Eget standpunkt og fremtidsønske (es fundamental que + subjuntivo / condicional).',
+                '1. Innledning: Presenter problemstillingen med saklig, engasjerende inngang.',
+                '2. Utvikling over tid: Sammenlign tidligere digitale vaner med dagens situasjon (imperfektum, preteritum og pluskvamperfektum).',
+                '3. Nyansert drøfting: Fordeler (por un lado) mot utfordringer (no obstante / por otro lado).',
+                '4. Konklusjon: Tydelig anbefaling med kondisjonalis og konjunktiv (sería recomendable que / es fundamental que).',
               ],
               phraseBank: [
-                'Por un lado, ... / Por otro lado, ...',
-                'No obstante, ...',
-                'Antes de esa experiencia, nunca había pensado que...',
-                'El año pasado decidí cambiar mis hábitos porque...',
-                'Es fundamental que los jóvenes aprendan a...',
-                'En mi opinión, sería recomendable que...',
+                'En la sociedad actual, resulta imprescindible reflexionar sobre...',
+                'Antes de que las plataformas evolucionaran, pocos habían imaginado...',
+                'Por un lado, ...; por otro lado, ...',
+                'No obstante, conviene destacar que...',
+                'Es fundamental que los centros educativos fomenten...',
+                'En definitiva, sería recomendable que...',
               ],
               checklist: [
                 {
                   criterion: 'Innhold og oppgaveløsning',
-                  detail: 'Jeg dekker alle delene av oppgaven (tilbakeblikk, fordeler, ulemper og egne råd) innenfor 220–320 ord.',
+                  detail: 'Jeg drøfter både muligheter, utfordringer og konkrete tiltak innenfor 220–320 ord.',
                 },
                 {
                   criterion: 'Struktur og sammenheng',
-                  detail: 'Teksten har tydelig kronikk-/drøftingsoppbygning med avsnitt og nyanserte bindeord (no obstante, por un lado, en definitiva).',
+                  detail: 'Kronikken har saklig stilnivå, tydelige avsnitt og nyanserte bindeord (no obstante, conviene destacar, en definitiva).',
                 },
                 {
                   criterion: 'Ordforråd og variasjon',
-                  detail: 'Jeg bruker presist samfunns- og medievokabular og varierer setningsåpninger.',
+                  detail: 'Jeg bruker presist samfunns- og medievokabular uten uformelle slenguttrykk.',
                 },
                 {
                   criterion: 'Språklig korrekthet',
-                  detail: 'Jeg kombinerer presens, preteritum, imperfektum og pluskvamperfektum riktig, og bruker subjuntivo etter uttrykk som es fundamental que / espero que.',
+                  detail: 'Jeg behersker imperfektum, preteritum, pluskvamperfektum, kondisjonalis og subjuntivo i nåtid.',
                 },
               ],
               models: [
                 {
                   grade: 'Grunnleggende eksempel (kort utdrag)',
                   text: 'Las redes sociales son muy populares hoy. Por un lado puedes hablar con amigos. Por otro lado pierdes mucho tiempo y duermes mal. Antes yo usaba el móvil mucho, pero ahora intento usarlo menos. Creo que es importante tener reglas.',
-                  comment: 'Klar mening og riktig bruk av «por un lado / por otro lado», men for kort og lite språklig bredde for nivå III.',
+                  comment: 'Klar mening og riktig bruk av «por un lado / por otro lado», men for kort og mangler formelt stilnivå for nivå III.',
                 },
                 {
-                  grade: 'Utdypet eksempel (full lengde)',
-                  text: 'Hoy en día resulta casi imposible imaginar la adolescencia sin redes sociales, pero nuestra relación con estas plataformas cambia rápidamente con la edad. Cuando yo tenía trece años, apenas usaba aplicaciones para comunicarme y pasaba casi todas las tardes entrenando o charlando con mis amigos en el barrio sin mirar la pantalla. Antes de empezar el bachillerato, nunca había imaginado que perdería tanto tiempo libre frente al teléfono. Sin embargo, cuando cambié de colegio, descargué varias redes populares para no sentirme excluido y pronto noté lo rápido que desaparecían las horas.\n\nPor un lado, las redes sociales ofrecen ventajas reales: nos permiten mantener el contacto con amigos que viven lejos, descubrir música de otros países y practicar español de forma auténtica mediante vídeos breves y podcasts. Por otro lado, la presión constante por mostrar una vida perfecta, la comparación física y las notificaciones nocturnas pueden afectar gravemente el descanso, la autoestima y la concentración escolar. Muchas veces abrimos una aplicación por costumbre, sin buscar nada concreto.\n\nPor eso, el otoño pasado tomé una decisión práctica: desactivé todas las notificaciones durante la semana y dejé el teléfono fuera del dormitorio antes de dormir. Aunque los primeros tres días me costó bastante acostumbrarme y sentía cierta inquietud, después de una semana dormí mucho mejor y recuperé tiempo para leer y estudiar con calma. En el futuro, espero que tanto los colegios como las familias fomenten una educación digital realista y abierta, en lugar de recurrir únicamente a prohibiciones totales.',
+                  grade: 'Utdypet eksempel – formell kronikk (full lengde)',
+                  text: 'Hoy en día resulta casi imposible analizar la adolescencia sin tener en cuenta la influencia constante de las redes sociales. Hace apenas una década, los jóvenes utilizaban estas plataformas sobre todo para mantenerse en contacto con sus amistades, y pocos expertos habían previsto hasta qué punto los algoritmos transformarían la manera en que construimos nuestra identidad pública. Cuando los vídeos breves y la publicidad encubierta ganaron terreno, la comparación estética se intensificó de forma notable.\n\nPor un lado, conviene reconocer que el entorno digital aporta oportunidades valiosas. Permite acceder a información en varios idiomas, descubrir expresiones culturales diversas y participar en debates sociales que antes resultaban inaccesibles para muchos estudiantes. Por otro lado, no obstante, el diseño adictivo de las aplicaciones y las notificaciones nocturnas afectan gravemente el descanso, la autoestima y la capacidad de concentración académica. Lo más preocupante es que a menudo los menores navegan sin conocer los intereses comerciales que condicionan cada contenido.\n\nPor este motivo, el curso pasado varios centros educativos impulsaron talleres prácticos de educación mediática en los que el alumnado analizó sus propios hábitos digitales. Los resultados demostraron que la reflexión crítica funciona mejor que el miedo. Si las autoridades educativas integraran esta formación desde edades tempranas, los jóvenes contarían con criterios más sólidos. En definitiva, es fundamental que familias, docentes y plataformas colaboren para que el entorno digital sea un espacio más saludable.',
                   grammarHighlights: [
-                    { category: 'Imperfektum & Pluskvamperfektum', examples: 'tenía, usaba, pasaba, sentía / había imaginado' },
-                    { category: 'Preteritum', examples: 'cambié, descargué, noté, tomé, desactivé, dejé, dormí' },
-                    { category: 'Kondisjonalis & Subjuntivo', examples: 'perdería / espero que ... fomenten' },
+                    { category: 'Imperfektum & Pluskvamperfektum', examples: 'utilizaban / habían previsto' },
+                    { category: 'Preteritum', examples: 'ganaron, se intensificó, impulsaron, analizó, demostraron' },
+                    { category: 'Kondisjonalis & Subjuntivo', examples: 'integraran -> contarían / es fundamental que ... colaboren, sea' },
                   ],
                   comment:
-                    'Full eksamenslengde (247 ord): sømløst samspill mellom imperfektum, pluskvamperfektum og preteritum, tydelig todelt drøfting, kondisjonalis og subjuntivo i avslutningen.',
+                    'Full eksamenslengde (230 ord): gjennomført formell kronikkstil med saklige bindeord, nøytralt lo, sikker tidsbruk og konjunktiv.',
+                },
+              ],
+              genreChoices: [
+                {
+                  id: 'formell',
+                  badge: 'Formell sjanger',
+                  label: 'Elevkronikk eller drøftende artikkel',
+                  description: 'Saklig, nyansert og upersonlig stil rettet mot en bred leserkrets.',
+                  prompt:
+                    'Skriv en formell elevkronikk eller drøftende artikkel (220–320 ord) om sosiale medier, identitet og skjermvaner blant ungdom. Drøft både muligheter og utfordringer og begrunn hvilke tiltak skoler og samfunn bør velge fremover.',
+                  outline: [
+                    '1. Innledning: Presenter problemstillingen med saklig, engasjerende inngang.',
+                    '2. Utvikling over tid: Sammenlign tidligere digitale vaner med dagens situasjon (imperfektum, preteritum og pluskvamperfektum).',
+                    '3. Nyansert drøfting: Fordeler (por un lado) mot utfordringer (no obstante / por otro lado).',
+                    '4. Konklusjon: Tydelig anbefaling med kondisjonalis og konjunktiv (sería recomendable que / es fundamental que).',
+                  ],
+                  phraseBank: [
+                    'En la sociedad actual, resulta imprescindible reflexionar sobre...',
+                    'Antes de que las plataformas evolucionaran, pocos habían imaginado...',
+                    'Por un lado, ...; por otro lado, ...',
+                    'No obstante, conviene destacar que...',
+                    'Es fundamental que los centros educativos fomenten...',
+                    'En definitiva, sería recomendable que...',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg drøfter både muligheter, utfordringer og konkrete tiltak innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Kronikken har saklig stilnivå, tydelige avsnitt og nyanserte bindeord (no obstante, conviene destacar, en definitiva).',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg bruker presist samfunns- og medievokabular uten uformelle slenguttrykk.',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg behersker imperfektum, preteritum, pluskvamperfektum, kondisjonalis og subjuntivo i nåtid.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (kort utdrag)',
+                      text: 'Las redes sociales son muy populares hoy. Por un lado puedes hablar con amigos. Por otro lado pierdes mucho tiempo y duermes mal. Antes yo usaba el móvil mucho, pero ahora intento usarlo menos. Creo que es importante tener reglas.',
+                      comment: 'Klar mening og riktig bruk av «por un lado / por otro lado», men for kort og mangler formelt stilnivå for nivå III.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – formell kronikk (full lengde)',
+                      text: 'Hoy en día resulta casi imposible analizar la adolescencia sin tener en cuenta la influencia constante de las redes sociales. Hace apenas una década, los jóvenes utilizaban estas plataformas sobre todo para mantenerse en contacto con sus amistades, y pocos expertos habían previsto hasta qué punto los algoritmos transformarían la manera en que construimos nuestra identidad pública. Cuando los vídeos breves y la publicidad encubierta ganaron terreno, la comparación estética se intensificó de forma notable.\n\nPor un lado, conviene reconocer que el entorno digital aporta oportunidades valiosas. Permite acceder a información en varios idiomas, descubrir expresiones culturales diversas y participar en debates sociales que antes resultaban inaccesibles para muchos estudiantes. Por otro lado, no obstante, el diseño adictivo de las aplicaciones y las notificaciones nocturnas afectan gravemente el descanso, la autoestima y la capacidad de concentración académica. Lo más preocupante es que a menudo los menores navegan sin conocer los intereses comerciales que condicionan cada contenido.\n\nPor este motivo, el curso pasado varios centros educativos impulsaron talleres prácticos de educación mediática en los que el alumnado analizó sus propios hábitos digitales. Los resultados demostraron que la reflexión crítica funciona mejor que el miedo. Si las autoridades educativas integraran esta formación desde edades tempranas, los jóvenes contarían con criterios más sólidos. En definitiva, es fundamental que familias, docentes y plataformas colaboren para que el entorno digital sea un espacio más saludable.',
+                      grammarHighlights: [
+                        { category: 'Imperfektum & Pluskvamperfektum', examples: 'utilizaban / habían previsto' },
+                        { category: 'Preteritum', examples: 'ganaron, se intensificó, impulsaron, analizó, demostraron' },
+                        { category: 'Kondisjonalis & Subjuntivo', examples: 'integraran -> contarían / es fundamental que ... colaboren, sea' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (230 ord): gjennomført formell kronikkstil med saklige bindeord, nøytralt lo, sikker tidsbruk og konjunktiv.',
+                    },
+                  ],
+                },
+                {
+                  id: 'uformell',
+                  badge: 'Uformell sjanger',
+                  label: 'Personlig blogginnlegg til ungdom',
+                  description: 'Engasjerende, direkte jeg-stemme med tú/vosotros og egne refleksjoner.',
+                  prompt:
+                    'Skriv et personlig og reflekterende blogginnlegg til andre ungdommer (220–320 ord) om forholdet ditt til sosiale medier. Fortell hvordan vanene dine har endret seg over tid, drøft både hva du setter pris på og hva som stresser deg, og gi leserne konkrete råd.',
+                  outline: [
+                    '1. Direkte åpning til leserne (¡Hola a todos! / ¿Alguna vez habéis sentido que...?).',
+                    '2. Personlig tilbakeblikk (imperfektum, preteritum og pluskvamperfektum).',
+                    '3. Ekte nyansering av fordeler og ulemper (lo mejor / sin embargo / por otro lado).',
+                    '4. Personlig eksperiment, råd og engasjerende spørsmål til leserne (condicional / subjuntivo).',
+                  ],
+                  phraseBank: [
+                    '¡Hola a todos! Hoy os quiero contar algo que...',
+                    'Antes de empezar el bachillerato, nunca había pensado que...',
+                    'Lo mejor de las redes es que..., pero lo peor es que...',
+                    'El otoño pasado decidí probar una pausa y...',
+                    'Os recomiendo que probéis...',
+                    '¿Y vosotros qué pensáis? ¡Contadme en los comentarios!',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg deler egen erfaring, nyanserer fordeler/ulemper og gir konkrete råd innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Innlegget har levende, uformell bloggstemme med god flyt og direkte henvendelse til leseren.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg varierer mellom personlige uttrykk og modent B1–B2-vokabular uten å bli for muntlig og unyansert.',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg kontrollerer fortidsformer (indefinido, imperfektum, pluskvamperfektum), kondisjonalis og subjuntivo.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (kort utdrag)',
+                      text: '¡Hola amigos! Uso mucho Instagram y TikTok todos los días. A veces es divertido ver vídeos, pero también pierdo tiempo antes de dormir. La semana pasada dejé el móvil en el salón y dormí mejor.',
+                      comment: 'Fin uformell tone, men altfor kort og mangler refleksjonsdybde, pluskvamperfektum og subjuntivo.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – uformelt blogginnlegg (full lengde)',
+                      text: '¡Hola a todos! Hoy quiero hablaros con total sinceridad sobre nuestra relación con las redes sociales. Cuando yo tenía trece años, apenas usaba aplicaciones para comunicarme y pasaba casi todas las tardes entrenando o charlando con mis amigos en el barrio sin mirar la pantalla. Antes de empezar el bachillerato, nunca había imaginado que perdería tanto tiempo libre frente al teléfono. Sin embargo, cuando cambié de colegio, descargué varias redes populares para no sentirme excluida y pronto noté lo rápido que desaparecían las horas.\n\nPor un lado, no voy a negar que las redes tienen cosas geniales: nos permiten mantener el contacto con amigos que viven lejos, descubrir música increíble y practicar español de forma auténtica con vídeos cortos y podcasts. Por otro lado, la presión por mostrar una vida perfecta y las notificaciones nocturnas pueden afectar mucho nuestro descanso y nuestra autoestima. Lo peor es cuando abrimos una aplicación por pura costumbre, sin buscar nada concreto.\n\nPor eso, el otoño pasado decidí hacer una prueba sencilla: apagué las notificaciones entre semana y dejé el móvil fuera del dormitorio antes de dormir. Aunque los primeros tres días me sentía bastante inquieta, al final de la semana dormí muchísimo mejor y recuperé tiempo para leer con calma. Os recomiendo que probéis lo mismo al menos una vez; ojalá descubráis cuánta tranquilidad se gana. ¿Y vosotros qué trucos usáis para desconectar? ¡Contadme en los comentarios!',
+                      grammarHighlights: [
+                        { category: 'Imperfektum & Pluskvamperfektum', examples: 'tenía, usaba, pasaba, sentía / había imaginado' },
+                        { category: 'Preteritum', examples: 'cambié, descargué, noté, decidí, apagué, dejé, dormí, recuperé' },
+                        { category: 'Kondisjonalis & Subjuntivo', examples: 'perdería / os recomiendo que probéis, ojalá descubráis' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (233 ord): levende og konsekvent uformell bloggstil med vosotros-tiltale, moden nyansering, pluskvamperfektum, kondisjonalis og subjuntivo.',
+                    },
+                  ],
                 },
               ],
             },
@@ -2359,83 +2736,96 @@
           },
           {
             id: 'vgs3-baerekraft-turisme',
-            title: 'Sett 2: Bærekraftig turisme og samfunnsansvar',
-            themeBadge: 'Reiseliv og samfunn (B1–B2)',
+            title: 'Sett 2: Masseturisme, bærekraft og samfunnsansvar',
+            themeBadge: 'Masseturisme og samfunn (B1–B2)',
             readingTask: {
               title: 'Del 1A: Leseforståelse (B1–B2)',
-              instruction: 'Les artikkelen om turisme i Barcelona og Costa Rica og svar på spørsmålene.',
-              textTitle: 'El desafío del turismo sostenible',
-              text: 'Durante décadas, millones de viajeros han elegido España y América Latina por su clima, su historia y su gastronomía. En ciudades como Barcelona, el turismo trajo empleo e ingresos importantes, pero también provocó problemas graves: los alquileres subieron mucho y muchos vecinos tuvieron que mudarse del centro. El verano pasado, las autoridades locales anunciaron nuevas normas para limitar los apartamentos turísticos. Al mismo tiempo, otros destinos buscan un modelo distinto. En Costa Rica, por ejemplo, el ecoturismo se ha convertido en una prioridad nacional. Allí, los visitantes suelen alojarse en pequeños hoteles ecológicos y pagan entradas que financian la protección de los bosques tropicales. Los expertos señalan que el futuro del turismo dependerá de decisiones responsables: viajar fuera de temporada, respetar a la población local y elegir transportes menos contaminantes siempre que sea posible.',
+              instruction: 'Les den lengre reportasjen om masseturisme i Spania og økoturisme i Latin-Amerika, og svar på alle seks spørsmålene.',
+              textTitle: 'El límite del turismo masivo: entre la economía y la vida local',
+              text: 'Durante las últimas décadas, millones de viajeros internacionales han elegido España y América Latina por su clima, su patrimonio histórico y su gastronomía. En muchos municipios costeros e islas, el sector turístico se convirtió en el principal motor económico y generó miles de puestos de trabajo directos e indirectos. Sin embargo, el crecimiento acelerado de los vuelos de bajo coste y de las plataformas digitales de alquiler vacacional ha transformado por completo numerosos barrios tradicionales. En lugares tan distintos como Barcelona, Palma de Mallorca o las islas Canarias, miles de vecinos han salido a las calles en los últimos meses para denunciar un modelo que consideran insostenible.\n\nLas críticas de la población local no van dirigidas contra las personas que desean conocer otra cultura, sino contra las consecuencias concretas de la masificación. Cuando cientos de viviendas familiares se transforman en pisos turísticos, los alquileres se disparan y resulta casi imposible que jóvenes y trabajadores locales permanezcan en sus propios barrios. Además, en regiones áridas del sur y en varios archipiélagos, el consumo intensivo de agua en hoteles y piscinas agrava las sequías durante el verano, mientras las tiendas de barrio cierran y son sustituidas por cadenas idénticas pensadas únicamente para visitantes de paso. Ante esta presión, varios ayuntamientos han anunciado medidas más estrictas, desde limitar nuevas licencias hasta aumentar las tasas turísticas para financiar el transporte público.\n\nFrente a este escenario, otros destinos intentan consolidar una alternativa más equilibrada. En Costa Rica y en varias reservas naturales de Colombia, el ecoturismo regulado se ha convertido en una prioridad estratégica: se limita el número diario de entradas a los parques nacionales, se fomenta el alojamiento en pequeñas empresas familiares y parte de los ingresos financia directamente la conservación del bosque tropical. Los expertos coinciden en que el futuro del sector dependerá tanto de leyes claras como de viajeros más conscientes: elegir temporadas menos saturadas, desplazarse en tren cuando sea posible y respetar el ritmo cotidiano de las comunidades anfitrionas.',
               questions: [
                 {
-                  prompt: 'Hvilket problem skapte masseturismen i byer som Barcelona?',
+                  prompt: 'Hva fremhever teksten som to viktige årsaker til at masseturismen har forandret tradisjonelle nabolag så raskt?',
                   options: [
-                    'Husleiene steg kraftig og mange innbyggere måtte flytte fra sentrum.',
-                    'Alle restauranter i sentrum måtte stenge om vinteren.',
-                    'Det ble for få arbeidsplasser i hotellbransjen.',
-                    'Byen mistet alle sine historiske bygninger.',
+                    'Rask vekst i lavprisfly og digitale plattformer for korttidsutleie.',
+                    'At alle museer ble gjort gratis for internasjonale besøkende.',
+                    'At lokalbefolkningen sluttet å jobbe i reiselivsbransjen.',
+                    'At togforbindelsene ble lagt ned i hele Spania.',
                   ],
                   correctIndex: 0,
                   explanation:
-                    '«los alquileres subieron mucho y muchos vecinos tuvieron que mudarse del centro».',
+                    '«el crecimiento acelerado de los vuelos de bajo coste y de las plataformas digitales de alquiler vacacional ha transformado por completo numerosos barrios tradicionales».',
                 },
                 {
-                  prompt: 'Hva gjorde myndighetene i Barcelona i fjor sommer?',
+                  prompt: 'Hva understreker teksten om lokalbefolkningens protester i Barcelona, Mallorca og på Kanariøyene?',
                   options: [
-                    'De forbød alle flyreiser til byen.',
-                    'De innførte nye regler for å begrense turistleiligheter.',
-                    'De bygde ti nye store hoteller ved stranden.',
-                    'De gjorde all kollektivtransport gratis for turister.',
+                    'At de ønsker å stenge grensene for all utenlandsk kultur.',
+                    'At kritikken ikke er rettet mot nysgjerrige reisende, men mot konkrete følger av overbelastning og masseturisme.',
+                    'At innbyggerne vil bygge flere store hoteller langs kysten.',
+                    'At protestene bare handler om prisen på flybilletter.',
                   ],
                   correctIndex: 1,
                   explanation:
-                    '«las autoridades locales anunciaron nuevas normas para limitar los apartamentos turísticos».',
+                    '«Las críticas de la población local no van dirigidas contra las personas que desean conocer otra cultura, sino contra las consecuencias concretas de la masificación».',
                 },
                 {
-                  prompt: 'Hvordan brukes inngangspengene fra økoturisme i Costa Rica?',
+                  prompt: 'Hvilke to miljø- og hverdagskonsekvenser nevnes i tillegg til høye boligpriser?',
                   options: [
-                    'Til å finansiere vern av de tropiske skogene.',
-                    'Til å bygge større flyplasser.',
-                    'Til å subsidiere bensinpriser.',
-                    'Til reklamekampanjer i Europa.',
+                    'Høyt vannforbruk som forverrer tørke, og at lokale nabolagsbutikker erstattes av like kjeder.',
+                    'For mye regn om sommeren og færre bussruter om vinteren.',
+                    'At alle strender har blitt omgjort til nasjonalparker.',
+                    'At restauranter har sluttet å servere spansk mat.',
                   ],
                   correctIndex: 0,
-                  explanation: '«pagan entradas que financian la protección de los bosques tropicales».',
+                  explanation:
+                    'Teksten peker på «el consumo intensivo de agua ... agrava las sequías» og at «las tiendas de barrio cierran y son sustituidas por cadenas idénticas».',
                 },
                 {
-                  prompt: 'Hvilke råd gir ekspertene for fremtidens turisme?',
+                  prompt: 'Hvordan prøver enkelte spanske kommuner å håndtere presset fra masseturismen?',
                   options: [
-                    'Å bare reise til store hovedsteder i juli.',
-                    'Å reise utenom høysesong, respektere lokalbefolkningen og velge mer miljøvennlig transport.',
-                    'Å unngå å snakke med lokalbefolkningen.',
-                    'Å bo på store luksushoteller med all inclusive.',
+                    'Ved å fjerne turistskatten og subsidiere flere ferieleiligheter.',
+                    'Ved å begrense nye utleielisenser og øke turistskatter for å finansiere kollektivtransport.',
+                    'Ved å forby alle besøkende mellom mai og oktober.',
+                    'Ved å flytte lokalbefolkningen ut av kystområdene.',
                   ],
                   correctIndex: 1,
                   explanation:
-                    '«viajar fuera de temporada, respetar a la población local y elegir transportes menos contaminantes».',
+                    '«varios ayuntamientos han anunciado medidas más estrictas, desde limitar nuevas licencias hasta aumentar las tasas turísticas para financiar el transporte público».',
                 },
                 {
-                  prompt: 'Hva betyr «el ecoturismo se ha convertido en una prioridad nacional»?',
+                  prompt: 'Hva kjennetegner økoturismemodellen i Costa Rica og naturreservater i Colombia?',
                   options: [
-                    'Økoturisme har blitt en nasjonal prioritet.',
-                    'Økoturisme er blitt forbudt i hele landet.',
-                    'Økoturisme finnes bare på én øy.',
-                    'Økoturisme har mistet støtte fra myndighetene.',
+                    'Ubegrenset adgang til nasjonalparker for å øke billettinntektene raskt.',
+                    'Begrenset daglig antall besøkende, små familiebedrifter og inntekter som finansierer naturvern.',
+                    'Store internasjonale hotellkjeder som styrer all transport.',
+                    'At turisme kun tillates for lokale forskere.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«se limita el número diario de entradas ... se fomenta el alojamiento en pequeñas empresas familiares y parte de los ingresos financia directamente la conservación del bosque tropical».',
+                },
+                {
+                  prompt: 'Hva betyr uttrykket «las comunidades anfitrionas» i siste setning av teksten?',
+                  options: [
+                    'Lokalsamfunnene som tar imot de reisende.',
+                    'De internasjonale flyselskapene som arrangerer turene.',
+                    'De reisende som planlegger ferie på egen hånd.',
+                    'Myndighetene som bestemmer billettpriser i Europa.',
                   ],
                   correctIndex: 0,
-                  explanation: '«convertirse en» betyr «å bli til / utvikle seg til».',
+                  explanation: '«Anfitrión / anfitriona» betyr vert; «las comunidades anfitrionas» viser til lokalsamfunnene som er vertskap for turistene.',
                 },
               ],
             },
             languageTask: {
-              title: 'Del 1B: Grammatikk i sammenhengende tekst',
-              instruction: 'Les den sammenhengende teksten og velg riktig ord eller verbform for hver luke.',
-              clozeTitle: 'Un viaje distinto a Costa Rica',
+              title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              instruction: 'Les den sammenhengende teksten om masseturisme og ansvarlig reising og velg riktig ord eller verbform for hver av de elleve lukene.',
+              clozeTitle: 'Más allá del turismo de masas',
               clozeText:
-                'Hace unos años, mi familia siempre [[1]] (viajar) a destinos muy masificados en julio. Sin embargo, antes de cumplir diecisiete años, yo nunca [[2]] visto un proyecto real de ecoturismo. El verano pasado nosotros [[3]] (decidir) ir a Costa Rica fuera de temporada. Allí aprendimos mucho sobre [[4]] conservación del bosque tropical y colaboramos [[5]] una cooperativa local. Hoy muchas regiones [[6]] (buscar) un equilibrio entre la economía y la naturaleza. Si pudiera elegir mi próximo destino sin límites, yo [[7]] (preferir) viajar en tren a un pueblo tranquilo. Por eso es necesario que los viajeros [[8]] (elegir) opciones responsables.',
+                'Hace unos años, mi familia siempre [[1]] (viajar) en julio a zonas costeras muy masificadas porque nos parecía la opción más sencilla. Sin embargo, antes de cumplir diecisiete años, yo nunca [[2]] visto de cerca un proyecto real de ecoturismo comunitario. El verano pasado nosotros [[3]] (decidir) cambiar de rumbo e ir a una reserva natural en Costa Rica fuera de temporada. Allí aprendimos mucho sobre [[4]] conservación del bosque tropical y colaboramos [[5]] una cooperativa gestionada por familias locales.\n\n[[6]] más valioso de aquella estancia fue escuchar directamente a los vecinos hablar sobre cómo el turismo masivo había transformado otras regiones vecinas. Cuando nuestra guía nos explicó las normas del parque, [[7]] pidió que respetáramos los senderos señalizados y que evitáramos el plástico de un solo uso. Hoy muchas ciudades españolas también [[8]] (buscar) un equilibrio justo entre los ingresos económicos y la calidad de vida. Si yo [[9]] (poder) diseñar las políticas turísticas de mi país, [[10]] (apoyar) el transporte ferroviario y los alojamientos pequeños. En definitiva, es imprescindible que los viajeros [[11]] (elegir) opciones responsables.',
               questions: [
                 {
-                  prompt: '«Hace unos años, mi familia siempre ___ a destinos...»',
+                  prompt: '«Hace unos años, mi familia siempre ___ en julio a zonas costeras...»',
                   options: ['viajaba', 'viajó', 'viaja', 'viajaría'],
                   correctIndex: 0,
                   grammarTag: 'Imperfektum',
@@ -2449,7 +2839,7 @@
                   explanation: 'Erfaring før et annet tidspunkt i fortid («hadde aldri sett») krever pluscuamperfecto: «había visto».',
                 },
                 {
-                  prompt: '«El verano pasado nosotros ___ ir a Costa Rica...»',
+                  prompt: '«El verano pasado nosotros ___ cambiar de rumbo...»',
                   options: ['decidimos', 'decidíamos', 'decidiremos', 'decidamos'],
                   correctIndex: 0,
                   grammarTag: 'Preteritum (indefinido)',
@@ -2463,71 +2853,94 @@
                   explanation: '«Conservación» er hunkjønn entall og tar bestemt artikkel «la».',
                 },
                 {
-                  prompt: '«...y colaboramos ___ una cooperativa local.»',
+                  prompt: '«...y colaboramos ___ una cooperativa gestionada por familias locales.»',
                   options: ['con', 'por', 'para', 'entre'],
                   correctIndex: 0,
                   grammarTag: 'Preposisjon',
                   explanation: '«Colaborar con» betyr «å samarbeide med».',
                 },
                 {
-                  prompt: '«Hoy muchas regiones ___ un equilibrio entre la economía y la naturaleza.»',
+                  prompt: '«___ más valioso de aquella estancia fue escuchar...» (det mest verdifulle)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: '«Det mest verdifulle» uttrykkes med nøytralt «lo» + hankjønn entall adjektiv: «Lo más valioso».',
+                },
+                {
+                  prompt: '«Cuando nuestra guía nos explicó las normas..., ___ pidió que respetáramos...» (ba oss)',
+                  options: ['nos', 'les', 'los', 'se'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: 'Guiden henvendte seg til oss («nos explicó ... nos pidió») -> indirekte objektspronomen «nos».',
+                },
+                {
+                  prompt: '«Hoy muchas ciudades españolas también ___ un equilibrio justo...»',
                   options: ['buscan', 'buscaron', 'buscaban', 'busquen'],
                   correctIndex: 0,
                   grammarTag: 'Presens',
                   explanation: '«Hoy» viser til nåtid med indikativ i 3. person flertall -> «buscan».',
                 },
                 {
-                  prompt: '«Si pudiera elegir mi próximo destino sin límites, yo ___ viajar en tren...»',
-                  options: ['preferiría', 'preferí', 'prefería', 'prefiera'],
+                  prompt: '«Si yo ___ diseñar las políticas turísticas de mi país...» (hvis jeg kunne)',
+                  options: ['pudiera', 'puedo', 'pude', 'podré'],
                   correctIndex: 0,
-                  grammarTag: 'Kondisjonalis',
-                  explanation: 'Hypotetisk situasjon («ville jeg foretrekke») etter «Si pudiera...» bruker condicional simple: «preferiría».',
+                  grammarTag: 'Imperfektum konjunktiv',
+                  explanation: 'Hypotetisk «si»-setning om nåtid/fremtid bruker imperfecto de subjuntivo: «Si yo pudiera».',
                 },
                 {
-                  prompt: '«Por eso es necesario que los viajeros ___ opciones responsables.»',
+                  prompt: '«...___ el transporte ferroviario y los alojamientos pequeños.» (ville jeg støtte)',
+                  options: ['apoyaría', 'apoyé', 'apoyaba', 'apoye'],
+                  correctIndex: 0,
+                  grammarTag: 'Kondisjonalis',
+                  explanation: 'Hovedsetningen etter «Si yo pudiera...» bruker condicional simple: «apoyaría».',
+                },
+                {
+                  prompt: '«...es imprescindible que los viajeros ___ opciones responsables.»',
                   options: ['elijan', 'eligen', 'eligieron', 'elegirán'],
                   correctIndex: 0,
                   grammarTag: 'Konjunktiv i nåtid (subjuntivo)',
-                  explanation: '«Es necesario que» utløser presente de subjuntivo; g blir til j foran a: «elijan».',
+                  explanation: '«Es imprescindible que» utløser presente de subjuntivo; g blir til j foran a: «elijan».',
                 },
               ],
             },
             writingTask: {
-              title: 'Del 2: Refleksjon over sitat eller drøfting (220–320 ord)',
-              prompt:
-                'Reflekter over dette sitatet på spansk (220–320 ord): «Viajar nos abre la mente, pero el turismo masivo puede destruir lo que venimos a buscar.» Drøft utsagnet med konkrete eksempler fra Spania eller Latin-Amerika og forklar hvordan vi kan reise mer ansvarlig.',
+              title: 'Del 2: Masseturisme og ansvarlig reising med sjangervalg (220–320 ord)',
+              examNote:
+                'Velg mellom formell sitatrefleksjon/debattinnlegg og uformelt reisebrev/blogg. Begge sjangrene trener hovedtemaet masseturisme på B1–B2-nivå.',
               targetMin: 220,
               targetMax: 320,
+              prompt:
+                'Reflekter i en formell drøfting eller sitatrefleksjon (220–320 ord) over utsagnet: «Viajar nos abre la mente, pero el turismo masivo puede destruir lo que venimos a buscar.» Bruk konkrete eksempler fra Spania eller Latin-Amerika og drøft hva myndigheter og reisende bør gjøre.',
               outline: [
-                '1. Innledning: Presenter sitatet og forklar hva du mener det betyr i dag.',
-                '2. Utfordringer: Hva masseturisme har ført til i byer som Barcelona eller kystområder.',
-                '3. Løsninger og nyanser: Økoturisme (f.eks. Costa Rica), sesong og tog.',
-                '4. Konklusjon: Egen refleksjon og råd for fremtiden (condicional / subjuntivo).',
+                '1. Innledning: Presenter sitatet og forklar hvorfor masseturisme er et hett samfunnstema i dag.',
+                '2. Utfordringer: Konsekvenser av masseturisme i f.eks. Barcelona, Mallorca eller Kanariøyene.',
+                '3. Alternativer og nyanser: Økoturisme (f.eks. Costa Rica), sesongspredning og lokal verdiskaping.',
+                '4. Konklusjon: Eget standpunkt og tydelige anbefalinger (condicional og subjuntivo).',
               ],
               phraseBank: [
-                'La cita plantea una cuestión muy actual porque...',
-                'A lo largo de los últimos años...',
-                'Por un lado, el turismo genera empleo; por otro lado, ...',
-                'Antes de leer sobre esto, no había pensado en...',
-                'Sin embargo, existen alternativas como...',
-                'Es necesario que viajemos de manera más responsable.',
+                'La cita plantea una paradoja muy actual porque...',
+                'Por un lado, el turismo masivo genera empleo; por otro lado, ...',
+                'Antes de analizar este problema, muchos no habían percibido...',
+                'Sin embargo, existen alternativas sostenibles como...',
+                'Si las autoridades aplicaran medidas más claras, ...',
+                'Es imprescindible que viajemos de manera más responsable.',
               ],
               checklist: [
                 {
                   criterion: 'Innhold og oppgaveløsning',
-                  detail: 'Jeg kommenterer selve sitatet direkte, bruker konkrete eksempler fra Spania eller Latin-Amerika og drøfter ansvarlig reising innenfor 220–320 ord.',
+                  detail: 'Jeg kommenterer sitatet direkte, bruker konkrete eksempler fra Spania eller Latin-Amerika og drøfter ansvarlig reising innenfor 220–320 ord.',
                 },
                 {
                   criterion: 'Struktur og sammenheng',
-                  detail: 'Teksten har en tydelig refleksjonsstruktur med innledning, balansert hoveddel, konklusjon og varierte bindeord.',
+                  detail: 'Teksten har saklig, formell refleksjonsstruktur med tydelige avsnitt og nyanserte bindeord.',
                 },
                 {
                   criterion: 'Ordforråd og variasjon',
-                  detail: 'Jeg bruker presist ordforråd om reiseliv, miljø og lokalsamfunn uten å gjenta de samme enkle frasene.',
+                  detail: 'Jeg bruker presist ordforråd om masseturisme, boligpriser, bærekraft og lokalsamfunn.',
                 },
                 {
                   criterion: 'Språklig korrekthet',
-                  detail: 'Jeg kontrollerer fortidsformer (indefinido, imperfektum og pluskvamperfektum), kondisjonalis og konjunktiv i nåtid.',
+                  detail: 'Jeg behersker imperfektum, preteritum, pluskvamperfektum, kondisjonalis og subjuntivo.',
                 },
               ],
               models: [
@@ -2537,15 +2950,133 @@
                   comment: 'Tydelig poeng, men mangler kobling til sitatet, dybde, eksempler og avanserte bindeord.',
                 },
                 {
-                  grade: 'Utdypet eksempel (full lengde)',
-                  text: 'La cita sobre el turismo masivo refleja una paradoja muy actual: el turismo internacional aporta enormes beneficios económicos a países como España y Costa Rica, pero también plantea retos serios para el medio ambiente y las comunidades locales. Cuando era más joven, mi familia también viajaba en avión casi todos los veranos a zonas muy concurridas, porque antes nadie había cuestionado tanto ese modelo y nos parecía lo más cómodo.\n\nEn ciudades históricas como Barcelona, sin embargo, el aumento descontrolado de visitantes encareció la vivienda, llenó las calles principales y dificultó la vida cotidiana de muchos residentes. El año pasado, el ayuntamiento aprobó nuevas medidas para limitar los pisos turísticos y proteger los barrios tradicionales. Al mismo tiempo, países como Costa Rica muestran que existe una alternativa viable: allí el ecoturismo financia directamente la conservación de los bosques tropicales y genera ingresos estables para pequeños negocios familiares.\n\nNo obstante, el cambio no depende solo de los gobiernos, sino también de nuestras decisiones individuales. Por un lado, viajar nos abre la mente y crea empleo; por otro lado, debemos evitar la saturación de los mismos lugares en julio y agosto. Si pudiera planificar mi próximo viaje con total libertad, elegiría destinos menos masificados, viajaría en tren siempre que fuera posible y permanecería más días en cada lugar. En definitiva, es necesario que viajemos de manera más consciente para que las generaciones futuras también puedan disfrutar del mundo.',
+                  grade: 'Utdypet eksempel – formell sitatrefleksjon (full lengde)',
+                  text: 'La cita sobre el turismo masivo refleja una paradoja muy actual: el turismo internacional aporta enormes beneficios económicos a países como España y Costa Rica, pero también plantea retos serios para el medio ambiente y las comunidades locales. Cuando era más joven, mi familia también viajaba en avión casi todos los veranos a zonas muy concurridas, porque antes nadie había cuestionado tanto ese modelo y nos parecía lo más cómodo.\n\nEn ciudades históricas como Barcelona o en islas como Mallorca, sin embargo, el aumento descontrolado de visitantes encareció la vivienda, llenó las calles principales y dificultó la vida cotidiana de muchos residentes. El año pasado, varios ayuntamientos aprobaron nuevas medidas para limitar los pisos turísticos y proteger los barrios tradicionales. Al mismo tiempo, países como Costa Rica demuestran que existe una alternativa viable: allí el ecoturismo financia directamente la conservación de los bosques tropicales y genera ingresos estables para pequeños negocios familiares.\n\nNo obstante, el cambio no depende solo de los gobiernos, sino también de nuestras decisiones individuales. Por un lado, viajar nos abre la mente y crea empleo; por otro lado, debemos evitar la saturación de los mismos lugares en julio y agosto. Si pudiera planificar mi próximo viaje con total libertad, elegiría destinos menos masificados, viajaría en tren siempre que fuera posible y permanecería más días en cada lugar. En definitiva, es necesario que viajemos de manera más consciente para que las generaciones futuras también puedan disfrutar del mundo.',
                   grammarHighlights: [
                     { category: 'Imperfektum & Pluskvamperfektum', examples: 'era, viajaba, parecía / había cuestionado' },
-                    { category: 'Preteritum', examples: 'encareció, llenó, dificultó, aprobó' },
-                    { category: 'Condicional & Subjuntivo', examples: 'elegiría, viajaría / es necesario que viajemos, puedan' },
+                    { category: 'Preteritum', examples: 'encareció, llenó, dificultó, aprobaron' },
+                    { category: 'Condicional & Subjuntivo', examples: 'pudiera -> elegiría, viajaría / es necesario que viajemos, puedan' },
                   ],
                   comment:
-                    'Full eksamenslengde (236 ord): direkte kobling til sitatet, presist samfunnsvokabular og sikker kontroll på imperfektum, pluskvamperfektum, preteritum, kondisjonalis og subjuntivo.',
+                    'Full eksamenslengde (241 ord): direkte kobling til sitatet, presist samfunnsvokabular og sikker kontroll på alle B1–B2-strukturer.',
+                },
+              ],
+              genreChoices: [
+                {
+                  id: 'formell',
+                  badge: 'Formell sjanger',
+                  label: 'Sitatrefleksjon eller debattinnlegg',
+                  description: 'Saklig og analytisk drøfting av masseturisme med eksempler fra Spania og Latin-Amerika.',
+                  prompt:
+                    'Reflekter i en formell drøfting eller sitatrefleksjon (220–320 ord) over utsagnet: «Viajar nos abre la mente, pero el turismo masivo puede destruir lo que venimos a buscar.» Bruk konkrete eksempler fra Spania eller Latin-Amerika og drøft hva myndigheter og reisende bør gjøre.',
+                  outline: [
+                    '1. Innledning: Presenter sitatet og forklar hvorfor masseturisme er et hett samfunnstema i dag.',
+                    '2. Utfordringer: Konsekvenser av masseturisme i f.eks. Barcelona, Mallorca eller Kanariøyene.',
+                    '3. Alternativer og nyanser: Økoturisme (f.eks. Costa Rica), sesongspredning og lokal verdiskaping.',
+                    '4. Konklusjon: Eget standpunkt og tydelige anbefalinger (condicional og subjuntivo).',
+                  ],
+                  phraseBank: [
+                    'La cita plantea una paradoja muy actual porque...',
+                    'Por un lado, el turismo masivo genera empleo; por otro lado, ...',
+                    'Antes de analizar este problema, muchos no habían percibido...',
+                    'Sin embargo, existen alternativas sostenibles como...',
+                    'Si las autoridades aplicaran medidas más claras, ...',
+                    'Es imprescindible que viajemos de manera más responsable.',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg kommenterer sitatet direkte, bruker konkrete eksempler fra Spania eller Latin-Amerika og drøfter ansvarlig reising innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Teksten har saklig, formell refleksjonsstruktur med tydelige avsnitt og nyanserte bindeord.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg bruker presist ordforråd om masseturisme, boligpriser, bærekraft og lokalsamfunn.',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg behersker imperfektum, preteritum, pluskvamperfektum, kondisjonalis og subjuntivo.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (utdrag)',
+                      text: 'Muchas personas viajan a España porque hay sol y playa. El turismo da trabajo pero también crea problemas con precios altos. Es mejor viajar en tren y respetar a las personas que viven allí.',
+                      comment: 'Tydelig poeng, men mangler kobling til sitatet, dybde, eksempler og avanserte bindeord.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – formell sitatrefleksjon (full lengde)',
+                      text: 'La cita sobre el turismo masivo refleja una paradoja muy actual: el turismo internacional aporta enormes beneficios económicos a países como España y Costa Rica, pero también plantea retos serios para el medio ambiente y las comunidades locales. Cuando era más joven, mi familia también viajaba en avión casi todos los veranos a zonas muy concurridas, porque antes nadie había cuestionado tanto ese modelo y nos parecía lo más cómodo.\n\nEn ciudades históricas como Barcelona o en islas como Mallorca, sin embargo, el aumento descontrolado de visitantes encareció la vivienda, llenó las calles principales y dificultó la vida cotidiana de muchos residentes. El año pasado, varios ayuntamientos aprobaron nuevas medidas para limitar los pisos turísticos y proteger los barrios tradicionales. Al mismo tiempo, países como Costa Rica demuestran que existe una alternativa viable: allí el ecoturismo financia directamente la conservación de los bosques tropicales y genera ingresos estables para pequeños negocios familiares.\n\nNo obstante, el cambio no depende solo de los gobiernos, sino también de nuestras decisiones individuales. Por un lado, viajar nos abre la mente y crea empleo; por otro lado, debemos evitar la saturación de los mismos lugares en julio y agosto. Si pudiera planificar mi próximo viaje con total libertad, elegiría destinos menos masificados, viajaría en tren siempre que fuera posible y permanecería más días en cada lugar. En definitiva, es necesario que viajemos de manera más consciente para que las generaciones futuras también puedan disfrutar del mundo.',
+                      grammarHighlights: [
+                        { category: 'Imperfektum & Pluskvamperfektum', examples: 'era, viajaba, parecía / había cuestionado' },
+                        { category: 'Preteritum', examples: 'encareció, llenó, dificultó, aprobaron' },
+                        { category: 'Condicional & Subjuntivo', examples: 'pudiera -> elegiría, viajaría / es necesario que viajemos, puedan' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (241 ord): direkte kobling til sitatet, presist samfunnsvokabular og sikker kontroll på alle B1–B2-strukturer.',
+                    },
+                  ],
+                },
+                {
+                  id: 'uformell',
+                  badge: 'Uformell sjanger',
+                  label: 'Personlig reisebrev eller e-post til en spansk venn',
+                  description: 'Varm, personlig tone (tú) som likevel drøfter masseturisme nyansert.',
+                  prompt:
+                    'Skriv en lengre, personlig e-post til din spanske venn Javier i Barcelona (220–320 ord) etter at dere har sett nyheter om demonstrasjoner mot masseturisme. Fortell hvordan du selv pleide å tenke om feriereiser, del inntrykk fra en konkret reise eller artikkel, og drøft sammen med ham hvordan unge kan reise mer ansvarlig.',
+                  outline: [
+                    '1. Vennlig og personlig åpning (¡Hola, Javier! Espero que todo te vaya genial...).',
+                    '2. Tilbakeblikk og ny innsikt (imperfektum, pluskvamperfektum og preteritum).',
+                    '3. Nyansert samtale om masseturisme vs. økoturisme (lo peor / sin embargo / por otro lado).',
+                    '4. Personlige planer og spørsmål til vennen (condicional, subjuntivo og varm avslutning).',
+                  ],
+                  phraseBank: [
+                    '¡Hola, Javier! Espero que todo te vaya muy bien.',
+                    'Te escribo porque ayer leí un reportaje sobre el turismo masivo en tu ciudad...',
+                    'Antes de leerlo, nunca había pensado en cuánto suben los alquileres...',
+                    'Lo que más me sorprendió fue...',
+                    'Si vinieras a Noruega, te recomendaría...',
+                    'Ojalá pronto podamos organizar un viaje más tranquilo. ¡Un abrazo fuerte!',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg knytter brevet personlig til masseturisme i Spania/Latin-Amerika og drøfter løsninger innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'E-posten har konsekvent uformell vennetone (tú) med naturlige overganger og avslutning.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg kombinerer personlig brevstil med presist B1–B2-vokabular om turisme, bolig og miljø.',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg bruker pluskvamperfektum, preteritum, imperfektum, kondisjonalis, objektspronomen og subjuntivo presist.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (utdrag)',
+                      text: '¡Hola, Javier! ¿Qué tal? Vi en la tele que hay demasiados turistas en Barcelona. Es un problema porque todo es caro. Yo quiero viajar en tren la próxima vez. Un abrazo.',
+                      comment: 'Passende vennetone, men altfor kort og mangler refleksjon, pluskvamperfektum og subjuntivo.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – uformell e-post (full lengde)',
+                      text: '¡Hola, Javier! ¿Qué tal estás? Espero que todo te vaya genial con las clases este trimestre. Te escribo porque esta semana hemos trabajado en clase sobre el turismo masivo en España y pensé enseguida en ti y en tu barrio de Barcelona.\n\nLa verdad es que, hasta hace un par de años, yo tampoco había reflexionado demasiado sobre este tema. Cuando era más pequeño, mi familia viajaba casi todos los veranos en avión a playas muy concurridas y nos parecía lo más normal del mundo. Sin embargo, el verano pasado fuimos en tren a una zona rural del norte y hablamos con varios vecinos que nos explicaron cómo los pisos turísticos habían encarecido los alquileres en las grandes ciudades. Lo que más me impactó fue entender que el problema no son los viajeros curiosos, sino un modelo que expulsa a la gente local y agota recursos como el agua.\n\nPor otro lado, también leímos sobre el ecoturismo en Costa Rica, donde los visitantes apoyan a pequeños negocios familiares y financian el cuidado de la naturaleza. Si yo pudiera elegir nuestro próximo viaje juntos, evitaría julio y agosto, viajaría en tren y buscaría pueblos menos conocidos donde conocer de verdad la cultura local. Espero que las nuevas normas en tu ciudad ayuden a proteger los barrios tradicionales y que pronto podamos vernos sin tanto estrés turístico. ¿Cómo lo vivís vosotros en el día a día?\n\n¡Cuéntame pronto! Un abrazo muy fuerte,\nHenrik',
+                      grammarHighlights: [
+                        { category: 'Pluskvamperfektum & Imperfektum', examples: 'había reflexionado, habían encarecido / era, viajaba, parecía' },
+                        { category: 'Preteritum & Objektspronomen', examples: 'pensé, fuimos, hablamos, impactó / te escribo, nos explicaron' },
+                        { category: 'Kondisjonalis & Subjuntivo', examples: 'pudiera -> evitaría, viajaría, buscaría / espero que ... ayuden, podamos' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (241 ord): naturlig uformell e-post med sterk B1–B2-grammatikk, tydelig refleksjon rundt masseturisme og konsekvent tú-stil.',
+                    },
+                  ],
                 },
               ],
             },
@@ -2619,20 +3150,20 @@
               ],
             },
             oralTask: {
-              prompt: 'Drøft fordeler og ulemper ved turisme i en spansktalende by eller region.',
+              prompt: 'Drøft konsekvenser av masseturisme og løsninger for mer bærekraftig reiseliv i Spania og Latin-Amerika.',
               questions: [
                 {
-                  es: '¿Crees que el turismo es positivo o negativo para ciudades como Barcelona?',
-                  no: 'Tror du turismen er positiv eller negativ for byer som Barcelona?',
+                  es: '¿Por qué protestan muchos vecinos en ciudades como Barcelona o en las islas Canarias contra el turismo masivo?',
+                  no: 'Hvorfor protesterer mange innbyggere i byer som Barcelona eller på Kanariøyene mot masseturisme?',
                   tipEs:
-                    'Es tanto positivo como negativo: crea trabajo e intercambio cultural, pero cuando es excesivo sube los precios y reduce la calidad de vida.',
+                    'Porque los pisos turísticos encarecen los alquileres, las tiendas tradicionales cierran y el consumo excesivo de agua agrava las sequías.',
                   audioSrc: null,
                 },
                 {
-                  es: '¿Cómo cambiarías tú la forma de viajar en los próximos años?',
-                  no: 'Hvordan ville du endret måten å reise på i årene som kommer?',
+                  es: '¿Cómo cambiarías tú la forma de viajar en los próximos años para reducir el impacto negativo?',
+                  no: 'Hvordan ville du endret måten å reise på i årene som kommer for å redusere negativ påvirkning?',
                   tipEs:
-                    'Intentaría quedarme más tiempo en un solo lugar, viajar fuera de temporada y apoyar negocios locales.',
+                    'Intentaría quedarme más tiempo en un solo lugar, viajar fuera de temporada en tren y apoyar negocios familiares locales.',
                   audioSrc: null,
                 },
               ],
@@ -2644,80 +3175,92 @@
             themeBadge: 'Fremtid og arbeidsliv (B1–B2)',
             readingTask: {
               title: 'Del 1A: Leseforståelse (B1–B2)',
-              instruction: 'Les intervjuet med Mateo som tok et utvekslingsopphold på tre måneder i Madrid og svar på spørsmålene.',
-              textTitle: 'Un trimestre que me cambió la perspectiva',
-              text: 'Cuando Mateo terminó el segundo año de bachillerato en Oslo, decidió solicitar una beca para estudiar un trimestre en Madrid. «Al principio pensé que entendería casi todo porque había estudiado español durante cuatro años, pero la primera semana la gente hablaba tan rápido que me costaba seguir las conversaciones», cuenta entre risas. Afortunadamente, vivía con una familia anfitriona que cenaba junta cada noche y le ayudaba con las expresiones cotidianas. Además, empezó a colaborar como voluntario en un centro juvenil del barrio dos tardes por semana. Allí conoció a jóvenes de España, Colombia y Argentina, y descubrió cuántas variedades distintas tiene el español. Hoy Mateo estudia comercio internacional y asegura que aquella experiencia le dio mucha más seguridad. «Si alguien duda sobre estudiar fuera, le diría que se atreva: cometer errores al principio es completamente normal y es la mejor forma de aprender».',
+              instruction: 'Les det lengre intervjuet med Mateo om utveksling og kulturmøter i Madrid, og svar på alle seks spørsmålene.',
+              textTitle: 'Un trimestre en Madrid que amplió mi mirada',
+              text: 'Cuando Mateo terminó el segundo año de bachillerato en Oslo, decidió solicitar una beca pública para cursar un trimestre de intercambio en un instituto del centro de Madrid. «Antes de subir al avión estaba convencido de que entendería casi todo porque había estudiado español durante cuatro años», recuerda entre risas. «Sin embargo, durante la primera semana la gente hablaba tan rápido y con tantas expresiones coloquiales que me costaba seguir incluso una conversación sencilla en el patio». Aunque al principio dudó si había tomado la decisión correcta, pronto comprendió que esa sensación de inseguridad formaba parte natural del aprendizaje.\n\nUn factor decisivo para su adaptación fue la convivencia diaria con su familia anfitriona en el barrio de Chamberí. Cenaban juntos cada noche sin televisión y le explicaban con paciencia el significado de los modismos locales, las costumbres escolares y las referencias culturales que aparecían en las noticias. Además, Mateo empezó a colaborar dos tardes por semana como voluntario en un centro juvenil donde organizaban actividades deportivas y apoyo escolar. Allí coincidió con adolescentes procedentes de España, Colombia, Perú y Argentina, y descubrió en primera persona la enorme riqueza y diversidad del español contemporáneo.\n\nHoy Mateo estudia comercio internacional en la universidad y afirma que aquellos tres meses marcaron un antes y un después tanto en su futuro profesional como en su manera de relacionarse con otras culturas. Según explica, aprender un idioma fuera del aula no solo consiste en dominar la gramática, sino en desarrollar empatía, flexibilidad y escucha activa. «Si alguien duda sobre solicitar un intercambio o una práctica laboral en el extranjero, le diría que se atreva sin esperar a hablar de manera perfecta: cometer errores al principio es inevitable y resulta la forma más rápida de crecer».',
               questions: [
                 {
-                  prompt: 'Hva overrasket Mateo den første uka i Madrid?',
+                  prompt: 'Hvorfor ble Mateo overrasket den første uka i Madrid?',
                   options: [
-                    'At folk snakket så fort at det var vanskelig å følge samtalene.',
-                    'At skolen bare hadde undervisning på engelsk.',
-                    'At han ikke likte maten hos vertsfamilien.',
-                    'At det ikke var noen andre ungdommer i nabolaget.',
+                    'Han trodde fire år med spansk var nok, men folk snakket så fort og muntlig at det var vanskelig å følge med.',
+                    'Skolen hadde bare undervisning på engelsk for utvekslingselever.',
+                    'Han hadde aldri studert spansk før han reiste.',
+                    'Det fantes ingen andre ungdommer på skolen i Chamberí.',
                   ],
                   correctIndex: 0,
                   explanation:
-                    '«la primera semana la gente hablaba tan rápido que me costaba seguir las conversaciones».',
+                    'Han trodde han ville forstå nesten alt etter fire år med spansk, men «la gente hablaba tan rápido y con tantas expresiones coloquiales que me costaba seguir incluso una conversación sencilla».',
                 },
                 {
-                  prompt: 'Hvordan hjalp vertsfamilien ham?',
+                  prompt: 'Hvordan bidro vertsfamilien i Chamberí til at Mateo tilpasset seg?',
                   options: [
-                    'De betalte flybilletten hans.',
-                    'De spiste middag sammen hver kveld og hjalp ham med hverdagsuttrykk.',
-                    'De skaffet ham en betalt jobb på universitetet.',
-                    'De kjørte ham til skolen hver morgen.',
+                    'De betalte stipendet hans og kjørte ham til skolen hver morgen.',
+                    'De spiste middag sammen uten TV og forklarte hverdagsuttrykk, skolevaner og nyheter tålmodig.',
+                    'De ga ham betalt jobb i familiebedriften.',
+                    'De snakket bare engelsk hjemme de første to månedene.',
                   ],
                   correctIndex: 1,
                   explanation:
-                    '«vivía con una familia anfitriona que cenaba junta cada noche y le ayudaba con las expresiones cotidianas».',
+                    '«Cenaban juntos cada noche sin televisión y le explicaban con paciencia el significado de los modismos locales, las costumbres escolares y las referencias culturales».',
                 },
                 {
-                  prompt: 'Hva gjorde Mateo på ungdomssenteret to ettermiddager i uka?',
+                  prompt: 'Hva gjorde Mateo to ettermiddager i uka ved siden av skolen?',
                   options: [
-                    'Han jobbet som frivillig.',
-                    'Han underviste i norsk.',
-                    'Han trente fotball med skolen.',
-                    'Han tok private spansktimer.',
+                    'Han jobbet som frivillig på et ungdomssenter med idrett og leksehjelp.',
+                    'Han underviste voksne i norsk grammatikk.',
+                    'Han jobbet fulltid på et hotell i sentrum.',
+                    'Han tok kveldskurs i økonomi på universitetet.',
                   ],
                   correctIndex: 0,
-                  explanation: '«empezó a colaborar como voluntario en un centro juvenil del barrio».',
+                  explanation: '«colaborar dos tardes por semana como voluntario en un centro juvenil donde organizaban actividades deportivas y apoyo escolar».',
                 },
                 {
-                  prompt: 'Hva oppdaget Mateo gjennom de andre ungdommene der?',
+                  prompt: 'Hva oppdaget Mateo gjennom de andre ungdommene på ungdomssenteret?',
                   options: [
-                    'At spansk har mange ulike varianter på tvers av land.',
-                    'At alle i Madrid kommer fra Argentina.',
-                    'At spansk grammatikk er lik i alle land uten forskjeller.',
-                    'At ingen bruker muntlige uttrykk.',
+                    'At spansk har stor språklig rikdom og mangfold på tvers av ulike spansktalende land.',
+                    'At spansk høres helt likt ut i Spania, Peru og Argentina.',
+                    'At ungdom fra Latin-Amerika ikke bruker muntlige uttrykk.',
+                    'At det ikke er mulig å forstå andre varianter enn madridspansk.',
                   ],
                   correctIndex: 0,
                   explanation:
-                    '«descubrió cuántas variedades distintas tiene el español».',
+                    'Han møtte ungdom fra Spania, Colombia, Peru og Argentina og «descubrió en primera persona la enorme riqueza y diversidad del español contemporáneo».',
                 },
                 {
-                  prompt: 'Hvilket råd gir Mateo til andre som vurderer å studere i utlandet?',
+                  prompt: 'Hva innebærer det å lære et språk utenfor klasserommet, ifølge Mateo?',
                   options: [
-                    'Å vente til man ikke gjør noen språkfeil.',
-                    'Å tørre å prøve, fordi feil i starten er helt normalt og den beste måten å lære på.',
-                    'Å bare reise sammen med norske venner.',
-                    'Å velge et engelskspråklig land i stedet.',
+                    'Å kun pugge avansert grammatikk og unngå å gjøre feil.',
+                    'Å utvikle empati, fleksibilitet og aktiv lytting i tillegg til grammatikk.',
+                    'Å bare studere internasjonal handel på universitetet.',
+                    'Å lese aviser alene uten å snakke med lokalbefolkningen.',
                   ],
                   correctIndex: 1,
                   explanation:
-                    '«le diría que se atreva: cometer errores al principio es completamente normal y es la mejor forma de aprender».',
+                    '«no solo consiste en dominar la gramática, sino en desarrollar empatía, flexibilidad y escucha activa».',
+                },
+                {
+                  prompt: 'Hvilket råd gir Mateo til andre som vurderer utveksling eller praksis i utlandet?',
+                  options: [
+                    'Å vente til man snakker helt feilfritt spansk.',
+                    'Å tørre å søke uten å vente på perfeksjon, fordi feil i starten er uunngåelige og gir raskest utvikling.',
+                    'Å bare reise sammen med en stor gruppe norske venner.',
+                    'Å velge et kortere opphold på én uke i stedet for et helt semester.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«le diría que se atreva sin esperar a hablar de manera perfecta: cometer errores al principio es inevitable y resulta la forma más rápida de crecer».',
                 },
               ],
             },
             languageTask: {
-              title: 'Del 1B: Grammatikk i sammenhengende tekst',
-              instruction: 'Les den sammenhengende teksten og velg riktig ord eller verbform for hver luke.',
-              clozeTitle: 'La primera entrevista en Madrid',
+              title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              instruction: 'Les hele teksten om Sofías opphold i Madrid og velg riktig ord eller verbform for hver av de ti lukene.',
+              clozeTitle: 'La primera experiencia laboral en Madrid',
               clozeText:
-                'Antes de viajar a España, Sofía nunca [[1]] vivido fuera de su ciudad natal. Cuando [[2]] (llegar) a Madrid en septiembre, todavía [[3]] (tener) dudas sobre su nivel oral. Sin embargo, cada tarde practicaba [[4]] sus compañeros de piso en [[5]] cocina compartida. Hoy Sofía [[6]] (trabajar) como becaria en una empresa cultural y asegura que en el futuro [[7]] (seguir) usando el español cada día. Ojalá más estudiantes [[8]] (atreverse) a solicitar una estancia en el extranjero.',
+                'Antes de viajar a España con una beca europea, Sofía nunca [[1]] vivido fuera de su ciudad natal. Cuando [[2]] (llegar) a Madrid en septiembre, todavía [[3]] (tener) dudas sobre su nivel oral y le preocupaba no entender bien a sus jefes. Sin embargo, cada tarde practicaba [[4]] sus compañeros de piso en [[5]] cocina compartida y anotaba las expresiones nuevas que escuchaba en el metro.\n\nUn mes después, su coordinadora le propuso participar en una reunión con clientes latinoamericanos. Aunque al principio se puso nerviosa, [[6]] salió mucho mejor de lo que esperaba. [[7]] más útil de aquella experiencia fue perder el miedo a equivocarse delante de otros. Hoy Sofía [[8]] (trabajar) como becaria en una organización cultural y asegura que en el futuro [[9]] (seguir) utilizando el español en su carrera. Ojalá más estudiantes noruegos [[10]] (atreverse) a solicitar una estancia internacional.',
               questions: [
                 {
-                  prompt: '«Antes de viajar a España, Sofía nunca ___ vivido fuera...»',
+                  prompt: '«Antes de viajar a España..., Sofía nunca ___ vivido fuera...»',
                   options: ['había', 'ha', 'hubo', 'habría'],
                   correctIndex: 0,
                   grammarTag: 'Pluskvamperfektum',
@@ -2731,7 +3274,7 @@
                   explanation: 'Avgrenset ankomst på et bestemt tidspunkt i fortid -> preteritum «llegó».',
                 },
                 {
-                  prompt: '«...todavía ___ dudas sobre su nivel oral.»',
+                  prompt: '«...todavía ___ dudas sobre su nivel oral...»',
                   options: ['tenía', 'tuvo', 'tiene', 'tenga'],
                   correctIndex: 0,
                   grammarTag: 'Imperfektum',
@@ -2745,28 +3288,42 @@
                   explanation: '«Sammen med» samboerne sine krever preposisjonen «con».',
                 },
                 {
-                  prompt: '«...en ___ cocina compartida.»',
+                  prompt: '«...en ___ cocina compartida...»',
                   options: ['la', 'el', 'las', 'un'],
                   correctIndex: 0,
                   grammarTag: 'Artikkel',
                   explanation: '«Cocina» er hunkjønn entall og tar bestemt artikkel «la».',
                 },
                 {
-                  prompt: '«Hoy Sofía ___ como becaria en una empresa cultural...»',
+                  prompt: '«Aunque al principio se puso nerviosa, ___ salió mucho mejor...» (det gikk mye bedre for henne)',
+                  options: ['le', 'la', 'lo', 'se'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: 'Uttrykket «salirle bien/mejor a alguien» bruker indirekte objektspronomen «le» (for Sofía).',
+                },
+                {
+                  prompt: '«___ más útil de aquella experiencia fue perder el miedo...» (det mest nyttige)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: 'Foran adjektivet «más útil» om et generelt poeng brukes nøytralt «lo».',
+                },
+                {
+                  prompt: '«Hoy Sofía ___ como becaria en una organización cultural...»',
                   options: ['trabaja', 'trabajó', 'trabajaba', 'trabaje'],
                   correctIndex: 0,
                   grammarTag: 'Presens',
                   explanation: '«Hoy» viser til nåtid med indikativ -> presens «trabaja».',
                 },
                 {
-                  prompt: '«...asegura que en el futuro ___ usando el español...»',
+                  prompt: '«...asegura que en el futuro ___ utilizando el español...»',
                   options: ['seguirá', 'seguía', 'siguió', 'siga'],
                   correctIndex: 0,
                   grammarTag: 'Futurum (futuro simple)',
                   explanation: 'Fremtidsutsagn («vil fortsette») etter «en el futuro» bruker futuro simple: «seguirá».',
                 },
                 {
-                  prompt: '«Ojalá más estudiantes ___ a solicitar una estancia...»',
+                  prompt: '«Ojalá más estudiantes noruegos ___ a solicitar una estancia internacional.»',
                   options: ['se atrevan', 'se atreven', 'se atrevieron', 'se atreverán'],
                   correctIndex: 0,
                   grammarTag: 'Konjunktiv i nåtid (subjuntivo)',
@@ -2775,41 +3332,43 @@
               ],
             },
             writingTask: {
-              title: 'Del 2: Formell eller uformell e-post / blogginnlegg (220–320 ord)',
-              prompt:
-                'Velg én av sjangrene (220–320 ord): (A) Skriv en formell søknads-e-post om et utvekslingsopphold eller en sommerjobb i et spansktalende land, eller (B) skriv et uformelt blogginnlegg til norske elever om hvorfor språkutveksling er verdt å prøve. Beskriv erfaringene dine så langt, tidligere utfordringer og hva du ønsker for fremtiden.',
+              title: 'Del 2: Formell søknads-e-post eller uformelt blogginnlegg (220–320 ord)',
+              examNote:
+                'Her velger du selv mellom formell (usted/ustedes) og uformell (tú/vosotros) sjanger. Legg merke til hvordan hilsen, frasebank og stilnivå endrer seg.',
               targetMin: 220,
               targetMax: 320,
+              prompt:
+                'Skriv en formell søknads-e-post (220–320 ord) til ansvarlige for et utvekslings- eller praksisprogram i et spansktalende land. Presenter deg selv, beskriv tidligere erfaring og utfordringer, og begrunn hva oppholdet vil bety for fremtiden din.',
               outline: [
-                '1. Åpning tilpasset valgt sjanger (formell: Estimados responsables: / uformell blogg: ¡Hola a todos!).',
-                '2. Bakgrunn og språkerfaring så langt (preteritum, imperfektum og pluskvamperfektum).',
-                '3. Motivasjon og forventninger til kulturmøtet (condicional / fremtid).',
-                '4. Konklusjon og avslutning med riktig tiltaleform.',
+                '1. Formell åpning og hensikt (Estimados responsables: / Me dirijo a ustedes para...).',
+                '2. Bakgrunn, språkerfaring og tidligere praksis (preteritum, imperfektum og pluskvamperfektum).',
+                '3. Motivasjon og forventninger til kulturmøtet (condicional og futuro simple).',
+                '4. Høflig avslutning med konjunktiv og formell hilsen (Espero que consideren... / Atentamente,).',
               ],
               phraseBank: [
-                'Estimados responsables: / Me dirijo a ustedes para...',
+                'Estimados responsables del programa:',
+                'Me dirijo a ustedes con el fin de solicitar...',
                 'Antes de participar en ese proyecto, nunca había...',
                 'El año pasado trabajé como voluntario en...',
-                'Me gustaría mejorar mi español porque...',
-                'Estoy convencida de que esta experiencia supondrá...',
-                'Agradezco de antemano su atención. Atentamente,',
+                'Estoy convencida de que esta estancia supondrá...',
+                'Espero que consideren positivamente mi solicitud. Atentamente,',
               ],
               checklist: [
                 {
                   criterion: 'Innhold og oppgaveløsning',
-                  detail: 'Jeg svarer på alle punktene om erfaring, utfordringer og fremtidsplaner, og treffer mållengden på 220–320 ord.',
+                  detail: 'Jeg presenterer bakgrunn, erfaring, utfordringer og fremtidsmål innenfor 220–320 ord.',
                 },
                 {
                   criterion: 'Struktur og sammenheng',
-                  detail: 'Tone, hilsen og avslutning passer konsekvent til sjangeren (enten formell e-post eller uformelt blogginnlegg).',
+                  detail: 'Søknaden følger konsekvent formell e-poststruktur med usted/ustedes og høflig avslutning.',
                 },
                 {
                   criterion: 'Ordforråd og variasjon',
-                  detail: 'Jeg bruker dekkende ordforråd om utdanning, arbeid og kulturmøter uten å blande stilnivå.',
+                  detail: 'Jeg bruker formelt og presist ordforråd om utdanning, arbeid og kulturmøter uten muntlige uttrykk.',
                 },
                 {
                   criterion: 'Språklig korrekthet',
-                  detail: 'Jeg bruker preteritum, imperfektum, pluskvamperfektum, futurum/kondisjonalis og subjuntivo med god presisjon.',
+                  detail: 'Jeg behersker preteritum, imperfektum, pluskvamperfektum, futurum, kondisjonalis og subjuntivo.',
                 },
               ],
               models: [
@@ -2819,7 +3378,7 @@
                   comment: 'For uformell til å være formell søknad og altfor kort, men viser grunnleggende setningsstruktur.',
                 },
                 {
-                  grade: 'Utdypet eksempel (full lengde)',
+                  grade: 'Utdypet eksempel – formell søknads-e-post (full lengde)',
                   text: 'Estimados responsables del programa:\n\nMe llamo Sara Solberg, tengo diecisiete años y actualmente curso el segundo año de bachillerato en Trondheim. Me dirijo a ustedes porque me gustaría solicitar una plaza en su programa de intercambio juvenil en Valencia durante el próximo trimestre de otoño.\n\nLlevo casi cinco años estudiando español en el colegio y siempre he disfrutado aprendiendo sobre la historia y la vida cotidiana del mundo hispanohablante. Antes del verano pasado, nunca había trabajado en un entorno internacional, pero participé como voluntaria en un campamento deportivo cerca de mi ciudad. Allí organicé actividades para niños y aprendí a colaborar con personas de distintas culturas. Al principio me ponía un poco nerviosa cuando tenía que resolver problemas en otro idioma, pero poco a poco gané confianza y descubrí que escuchar con atención es tan importante como hablar rápido.\n\nAunque sé que los primeros días en España supondrán un reto lingüístico, estoy convencida de que convivir con una familia anfitriona me permitirá mejorar mi fluidez oral de una manera que ningún libro puede sustituir. Además, en el futuro quiero estudiar relaciones internacionales y trabajar con proyectos educativos entre Europa y América Latina, por lo que esta estancia sería una base excelente para mi formación. Por mi parte, puedo aportar entusiasmo, puntualidad y ganas de compartir costumbres noruegas con mis compañeros de clase. Espero que consideren positivamente mi solicitud.\n\nAgradezco de antemano su tiempo y atención.\nAtentamente,\nSara Solberg',
                   grammarHighlights: [
                     { category: 'Imperfektum & Pluskvamperfektum', examples: 'ponía, tenía / había trabajado' },
@@ -2827,7 +3386,125 @@
                     { category: 'Condicional / Futuro / Subjuntivo', examples: 'me gustaría, sería / supondrán, permitirá / consideren' },
                   ],
                   comment:
-                    'Full eksamenslengde (238 ord): overbevisende formell e-post, naturlig samspill mellom pluskvamperfektum, preteritum og imperfektum, pluss futuro, condicional og subjuntivo.',
+                    'Full eksamenslengde (238 ord): overbevisende formell e-post med sikker tiltaleform (ustedes), pluskvamperfektum, preteritum, imperfektum, futuro, condicional og subjuntivo.',
+                },
+              ],
+              genreChoices: [
+                {
+                  id: 'formell',
+                  badge: 'Formell sjanger',
+                  label: 'Formell søknads-e-post (usted/ustedes)',
+                  description: 'Søknad til ansvarlige for et utvekslings- eller praksisprogram i Spania/Latin-Amerika.',
+                  prompt:
+                    'Skriv en formell søknads-e-post (220–320 ord) til ansvarlige for et utvekslings- eller praksisprogram i et spansktalende land. Presenter deg selv, beskriv tidligere erfaring og utfordringer, og begrunn hva oppholdet vil bety for fremtiden din.',
+                  outline: [
+                    '1. Formell åpning og hensikt (Estimados responsables: / Me dirijo a ustedes para...).',
+                    '2. Bakgrunn, språkerfaring og tidligere praksis (preteritum, imperfektum og pluskvamperfektum).',
+                    '3. Motivasjon og forventninger til kulturmøtet (condicional og futuro simple).',
+                    '4. Høflig avslutning med konjunktiv og formell hilsen (Espero que consideren... / Atentamente,).',
+                  ],
+                  phraseBank: [
+                    'Estimados responsables del programa:',
+                    'Me dirijo a ustedes con el fin de solicitar...',
+                    'Antes de participar en ese proyecto, nunca había...',
+                    'El año pasado trabajé como voluntario en...',
+                    'Estoy convencida de que esta estancia supondrá...',
+                    'Espero que consideren positivamente mi solicitud. Atentamente,',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg presenterer bakgrunn, erfaring, utfordringer og fremtidsmål innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Søknaden følger konsekvent formell e-poststruktur med usted/ustedes og høflig avslutning.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg bruker formelt og presist ordforråd om utdanning, arbeid og kulturmøter uten muntlige uttrykk.',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg behersker preteritum, imperfektum, pluskvamperfektum, futurum, kondisjonalis og subjuntivo.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (utdrag)',
+                      text: 'Hola, me llamo Sara y quiero trabajar en Valencia este verano. Estudio español en el colegio y soy simpática. Me gusta hablar con la gente. Espero recibir una respuesta.',
+                      comment: 'For uformell til å være formell søknad og altfor kort, men viser grunnleggende setningsstruktur.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – formell søknads-e-post (full lengde)',
+                      text: 'Estimados responsables del programa:\n\nMe llamo Sara Solberg, tengo diecisiete años y actualmente curso el segundo año de bachillerato en Trondheim. Me dirijo a ustedes porque me gustaría solicitar una plaza en su programa de intercambio juvenil en Valencia durante el próximo trimestre de otoño.\n\nLlevo casi cinco años estudiando español en el colegio y siempre he disfrutado aprendiendo sobre la historia y la vida cotidiana del mundo hispanohablante. Antes del verano pasado, nunca había trabajado en un entorno internacional, pero participé como voluntaria en un campamento deportivo cerca de mi ciudad. Allí organicé actividades para niños y aprendí a colaborar con personas de distintas culturas. Al principio me ponía un poco nerviosa cuando tenía que resolver problemas en otro idioma, pero poco a poco gané confianza y descubrí que escuchar con atención es tan importante como hablar rápido.\n\nAunque sé que los primeros días en España supondrán un reto lingüístico, estoy convencida de que convivir con una familia anfitriona me permitirá mejorar mi fluidez oral de una manera que ningún libro puede sustituir. Además, en el futuro quiero estudiar relaciones internacionales y trabajar con proyectos educativos entre Europa y América Latina, por lo que esta estancia sería una base excelente para mi formación. Por mi parte, puedo aportar entusiasmo, puntualidad y ganas de compartir costumbres noruegas con mis compañeros de clase. Espero que consideren positivamente mi solicitud.\n\nAgradezco de antemano su tiempo y atención.\nAtentamente,\nSara Solberg',
+                      grammarHighlights: [
+                        { category: 'Imperfektum & Pluskvamperfektum', examples: 'ponía, tenía / había trabajado' },
+                        { category: 'Preteritum', examples: 'participé, organicé, aprendí, gané, descubrí' },
+                        { category: 'Condicional / Futuro / Subjuntivo', examples: 'me gustaría, sería / supondrán, permitirá / consideren' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (238 ord): overbevisende formell e-post med sikker tiltaleform (ustedes), pluskvamperfektum, preteritum, imperfektum, futuro, condicional og subjuntivo.',
+                    },
+                  ],
+                },
+                {
+                  id: 'uformell',
+                  badge: 'Uformell sjanger',
+                  label: 'Uformelt blogginnlegg til norske elever (tú/vosotros)',
+                  description: 'Personlig og motiverende fortelling til jevnaldrende om utveksling og språklæring.',
+                  prompt:
+                    'Skriv et uformelt og personlig blogginnlegg til andre norske videregåendeelever (220–320 ord) om hvorfor språkutveksling eller praksis i et spansktalende land er verdt å prøve. Del konkrete erfaringer eller forventninger, hva som var eller kan være vanskelig i starten, og gi ærlige råd.',
+                  outline: [
+                    '1. Engasjerende bloggåpning (¡Hola a todos! / ¿Os habéis planteado alguna vez...?).',
+                    '2. Tilbakeblikk: Forventninger vs. første møte med hverdagen (pluskvamperfektum, imperfektum og preteritum).',
+                    '3. Hva kulturmøtet gir (lo mejor / por un lado / por otro lado).',
+                    '4. Ærlige råd og oppmuntrende avslutning (os recomiendo que + subjuntivo / condicional).',
+                  ],
+                  phraseBank: [
+                    '¡Hola a todos! Si estáis dudando sobre hacer un intercambio...',
+                    'Antes de llegar, nunca había hablado español fuera del aula...',
+                    'Al principio me daba un poco de vergüenza, pero...',
+                    'Lo mejor de todo fue descubrir que...',
+                    'Si tuviera que daros un solo consejo, os diría que...',
+                    'Ojalá os animéis a intentarlo. ¡Contadme vuestras dudas abajo!',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg deler konkrete erfaringer/utfordringer og gir nyttige råd om språkutveksling innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Blogginnlegget har varm, uformell stil (tú/vosotros), gode avsnitt og engasjerende avslutning.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg bruker varierte uttrykk om utdanning, arbeid, kulturmøter og personlig utvikling.',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg kontrollerer fortidsformer, kondisjonalis, objektspronomen og subjuntivo i uformell stil.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (utdrag)',
+                      text: '¡Hola! Estudiar en España es muy divertido. Conoces a mucha gente y hablas español todos los días. Al principio es un poco difícil, pero después te gusta mucho. ¡Anímate!',
+                      comment: 'Hyggelig tone, men altfor kort og mangler konkret historie, nyansering og B1–B2-strukturer.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – uformelt blogginnlegg (full lengde)',
+                      text: '¡Hola a todos! Si estáis en segundo de bachillerato y os habéis preguntado alguna vez si merece la pena pasar un trimestre en España o en América Latina, hoy os quiero contar mi propia experiencia. Antes de solicitar una beca para estudiar en Valencia, yo nunca había vivido lejos de mi familia y pensaba que entendería casi todo porque llevaba cuatro años estudiando español en Noruega.\n\n¡Qué sorpresa me llevé la primera semana! La gente hablaba rapidísimo, usaba expresiones que nunca aparecían en los libros y, al principio, me daba bastante vergüenza cometer errores delante de mis compañeros nuevos. Sin embargo, mi familia anfitriona me ayudó muchísimo: cenábamos juntos cada noche y me explicaban todo con paciencia. Además, empecé a entrenar en un club local y conocí a chicos de España, Colombia y México. Lo más bonito de aquellos meses fue comprobar que el español abre puertas a culturas muy distintas entre sí.\n\nPor supuesto, no todo fue fácil: hubo días en los que echaba de menos a mis amigos de casa y me costaba seguir algunas clases de historia. Aun así, si tuviera que daros un solo consejo, os diría que os atreváis a salir de vuestra zona de confort. En el futuro, hablar otro idioma con seguridad os abrirá muchas oportunidades laborales y personales. Ojalá os animéis a probarlo alguna vez. ¿A qué ciudad hispanohablante os gustaría viajar? ¡Dejad vuestra respuesta en los comentarios!',
+                      grammarHighlights: [
+                        { category: 'Pluskvamperfektum & Imperfektum', examples: 'había vivido / pensaba, hablaba, daba, cenábamos' },
+                        { category: 'Preteritum & Nøytralt lo', examples: 'me llevé, ayudó, empecé, conocí / Lo más bonito' },
+                        { category: 'Kondisjonalis & Subjuntivo', examples: 'tuviera -> os diría / os atreváis, ojalá os animéis' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (236 ord): engasjerende uformell bloggstil med sikker bruk av vosotros, pluskvamperfektum, imperfektum konjunktiv, kondisjonalis og subjuntivo.',
+                    },
+                  ],
                 },
               ],
             },
@@ -2846,6 +3523,753 @@
                   no: 'Kunne du tenke deg å dra på utveksling i et spansktalende land? Hvorfor?',
                   tipEs:
                     'Sí, me encantaría, porque practicaría el idioma todos los días en situaciones reales y ganaría más independencia.',
+                  audioSrc: null,
+                },
+              ],
+            },
+          },
+          {
+            id: 'vgs3-demokrati-politikk',
+            title: 'Sett 4: Demokrati, politikk og samfunnsforhold',
+            themeBadge: 'Samfunn og politikk (B1–B2)',
+            readingTask: {
+              title: 'Del 1A: Leseforståelse (B1–B2)',
+              instruction: 'Les artikkelen om ungdomsdemokrati og samfunnsengasjement i den spansktalende verden og svar på alle seks spørsmålene.',
+              textTitle: '¿Desinterés o nuevas formas de participación? La juventud y la democracia',
+              text: 'Cada vez que se celebran elecciones generales en España o en distintos países de América Latina, resurge el mismo debate en los medios de comunicación: ¿por qué muchos ciudadanos menores de veinticinco años sienten distancia frente a los partidos políticos tradicionales? Según varios informes recientes sobre cultura cívica, la participación electoral juvenil suele ser más baja que la de generaciones mayores, lo que lleva a algunos comentaristas a hablar de apatía. Sin embargo, cuando los investigadores preguntan directamente a los estudiantes de bachillerato y universidad, descubren un panorama bastante más matizado.\n\nLejos de mostrarse indiferentes ante los problemas sociales, numerosos jóvenes siguen con atención cuestiones como el acceso a la vivienda, el empleo digno, la igualdad de género y la crisis climática. El problema, explican muchos participantes en las encuestas, es que a menudo perciben el debate parlamentario como un espectáculo polarizado en el que se buscan titulares rápidos en lugar de acuerdos duraderos. En países como Chile, Colombia o España, movimientos estudiantiles y asociaciones vecinales han demostrado en los últimos años que la juventud prefiere formas concretas de participación: presupuestos participativos en los municipios, asambleas locales, voluntariado y campañas digitales que presionan a las instituciones para rendir cuentas.\n\nPara fortalecer la democracia a largo plazo, numerosos politólogos coinciden en que no basta con pedir a los jóvenes que voten cada cuatro años. También es necesario reforzar la educación cívica en los institutos, enseñar a verificar fuentes frente a la desinformación en línea y abrir espacios reales donde la voz juvenil influya en decisiones municipales. En definitiva, la salud democrática de cualquier sociedad depende tanto de instituciones transparentes como de ciudadanos informados que confíen en que su participación puede generar cambios reales.',
+              questions: [
+                {
+                  prompt: 'Hvilken vanlig påstand i mediene utfordrer artikkelen allerede i første avsnitt?',
+                  options: [
+                    'At lavere valgdeltakelse blant unge automatisk betyr at de er likegyldige til samfunnet.',
+                    'At unge under tjuefem år ikke har stemmerett i Spania og Latin-Amerika.',
+                    'At eldre velgere aldri følger med på politikk.',
+                    'At politiske partier har blitt forbudt på universiteter.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    'Noen kommentatorer snakker om apati på grunn av lavere valgdeltakelse, men når forskere spør unge direkte, «descubren un panorama bastante más matizado».',
+                },
+                {
+                  prompt: 'Hvilke konkrete samfunnsspørsmål er mange unge opptatt av, ifølge undersøkelsene?',
+                  options: [
+                    'Tilgang på bolig, anstendig arbeid, likestilling og klimakrisen.',
+                    'Kun utenrikshandel og skatteregler for store banker.',
+                    'Bare idrettsarrangementer og underholdningsprogrammer.',
+                    'Å avskaffe lokale kommunestyrer.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«siguen con atención cuestiones como el acceso a la vivienda, el empleo digno, la igualdad de género y la crisis climática».',
+                },
+                {
+                  prompt: 'Hvorfor opplever mange unge avstand til tradisjonell partipolitikk?',
+                  options: [
+                    'Fordi de opplever debatten som polarisert og mer opptatt av raske overskrifter enn varige løsninger.',
+                    'Fordi det ikke finnes politiske partier på sosiale medier.',
+                    'Fordi politiske valg bare holdes hvert tiende år.',
+                    'Fordi ungdommer ikke får lov til å delta i lokale foreninger.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«perciben el debate parlamentario como un espectáculo polarizado en el que se buscan titulares rápidos en lugar de acuerdos duraderos».',
+                },
+                {
+                  prompt: 'Hvilke former for demokratisk deltakelse foretrekker mange unge i land som Chile, Colombia og Spania?',
+                  options: [
+                    'Deltakende kommunebudsjetter, lokale forsamlinger, frivillighet og digitale kampanjer.',
+                    'Å boikotte all lokal aktivitet og kun lese trykte aviser.',
+                    'Å overlate alle beslutninger til internasjonale selskaper.',
+                    'Å unngå enhver kontakt med skoler og nabolag.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    'Teksten nevner «presupuestos participativos en los municipios, asambleas locales, voluntariado y campañas digitales».',
+                },
+                {
+                  prompt: 'Hva mener statsvitere må til i tillegg til å oppfordre unge til å stemme ved valg?',
+                  options: [
+                    'Styrke demokratiopplæringen i skolen, trene kildekritikk mot desinformasjon og gi unge reell innflytelse lokalt.',
+                    'Fjerne all politisk debatt fra internett og skoler.',
+                    'Gjøre det obligatorisk for elever å melde seg inn i et politisk parti.',
+                    'Redusere antallet lokalvalg for å spare penger.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«reforzar la educación cívica en los institutos, enseñar a verificar fuentes frente a la desinformación en línea y abrir espacios reales donde la voz juvenil influya en decisiones municipales».',
+                },
+                {
+                  prompt: 'Hva betyr uttrykket «rendir cuentas» i slutten av andre avsnitt?',
+                  options: [
+                    'Å stå til ansvar / gjøre rede for beslutningene sine.',
+                    'Å gi opp en politisk kampanje.',
+                    'Å stenge digitale plattformer før et valg.',
+                    'Å samle inn penger til en skolefest.',
+                  ],
+                  correctIndex: 0,
+                  explanation: '«Rendir cuentas» betyr å stå til ansvar eller avlegge regnskap for egne handlinger og beslutninger.',
+                },
+              ],
+            },
+            languageTask: {
+              title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              instruction: 'Les teksten om en skoledebatt om demokrati og velg riktig ord eller verbform for hver av de elleve lukene.',
+              clozeTitle: 'Un debate escolar sobre la participación ciudadana',
+              clozeText:
+                'Hace dos años, en nuestro instituto casi nadie [[1]] (hablar) de política municipal fuera de la clase de historia. Antes de las últimas elecciones locales, muchos estudiantes nunca [[2]] asistido a una reunión del ayuntamiento ni sabían cómo se decidía el presupuesto juvenil. Sin embargo, el trimestre pasado un grupo de alumnos [[3]] (organizar) un foro abierto sobre [[4]] libertad de expresión, la vivienda y el transporte público, y varios concejales aceptaron debatir [[5]] nosotros.\n\n[[6]] más interesante de la jornada fue comprobar que, cuando los representantes escuchaban de verdad, los jóvenes proponían soluciones muy concretas. Una concejala [[7]] aseguró que llevaría nuestras propuestas al pleno municipal del mes siguiente. Hoy cada vez más estudiantes [[8]] (comprender) que la democracia exige compromiso diario y que en el futuro [[9]] (deber) contrastar bien las noticias falsas. Si todos los municipios [[10]] (escuchar) a sus jóvenes con regularidad, la confianza ciudadana crecería. Por eso es fundamental que la escuela [[11]] (fomentar) el diálogo respetuoso.',
+              questions: [
+                {
+                  prompt: '«Hace dos años, en nuestro instituto casi nadie ___ de política municipal...»',
+                  options: ['hablaba', 'habló', 'habla', 'hable'],
+                  correctIndex: 0,
+                  grammarTag: 'Imperfektum',
+                  explanation: 'Bakgrunnsbeskrivelse av hvordan det pleide å være for to år siden -> imperfektum «hablaba».',
+                },
+                {
+                  prompt: '«Antes de las últimas elecciones..., muchos estudiantes nunca ___ asistido...»',
+                  options: ['habían', 'han', 'hubieron', 'habrían'],
+                  correctIndex: 0,
+                  grammarTag: 'Pluskvamperfektum',
+                  explanation: 'Før-fortid («hadde aldri deltatt» før valget) bruker pluscuamperfecto: «habían asistido».',
+                },
+                {
+                  prompt: '«...el trimestre pasado un grupo de alumnos ___ un foro abierto...»',
+                  options: ['organizó', 'organizaba', 'organiza', 'organizaría'],
+                  correctIndex: 0,
+                  grammarTag: 'Preteritum (indefinido)',
+                  explanation: 'Avsluttet enkelthendelse i forrige termin («el trimestre pasado») med «un grupo» (3. pers. entall) -> «organizó».',
+                },
+                {
+                  prompt: '«...un foro abierto sobre ___ libertad de expresión...»',
+                  options: ['la', 'el', 'las', 'un'],
+                  correctIndex: 0,
+                  grammarTag: 'Artikkel',
+                  explanation: '«Libertad» er hunkjønn entall (ord på -tad/-dad er hunkjønn) -> bestemt artikkel «la».',
+                },
+                {
+                  prompt: '«...varios concejales aceptaron debatir ___ nosotros.»',
+                  options: ['con', 'por', 'para', 'entre'],
+                  correctIndex: 0,
+                  grammarTag: 'Preposisjon',
+                  explanation: '«Å debattere med oss» bruker preposisjonen «con».',
+                },
+                {
+                  prompt: '«___ más interesante de la jornada fue comprobar...» (det mest interessante)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: 'Nøytralt «lo» brukes foran adjektiv for å uttrykke «det mest interessante».',
+                },
+                {
+                  prompt: '«Una concejala ___ aseguró que llevaría nuestras propuestas...» (forsikret oss)',
+                  options: ['nos', 'les', 'los', 'me'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: 'Sammenhengen viser at det gjaldt «nuestras propuestas» -> indirekte objektspronomen «nos».',
+                },
+                {
+                  prompt: '«Hoy cada vez más estudiantes ___ que la democracia exige compromiso diario...»',
+                  options: ['comprenden', 'comprendieron', 'comprendían', 'comprendan'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens',
+                  explanation: '«Hoy» med faktakonstatering i 3. person flertall krever indikativ presens: «comprenden».',
+                },
+                {
+                  prompt: '«...y que en el futuro ___ contrastar bien las noticias falsas.» (vil måtte)',
+                  options: ['deberán', 'debían', 'debieron', 'deban'],
+                  correctIndex: 0,
+                  grammarTag: 'Futurum (futuro simple)',
+                  explanation: 'Fremtidsutsagn etter «en el futuro» bruker futuro simple: «deberán».',
+                },
+                {
+                  prompt: '«Si todos los municipios ___ a sus jóvenes con regularidad, la confianza ciudadana crecería.»',
+                  options: ['escucharan', 'escuchan', 'escucharon', 'escucharán'],
+                  correctIndex: 0,
+                  grammarTag: 'Imperfektum konjunktiv',
+                  explanation: 'Hypotetisk «si»-setning koblet med kondisjonalis («crecería») krever imperfecto de subjuntivo: «escucharan».',
+                },
+                {
+                  prompt: '«Por eso es fundamental que la escuela ___ el diálogo respetuoso.»',
+                  options: ['fomente', 'fomenta', 'fomentó', 'fomentará'],
+                  correctIndex: 0,
+                  grammarTag: 'Konjunktiv i nåtid (subjuntivo)',
+                  explanation: 'Verdidom med subjektskifte («es fundamental que la escuela...») utløser presente de subjuntivo: «fomente».',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2: Demokrati og samfunnsengasjement med sjangervalg (220–320 ord)',
+              examNote:
+                'Velg mellom formelt debattinnlegg/brev til lokalpolitikere og uformell refleksjon til en spansktalende venn. Begge trener presis samfunns- og demokratiterminologi på B1–B2-nivå.',
+              targetMin: 220,
+              targetMax: 320,
+              prompt:
+                'Skriv et formelt debattinnlegg eller leserbrev til lokalpolitikere (220–320 ord) om hvordan kommuner og skoler kan styrke unges demokratiske deltakelse. Drøft årsaker til politisk avstand, løft frem minst to konkrete forslag (f.eks. ungdomsråd, kildekritikk eller deltakende budsjett), og begrunn hvorfor dette er viktig for fremtiden.',
+              outline: [
+                '1. Formell innledning: Presenter temaet og hvorfor unges stemme i demokratiet angår hele samfunnet.',
+                '2. Analyse av utfordringen: Hvorfor mange unge opplever avstand til tradisjonell politikk (imperfektum, preteritum og pluskvamperfektum).',
+                '3. Konkrete tiltak: Skoledebatt, kildekritikk og medbestemmelse i kommunen (por un lado / además / si + imperf. subj. -> condicional).',
+                '4. Formell konklusjon: Tydelig oppfordring til politikerne (es necesario que / espero que + subjuntivo).',
+              ],
+              phraseBank: [
+                'Estimados representantes municipales:',
+                'En el debate público actual suele afirmarse que...',
+                'Sin embargo, lo más preocupante no es el desinterés, sino...',
+                'Por ello, considero imprescindible que las instituciones...',
+                'Si los municipios abrieran espacios reales de diálogo, los jóvenes...',
+                'En definitiva, fortalecer la democracia exige...',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg drøfter unges demokratiske deltakelse og kommer med konkrete, begrunnede forslag innenfor 220–320 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Teksten har konsekvent formell og saklig debattstil med tydelige avsnitt og nyanserte bindeord.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker presise samfunnsfaglige begreper på spansk (participación ciudadana, desinformación, instituciones, igualdad).',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg behersker fortidsformer (inkl. pluskvamperfektum), kondisjonalis, hypotetiske si-setninger og konjunktiv i nåtid.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (utdrag)',
+                  text: 'La democracia es muy importante para todos. Muchos jóvenes no votan porque piensan que los políticos no escuchan. En el instituto debemos hablar más de política y votar en las elecciones.',
+                  comment: 'Klart hovedpoeng, men altfor kort og mangler konkret drøfting, formelt register og B1–B2-strukturer.',
+                },
+                {
+                  grade: 'Utdypet eksempel – formelt debattinnlegg (full lengde)',
+                  text: 'Estimados representantes municipales:\n\nTras cada convocatoria electoral suele repetirse la misma preocupación en los medios: la baja participación de los ciudadanos más jóvenes. Sin embargo, reducir este fenómeno a una supuesta apatía juvenil resulta demasiado simple. Antes de que los debates políticos se trasladaran principalmente a vídeos breves en redes sociales, muchos estudiantes ya habían percibido una gran distancia entre el lenguaje de los partidos y los problemas cotidianos que les afectan, como la vivienda, el empleo o el futuro del clima.\n\nPor un lado, la desinformación digital y la polarización constante dificultan que los jóvenes confíen en las instituciones democráticas. Por otro lado, cuando los institutos y los municipios ofrecen espacios reales de participación, la respuesta cambia por completo. El año pasado, varios centros escolares de nuestra región organizaron jornadas sobre presupuestos participativos en las que el alumnado analizó necesidades locales y presentó propuestas viables. Lo más significativo fue comprobar el entusiasmo y la responsabilidad con que participaron los estudiantes.\n\nPor todo ello, si las autoridades locales escucharan de manera regular a los consejos juveniles y reforzaran la educación cívica en los colegios, aumentaría la confianza en el sistema democrático. En definitiva, es imprescindible que las instituciones rindan cuentas con claridad y que abran canales accesibles para la juventud, porque una democracia sólida solo se construye cuando todas las generaciones sienten que su voz importa.',
+                  grammarHighlights: [
+                    { category: 'Pluskvamperfektum & Preteritum', examples: 'habían percibido / organizaron, analizó, presentó, fue' },
+                    { category: 'Si-setning & Kondisjonalis', examples: 'Si ... escucharan y reforzaran -> aumentaría' },
+                    { category: 'Konjunktiv i nåtid & Nøytralt lo', examples: 'dificultan que ... confíen, es imprescindible que ... rindan, abran / Lo más significativo' },
+                  ],
+                  comment:
+                    'Full eksamenslengde (226 ord): modent formelt debattinnlegg med samfunnsfaglig presisjon, pluskvamperfektum, hypotetisk si-setning og sikker bruk av konjunktiv.',
+                },
+              ],
+              genreChoices: [
+                {
+                  id: 'formell',
+                  badge: 'Formell sjanger',
+                  label: 'Formelt debattinnlegg eller leserbrev',
+                  description: 'Saklig og argumenterende innlegg rettet mot lokalpolitikere eller en avis.',
+                  prompt:
+                    'Skriv et formelt debattinnlegg eller leserbrev til lokalpolitikere (220–320 ord) om hvordan kommuner og skoler kan styrke unges demokratiske deltakelse. Drøft årsaker til politisk avstand, løft frem minst to konkrete forslag (f.eks. ungdomsråd, kildekritikk eller deltakende budsjett), og begrunn hvorfor dette er viktig for fremtiden.',
+                  outline: [
+                    '1. Formell innledning: Presenter temaet og hvorfor unges stemme i demokratiet angår hele samfunnet.',
+                    '2. Analyse av utfordringen: Hvorfor mange unge opplever avstand til tradisjonell politikk (imperfektum, preteritum og pluskvamperfektum).',
+                    '3. Konkrete tiltak: Skoledebatt, kildekritikk og medbestemmelse i kommunen (por un lado / además / si + imperf. subj. -> condicional).',
+                    '4. Formell konklusjon: Tydelig oppfordring til politikerne (es necesario que / espero que + subjuntivo).',
+                  ],
+                  phraseBank: [
+                    'Estimados representantes municipales:',
+                    'En el debate público actual suele afirmarse que...',
+                    'Sin embargo, lo más preocupante no es el desinterés, sino...',
+                    'Por ello, considero imprescindible que las instituciones...',
+                    'Si los municipios abrieran espacios reales de diálogo, los jóvenes...',
+                    'En definitiva, fortalecer la democracia exige...',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg drøfter unges demokratiske deltakelse og kommer med konkrete, begrunnede forslag innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Teksten har konsekvent formell og saklig debattstil med tydelige avsnitt og nyanserte bindeord.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg bruker presise samfunnsfaglige begreper på spansk (participación ciudadana, desinformación, instituciones, igualdad).',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg behersker fortidsformer (inkl. pluskvamperfektum), kondisjonalis, hypotetiske si-setninger og konjunktiv i nåtid.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (utdrag)',
+                      text: 'La democracia es muy importante para todos. Muchos jóvenes no votan porque piensan que los políticos no escuchan. En el instituto debemos hablar más de política y votar en las elecciones.',
+                      comment: 'Klart hovedpoeng, men altfor kort og mangler konkret drøfting, formelt register og B1–B2-strukturer.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – formelt debattinnlegg (full lengde)',
+                      text: 'Estimados representantes municipales:\n\nTras cada convocatoria electoral suele repetirse la misma preocupación en los medios: la baja participación de los ciudadanos más jóvenes. Sin embargo, reducir este fenómeno a una supuesta apatía juvenil resulta demasiado simple. Antes de que los debates políticos se trasladaran principalmente a vídeos breves en redes sociales, muchos estudiantes ya habían percibido una gran distancia entre el lenguaje de los partidos y los problemas cotidianos que les afectan, como la vivienda, el empleo o el futuro del clima.\n\nPor un lado, la desinformación digital y la polarización constante dificultan que los jóvenes confíen en las instituciones democráticas. Por otro lado, cuando los institutos y los municipios ofrecen espacios reales de participación, la respuesta cambia por completo. El año pasado, varios centros escolares de nuestra región organizaron jornadas sobre presupuestos participativos en las que el alumnado analizó necesidades locales y presentó propuestas viables. Lo más significativo fue comprobar el entusiasmo y la responsabilidad con que participaron los estudiantes.\n\nPor todo ello, si las autoridades locales escucharan de manera regular a los consejos juveniles y reforzaran la educación cívica en los colegios, aumentaría la confianza en el sistema democrático. En definitiva, es imprescindible que las instituciones rindan cuentas con claridad y que abran canales accesibles para la juventud, porque una democracia sólida solo se construye cuando todas las generaciones sienten que su voz importa.',
+                      grammarHighlights: [
+                        { category: 'Pluskvamperfektum & Preteritum', examples: 'habían percibido / organizaron, analizó, presentó, fue' },
+                        { category: 'Si-setning & Kondisjonalis', examples: 'Si ... escucharan y reforzaran -> aumentaría' },
+                        { category: 'Konjunktiv i nåtid & Nøytralt lo', examples: 'dificultan que ... confíen, es imprescindible que ... rindan, abran / Lo más significativo' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (226 ord): modent formelt debattinnlegg med samfunnsfaglig presisjon, pluskvamperfektum, hypotetisk si-setning og sikker bruk av konjunktiv.',
+                    },
+                  ],
+                },
+                {
+                  id: 'uformell',
+                  badge: 'Uformell sjanger',
+                  label: 'Personlig brev eller kommentar til en spansktalende venn',
+                  description: 'Personlig, engasjert samtale (tú) om hvordan ungdom opplever demokrati og samfunn.',
+                  prompt:
+                    'Skriv en lengre, personlig e-post til din spansktalende venninne Camila i Chile eller Spania (220–320 ord) om hvordan ungdom i Norge og hennes land engasjerer seg i demokrati og samfunnsspørsmål. Fortell om en skoledebatt eller et valg du har fulgt, sammenlign utfordringer som desinformasjon og ulikhet, og del hva du håper for fremtiden.',
+                  outline: [
+                    '1. Personlig åpning med hilsen og kobling til samfunnsdebatten (¡Hola, Camila! ¿Cómo estás?).',
+                    '2. Konkret opplevelse fra skolevalg eller debatt (imperfektum, pluskvamperfektum og preteritum).',
+                    '3. Egen refleksjon om muligheter og utfordringer for unges engasjement (lo bueno / lo difícil / sin embargo).',
+                    '4. Fremtidsønsker og direkte spørsmål til vennen (condicional, subjuntivo og varm hilsen).',
+                  ],
+                  phraseBank: [
+                    '¡Hola, Camila! Espero que todo te vaya bien por allí.',
+                    'Te escribo porque esta semana tuvimos un debate en el instituto sobre...',
+                    'Antes de aquel debate, yo nunca había pensado en...',
+                    'Lo que más me preocupa hoy en día es...',
+                    'Si pudiéramos cambiar algo en cómo se debate en internet, yo...',
+                    'Ojalá cada vez más jóvenes sientan que su opinión cuenta. ¡Un abrazo!',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg reflekterer personlig og konkret rundt ungdom, demokrati og samfunnsforhold innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Brevet har varm, konsekvent uformell stil (tú) med naturlige overganger og gode spørsmål til mottakeren.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg kombinerer naturlig vennetone med godt samfunnsvokabular uten gjentakelser.',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg kontrollerer pluskvamperfektum, preteritum, imperfektum, objektspronomen, kondisjonalis og subjuntivo.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (utdrag)',
+                      text: '¡Hola, Camila! ¿Qué tal? Hoy hablamos en clase sobre la política y los jóvenes. Creo que es importante votar y leer noticias verdaderas. ¿Cómo es en tu país? Un abrazo.',
+                      comment: 'Fin åpning, men altfor kort og mangler konkret opplevelse, nyansering og B1–B2-grammatikk.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – uformell e-post (full lengde)',
+                      text: '¡Hola, Camila! ¿Qué tal todo por allí? Espero que estés bien y que los exámenes de este trimestre no te tengan demasiado ocupada. Te escribo porque el martes tuvimos un debate escolar en mi instituto sobre la juventud y la democracia, y me acordé muchísimo de lo que me contaste sobre los movimientos estudiantiles en tu país.\n\nTe confieso que, hasta el año pasado, yo nunca había seguido de cerca la política local porque siempre pensaba que las discusiones entre partidos eran demasiado agresivas y aburridas. Sin embargo, cuando los candidatos vinieron a nuestra escuela y respondieron directamente a nuestras preguntas sobre el transporte público, la salud mental y el medio ambiente, cambié bastante de opinión. Lo mejor del encuentro fue ver que casi toda mi clase participó con respeto y con argumentos muy bien preparados.\n\nAun así, creo que hoy tenemos un reto enorme con las noticias falsas en redes sociales: a veces resulta muy difícil distinguir un dato fiable de un rumor diseñado solo para provocar enfado. Si yo pudiera mejorar algo en nuestra sociedad, crearía más espacios de diálogo entre jóvenes y políticos locales durante todo el año, no solo una semana antes de votar. Ojalá nuestra generación siga defendiendo la libertad de expresión y la igualdad sin perder la capacidad de escuchar a quienes piensan distinto. ¿Cómo viven los jóvenes el debate político en tu ciudad ahora mismo?\n\n¡Cuéntame pronto! Un abrazo enorme,\nLukas',
+                      grammarHighlights: [
+                        { category: 'Pluskvamperfektum & Imperfektum', examples: 'había seguido / pensaba, eran' },
+                        { category: 'Preteritum & Objektspronomen', examples: 'tuvimos, vinieron, respondieron, cambié / te escribo, me contaste' },
+                        { category: 'Kondisjonalis & Subjuntivo', examples: 'pudiera -> crearía / espero que estés, no te tengan, ojalá ... siga defendiendo' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (238 ord): varm, uformell brevstil med moden samfunnsrefleksjon, objektspronomen, nøytralt lo, pluskvamperfektum og begge konjunktivtider.',
+                    },
+                  ],
+                },
+              ],
+            },
+            oralTask: {
+              prompt: 'Drøft unges rolle i demokratiet, ytringsfrihet og samfunnsengasjement i Spania, Latin-Amerika og Norge.',
+              questions: [
+                {
+                  es: '¿Crees que a los jóvenes de hoy les interesa la política o simplemente participan de otra manera?',
+                  no: 'Tror du dagens unge er interessert i politikk, eller deltar de bare på en annen måte?',
+                  tipEs:
+                    'Creo que sí les importan temas como el clima, la vivienda y la igualdad, pero prefieren acciones concretas, asociaciones locales y debates directos antes que los partidos tradicionales.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Por qué es tan peligroso el impacto de la desinformación en una democracia?',
+                  no: 'Hvorfor er desinformasjon så farlig for et demokrati?',
+                  tipEs:
+                    'Porque debilita la confianza entre ciudadanos e instituciones y dificulta que las personas tomen decisiones informadas al votar.',
+                  audioSrc: null,
+                },
+                {
+                  es: 'Si pudieras proponer una medida política para mejorar la vida de los jóvenes en tu municipio, ¿cuál elegirías?',
+                  no: 'Hvis du kunne foreslå ett politisk tiltak for å bedre livet til unge i kommunen din, hva ville du valgt?',
+                  tipEs:
+                    'Propondría crear un transporte público más barato para estudiantes y un consejo juvenil con presupuesto propio para actividades culturales.',
+                  audioSrc: null,
+                },
+              ],
+            },
+          },
+          {
+            id: 'vgs3-kunst-samfunn',
+            title: 'Sett 5: Kunst og kultur som samfunnsstemme',
+            themeBadge: 'Kunst og kultur (B1–B2)',
+            readingTask: {
+              title: 'Del 1A: Leseforståelse (B1–B2)',
+              instruction: 'Les den lengre kulturartikkelen om kunst som historisk minne og samfunnskritikk i den spansktalende verden og svar på alle seks spørsmålene.',
+              textTitle: 'El arte como memoria y voz crítica: del Guernica al arte urbano',
+              text: 'A lo largo de la historia del mundo hispanohablante, el arte nunca ha sido únicamente un objeto decorativo reservado para las salas silenciosas de los museos. En momentos de crisis política, conflicto o transformación social, pintores, muralistas y artistas urbanos han utilizado la imagen para denunciar injusticias, preservar la memoria colectiva y abrir preguntas incómodas. Uno de los ejemplos más universales sigue siendo el «Guernica», pintado por Pablo Picasso en 1937 tras el bombardeo de la localidad vasca durante la Guerra Civil española. Con su paleta en blanco, negro y gris y sus figuras fragmentadas, la obra no retrata una batalla gloriosa, sino el sufrimiento de la población civil, y hoy continúa recibiendo a miles de visitantes cada día en el Museo Reina Sofía de Madrid.\n\nAl otro lado del Atlántico, el muralismo mexicano de la primera mitad del siglo XX demostró también el enorme poder público de la pintura. Artistas como Diego Rivera, José Clemente Orozco y David Alfaro Siqueiros cubrieron los muros de escuelas, ministerios y plazas con escenas de historia indígena, trabajo cotidiano y lucha social, convencidos de que la cultura debía pertenecer a toda la ciudadanía y no solo a una minoría privilegiada. De manera distinta pero igualmente influyente, Frida Kahlo convirtió su experiencia personal —el dolor físico, la identidad mestiza y el papel de la mujer— en un lenguaje simbólico que todavía inspira a generaciones enteras.\n\nEn el siglo XXI, esa tradición crítica ha encontrado un nuevo escenario en el arte urbano. En ciudades como Bogotá, Valparaíso o Valencia, colectivos juveniles pintan murales que abordan la protección del medio ambiente, los derechos humanos y la diversidad cultural en barrios que antes apenas figuraban en las guías turísticas. Aunque algunos ayuntamientos debaten todavía dónde termina el vandalismo y dónde empieza el patrimonio contemporáneo, lo cierto es que el arte en el espacio público sigue invitándonos a detenernos, mirar nuestro entorno con otros ojos y dialogar sobre la sociedad que queremos construir.',
+              questions: [
+                {
+                  prompt: 'Hva understreker teksten om Picassos «Guernica» i første avsnitt?',
+                  options: [
+                    'At bildet skildrer sivilbefolkningens lidelse fremfor en ærerik kamp, og ble malt etter bombingen i 1937.',
+                    'At verket ble malt med sterke farger for å feire slutten på krigen.',
+                    'At maleriet opprinnelig ble laget som et utendørs veggmaleri i Mexico.',
+                    'At kunstverket i dag bare vises i digitale utstillinger.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«no retrata una batalla gloriosa, sino el sufrimiento de la población civil» etter bombingen av Guernica i 1937.',
+                },
+                {
+                  prompt: 'Hvorfor malte de meksikanske muralistene på veggene til skoler, departementer og torg?',
+                  options: [
+                    'Fordi de mente at kultur skulle tilhøre hele befolkningen, ikke bare en privilegert minoritet.',
+                    'Fordi det ikke fantes museer i Mexico på 1900-tallet.',
+                    'Fordi de bare ønsket å dekorere bygninger for utenlandske turister.',
+                    'Fordi lerret og oljemaling var forbudt i landet.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«convencidos de que la cultura debía pertenecer a toda la ciudadanía y no solo a una minoría privilegiada».',
+                },
+                {
+                  prompt: 'Hvordan skilte Frida Kahlos kunst seg fra de store offentlige veggmaleriene, ifølge teksten?',
+                  options: [
+                    'Hun gjorde personlige erfaringer med smerte, identitet og kvinnerollen til et sterkt symbolsk uttrykk.',
+                    'Hun malte utelukkende landskap fra Spania i svart og hvitt.',
+                    'Hun fokuserte kun på politiske bygninger og økonomisk statistikk.',
+                    'Hun sluttet å male før hennes kunst ble kjent i Latin-Amerika.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«convirtió su experiencia personal —el dolor físico, la identidad mestiza y el papel de la mujer— en un lenguaje simbólico».',
+                },
+                {
+                  prompt: 'Hvilke temaer tar unge gatekunstkollektiver opp i byer som Bogotá, Valparaíso og Valencia?',
+                  options: [
+                    'Miljøvern, menneskerettigheter og kulturelt mangfold.',
+                    'Utelukkende reklame for nye restauranter og kjøpesentre.',
+                    'Bare portretter av historiske konger og generaler.',
+                    'Tekniske tegninger av moderne arkitektur.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«pintan murales que abordan la protección del medio ambiente, los derechos humanos y la diversidad cultural».',
+                },
+                {
+                  prompt: 'Hvilken diskusjon pågår fortsatt i enkelte kommuner rundt gatekunst?',
+                  options: [
+                    'Hvor grensen går mellom hærverk og samtidskunst/kulturarv.',
+                    'Om alle tradisjonelle museer bør stenges helt.',
+                    'Om malere bør få lov til å bruke farger utendørs.',
+                    'Om barn under tolv år bør forbys fra å besøke utstillinger.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«algunos ayuntamientos debaten todavía dónde termina el vandalismo y dónde empieza el patrimonio contemporáneo».',
+                },
+                {
+                  prompt: 'Hva er artikkelens hovedkonklusjon om kunst i det offentlige rom?',
+                  options: [
+                    'At kunst har mistet sin betydning i det 21. århundret.',
+                    'At kunst bør holdes unna politiske og sosiale spørsmål.',
+                    'At kunst inviterer oss til å stoppe opp, se omgivelsene med nye øyne og føre samtaler om samfunnet vi vil bygge.',
+                    'At kun historiske verk fra 1930-tallet kan påvirke samfunnet.',
+                  ],
+                  correctIndex: 2,
+                  explanation:
+                    '«sigue invitándonos a detenernos, mirar nuestro entorno con otros ojos y dialogar sobre la sociedad que queremos construir».',
+                },
+              ],
+            },
+            languageTask: {
+              title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              instruction: 'Les teksten om et museumsbesøk i Madrid og velg riktig ord eller verbform for hver av de elleve lukene.',
+              clozeTitle: 'Frente al Guernica en Madrid',
+              clozeText:
+                'Cuando yo era más pequeña, siempre [[1]] (pensar) que los museos de arte moderno eran lugares serios y un poco aburridos. Antes de viajar a Madrid con mi clase de español, nunca [[2]] visto en persona una obra tan grande como el «Guernica». Sin embargo, el mes pasado [[3]] (entrar) en la sala principal del Museo Reina Sofía y me quedé en silencio delante [[4]] enorme lienzo de Picasso. Nuestra profesora nos explicó el contexto histórico de 1937 y [[5]] mostró los bocetos preparatorios que el pintor había dibujado en París.\n\n[[6]] más impresionante del cuadro no fue solo su tamaño, sino la fuerza emocional de cada rostro. Después de la visita, paseamos [[7]] el barrio de Lavapiés, donde descubrimos murales urbanos llenos de color que dialogaban con problemas actuales del vecindario. Hoy [[8]] (entender) mucho mejor que el arte [[9]] (seguir) siendo una herramienta esencial para la memoria colectiva. Si yo [[10]] (tener) la oportunidad de volver el año próximo, visitaría también los murales de México. Ojalá la cultura [[11]] (llegar) siempre a todos los barrios.',
+              questions: [
+                {
+                  prompt: '«Cuando yo era más pequeña, siempre ___ que los museos... eran...»',
+                  options: ['pensaba', 'pensé', 'pienso', 'pensaría'],
+                  correctIndex: 0,
+                  grammarTag: 'Imperfektum',
+                  explanation: 'Tidligere oppfatning over tid («tenkte alltid») står i imperfektum: «pensaba».',
+                },
+                {
+                  prompt: '«Antes de viajar a Madrid..., nunca ___ visto en persona...»',
+                  options: ['había', 'he', 'hube', 'habría'],
+                  correctIndex: 0,
+                  grammarTag: 'Pluskvamperfektum',
+                  explanation: 'Erfaring før reisen til Madrid («hadde aldri sett») krever pluscuamperfecto: «había visto».',
+                },
+                {
+                  prompt: '«...el mes pasado ___ en la sala principal del Museo Reina Sofía...»',
+                  options: ['entré', 'entraba', 'entro', 'entraría'],
+                  correctIndex: 0,
+                  grammarTag: 'Preteritum (indefinido)',
+                  explanation: 'Konkret handling i forrige måned («el mes pasado») -> preteritum «entré».',
+                },
+                {
+                  prompt: '«...delante ___ enorme lienzo de Picasso.» (de + el)',
+                  options: ['del', 'de la', 'de los', 'al'],
+                  correctIndex: 0,
+                  grammarTag: 'Artikkel',
+                  explanation: '«Delante de» + hankjønn entall «el enorme lienzo» trekkes sammen til «del».',
+                },
+                {
+                  prompt: '«Nuestra profesora nos explicó el contexto... y ___ mostró los bocetos...» (viste oss)',
+                  options: ['nos', 'les', 'los', 'la'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: 'Læreren viste skissene til oss («nos explicó ... y nos mostró») -> indirekte objektspronomen «nos».',
+                },
+                {
+                  prompt: '«___ más impresionante del cuadro no fue solo su tamaño...» (det mest imponerende)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: 'Nøytralt «lo» foran adjektiv brukes om en generell egenskap: «Lo más impresionante».',
+                },
+                {
+                  prompt: '«Después de la visita, paseamos ___ el barrio de Lavapiés...» (rundt i / gjennom)',
+                  options: ['por', 'para', 'desde', 'hacia'],
+                  correctIndex: 0,
+                  grammarTag: 'Preposisjon',
+                  explanation: 'Bevegelse rundt i et område («spaserte gjennom nabolaget») bruker preposisjonen «por».',
+                },
+                {
+                  prompt: '«Hoy ___ mucho mejor que el arte...»',
+                  options: ['entiendo', 'entendí', 'entendía', 'entienda'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens',
+                  explanation: '«Hoy» viser til nåtid i 1. person entall med e -> ie-diftongering: «entiendo».',
+                },
+                {
+                  prompt: '«...que el arte ___ siendo una herramienta esencial...» (vil fortsette å være)',
+                  options: ['seguirá', 'seguía', 'siguió', 'siga'],
+                  correctIndex: 0,
+                  grammarTag: 'Futurum (futuro simple)',
+                  explanation: 'Fremtidsvurdering om kunstens rolle bruker futuro simple: «seguirá».',
+                },
+                {
+                  prompt: '«Si yo ___ la oportunidad de volver el año próximo, visitaría...»',
+                  options: ['tuviera', 'tengo', 'tuve', 'tendré'],
+                  correctIndex: 0,
+                  grammarTag: 'Imperfektum konjunktiv',
+                  explanation: 'Hypotetisk «si»-setning sammen med kondisjonalis («visitaría») krever imperfecto de subjuntivo: «tuviera».',
+                },
+                {
+                  prompt: '«Ojalá la cultura ___ siempre a todos los barrios.»',
+                  options: ['llegue', 'llega', 'llegó', 'llegará'],
+                  correctIndex: 0,
+                  grammarTag: 'Konjunktiv i nåtid (subjuntivo)',
+                  explanation: 'Etter «Ojalá» brukes presente de subjuntivo av «llegar»; husk g -> gu før e: «llegue».',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2: Kunst og kultur som samfunnsstemme med sjangervalg (220–320 ord)',
+              examNote:
+                'Velg mellom formell kulturartikkel/refleksjon og uformelt reisebrev/blogg om en kunst- eller kulturopplevelse.',
+              targetMin: 220,
+              targetMax: 320,
+              prompt:
+                'Skriv en formell kulturartikkel eller drøftende tekst (220–320 ord) om hvordan kunst, film, musikk eller gatekunst kan påvirke samfunnet. Trekk inn minst ett konkret eksempel fra den spansktalende verden (for eksempel Picasso, Frida Kahlo, meksikansk muralismo eller moderne gatekunst) og drøft hvorfor kunstnerisk frihet er viktig i et demokrati.',
+              outline: [
+                '1. Innledning: Presenter kunstens rolle utover ren dekorasjon og underholdning.',
+                '2. Historisk eller kulturelt eksempel fra den spansktalende verden (preteritum, imperfektum og pluskvamperfektum).',
+                '3. Drøfting i samtiden: Gatekunst, museer og kunstnerisk ytringsfrihet (por un lado / no obstante).',
+                '4. Konklusjon: Hvorfor samfunnet bør støtte og beskytte kultur (condicional og subjuntivo).',
+              ],
+              phraseBank: [
+                'A lo largo de la historia, el arte ha servido no solo para..., sino también para...',
+                'Un ejemplo emblemático de esta función social es...',
+                'Por un lado, ...; no obstante, ...',
+                'Lo más valioso del arte en el espacio público es que...',
+                'Si las ciudades invirtieran más en proyectos culturales, ...',
+                'Resulta esencial que toda sociedad proteja la libertad creativa.',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg bruker minst ett konkret spansktalende kunsteksempel og drøfter kunstens samfunnsrolle innenfor 220–320 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Kulturartikkelen har saklig, formelt register, klare avsnitt og gode argumenterende bindeord.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker nyanserte kultur- og samfunnsord (patrimonio, memoria colectiva, expresión artística, libertad creativa).',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker fortidsformer (inkl. pluskvamperfektum), kondisjonalis, hypotetiske si-setninger og subjuntivo presist.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (utdrag)',
+                  text: 'El arte es muy importante en España y México. Picasso pintó el Guernica y Frida Kahlo hizo muchos cuadros famosos. El arte urbano también es bonito en las ciudades. Creo que todos debemos visitar museos.',
+                  comment: 'Riktige eksempler, men altfor kort og mangler refleksjon rundt samfunnsrolle og B1–B2-strukturer.',
+                },
+                {
+                  grade: 'Utdypet eksempel – formell kulturartikkel (full lengde)',
+                  text: 'A lo largo de la historia, el arte ha cumplido una función mucho más profunda que la simple decoración: ha funcionado como espejo crítico de la sociedad y como refugio de la memoria colectiva. En el mundo hispanohablante encontramos ejemplos sobresalientes de este compromiso. Cuando Pablo Picasso pintó el «Guernica» en 1937, muchos ciudadanos europeos todavía no habían comprendido hasta qué punto la guerra moderna destruiría la vida cotidiana de la población civil. Su obra transformó el horror en un símbolo universal a favor de la paz.\n\nDe manera similar, el muralismo mexicano llevó la historia y las reivindicaciones sociales a las paredes de edificios públicos para que la cultura llegara a todos, mientras Frida Kahlo convirtió la experiencia íntima en una reflexión sobre la identidad y la igualdad. Hoy en día, esa misma energía crítica se manifiesta en el arte urbano de ciudades como Bogotá, Valparaíso o Valencia, donde los murales invitan al vecindario a debatir sobre ecología, diversidad y derechos humanos.\n\nPor un lado, existen opiniones divididas sobre cómo regular las intervenciones artísticas en la calle; por otro lado, lo más valioso del arte público es su capacidad para acercar la cultura a quienes raramente entran en un museo. Si las instituciones invirtieran más recursos en educación artística y espacios culturales abiertos, fomentarían el pensamiento crítico desde la juventud. En definitiva, es fundamental que cualquier sociedad democrática proteja la libertad creativa y reconozca el arte como una voz indispensable.',
+                  grammarHighlights: [
+                    { category: 'Pluskvamperfektum & Preteritum', examples: 'habían comprendido / pintó, transformó, llevó, convirtió' },
+                    { category: 'Si-setning & Kondisjonalis', examples: 'destruiría / Si ... invirtieran -> fomentarían' },
+                    { category: 'Konjunktiv i nåtid & Nøytralt lo', examples: 'para que ... llegara, es fundamental que ... proteja y reconozca / lo más valioso' },
+                  ],
+                  comment:
+                    'Full eksamenslengde (241 ord): velformulert formell kulturartikkel med solide eksempler fra Spania og Latin-Amerika og komplett B1–B2-grammatikk.',
+                },
+              ],
+              genreChoices: [
+                {
+                  id: 'formell',
+                  badge: 'Formell sjanger',
+                  label: 'Formell kulturartikkel eller refleksjon',
+                  description: 'Saklig og analytisk artikkel om kunst, historisk minne og ytringsfrihet.',
+                  prompt:
+                    'Skriv en formell kulturartikkel eller drøftende tekst (220–320 ord) om hvordan kunst, film, musikk eller gatekunst kan påvirke samfunnet. Trekk inn minst ett konkret eksempel fra den spansktalende verden (for eksempel Picasso, Frida Kahlo, meksikansk muralismo eller moderne gatekunst) og drøft hvorfor kunstnerisk frihet er viktig i et demokrati.',
+                  outline: [
+                    '1. Innledning: Presenter kunstens rolle utover ren dekorasjon og underholdning.',
+                    '2. Historisk eller kulturelt eksempel fra den spansktalende verden (preteritum, imperfektum og pluskvamperfektum).',
+                    '3. Drøfting i samtiden: Gatekunst, museer og kunstnerisk ytringsfrihet (por un lado / no obstante).',
+                    '4. Konklusjon: Hvorfor samfunnet bør støtte og beskytte kultur (condicional og subjuntivo).',
+                  ],
+                  phraseBank: [
+                    'A lo largo de la historia, el arte ha servido no solo para..., sino también para...',
+                    'Un ejemplo emblemático de esta función social es...',
+                    'Por un lado, ...; no obstante, ...',
+                    'Lo más valioso del arte en el espacio público es que...',
+                    'Si las ciudades invirtieran más en proyectos culturales, ...',
+                    'Resulta esencial que toda sociedad proteja la libertad creativa.',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg bruker minst ett konkret spansktalende kunsteksempel og drøfter kunstens samfunnsrolle innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Kulturartikkelen har saklig, formelt register, klare avsnitt og gode argumenterende bindeord.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg bruker nyanserte kultur- og samfunnsord (patrimonio, memoria colectiva, expresión artística, libertad creativa).',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg bruker fortidsformer (inkl. pluskvamperfektum), kondisjonalis, hypotetiske si-setninger og subjuntivo presist.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (utdrag)',
+                      text: 'El arte es muy importante en España y México. Picasso pintó el Guernica y Frida Kahlo hizo muchos cuadros famosos. El arte urbano también es bonito en las ciudades. Creo que todos debemos visitar museos.',
+                      comment: 'Riktige eksempler, men altfor kort og mangler refleksjon rundt samfunnsrolle og B1–B2-strukturer.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – formell kulturartikkel (full lengde)',
+                      text: 'A lo largo de la historia, el arte ha cumplido una función mucho más profunda que la simple decoración: ha funcionado como espejo crítico de la sociedad y como refugio de la memoria colectiva. En el mundo hispanohablante encontramos ejemplos sobresalientes de este compromiso. Cuando Pablo Picasso pintó el «Guernica» en 1937, muchos ciudadanos europeos todavía no habían comprendido hasta qué punto la guerra moderna destruiría la vida cotidiana de la población civil. Su obra transformó el horror en un símbolo universal a favor de la paz.\n\nDe manera similar, el muralismo mexicano llevó la historia y las reivindicaciones sociales a las paredes de edificios públicos para que la cultura llegara a todos, mientras Frida Kahlo convirtió la experiencia íntima en una reflexión sobre la identidad y la igualdad. Hoy en día, esa misma energía crítica se manifiesta en el arte urbano de ciudades como Bogotá, Valparaíso o Valencia, donde los murales invitan al vecindario a debatir sobre ecología, diversidad y derechos humanos.\n\nPor un lado, existen opiniones divididas sobre cómo regular las intervenciones artísticas en la calle; por otro lado, lo más valioso del arte público es su capacidad para acercar la cultura a quienes raramente entran en un museo. Si las instituciones invirtieran más recursos en educación artística y espacios culturales abiertos, fomentarían el pensamiento crítico desde la juventud. En definitiva, es fundamental que cualquier sociedad democrática proteja la libertad creativa y reconozca el arte como una voz indispensable.',
+                      grammarHighlights: [
+                        { category: 'Pluskvamperfektum & Preteritum', examples: 'habían comprendido / pintó, transformó, llevó, convirtió' },
+                        { category: 'Si-setning & Kondisjonalis', examples: 'destruiría / Si ... invirtieran -> fomentarían' },
+                        { category: 'Konjunktiv i nåtid & Nøytralt lo', examples: 'para que ... llegara, es fundamental que ... proteja y reconozca / lo más valioso' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (241 ord): velformulert formell kulturartikkel med solide eksempler fra Spania og Latin-Amerika og komplett B1–B2-grammatikk.',
+                    },
+                  ],
+                },
+                {
+                  id: 'uformell',
+                  badge: 'Uformell sjanger',
+                  label: 'Personlig reisebrev eller kulturblogg (tú/vosotros)',
+                  description: 'Levende og personlig skildring av en utstilling, gatekunstvandring eller kunstner.',
+                  prompt:
+                    'Skriv et personlig reisebrev til en spansk venn eller et uformelt blogginnlegg (220–320 ord) om en sterk kunst- eller kulturopplevelse (ekte eller tenkt, f.eks. et besøk på Reina Sofía, en gatekunstvandring eller en spansktalende kunstner du liker). Fortell hva du opplevde, hva kunsten fikk deg til å tenke på, og hvorfor du anbefaler andre å oppleve den.',
+                  outline: [
+                    '1. Varm, uformell åpning til leseren eller vennen (¡Hola, Sofía! / ¡Hola a todos!).',
+                    '2. Opplevelsen i detalj: Forventning før vs. møte med kunsten (pluskvamperfektum, imperfektum og preteritum).',
+                    '3. Personlig refleksjon over budskap og samfunn (lo más impresionante / sin embargo).',
+                    '4. Anbefaling med objektspronomen, kondisjonalis og subjuntivo + personlig avslutning.',
+                  ],
+                  phraseBank: [
+                    '¡Hola, Sofía! Te escribo todavía emocionada después de...',
+                    'Antes de visitar aquella exposición, yo nunca había pensado que...',
+                    'Lo que más me impactó fue ver cómo...',
+                    'Te recomiendo que no te pierdas...',
+                    'Si algún día viajáramos juntas a México o a Madrid, me encantaría...',
+                    '¿Qué obra de arte o canción te ha hecho reflexionar últimamente? ¡Un abrazo!',
+                  ],
+                  checklist: [
+                    {
+                      criterion: 'Innhold og oppgaveløsning',
+                      detail: 'Jeg skildrer en konkret kunst- eller kulturopplevelse og reflekterer over betydningen innenfor 220–320 ord.',
+                    },
+                    {
+                      criterion: 'Struktur og sammenheng',
+                      detail: 'Teksten har levende, personlig og konsekvent uformell tone med gode overganger.',
+                    },
+                    {
+                      criterion: 'Ordforråd og variasjon',
+                      detail: 'Jeg kombinerer engasjerende personlig språk med presise ord om kunst, følelser og samfunn.',
+                    },
+                    {
+                      criterion: 'Språklig korrekthet',
+                      detail: 'Jeg bruker pluskvamperfektum, preteritum, imperfektum, objektspronomen, kondisjonalis og subjuntivo riktig.',
+                    },
+                  ],
+                  models: [
+                    {
+                      grade: 'Grunnleggende eksempel (utdrag)',
+                      text: '¡Hola, Sofía! Ayer fui a un museo muy grande en Madrid y vi el Guernica de Picasso. Es enorme y muy triste, pero me gustó mucho. También vimos arte en la calle. ¡Tienes que ir!',
+                      comment: 'Hyggelig og direkte, men altfor kort og mangler refleksjon, pluskvamperfektum og subjuntivo.',
+                    },
+                    {
+                      grade: 'Utdypet eksempel – uformelt reisebrev (full lengde)',
+                      text: '¡Hola, Sofía! ¿Qué tal estás? Espero que todo te vaya genial esta semana. Te escribo todavía impresionada después de nuestro viaje escolar a Madrid, porque ayer viví una de las experiencias culturales más intensas que recuerdo.\n\nAntes de entrar en el Museo Reina Sofía, te confieso que nunca había sentido demasiada curiosidad por la pintura histórica; cuando era más pequeña pensaba que los museos eran sitios silenciosos y algo lejanos. Sin embargo, en cuanto me detuve delante del «Guernica» de Picasso, todo cambió. Lo más impactante no fue solamente el enorme tamaño del lienzo, sino la expresión de dolor en cada rostro y el silencio absoluto de la sala. Nuestra profesora nos explicó cómo el cuadro denunciaba el bombardeo de 1937, y por primera vez sentí que una obra del pasado hablaba directamente del presente.\n\nPor la tarde paseamos por el barrio de Lavapiés y descubrimos murales urbanos llenos de color sobre la igualdad y el cuidado del planeta. Me fascinó ver cómo el arte sale también a la calle para dialogar con los vecinos. Te recomiendo muchísimo que visites tanto el museo como el barrio si vuelves pronto a Madrid. Si pudiéramos organizar un viaje cultural juntas el año que viene, me encantaría conocer también la Casa Azul de Frida Kahlo en Ciudad de México. Ojalá sigamos descubriendo obras que nos hagan pensar. ¿Cuál es la última exposición o película que te ha marcado?\n\n¡Un abrazo fuerte!\nMaja',
+                      grammarHighlights: [
+                        { category: 'Pluskvamperfektum & Imperfektum', examples: 'había sentido / era, pensaba, eran, denunciaba, hablaba' },
+                        { category: 'Preteritum & Objektspronomen', examples: 'viví, me detuve, cambió, explicó, descubrimos / te escribo, te recomiendo' },
+                        { category: 'Kondisjonalis & Subjuntivo', examples: 'pudiéramos -> me encantaría / te recomiendo que visites, ojalá sigamos, nos hagan pensar' },
+                      ],
+                      comment:
+                        'Full eksamenslengde (239 ord): personlig og varmt reisebrev i sikker tú-stil med rik refleksjon og full B1–B2-grammatikk.',
+                    },
+                  ],
+                },
+              ],
+            },
+            oralTask: {
+              prompt: 'Snakk om kunstens rolle i samfunnet og kulturuttrykk fra Spania og Latin-Amerika.',
+              questions: [
+                {
+                  es: '¿Crees que el arte debe ser solamente estético o también expresar opiniones políticas y sociales?',
+                  no: 'Mener du at kunst bare bør være estetisk, eller også uttrykke politiske og sosiale meninger?',
+                  tipEs:
+                    'Pienso que el arte puede ser ambas cosas, pero muchas obras históricas como el Guernica o los murales mexicanos son tan importantes precisamente porque nos hacen reflexionar sobre la sociedad.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Qué opinas del arte urbano y los murales en las ciudades actuales?',
+                  no: 'Hva mener du om gatekunst og veggmalerier i dagens byer?',
+                  tipEs:
+                    'Cuando se hacen con respeto y calidad, los murales dan vida a los barrios y acercan la cultura a personas que normalmente no visitan museos.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Conoces algún artista, músico o cineasta del mundo hispanohablante cuya obra te parezca interesante? ¿Por qué?',
+                  no: 'Kjenner du en kunstner, musiker eller filmskaper fra den spansktalende verden som du synes er interessant? Hvorfor?',
+                  tipEs:
+                    'Me interesa mucho Frida Kahlo porque usaba colores y símbolos personales para hablar de la identidad, el dolor y la fuerza de las mujeres.',
                   audioSrc: null,
                 },
               ],

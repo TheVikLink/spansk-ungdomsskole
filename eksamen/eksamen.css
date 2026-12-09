@@ -29,6 +29,27 @@ body {
   font: 1.02rem/1.55 system-ui, -apple-system, sans-serif;
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 0.45rem;
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 0.75rem;
+  top: 0.75rem;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .brand-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -511,6 +532,7 @@ h3 {
   border-radius: 0.5rem;
   font-size: 0.95rem;
   margin: 0;
+  white-space: pre-line;
 }
 
 .compass-highlights {
@@ -527,6 +549,14 @@ h3 {
   padding: 0.95rem 1.1rem;
   margin: 0.75rem 0 1rem;
   line-height: 1.65;
+}
+
+.reading-passage p {
+  margin: 0;
+}
+
+.reading-passage p + p {
+  margin-top: 0.75rem;
 }
 
 .quiz-question {
@@ -623,6 +653,81 @@ h3 {
 
 .cloze-passage-body {
   line-height: 1.95;
+}
+
+.genre-choice-panel {
+  margin: 0.75rem 0 1rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.genre-choice-label {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.genre-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .genre-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.genre-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.65rem;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.genre-choice-btn small {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.genre-choice-btn strong {
+  font-size: 0.98rem;
+}
+
+.genre-choice-btn span {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.genre-choice-btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #fffbeb;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.genre-choice-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.writing-part-badge {
+  display: inline-block;
+  margin-bottom: 0.35rem;
 }
 
 .cloze-blank-btn {

@@ -18,6 +18,7 @@ test.describe('Main-app grammar cloze passage mode (A2/B1)', () => {
 
     await expect(page.locator('#grammarTopicGrid [data-topic-id="indicativoVsSubjuntivo"]')).toHaveCount(0);
     await expect(page.locator('#grammarTopicGrid [data-start-cloze-topic="porPara"]')).toBeVisible();
+    await expect(page.locator('#grammarTopicGrid [data-start-cloze-topic="neutralLo"]')).toBeVisible();
     await expect(page.locator('#grammarTopicGrid [data-start-cloze-topic="articles"]')).toHaveCount(0);
 
     await page.locator('#grammarTopicGrid [data-start-cloze-topic="objectPronouns"]').click();
@@ -29,7 +30,7 @@ test.describe('Main-app grammar cloze passage mode (A2/B1)', () => {
     await expect(page.locator('#grammarSettings')).toBeVisible();
     await expect(page.locator('.nav-bar')).toBeVisible();
 
-    // Switch to VGS III (B1) -> all 3 new B1 topics + multi-passage objectPronouns cloze are visible
+    // Switch to VGS III (B1) -> all B1 topics + multi-paragraph B1 cloze passages are visible
     await page.evaluate(() => setPracticeLevel('vgs3'));
     await expect(page.locator('#grammarTopicGrid [data-topic-id="indicativoVsSubjuntivo"]')).toBeVisible();
     await expect(page.locator('#grammarTopicGrid [data-topic-id="pasivaSeImpersonal"]')).toBeVisible();
@@ -37,6 +38,7 @@ test.describe('Main-app grammar cloze passage mode (A2/B1)', () => {
 
     await page.locator('#grammarTopicGrid [data-start-cloze-topic="indicativoVsSubjuntivo"]').click();
     await expect(page.locator('.grammar-cloze-passage')).toBeVisible();
+    await expect(page.locator('.grammar-cloze-passage .grammar-cloze-body')).toHaveCount(2);
     await expect(page.locator('[data-cloze-blank="1"]')).toHaveText('[1] ___');
 
     // No grammarTag spoiler visible before answering
@@ -61,7 +63,7 @@ test.describe('Main-app grammar cloze passage mode (A2/B1)', () => {
     await expect(page.locator('[data-cloze-blank="2"]')).toHaveClass(/is-correct/);
     await expect(page.locator('[data-cloze-blank="2"]')).toContainText('✓ sea');
     await expect(q2Card.locator('.grammar-cloze-feedback')).toContainText('Riktig!');
-    await expect(page.locator('.grammar-cloze-score')).toContainText('1 av 6 riktige');
+    await expect(page.locator('.grammar-cloze-score')).toContainText('1 av 8 riktige');
 
     // Skill progress recorded in spansk123_learningProgress_v1
     const recorded = await page.evaluate(() => {
@@ -77,7 +79,9 @@ test.describe('Main-app grammar cloze passage mode (A2/B1)', () => {
     await page.locator('[data-cloze-question="4"]').getByRole('button', { name: 'hace', exact: true }).click();
     await page.locator('[data-cloze-question="5"]').getByRole('button', { name: 'construya', exact: true }).click();
     await page.locator('[data-cloze-question="6"]').getByRole('button', { name: 'será', exact: true }).click();
-    await expect(page.locator('.grammar-cloze-score')).toContainText('5 av 6 riktige (6 av 6 besvart)');
+    await page.locator('[data-cloze-question="7"]').getByRole('button', { name: 'apoyen', exact: true }).click();
+    await page.locator('[data-cloze-question="8"]').getByRole('button', { name: 'podrá', exact: true }).click();
+    await expect(page.locator('.grammar-cloze-score')).toContainText('7 av 8 riktige (8 av 8 besvart)');
   });
 
   test('renders cloze passage cleanly at 390px mobile width without horizontal overflow', async ({ page }) => {

@@ -1,5 +1,7 @@
 # Salgsstrategi og Go-To-Market-plan – Spansk på 1-2-3
 
+> **Historisk strategiutkast (erstattet 9. desember 2026):** Gjeldende kommersiell linje følger [`laerer-forst-kampanje-2026-12.md`](laerer-forst-kampanje-2026-12.md) og eierbeslutningene av 9. desember 2026: den åpne øvingsappen og Eksamensverkstedet forblir gratis uten konto, `Undervisningspakken (3 490 kr)` selges ikke lenger som eget produkt (alle 46 timer inngår i Skolepakke med Feide), fornyelsesprisen er differensiert (`4 995 kr` inntil 50 spanskelever / `7 900 kr` over 50), priser oppgis uten mva. så lenge Oversikt AS er under 50 000 kr-grensen, og påloggingsfrie løsninger omtales som «null elevdata på server» (ikke «krever ikke godkjenning», ettersom skoleeier godkjenner verktøy lokalt).
+
 Dato: 24. november 2026
 Leverandør: Oversikt AS (org.nr. 930 687 758)
 Kontaktperson: Ole Henrik Vik (olevik91@gmail.com)

@@ -206,9 +206,11 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
   let vgs2ListeningCount = 0;
   let vgs3ListeningCount = 0;
 
+  const expectedSetCounts = { 'vgs-1': 3, 'vgs-2': 3, 'vgs-3': 5 };
+
   for (const vgsId of ['vgs-1', 'vgs-2', 'vgs-3']) {
     const sets = data.tracks[vgsId]?.sets;
-    assert.equal(sets.length, 3, `expected 3 exam sets for ${vgsId}`);
+    assert.equal(sets.length, expectedSetCounts[vgsId], `expected ${expectedSetCounts[vgsId]} exam sets for ${vgsId}`);
     for (const set of sets) {
       if (set.listeningTask) {
         listeningTasksCount += 1;
@@ -223,12 +225,22 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
           await access(diskPath, constants.R_OK);
         }
       }
-      assert.equal(set.readingTask.questions.length, 5);
+      const readingWords = countWords(set.readingTask.text);
+      if (vgsId === 'vgs-3') {
+        assert.equal(set.readingTask.questions.length, 6, `expected 6 reading questions for ${set.id}`);
+        assert.ok(readingWords >= 260, `expected vgs-3:${set.id} reading text >= 260 words, got ${readingWords}`);
+      } else {
+        assert.equal(set.readingTask.questions.length, 5, `expected 5 reading questions for ${set.id}`);
+      }
       assert.ok(set.languageTask.questions.length >= 5);
 
       if (vgsId === 'vgs-2' || vgsId === 'vgs-3') {
         const clozeMatches = String(set.languageTask.clozeText || '').match(/\[\[\d+\]\]/g) || [];
-        assert.ok(clozeMatches.length >= 8, `expected >= 8 cloze gaps in ${vgsId}:${set.id}`);
+        const clozeWords = countWords(set.languageTask.clozeText);
+        assert.ok(clozeMatches.length >= 10, `expected >= 10 cloze gaps in ${vgsId}:${set.id}`);
+        if (vgsId === 'vgs-3') {
+          assert.ok(clozeWords >= 140, `expected longer vgs-3 cloze text (>= 140w) in ${set.id}, got ${clozeWords}`);
+        }
         assert.equal(
           clozeMatches.length,
           set.languageTask.questions.length,
@@ -242,34 +254,48 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
         }
       }
 
-      assert.ok(set.writingTask.targetMin < set.writingTask.targetMax);
-      assert.equal(set.writingTask.checklist.length, 4, `expected 4 UDIR criteria in ${vgsId}:${set.id}`);
-      for (const item of set.writingTask.checklist) {
-        assert.ok(item && typeof item.criterion === 'string' && item.criterion.length > 0);
-        assert.ok(item && typeof item.detail === 'string' && item.detail.length > 0);
+      const verifyWritingModels = (label, writingBlock, minTop, maxTop = Infinity) => {
+        assert.equal(writingBlock.checklist.length, 4, `expected 4 UDIR criteria in ${label}`);
+        for (const item of writingBlock.checklist) {
+          assert.ok(item && typeof item.criterion === 'string' && item.criterion.length > 0);
+          assert.ok(item && typeof item.detail === 'string' && item.detail.length > 0);
+        }
+        assert.ok(writingBlock.models.length >= 2, `expected >= 2 models in ${label}`);
+        for (const m of writingBlock.models) {
+          const commentWordMatch = String(m.comment || '').match(/(\d+)\s+ord\b/);
+          if (commentWordMatch) {
+            assert.equal(
+              countWords(m.text),
+              Number(commentWordMatch[1]),
+              `expected ${label} model comment word count (${commentWordMatch[1]}) to match actual (${countWords(m.text)})`,
+            );
+          }
+        }
+        const topWords = countWords(writingBlock.models[writingBlock.models.length - 1].text);
+        assert.ok(topWords >= minTop && topWords <= maxTop, `expected ${label} top model in ${minTop}..${maxTop} words, got ${topWords}`);
+      };
+
+      if (vgsId === 'vgs-2') {
+        assert.ok(set.shortWritingTask, `expected Del 2A shortWritingTask in vgs-2:${set.id}`);
+        assert.equal(set.shortWritingTask.targetMin, 60);
+        assert.equal(set.shortWritingTask.targetMax, 100);
+        verifyWritingModels(`vgs-2:${set.id}:short`, set.shortWritingTask, 60, 100);
       }
 
-      assert.ok(set.writingTask.models.length >= 2);
-      for (const m of set.writingTask.models) {
-        const commentWordMatch = String(m.comment || '').match(/(\d+)\s+ord\b/);
-        if (commentWordMatch) {
-          assert.equal(
-            countWords(m.text),
-            Number(commentWordMatch[1]),
-            `expected ${vgsId}:${set.id} model comment word count (${commentWordMatch[1]}) to match actual (${countWords(m.text)})`,
-          );
-        }
-      }
-      const topModel = set.writingTask.models[set.writingTask.models.length - 1];
-      const topWords = countWords(topModel.text);
+      assert.ok(set.writingTask.targetMin < set.writingTask.targetMax);
       if (vgsId === 'vgs-1') {
-        assert.ok(topWords >= 120, `expected vgs-1:${set.id} top model >= 120 words, got ${topWords}`);
+        verifyWritingModels(`vgs-1:${set.id}`, set.writingTask, 120);
       } else if (vgsId === 'vgs-2') {
         assert.ok(set.writingTask.targetMax <= 200, `expected vgs-2:${set.id} targetMax <= 200`);
-        assert.ok(topWords >= 150 && topWords <= 205, `expected vgs-2:${set.id} top model 150..205 words, got ${topWords}`);
+        verifyWritingModels(`vgs-2:${set.id}`, set.writingTask, 150, 205);
       } else {
         assert.ok(set.writingTask.targetMin >= 220, `expected vgs-3:${set.id} targetMin >= 220`);
-        assert.ok(topWords >= 220, `expected vgs-3:${set.id} top model >= 220 words, got ${topWords}`);
+        verifyWritingModels(`vgs-3:${set.id}`, set.writingTask, 220, 325);
+        assert.ok(Array.isArray(set.writingTask.genreChoices) && set.writingTask.genreChoices.length === 2, `expected formell/uformell genreChoices in vgs-3:${set.id}`);
+        assert.deepEqual(Array.from(set.writingTask.genreChoices, (g) => g.id), ['formell', 'uformell']);
+        for (const choice of set.writingTask.genreChoices) {
+          verifyWritingModels(`vgs-3:${set.id}:${choice.id}`, choice, 220, 325);
+        }
       }
       assert.ok(set.oralTask.questions.length >= 2);
     }
@@ -284,10 +310,25 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
     assert.equal(vgs2Titles.has(s.readingTask.textTitle), false, `vgs-3:${s.id} must not share readingTask title with vgs-2`);
   }
 
+  // VGS II covers condicional simple, objektspronomen, nøytralt lo, and fixed friendly message phrases without requiring subjuntivo grammar drills
+  for (const s of data.tracks['vgs-2'].sets) {
+    const tags = new Set(s.languageTask.questions.map((q) => q.grammarTag));
+    assert.equal(tags.has('Kondisjonalis'), true, `expected Kondisjonalis in vgs-2:${s.id} Del 1B`);
+    assert.equal(tags.has('Objektspronomen'), true, `expected Objektspronomen in vgs-2:${s.id} Del 1B`);
+    assert.equal(tags.has('Nøytralt lo'), true, `expected Nøytralt lo in vgs-2:${s.id} Del 1B`);
+    const shortSerialized = JSON.stringify(s.shortWritingTask).toLowerCase();
+    assert.equal(shortSerialized.includes('espero que estés bien'), true, `expected fixed friendly phrase in vgs-2:${s.id} Del 2A`);
+  }
+
   const vgs2Serialized = JSON.stringify(data.tracks['vgs-2']).toLowerCase();
-  assert.equal(vgs2Serialized.includes('subjuntivo'), false, 'vgs-2 must not mention subjuntivo');
+  assert.equal(vgs2Serialized.includes('subjuntivo'), false, 'vgs-2 must not mention subjuntivo grammar drills');
   assert.equal(vgs2Serialized.includes('pluscuamperfecto'), false, 'vgs-2 must not mention pluscuamperfecto');
   assert.equal(vgs2Serialized.includes('pluskvamperfektum'), false, 'vgs-2 must not mention pluskvamperfektum');
+
+  // VGS III includes new democracy/politics and art/culture sets
+  const vgs3Ids = data.tracks['vgs-3'].sets.map((s) => s.id);
+  assert.equal(vgs3Ids.includes('vgs3-demokrati-politikk'), true, 'expected democracy & politics set in vgs-3');
+  assert.equal(vgs3Ids.includes('vgs3-kunst-samfunn'), true, 'expected art & culture set in vgs-3');
 
   const vgs3Serialized = JSON.stringify(data.tracks['vgs-3']).toLowerCase();
   assert.equal(vgs3Serialized.includes('pluscuamperfecto'), true, 'vgs-3 must cover pluscuamperfecto');
@@ -370,6 +411,18 @@ test('new exam, teacher, undervisning and sales files forbid middle dot U+00B7, 
     assert.equal(content.includes('eks. mva.'), false, `eks. mva. forbidden in ${file}`);
     assert.equal(content.includes('inntil 6 klasser'), false, `inntil 6 klasser forbidden in ${file}`);
   }
+
+  const indexHtml = await readFile('index.html', 'utf8');
+  assert.match(indexHtml, /^<!DOCTYPE html>\s*<html lang="nb">/u, 'index.html must declare lang="nb"');
+
+  const eksamenHtml = await readFile('eksamen/index.html', 'utf8');
+  assert.match(eksamenHtml, /<a class="skip-link no-print" href="#mainContent">Hopp til hovedinnhold<\/a>/u);
+  assert.match(eksamenHtml, /<main id="mainContent">/u);
+
+  const laererText = await readFile('laerer/index.html', 'utf8');
+  assert.equal(laererText.includes('¡Qué bien!'), false, 'laerer/index.html must not mention ¡Qué bien!');
+  assert.equal(laererText.includes('¡Vale!'), false, 'laerer/index.html must not mention ¡Vale!');
+  assert.ok(laererText.includes('Amigos') && laererText.includes('Spansk 8–10'), 'laerer/index.html should list current LK20 textbooks');
 });
 
 test('buildVercelPublic stages eksamen and laerer static directories including QR scripts', async () => {

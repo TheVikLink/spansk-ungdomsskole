@@ -360,8 +360,7 @@ ${studentListening}
 </section>
 <section id="steg-4"><h2>4. Snakk i par (15 min)</h2><p>Du får Samtalekort A eller Samtalekort B av læreren. Hold kortet skjult for partneren din, still spørsmål på spansk og lytt til svaret. Bytt roller når dere er ferdige.</p></section>
 <section id="steg-5"><h2>5. Hent fram ordene igjen (5 min)</h2><p>Legg bort kortene. Si én ny setning med to av ordene. La partneren stille et spørsmål. Neste spansktime kan du åpne spansk123.no i samme nettleser og bruke «Repeter gloser» på Start – fremgangen lagres automatisk lokalt på enheten, uten konto.</p></section>
-<script src="../writing.js" defer></script>
-<script src="../analytics.js" defer></script>`;
+<script src="../writing.js" defer></script>`;
   save(id + '/elev.html', document(`${lesson.title} (Elevside)`, '../time.css', studentBody, 'role-student'));
 
   const schoolActivityId = lesson.category ? `vocabulary.${id}.v1` : 'vocabulary.all.v1';
@@ -466,7 +465,7 @@ save('index.html', document('Undervisningstimer i spansk', 'time.css', `<div cla
 <li>46 utskrivbare elevark og A4-samtalekort (PDF) med Tavlemodus</li>
 <li>Koblet direkte til smart repetisjon og digital leksetildeling i Spansk på 1-2-3</li>
 </ul>
-<p class="package-price"><strong>Fire prøvetimer er åpne for alle.</strong> Alle 46 undervisningstimer inngår i <a href="../school">Skolepakke med Feide (4 995 kr første år, deretter 7 900 kr per år, ingen mva. tilkommer)</a>. De 42 låste timene låses opp med skolens skolekode (eller prøvekode) i feltet nedenfor, uten elevkontoer.</p>
+<p class="package-price"><strong>Fire prøvetimer er åpne for alle.</strong> Alle 46 undervisningstimer inngår i <a href="../school">Skolepakke med Feide (4 995 kr første år, deretter 4 995 kr per år for små skoler inntil 50 spanskelever eller 7 900 kr per år for større skoler, uten mva.)</a>. De 42 låste timene låses opp med skolens skolekode (eller prøvekode) i feltet nedenfor, uten elevkontoer.</p>
 <div class="package-actions">
 <a class="btn-primary" href="wordkeys-recognizable/index.html">Prøv gratis time nå</a>
 <a class="btn-secondary" href="../school">Se Skolepakke med Feide</a>

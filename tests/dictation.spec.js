@@ -14,7 +14,7 @@ test.describe('lyttehistorier og fortellingsbasert diktat', () => {
     expect(Object.fromEntries(stories.map(story => [story.id, story.fullAudio]))).toEqual({
       'carmen-madrid-a0': 'Hola soy Carmen.mp3',
       'mateo-puebla-a0': 'Me llamo Mateo y viv.mp3',
-      'ines-valparaiso-a1': 'Hola soy Inés.mp3',
+      'ines-valparaiso-a1': 'Hola soy Inés.mp3',
       'diego-cartagena-a1': 'Diego de Cartagena.mp3'
     });
     const dictationAudio = await page.evaluate(() => DICTATION_STORIES.map(story => story.fullAudio));

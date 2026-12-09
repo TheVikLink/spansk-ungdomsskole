@@ -127,7 +127,7 @@ function renderSchoolInfoHtml(query) {
         <li>Alle 46 ferdige 45-minutters undervisningstimer med lyd, elevark og A/B-samtalekort (PDF) inkludert (låses opp med skolens skolekode)</li>
         <li>Minimal datainnsamling: skrivesvar rettes i minnet og lagres aldri; lokal smart repetisjon på forsiden lagres bare på enheten med JSON-sikkerhetskopi</li>
       </ul>
-      <p><strong>Pris: 4 995 kr første år</strong> (introduksjonspris per skole, deretter 7 900 kr per år; ingen mva. tilkommer da Oversikt AS ikke er mva-registrert). Kommune- eller fylkespakke: <strong>19 900 kr per år</strong> for inntil 5 skoler. Vil du prøve gratis uten innlogging først? Se <a href="/laerer/">lærersiden</a> for smart repetisjon, Kapittel-QR og Eksamensverkstedet.</p>
+      <p><strong>Pris: 4 995 kr første år</strong> (introduksjonspris per skole, deretter 4 995 kr per år for små skoler inntil 50 spanskelever eller 7 900 kr per år for større skoler). Kommune- eller fylkespakke: <strong>19 900 kr per år</strong> for inntil 5 skoler (3 900 kr per ekstra skole). Prisene er oppgitt uten mva. (ingen mva. faktureres så lenge Oversikt AS er under beløpsgrensen på 50 000 kr; ved eventuell senere mva-registrering tilkommer 25 % mva., som offentlige skoler og godkjente friskoler får kompensert). Vil du prøve gratis uten innlogging først? Se <a href="/laerer/">lærersiden</a> for smart repetisjon, Kapittel-QR og Eksamensverkstedet.</p>
       <div class="package-actions">
         <a class="btn-primary" href="${mailtoHref}">Bestill 15-minutters demo eller DBA-pakke</a>
         <a class="btn-secondary" href="/undervisning/">Prøv 4 gratis undervisningstimer</a>

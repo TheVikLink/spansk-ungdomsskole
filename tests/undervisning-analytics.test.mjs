@@ -125,7 +125,7 @@ test('preserves Vercel Web Analytics payload shape for license_activate, pdf_dow
 
   const cleanAudio = clone(beforeSend({
     type: 'event',
-    url: 'https://www.spansk123.no/undervisning/jul-spania-chile/elev.html?elev=abc',
+    url: 'https://www.spansk123.no/undervisning/jul-spania-chile/index.html?laerer=1',
     payload: {
       name: 'audio_play',
       data: { lesson: 'jul-spania-chile', file: 'dialog.mp3', userAgent: 'drop' },
@@ -133,7 +133,7 @@ test('preserves Vercel Web Analytics payload shape for license_activate, pdf_dow
   }));
   assert.deepEqual(cleanAudio, {
     type: 'event',
-    url: 'https://www.spansk123.no/undervisning/jul-spania-chile/elev.html',
+    url: 'https://www.spansk123.no/undervisning/jul-spania-chile/index.html',
     payload: {
       name: 'audio_play',
       data: { lesson: 'jul-spania-chile', file: 'dialog.mp3' },
@@ -160,7 +160,7 @@ test('supports legacy top-level event shape when payload is absent', () => {
 test('drops unknown events, invalid fields, and blocked private routes', () => {
   const { beforeSend } = createHarness();
 
-  for (const blockedPath of ['/school', '/school?activity=1', '/auth/callback', '/api/session']) {
+  for (const blockedPath of ['/school', '/school?activity=1', '/auth/callback', '/api/session', '/undervisning/tall/elev.html', '/undervisning/tall/elev.html?laerer=1']) {
     assert.equal(
       beforeSend({
         type: 'pageview',
@@ -190,4 +190,19 @@ test('drops unknown events, invalid fields, and blocked private routes', () => {
   ]) {
     assert.equal(beforeSend(invalidEvent), null);
   }
+});
+
+test('never injects Vercel analytics script on student lesson elev.html pages', () => {
+  const { appendedScripts, beforeSend } = createHarness({
+    url: 'https://www.spansk123.no/undervisning/tall/elev.html?elev=SP123E.abc',
+  });
+  assert.equal(appendedScripts.length, 0);
+  assert.equal(
+    beforeSend({
+      type: 'event',
+      url: 'https://www.spansk123.no/undervisning/tall/elev.html',
+      payload: { name: 'audio_play', data: { lesson: 'tall', file: 'dialog.mp3' } },
+    }),
+    null
+  );
 });

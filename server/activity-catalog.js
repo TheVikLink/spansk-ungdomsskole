@@ -240,7 +240,7 @@ const VERB_ACTIVITY_SPECS = [
   { id: 'verbs.vgs.indefinido.v1', title: 'Verb (A2–B1) – Preteritum (indefinido)', filter: isAllVerbs, tense: 'indefinido', label: 'preteritum (indefinido)' },
   { id: 'verbs.vgs.imperfecto.v1', title: 'Verb (A2) – Imperfektum (imperfecto)', filter: isUpToA2Verb, tense: 'imperfecto', label: 'imperfektum (imperfecto)' },
   { id: 'verbs.vgs.futuro-simple.v1', title: 'Verb (B1) – Fremtid (futuro simple)', filter: isAllVerbs, tense: 'futuroSimple', label: 'fremtid (futuro simple)' },
-  { id: 'verbs.vgs.condicional.v1', title: 'Verb (B1) – Kondisjonalis', filter: isAllVerbs, tense: 'condicional', label: 'kondisjonalis' },
+  { id: 'verbs.vgs.condicional.v1', title: 'Verb (A2–B1) – Kondisjonalis', filter: isAllVerbs, tense: 'condicional', label: 'kondisjonalis' },
   { id: 'verbs.vgs.imperativo-afirmativo.v1', title: 'Verb (B1) – Imperativ (bekreftende)', filter: isAllVerbs, tense: 'imperativoAfirmativo', label: 'bekreftende imperativ' },
   { id: 'verbs.vgs.imperativo-negativo.v1', title: 'Verb (B1) – Imperativ (nektende)', filter: isAllVerbs, tense: 'imperativoNegativo', label: 'nektende imperativ' },
   { id: 'verbs.vgs.subjuntivo.v1', title: 'Verb (B1) – Presens konjunktiv (subjuntivo)', filter: isAllVerbs, tense: 'subjuntivo', label: 'presens konjunktiv (subjuntivo)' },

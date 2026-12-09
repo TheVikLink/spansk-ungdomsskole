@@ -27,8 +27,8 @@
     </header>
     <section class="package-hero" aria-labelledby="analyticsOverviewTitle">
       <h2 id="analyticsOverviewTitle">Hva som måles på offentlige sider</h2>
-      <p>På de offentlige sidene på <strong>spansk123.no</strong> (øvingsappen på forsiden og undervisningsoppleggene under <code>/undervisning/</code>) bruker vi Vercel Web Analytics for å få en overordnet oversikt over antall besøkende og hvilke undervisningsopplegg som blir brukt.</p>
-      <p>På undervisningssidene måler vi i tillegg tre helt anonyme brukshendelser:</p>
+      <p>På portalen og lærersidene under <code>/undervisning/</code> (<code>index.html</code> og <code>&lt;tema&gt;/index.html</code>), samt eventuelt på forsiden (<code>/</code>) i bygg med eksplisitt aktivert besøksstatistikk, bruker vi Vercel Web Analytics for å få en overordnet oversikt over hvilke undervisningsopplegg som blir brukt. Elevsidene under <code>/undervisning/&lt;tema&gt;/elev.html</code>, <code>/eksamen/</code>, <code>/laerer/</code> og <code>/school</code> er helt uten besøksanalyse.</p>
+      <p>På lærersidene under <code>/undervisning/</code> måler vi i tillegg tre helt anonyme brukshendelser:</p>
       <ul class="package-highlights">
         <li><strong>PDF-nedlasting:</strong> Hvilket tema og dokument som åpnes når en besøkende klikker på en PDF-lenke til elevark eller samtalekort.</li>
         <li><strong>Lydavspilling:</strong> Første gang en lyttedialog startes på en undervisningsside (kun tema og lydfilnavn).</li>
@@ -37,7 +37,7 @@
     </section>
     <section>
       <h2>Hva vi aldri sender til statistikken</h2>
-      <p>Vi sender aldri elevsvar, navn, e-postadresser, lokal øvingsfremgang, lydopptak, rå skolekoder, elevkoder eller innhold fra det innloggede skoleområdet (<code>/school</code>) til statistikken.</p>
+      <p>Vi sender aldri elevsvar, navn, e-postadresser, lokal øvingsfremgang, lydopptak, rå skolekoder, elevkoder eller innhold fra elevsidene (<code>/undervisning/&lt;tema&gt;/elev.html</code>) eller det innloggede skoleområdet (<code>/school</code>) til statistikken.</p>
       <p>Alle nettadresseparametere (som kode-, elev- eller kampanjeparametere) og fragmenter fjernes før innsending. Vi bruker ingen statistikk-cookies og ingen sporing på tvers av nettsteder.</p>
     </section>
     <section>

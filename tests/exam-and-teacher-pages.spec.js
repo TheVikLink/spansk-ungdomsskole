@@ -130,6 +130,7 @@ for (const viewport of [
 
       await page.getByRole('button', { name: 'VGS Spansk II', exact: true }).click();
       await expect(page.getByRole('heading', { name: /VGS Spansk II: Skriftlig og muntlig eksamen/ })).toBeVisible();
+      expect(await page.locator('#workshopRoot').innerText()).not.toMatch(/\b(?:null|undefined)\b/);
       await expect(page.locator('#section-lytting')).toHaveCount(0);
       await expect(page.locator('#section-sprak .cloze-passage')).toBeVisible();
       await expect(page.locator('#section-sprak')).not.toContainText('[Imperfektum]');
@@ -138,6 +139,15 @@ for (const viewport of [
       await expect(vgs2Blank1Opt).toBeFocused();
       await expect(page.locator('#section-sprak button[data-cloze-blank="1"]')).toHaveText(/\[1\] [✓✗] /);
       await expect(page.locator('#section-sprak .quiz-feedback').first()).toContainText('[Imperfektum]');
+
+      await expect(page.locator('#section-kortskriving')).toBeVisible();
+      const vgs2Short = page.locator('#vgsShortWritingTextarea');
+      await expect(vgs2Short).toBeVisible();
+      await vgs2Short.fill('¡Hola, Mateo! Gracias por escribirme. Espero que estés bien.');
+      await expect(page.locator('#vgsShortWordCounterBar')).toContainText('Antall ord: 9');
+      const vgs2ShortOver = Array.from({ length: 105 }, (_, i) => `hola${i}`).join(' ');
+      await vgs2Short.fill(vgs2ShortOver);
+      await expect(page.locator('#vgsShortWordCounterBar')).toHaveClass(/over-range/);
 
       await expect(page.locator('#vgsWritingAccentHint')).toBeVisible();
       const vgs2Writing = page.locator('#vgsWritingTextarea');
@@ -153,12 +163,36 @@ for (const viewport of [
 
       await page.getByRole('button', { name: 'VGS Spansk III', exact: true }).click();
       await expect(page.getByRole('heading', { name: /VGS Spansk III: Eksamenstrener/ })).toBeVisible();
+      await expect(page.locator('.topic-selector-grid .topic-card-btn')).toHaveCount(5);
       await expect(page.locator('#section-lytting')).toContainText('Spania (es-ES)');
       await expect(page.locator('#section-lytting')).toContainText('Prøvemodus');
       await expect(page.locator('#section-sprak .cloze-passage')).toBeVisible();
+      await expect(page.locator('#section-lesing .reading-passage p')).toHaveCount(3);
       const vgs3Blank1Opt = page.locator('#section-sprak .quiz-question').first().locator('.quiz-option-btn').first();
       await vgs3Blank1Opt.click();
+      await expect(vgs3Blank1Opt).toBeFocused();
       await expect(page.locator('#section-sprak button[data-cloze-blank="1"]')).toHaveText(/\[1\] [✓✗] /);
+
+      // Verify interactive formell / uformell genre toggle and new democracy & art sets
+      const uformellBtn = page.locator('#section-skriving [data-writing-genre="uformell"]');
+      await expect(uformellBtn).toBeVisible();
+      await uformellBtn.click();
+      await expect(uformellBtn).toHaveAttribute('aria-pressed', 'true');
+      await expect(uformellBtn).toBeFocused();
+      await page.locator('#vgsWritingTextarea').fill('¡Hola a todos! Mi reflexión uformell.');
+      await page.locator('#section-skriving [data-writing-genre="formell"]').click();
+      await expect(page.locator('#vgsWritingTextarea')).toHaveValue('');
+      await page.locator('#section-skriving [data-writing-genre="uformell"]').click();
+      await expect(page.locator('#vgsWritingTextarea')).toHaveValue('¡Hola a todos! Mi reflexión uformell.');
+
+      await page.getByRole('button', { name: /Sett 4: Demokrati/ }).click();
+      await expect(page.locator('#section-lesing')).toContainText('La juventud y la democracia');
+      await expect(page.locator('#section-lesing .quiz-question')).toHaveCount(6);
+      await page.getByRole('button', { name: /Sett 5: Kunst og kultur/ }).click();
+      await expect(page.locator('#section-lesing')).toContainText('Guernica');
+      await expect(page.locator('#section-sprak .cloze-passage-body')).toHaveCount(2);
+      expect(await page.locator('#workshopRoot').innerText()).not.toMatch(/\b(?:null|undefined)\b/);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
       await page.locator('.rule-banner .vgs-tense-cta button').click();
 
       // 3. Utvidede tider (gerundium, preteritum, pluskvamperfektum og konjunktiv)

@@ -126,7 +126,11 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
       if (typeof beforeSend !== 'function') return { missing: true };
       const cleanPageview = beforeSend({
         type: 'pageview',
-        url: `${window.location.origin}/undervisning/tall/elev.html?elev=SP123E.secret&fbclid=abc#hash`,
+        url: `${window.location.origin}/undervisning/tall/index.html?kode=SP123-SECRET&fbclid=abc#hash`,
+      });
+      const blockedStudentPage = beforeSend({
+        type: 'pageview',
+        url: `${window.location.origin}/undervisning/tall/elev.html?elev=SP123E.secret`,
       });
       const blockedSchool = beforeSend({
         type: 'pageview',
@@ -134,7 +138,7 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
       });
       const blockedCustom = beforeSend({
         type: 'event',
-        url: `${window.location.origin}/undervisning/tall/elev.html`,
+        url: `${window.location.origin}/undervisning/tall/index.html`,
         payload: {
           name: 'student_answer',
           data: { text: 'hemmelig' },
@@ -158,19 +162,20 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
       });
       const cleanAudioPayloadEvent = beforeSend({
         type: 'event',
-        url: `${window.location.origin}/undervisning/tall/elev.html?elev=secret`,
+        url: `${window.location.origin}/undervisning/tall/index.html?laerer=1`,
         payload: {
           name: 'audio_play',
           data: { lesson: 'tall', file: 'dialog.mp3', extra: 'drop-me' },
         },
       });
-      return { cleanPageview, blockedSchool, blockedCustom, cleanLicensePayloadEvent, cleanPdfPayloadEvent, cleanAudioPayloadEvent };
+      return { cleanPageview, blockedStudentPage, blockedSchool, blockedCustom, cleanLicensePayloadEvent, cleanPdfPayloadEvent, cleanAudioPayloadEvent };
     });
 
     expect(beforeSendCheck.missing).toBeFalsy();
-    expect(beforeSendCheck.cleanPageview?.url).toMatch(/\/undervisning\/tall\/elev\.html$/u);
+    expect(beforeSendCheck.cleanPageview?.url).toMatch(/\/undervisning\/tall\/index\.html$/u);
     expect(beforeSendCheck.cleanPageview?.url).not.toContain('?');
     expect(beforeSendCheck.cleanPageview?.url).not.toContain('#');
+    expect(beforeSendCheck.blockedStudentPage).toBeNull();
     expect(beforeSendCheck.blockedSchool).toBeNull();
     expect(beforeSendCheck.blockedCustom).toBeNull();
     expect(beforeSendCheck.cleanLicensePayloadEvent).toEqual({
@@ -185,7 +190,7 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
     });
     expect(beforeSendCheck.cleanAudioPayloadEvent).toEqual({
       type: 'event',
-      url: expect.stringMatching(/\/undervisning\/tall\/elev\.html$/u),
+      url: expect.stringMatching(/\/undervisning\/tall\/index\.html$/u),
       payload: { name: 'audio_play', data: { lesson: 'tall', file: 'dialog.mp3' } },
     });
 
@@ -204,7 +209,6 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
       { name: 'pdf_download', data: { lesson: 'tall', file: 'partnerkort-a.pdf' } },
     ]);
 
-    await page.goto(`${server.url}/undervisning/tall/elev.html`);
     const audioBasename = await page.evaluate(() => {
       const audio = document.querySelector('audio');
       if (!audio) return '';
@@ -225,6 +229,16 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
     expect(audioEvents).toEqual([
       { name: 'audio_play', data: { lesson: 'tall', file: audioBasename } },
     ]);
+
+    await page.goto(`${server.url}/undervisning/tall/elev.html`);
+    const studentVaState = await page.evaluate(() => ({
+      hasAnalyticsScript: Boolean(document.querySelector('script[src*="analytics.js"], script[src*="/_vercel/insights/"]')),
+      vaType: typeof window.va,
+    }));
+    expect(studentVaState).toEqual({
+      hasAnalyticsScript: false,
+      vaType: 'undefined',
+    });
 
     await page.goto(`${server.url}/undervisning/`);
     await page.locator('#licenseCodeInput').fill('SPANSK2026');

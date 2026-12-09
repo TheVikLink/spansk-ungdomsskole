@@ -1,7 +1,9 @@
 # Lærervideo på 90 sekunder: Slik virker Spansk på 1-2-3
 
-Dato: 6. desember 2026  
-Målgruppe: Spansklærere på 8.–10. trinn og VGS (Spansk I og II)  
+Dato: 6. desember 2026 (oppdatert 9. desember 2026)
+
+Målgruppe: Spansklærere på 8.–10. trinn og VGS (Spansk I, II og III)
+
 Formål: Forklare kjerneløftet bak Spansk på 1-2-3: automatisk repetisjon av gloser, verbbøying og grammatikk som elevene holder på å glemme, på tvers av kapitler og fra 8. til 9. og 10. trinn (og VGS), uten konto og uten ekstra planlegging for læreren.
 
 ---
@@ -18,7 +20,7 @@ Formål: Forklare kjerneløftet bak Spansk på 1-2-3: automatisk repetisjon av g
 - **Skjerm:** 1920x1080 med **115–125 % zoom** i nettleseren, slik at tekst og knapper er lettleste også på mobil.
 - **Bilde og lyd:** Bruk Loom eller QuickTime med et lite webkamera-vindu nederst i hjørnet og ren mikrofon. Snakk i vanlig kollegatone, uten salgsstemme.
 - **Teksting:** De fleste ser video i Facebook-grupper uten lyd på mobilen. Legg alltid inn undertekster før publisering (ferdig WebVTT-mal står under).
-- **Faktasjekk og tekstregler:** Vis og nevn kun det som faktisk ligger i verktøyet (823 standardgloser hvorav 591 for ungdomsskolen og 232 for VGS A2–B1, 827 godkjente enkeltordopptak, 50 verb i 12 tider, 20 grammatikktemaer, 8 korte innføringsleksjoner, 86 ferdigheter i Kunnskapskartet, 62 uttaleopptak, 9 naturlige lyttehistorier, QR-verktøy for egne kapitler, Eksamensverkstedet og 46 ferdige undervisningstimer). Følg tekstreglene i `.agents/skills/spansk123-salg/SKILL.md` (ingen påstander om målt læringseffekt, ingen mva-forbehold eller klassebegrensning, og vanlig tegnsetting uten midtpunkt U+00B7).
+- **Faktasjekk og tekstregler:** Vis og nevn kun det som faktisk ligger i verktøyet (1 227 standardgloser og uttrykk hvorav 591 for ungdomsskolen og 636 for VGS A2–B1, 1 231 godkjente enkeltordopptak, 78 verb i 13 tider, 24 grammatikktemaer med 15 luketekster, 8 korte innføringsleksjoner, 91 ferdigheter i Kunnskapskartet, 62 uttaleopptak, 9 naturlige lyttehistorier, QR-verktøy for egne kapitler, Eksamensverkstedet og 46 ferdige undervisningstimer). Følg tekstreglene i `.agents/skills/spansk123-salg/SKILL.md` (ingen påstander om målt læringseffekt, ingen feilaktige påstander om at skoleeier aldri trenger å vurdere verktøyet, ingen mva-forbehold eller klassebegrensning, og vanlig tegnsetting uten midtpunkt U+00B7).
 
 ---
 
@@ -32,17 +34,17 @@ Formål: Forklare kjerneløftet bak Spansk på 1-2-3: automatisk repetisjon av g
 ### 0:20–0:50 | Ferdig øvingsbank som kan gis i lekse og brukes så mye eleven vil
 - **Skjerm og handling:** Bytt til fane 2 (`/?demo=laerer`). Vis kort at øvingen dekker gloser, verb og grammatikk. Skriv ett spansk eller norsk svar, vis aksenthjelp og tilbakemelding (inkludert flertydige godkjente svar), klikk på lydknappen for å vise tydelig spansk uttale, og åpne `Mitt nivå` (Kunnskapskartet) kort.
 - **Replikk:**
-  > «Appen er allerede ferdig fylt med 591 kvalitetssikrede gloser for ungdomsskolen, 232 ekstra for VGS, 50 verb i tolv tider, 20 grammatikktemaer og korte innføringsleksjoner. Du kan gi det i lekse, og elevene kan øve så mye de vil uten konto. I stedet for bare å trykke på fire alternativer, skriver eleven svaret selv begge veier med tydelig spansk uttale. Systemet henter automatisk tilbake stoffet fra 8. trinn i 9. og 10. akkurat før det glemmes.»
+  > «Appen er allerede ferdig fylt med 591 kvalitetssikrede gloser for ungdomsskolen, 636 ekstra for VGS, 78 verb i tretten tider, 24 grammatikktemaer og korte innføringsleksjoner. Du kan gi det i lekse, og elevene kan øve så mye de vil uten konto. I stedet for bare å trykke på fire alternativer, skriver eleven svaret selv begge veier med tydelig spansk uttale. Systemet henter automatisk tilbake stoffet fra 8. trinn i 9. og 10. akkurat før det glemmes.»
 
 ### 0:50–1:12 | Egen lærebok, Eksamensverkstedet og ferdige timer
 - **Skjerm og handling:** Bytt til fane 3 (`/laerer/#kapittel-qr`). Trykk `Fyll inn eksempel` og vis QR-koden som dukker opp på ett klikk. Bytt raskt til fane 4 (`/eksamen/?spor=10-trinn`) og scroll forbi Svarløft-eksemplene (eventuelt et 3-sekunders glimt av Tavlemodus i `/undervisning/jul-spania-chile/`).
 - **Replikk:**
-  > «Du trenger heller ikke bytte lærebok. På tjue sekunder kan du lime inn egne gloser fra *¡Qué bien!, Gente, ¡Vale!* eller *NDLA* og få en QR-kode opp på tavla. I tillegg ligger hele Eksamensverkstedet for 10. trinn og VGS åpent, pluss 46 ferdige 45-minutters timer.»
+  > «Du trenger heller ikke bytte lærebok. På tjue sekunder kan du lime inn egne gloser fra *Amigos, Gente, Spansk 8–10, Encuentros, Pasos* eller *NDLA* og få en QR-kode opp på tavla. I tillegg ligger hele Eksamensverkstedet for 10. trinn og VGS åpent, pluss 46 ferdige 45-minutters timer.»
 
 ### 1:12–1:30 | Lavterskel utfordring til kolleger
 - **Skjerm og handling:** Gå tilbake til toppen av `/laerer/` eller bli stående på QR-visningen mens du ser i kameraet.
 - **Replikk:**
-  > «Prøv det som lekse eller de siste fem minuttene av én time denne uka. Ingen innlogging, ingen reklame og ingen personvernskjemaer. Lenken ligger under, og jeg hører veldig gjerne hva som funker eller mangler for klassen din.»
+  > «Prøv det som lekse eller de siste fem minuttene av én time denne uka. Ingen innlogging, ingen reklame og ingen elevdata på server. Lenken ligger under, og jeg hører veldig gjerne hva som funker eller mangler for klassen din.»
 
 ---
 
@@ -66,8 +68,8 @@ Spansk på 1-2-3 automatiserer repetisjonen for deg,
 både for gloser, verbbøying og grammatikk.
 
 00:20.000 --> 00:28.500
-Alt ligger klart: 591 ungdomsskolegloser, 232 for VGS,
-50 verb i tolv tider, 20 grammatikktemaer og innføringsleksjoner.
+Alt ligger klart: 591 ungdomsskolegloser, 636 for VGS,
+78 verb i tretten tider, 24 grammatikktemaer og innføringsleksjoner.
 
 00:28.500 --> 00:36.500
 Du kan gi det i lekse uten konto,
@@ -87,7 +89,7 @@ samt 46 ferdige 45-minutters undervisningstimer.
 
 01:06.000 --> 01:17.000
 Prøv det som lekse eller de siste fem minuttene av én time.
-Ingen innlogging, ingen reklame og ingen personvernskjemaer.
+Ingen innlogging, ingen reklame og ingen elevdata på server.
 
 01:17.000 --> 01:26.000
 Lenken ligger under, og jeg hører veldig gjerne
@@ -114,7 +116,7 @@ Når videoen og `.vtt`-filen er lagt i `laerer/`, er HTML-plassholderen i `laere
 > Elevene pugger til gloseprøve på fredag, og to uker senere er det borte. Og mye fra 8. trinn må læres på nytt i 9. og 10. Det krever enormt mye planlegging å holde alt levende på tvers av kapitler og trinn.
 >
 > Jeg er spansklærer og har laget en kort video på 90 sekunder som viser hvordan **Spansk på 1-2-3** løser dette automatisk for deg, helt uten elevkonto:
-> - **Ferdig øvingsbank med smart repetisjon (SM-2):** 823 kvalitetssikrede gloser (591 for 8.–10. trinn og 232 for VGS A2–B1) med tydelig spansk uttale, 50 verb i 12 tider, 20 grammatikktemaer og 8 korte innføringsleksjoner.
+> - **Ferdig øvingsbank med smart repetisjon (SM-2):** 1 227 kvalitetssikrede gloser og uttrykk (591 for 8.–10. trinn og 636 for VGS A2–B1) med tydelig spansk uttale, 78 verb i 13 tider, 24 grammatikktemaer og 8 korte innføringsleksjoner.
 > - **Mer effektivt enn gloseprøver:** Du kan gi det i lekse, elevene kan øve så mye de vil, og gloser, verb og grammatikk fra 8. trinn repeteres automatisk videre i 9. og 10.
 > - **Passer til egen lærebok og eksamen:** Lag QR-økt til ditt eget kapittel på 20 sekunder, og bruk hele Eksamensverkstedet gratis for 10. trinn og VGS.
 >
@@ -130,7 +132,7 @@ Når videoen og `.vtt`-filen er lagt i `laerer/`, er HTML-plassholderen i `laere
 >
 > Nesten ingen spansklærere har et system for å repetere gloser, verbbøying og grammatikk *akkurat* før elevene glemmer det fra 8. til 9. og 10. trinn (det krever altfor mye planlegging).
 >
-> Jeg er spansklærer og har bygget **Spansk på 1-2-3** for å automatisere dette uten konto og uten reklame: ferdig øvingsbank med 823 gloser, 50 verb, 20 grammatikktemaer og tydelig spansk uttale som kan gis i lekse og holder stoffet levende på tvers av trinn, pluss QR-verktøy til egen lærebok og gratis Eksamensverksted.
+> Jeg er spansklærer og har bygget **Spansk på 1-2-3** for å automatisere dette uten konto og uten reklame: ferdig øvingsbank med 1 227 gloser, 78 verb, 24 grammatikktemaer og tydelig spansk uttale som kan gis i lekse og holder stoffet levende på tvers av trinn, pluss QR-verktøy til egen lærebok og gratis Eksamensverksted.
 >
 > Jeg spilte inn en 90-sekunders kollegavideo som viser hvordan det virker i praksis:
 > https://www.spansk123.no/laerer/#smart-repetisjon

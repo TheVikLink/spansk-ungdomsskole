@@ -282,7 +282,7 @@
     },
     {
       "id": "b1.verbs.condicional",
-      "level": "B1",
+      "level": "A2",
       "group": "Verb, tid og bøying",
       "label": "Bøye verb i kondisjonalis",
       "contentStatus": "ready",
@@ -637,6 +637,14 @@
       "level": "A2",
       "group": "Verb, tid og bøying",
       "label": "Skille mellom preteritum (indefinido) og imperfektum",
+      "contentStatus": "ready",
+      "sourceNote": "grammar-topic"
+    },
+    {
+      "id": "a2.grammar.neutral_lo",
+      "level": "A2",
+      "group": "Artikler og substantiv",
+      "label": "Bruke nøytralt lo (lo mejor, lo bueno es)",
       "contentStatus": "ready",
       "sourceNote": "grammar-topic"
     },

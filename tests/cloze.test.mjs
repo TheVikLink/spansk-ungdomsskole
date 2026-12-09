@@ -63,11 +63,12 @@ test('validateClozePassage rejects mismatched markers, duplicate options, and mi
   assert.ok(bad.errors.some((e) => e.includes('middle dot')));
 });
 
-test('all 13 A2/B1 grammar topics in index.html have deep exercises (18+ per skill) and valid clozePassages', () => {
+test('all 14 A2/B1 grammar topics in index.html have deep exercises (18+ per skill), valid clozePassages, and longer B1 passages', () => {
   const html = readFileSync('index.html', 'utf8');
   const topics = extractGrammarTopics(html);
   const a2b1Topics = Object.values(topics).filter((t) => t.level === 'A2' || t.level === 'B1');
-  assert.equal(a2b1Topics.length, 13, `expected 13 A2/B1 topics, got ${a2b1Topics.length}`);
+  assert.equal(a2b1Topics.length, 14, `expected 14 A2/B1 topics, got ${a2b1Topics.length}`);
+  assert.ok(topics.neutralLo, 'expected neutralLo A2 topic');
 
   const a2b1SkillCounts = new Map();
   let totalPassages = 0;
@@ -81,10 +82,15 @@ test('all 13 A2/B1 grammar topics in index.html have deep exercises (18+ per ski
       totalPassages += 1;
       const result = validateClozePassage(passage);
       assert.equal(result.ok, true, `Invalid cloze passage ${passage.id}: ${result.errors.join('; ')}`);
+      const wordCount = passage.clozeText.trim().split(/\s+/).filter(Boolean).length;
+      if ((passage.minLevel || topic.level) === 'B1') {
+        assert.ok(wordCount >= 100, `Expected B1 cloze passage ${passage.id} >= 100 words, got ${wordCount}`);
+        assert.ok(passage.blanks.length >= 7, `Expected B1 cloze passage ${passage.id} >= 7 blanks, got ${passage.blanks.length}`);
+      }
     }
   }
 
-  assert.ok(totalPassages >= 14, `expected at least 14 cloze passages, got ${totalPassages}`);
+  assert.ok(totalPassages >= 15, `expected at least 15 cloze passages, got ${totalPassages}`);
   for (const [skillId, count] of a2b1SkillCounts.entries()) {
     assert.ok(count >= 18, `A2/B1 skill ${skillId} has only ${count} exercises (expected >= 18)`);
   }

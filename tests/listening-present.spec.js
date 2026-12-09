@@ -13,7 +13,7 @@ test('Inés og Diego forteller i presens og har fasit som følger de nye manusen
     expect(story.transcript.split(/\s+/).length).toBeGreaterThanOrEqual(85);
     expect(story.questions).toHaveLength(3);
   }
-  expect([ines.fullAudio, diego.fullAudio]).toEqual(['Hola soy Inés.mp3', 'Diego de Cartagena.mp3']);
+  expect([ines.fullAudio, diego.fullAudio]).toEqual(['Hola soy Inés.mp3', 'Diego de Cartagena.mp3']);
   expect([ines.durationSeconds, diego.durationSeconds]).toEqual([44.41, 46.47]);
   expect(ines.transcript).toContain('Hoy estoy en la biblioteca. Leo un libro sobre animales.');
   expect(ines.transcript).toContain('el ascensor está cerrado. Por eso voy a pie.');

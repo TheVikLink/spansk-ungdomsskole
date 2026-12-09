@@ -1,22 +1,22 @@
 # Besøksstatistikk (Vercel Web Analytics)
 
-Status: oppdatert 3. desember 2026.
+Status: oppdatert 9. desember 2026.
 
 ## Formål og omfang
 
-Spansk på 1-2-3 bruker Vercels HTML-integrasjon av Web Analytics (`window.va`-kø + `/_vercel/insights/script.js`) på de offentlige flatene på `https://www.spansk123.no`:
+Spansk på 1-2-3 bruker Vercels HTML-integrasjon av Web Analytics (`window.va`-kø + `/_vercel/insights/script.js`) kun begrenset på offentlige flater på `https://www.spansk123.no`:
 
-- Øvingsappen på `/` (`index.html`)
-- Undervisningsportalen og alle 46 undervisningsoppleggene under `/undervisning/` (`undervisning/analytics.js`, lastet på `/undervisning/index.html`, `<id>/index.html` og `<id>/elev.html`)
+- Undervisningsportalen og de 46 lærersidene under `/undervisning/` (`undervisning/analytics.js`, lastet bare på `/undervisning/index.html` og `<id>/index.html`)
+- Øvingsappen på `/` (`index.html`), men **bare** når `--visitor-analytics` er eksplisitt valgt i `scripts/build-vercel-public.mjs` (ikke i standardbygg)
 
-Følgende ruter utelukkes alltid både fra lasting og `beforeSend`: `/eksamen/`, `/laerer/`, `/school`, `/auth/`, `/api/`, samt `localhost`, preview-domener og `file://`.
+Følgende ruter utelukkes alltid både fra lasting og `beforeSend`: `/undervisning/*/elev.html` (elevsider), `/eksamen/`, `/laerer/`, `/school`, `/auth/`, `/api/`, samt `localhost`, preview-domener og `file://`.
 
 ## Anonyme egendefinerte hendelser (custom events)
 
-I tillegg til anonyme sidevisninger sendes kun tre tillatte hendelser fra `/undervisning/`:
+I tillegg til anonyme sidevisninger sendes kun tre tillatte hendelser fra `/undervisning/` (portalen og lærersidene):
 
 1. `pdf_download` med `{ lesson, file }` når en `.pdf`-lenke på `/undervisning/` klikkes.
-2. `audio_play` med `{ lesson, file }` første gang et `<audio>`-element med `.mp3` spilles av på en undervisningsside eller elevside.
+2. `audio_play` med `{ lesson, file }` første gang et `<audio>`-element med `.mp3` spilles av på en lærerside under `/undervisning/`.
 3. `license_activate` med `{ type: "demo" | "school" }` ved vellykket `POST /api/license/activate`.
 
 ## Dataminimering og personvern

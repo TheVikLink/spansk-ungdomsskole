@@ -12165,6 +12165,108 @@
       "topicId": "objectPronouns",
       "topicName": "Objektspronomen",
       "level": "A2",
+      "sentence": "¡Hola, Lucía! Muchas gracias por escribir___ tan pronto.",
+      "answer": "me",
+      "options": [
+        "me",
+        "mi",
+        "te",
+        "le"
+      ],
+      "hint": "Pronomenet festes bakpå infinitiven etter «por»: escribirme («skrive til meg»).",
+      "word": null,
+      "no": "Hei, Lucía! Tusen takk for at du skrev til meg så raskt.",
+      "id": "grammar:objectPronouns:211"
+    },
+    {
+      "topicId": "objectPronouns",
+      "topicName": "Objektspronomen",
+      "level": "A2",
+      "sentence": "___ escribo este mensaje para invitarte a mi fiesta el sábado.",
+      "answer": "Te",
+      "options": [
+        "Te",
+        "Ti",
+        "Lo",
+        "Le"
+      ],
+      "hint": "«Til deg» som indirekte objekt foran det bøyde verbet heter Te: Te escribo.",
+      "word": null,
+      "no": "Jeg skriver denne meldingen til deg for å invitere deg på festen min på lørdag.",
+      "id": "grammar:objectPronouns:212"
+    },
+    {
+      "topicId": "objectPronouns",
+      "topicName": "Objektspronomen",
+      "level": "A2",
+      "sentence": "Si vas a Andalucía este verano, ___ recomiendo viajar en tren.",
+      "answer": "te",
+      "options": [
+        "te",
+        "ti",
+        "la",
+        "se"
+      ],
+      "hint": "«Jeg anbefaler deg» bruker indirekte objekt te foran verbet: te recomiendo.",
+      "word": null,
+      "no": "Hvis du drar til Andalucía i sommer, anbefaler jeg deg å reise med tog.",
+      "id": "grammar:objectPronouns:213"
+    },
+    {
+      "topicId": "objectPronouns",
+      "topicName": "Objektspronomen",
+      "level": "A2",
+      "sentence": "El Museo del Prado es famoso; el próximo mes quiero visitar___ con mi clase.",
+      "answer": "lo",
+      "options": [
+        "lo",
+        "la",
+        "le",
+        "los"
+      ],
+      "hint": "El museo er hankjønn entall, og direkte objekt festes til infinitiven: visitarlo.",
+      "word": null,
+      "no": "Prado-museet er berømt; neste måned vil jeg besøke det med klassen min.",
+      "id": "grammar:objectPronouns:214"
+    },
+    {
+      "topicId": "objectPronouns",
+      "topicName": "Objektspronomen",
+      "level": "A2",
+      "sentence": "Voy a mandar___ las fotos del viaje esta noche.",
+      "answer": "te",
+      "options": [
+        "te",
+        "ti",
+        "les",
+        "lo"
+      ],
+      "hint": "Indirekte objekt «til deg» kan festes til infinitiven: mandarte (eller foran: te voy a mandar).",
+      "word": null,
+      "no": "Jeg skal sende deg bildene fra reisen i kveld.",
+      "id": "grammar:objectPronouns:215"
+    },
+    {
+      "topicId": "objectPronouns",
+      "topicName": "Objektspronomen",
+      "level": "A2",
+      "sentence": "Esta película española es excelente; ___ recomiendo a todos mis amigos.",
+      "answer": "la",
+      "options": [
+        "la",
+        "lo",
+        "le",
+        "las"
+      ],
+      "hint": "Esta película er hunkjønn entall (hva anbefaler jeg?) -> direkte objekt la.",
+      "word": null,
+      "no": "Denne spanske filmen er kjempebra; jeg anbefaler den til alle vennene mine.",
+      "id": "grammar:objectPronouns:216"
+    },
+    {
+      "topicId": "objectPronouns",
+      "topicName": "Objektspronomen",
+      "level": "A2",
       "sentence": "¿Le explicaste el ejercicio a Lucas? Sí, ___ expliqué ayer.",
       "answer": "se lo",
       "options": [
@@ -12176,7 +12278,7 @@
       "hint": "Le + lo (el ejercicio) blir alltid se lo.",
       "word": null,
       "no": "Forklarte du øvelsen til Lucas? Ja, jeg forklarte den til ham i går.",
-      "id": "grammar:objectPronouns:211"
+      "id": "grammar:objectPronouns:217"
     },
     {
       "topicId": "objectPronouns",
@@ -12193,7 +12295,7 @@
       "hint": "Les + las (las llaves) blir se las.",
       "word": null,
       "no": "Leverte du tilbake nøklene til naboene dine? Ja, jeg leverte dem tilbake i dag.",
-      "id": "grammar:objectPronouns:212"
+      "id": "grammar:objectPronouns:218"
     },
     {
       "topicId": "objectPronouns",
@@ -12210,7 +12312,7 @@
       "hint": "Til dere (os) + esa serie (la) blir os la.",
       "word": null,
       "no": "Anbefaler du den serien til oss? Ja, jeg anbefaler den varmt til dere.",
-      "id": "grammar:objectPronouns:213"
+      "id": "grammar:objectPronouns:219"
     },
     {
       "topicId": "objectPronouns",
@@ -12227,7 +12329,7 @@
       "hint": "Indirekte objekt (te) står alltid foran direkte objekt (lo for el diccionario).",
       "word": null,
       "no": "Hvis du trenger ordboka mi, kan jeg låne deg den i morgen.",
-      "id": "grammar:objectPronouns:214"
+      "id": "grammar:objectPronouns:220"
     },
     {
       "topicId": "objectPronouns",
@@ -12244,7 +12346,7 @@
       "hint": "Les (a las familias) + la (la información) blir se la.",
       "word": null,
       "no": "Rektor har informasjonen og formidlet den til familiene.",
-      "id": "grammar:objectPronouns:215"
+      "id": "grammar:objectPronouns:221"
     },
     {
       "topicId": "objectPronouns",
@@ -12261,7 +12363,7 @@
       "hint": "La sal er hunkjønn på spansk -> te la.",
       "word": null,
       "no": "Kan du sende meg saltet, vær så snill? Klart, jeg sender det til deg med én gang.",
-      "id": "grammar:objectPronouns:216"
+      "id": "grammar:objectPronouns:222"
     },
     {
       "topicId": "objectPronouns",
@@ -12278,7 +12380,7 @@
       "hint": "Le + los (unos libros) blir se los.",
       "word": null,
       "no": "Jeg kjøpte noen bøker til fetteren min og sendte dem til ham i posten.",
-      "id": "grammar:objectPronouns:217"
+      "id": "grammar:objectPronouns:223"
     },
     {
       "topicId": "objectPronouns",
@@ -12295,7 +12397,7 @@
       "hint": "Me + la (una bicicleta) -> me la.",
       "word": null,
       "no": "Foreldrene mine lovet meg en sykkel og ga meg den til bursdagen min.",
-      "id": "grammar:objectPronouns:218"
+      "id": "grammar:objectPronouns:224"
     },
     {
       "topicId": "objectPronouns",
@@ -12312,7 +12414,7 @@
       "hint": "Le + la (la verdad) blir se la, og står foran hjelpeverbet he.",
       "word": null,
       "no": "Fortalte du sannheten til søsteren din? Nei, jeg har ikke fortalt henne den ennå.",
-      "id": "grammar:objectPronouns:219"
+      "id": "grammar:objectPronouns:225"
     },
     {
       "topicId": "objectPronouns",
@@ -12329,7 +12431,7 @@
       "hint": "Te + los (tus auriculares) blir te los.",
       "word": null,
       "no": "Kan du låne meg hodetelefonene dine? Beklager, jeg kan ikke låne deg dem i dag.",
-      "id": "grammar:objectPronouns:220"
+      "id": "grammar:objectPronouns:226"
     },
     {
       "topicId": "objectPronouns",
@@ -12346,7 +12448,7 @@
       "hint": "Nos + los (los textos) blir nos los.",
       "word": null,
       "no": "Læreren rettet tekstene våre og ga dem tilbake til oss dagen etter.",
-      "id": "grammar:objectPronouns:221"
+      "id": "grammar:objectPronouns:227"
     },
     {
       "topicId": "objectPronouns",
@@ -12363,7 +12465,7 @@
       "hint": "Festet til infinitiven blir le + lo (el paquete) til dárselo.",
       "word": null,
       "no": "Hvis du ser Elena, gi henne pakken; jeg kan ikke gi henne den i dag.",
-      "id": "grammar:objectPronouns:222"
+      "id": "grammar:objectPronouns:228"
     },
     {
       "topicId": "relativePronouns",
@@ -12380,7 +12482,7 @@
       "hint": "Bruk que når du viser tilbake til en ting som allerede er nevnt.",
       "word": null,
       "no": "Boka som jeg leser er veldig interessant.",
-      "id": "grammar:relativePronouns:223"
+      "id": "grammar:relativePronouns:229"
     },
     {
       "topicId": "relativePronouns",
@@ -12397,7 +12499,7 @@
       "hint": "Donde brukes når vi viser tilbake til et sted uten preposisjon.",
       "word": null,
       "no": "Byen der vi bor er rolig.",
-      "id": "grammar:relativePronouns:224"
+      "id": "grammar:relativePronouns:230"
     },
     {
       "topicId": "relativePronouns",
@@ -12414,7 +12516,7 @@
       "hint": "Når «det som» ikke viser til et konkret substantiv, brukes lo que.",
       "word": null,
       "no": "Jeg forstår ikke det som du sier.",
-      "id": "grammar:relativePronouns:225"
+      "id": "grammar:relativePronouns:231"
     },
     {
       "topicId": "relativePronouns",
@@ -12431,7 +12533,7 @@
       "hint": "Etter preposisjon (con) om en person brukes quien.",
       "word": null,
       "no": "Personen som jeg snakket med i går er lærer.",
-      "id": "grammar:relativePronouns:226"
+      "id": "grammar:relativePronouns:232"
     },
     {
       "topicId": "relativePronouns",
@@ -12448,7 +12550,7 @@
       "hint": "Stedet der noe skjer bruker donde.",
       "word": null,
       "no": "Det er restauranten der vi spiste paella.",
-      "id": "grammar:relativePronouns:227"
+      "id": "grammar:relativePronouns:233"
     },
     {
       "topicId": "relativePronouns",
@@ -12465,7 +12567,7 @@
       "hint": "«Det som» i starten av en setning heter Lo que.",
       "word": null,
       "no": "Det som jeg liker best med Spania er klimaet.",
-      "id": "grammar:relativePronouns:228"
+      "id": "grammar:relativePronouns:234"
     },
     {
       "topicId": "relativePronouns",
@@ -12482,7 +12584,7 @@
       "hint": "Som subjekt i en bestemmende relativsetning uten komma bruker spansk que.",
       "word": null,
       "no": "Jenta som synger på scenen er klassekameraten min.",
-      "id": "grammar:relativePronouns:229"
+      "id": "grammar:relativePronouns:235"
     },
     {
       "topicId": "relativePronouns",
@@ -12499,7 +12601,7 @@
       "hint": "Når du viser til et sted («der / hvor»), bruker du donde.",
       "word": null,
       "no": "Den videregående skolen der jeg går har et moderne laboratorium.",
-      "id": "grammar:relativePronouns:230"
+      "id": "grammar:relativePronouns:236"
     },
     {
       "topicId": "relativePronouns",
@@ -12516,7 +12618,7 @@
       "hint": "Etter preposisjonen con for personer i flertall bruker vi quienes.",
       "word": null,
       "no": "Vennene som jeg reiste til Peru med studerer medisin.",
-      "id": "grammar:relativePronouns:231"
+      "id": "grammar:relativePronouns:237"
     },
     {
       "topicId": "relativePronouns",
@@ -12533,7 +12635,7 @@
       "hint": "Etter todo («alt det som») bruker spansk alltid lo que.",
       "word": null,
       "no": "Alt det vi lærte dette semesteret vil være nyttig til eksamen.",
-      "id": "grammar:relativePronouns:232"
+      "id": "grammar:relativePronouns:238"
     },
     {
       "topicId": "relativePronouns",
@@ -12550,7 +12652,7 @@
       "hint": "El café er et sted -> bruk donde.",
       "word": null,
       "no": "Husker du kafeen der vi møttes i fjor?",
-      "id": "grammar:relativePronouns:233"
+      "id": "grammar:relativePronouns:239"
     },
     {
       "topicId": "relativePronouns",
@@ -12567,7 +12669,7 @@
       "hint": "For ting og verk («sangen som») brukes det vanlige relativpronomenet que.",
       "word": null,
       "no": "Sangen som vi hørte på i bilen var fra Chile.",
-      "id": "grammar:relativePronouns:234"
+      "id": "grammar:relativePronouns:240"
     },
     {
       "topicId": "relativePronouns",
@@ -12584,7 +12686,7 @@
       "hint": "Etter preposisjonen para om én person brukes quien.",
       "word": null,
       "no": "Læreren som jeg gjorde dette arbeidet for ga meg gode karakterer.",
-      "id": "grammar:relativePronouns:235"
+      "id": "grammar:relativePronouns:241"
     },
     {
       "topicId": "relativePronouns",
@@ -12601,7 +12703,7 @@
       "hint": "«Det som / hva» uten et konkret substantiv foran heter lo que.",
       "word": null,
       "no": "Jeg bryr meg ikke om hva de andre mener om stilen min.",
-      "id": "grammar:relativePronouns:236"
+      "id": "grammar:relativePronouns:242"
     },
     {
       "topicId": "relativePronouns",
@@ -12618,7 +12720,7 @@
       "hint": "El pueblo viser til et sted -> donde.",
       "word": null,
       "no": "Det er landsbyen der besteforeldrene mine ble født.",
-      "id": "grammar:relativePronouns:237"
+      "id": "grammar:relativePronouns:243"
     },
     {
       "topicId": "relativePronouns",
@@ -12635,7 +12737,7 @@
       "hint": "For ting (unos zapatos) brukes alltid que.",
       "word": null,
       "no": "Jeg leter etter noen sko som er behagelige å gå langt i.",
-      "id": "grammar:relativePronouns:238"
+      "id": "grammar:relativePronouns:244"
     },
     {
       "topicId": "relativePronouns",
@@ -12652,7 +12754,7 @@
       "hint": "Etter preposisjonen en om én person brukes quien.",
       "word": null,
       "no": "Hun er personen jeg stoler mest på.",
-      "id": "grammar:relativePronouns:239"
+      "id": "grammar:relativePronouns:245"
     },
     {
       "topicId": "relativePronouns",
@@ -12669,7 +12771,7 @@
       "hint": "Når setningen begynner med «Det (som) vi trenger», bruker spansk Lo que.",
       "word": null,
       "no": "Det vi trenger nå er litt hvile.",
-      "id": "grammar:relativePronouns:240"
+      "id": "grammar:relativePronouns:246"
     },
     {
       "topicId": "comparatives",
@@ -12686,7 +12788,7 @@
       "hint": "Bruk más + adjektiv + que for å uttrykke «mer ... enn».",
       "word": null,
       "no": "Madrid er større enn Oslo.",
-      "id": "grammar:comparatives:241"
+      "id": "grammar:comparatives:247"
     },
     {
       "topicId": "comparatives",
@@ -12703,7 +12805,7 @@
       "hint": "Foran et adjektiv brukes tan ... como («like ... som»).",
       "word": null,
       "no": "Denne øvelsen er like lett som den forrige.",
-      "id": "grammar:comparatives:242"
+      "id": "grammar:comparatives:248"
     },
     {
       "topicId": "comparatives",
@@ -12720,7 +12822,7 @@
       "hint": "«Bedre» heter mejor på spansk (uregelrett form).",
       "word": null,
       "no": "Uttalen din er bedre enn min.",
-      "id": "grammar:comparatives:243"
+      "id": "grammar:comparatives:249"
     },
     {
       "topicId": "comparatives",
@@ -12737,7 +12839,7 @@
       "hint": "Når superlativen følges av et verb («som jeg har sett»), bruker vi que.",
       "word": null,
       "no": "Det er den mest interessante filmen jeg har sett i år.",
-      "id": "grammar:comparatives:244"
+      "id": "grammar:comparatives:250"
     },
     {
       "topicId": "comparatives",
@@ -12754,7 +12856,7 @@
       "hint": "Etter superlativ brukes de (de + el = del) for å si «i» en gruppe eller et land.",
       "word": null,
       "no": "Denne byen er den største i landet.",
-      "id": "grammar:comparatives:245"
+      "id": "grammar:comparatives:251"
     },
     {
       "topicId": "comparatives",
@@ -12771,7 +12873,7 @@
       "hint": "Endelsen -ísima forsterker adjektivet («kjempegod»).",
       "word": null,
       "no": "Maten var kjempegod.",
-      "id": "grammar:comparatives:246"
+      "id": "grammar:comparatives:252"
     },
     {
       "topicId": "comparatives",
@@ -12788,7 +12890,7 @@
       "hint": "Komparativ av vanlige adjektiv dannes med más + adjektiv + que.",
       "word": null,
       "no": "Toget er raskere enn bussen på denne strekningen.",
-      "id": "grammar:comparatives:247"
+      "id": "grammar:comparatives:253"
     },
     {
       "topicId": "comparatives",
@@ -12805,7 +12907,7 @@
       "hint": "Foran substantivet calor (hankjønn entall) brukes tanto ... como.",
       "word": null,
       "no": "I dag er det like varmt som i går, men det blåser mer vind.",
-      "id": "grammar:comparatives:248"
+      "id": "grammar:comparatives:254"
     },
     {
       "topicId": "comparatives",
@@ -12822,7 +12924,7 @@
       "hint": "«Eldre enn» om personer uttrykkes vanligvis med uregelrett mayor que.",
       "word": null,
       "no": "Broren min er tjue år; han er eldre enn meg.",
-      "id": "grammar:comparatives:249"
+      "id": "grammar:comparatives:255"
     },
     {
       "topicId": "comparatives",
@@ -12839,7 +12941,7 @@
       "hint": "Komparativ av malo er det uregelrette ordet peor.",
       "word": null,
       "no": "Denne vinteren har vært verre enn i fjor.",
-      "id": "grammar:comparatives:250"
+      "id": "grammar:comparatives:256"
     },
     {
       "topicId": "comparatives",
@@ -12856,7 +12958,7 @@
       "hint": "Foran tall brukes más de («mer enn»).",
       "word": null,
       "no": "I klassen vår er det mer enn tjuefem elever.",
-      "id": "grammar:comparatives:251"
+      "id": "grammar:comparatives:257"
     },
     {
       "topicId": "comparatives",
@@ -12873,7 +12975,7 @@
       "hint": "Tanto samsvarsbøyes med substantivet: libros (hankjønn flertall) -> tantos.",
       "word": null,
       "no": "Kusinen min har like mange bøker som meg på rommet sitt.",
-      "id": "grammar:comparatives:252"
+      "id": "grammar:comparatives:258"
     },
     {
       "topicId": "comparatives",
@@ -12890,7 +12992,7 @@
       "hint": "«Mindre + adjektiv» dannes med menos.",
       "word": null,
       "no": "Historieprøven var mindre vanskelig enn jeg trodde.",
-      "id": "grammar:comparatives:253"
+      "id": "grammar:comparatives:259"
     },
     {
       "topicId": "comparatives",
@@ -12907,7 +13009,7 @@
       "hint": "Etter superlativ bruker spansk de (de + el = del), ikke en.",
       "word": null,
       "no": "Sofía er den mest arbeidsomme eleven på skolen.",
-      "id": "grammar:comparatives:254"
+      "id": "grammar:comparatives:260"
     },
     {
       "topicId": "comparatives",
@@ -12924,7 +13026,7 @@
       "hint": "«Yngre enn» heter menor que.",
       "word": null,
       "no": "Lillesøsteren min er ti år; hun er yngre enn meg.",
-      "id": "grammar:comparatives:255"
+      "id": "grammar:comparatives:261"
     },
     {
       "topicId": "comparatives",
@@ -12941,7 +13043,7 @@
       "hint": "Her beskrives konserten uten sammenligning -> grunnformen fantástico.",
       "word": null,
       "no": "Konserten var kjempebra; hele publikum klappet uten stans.",
-      "id": "grammar:comparatives:256"
+      "id": "grammar:comparatives:262"
     },
     {
       "topicId": "comparatives",
@@ -12958,7 +13060,7 @@
       "hint": "La paciencia er hunkjønn entall -> tanta ... como.",
       "word": null,
       "no": "Jeg har ikke like mye tålmodighet som moren min.",
-      "id": "grammar:comparatives:257"
+      "id": "grammar:comparatives:263"
     },
     {
       "topicId": "comparatives",
@@ -12975,7 +13077,7 @@
       "hint": "Absolutt superlativ av hermosa i hunkjønn flertall (las vistas) -> hermosísimas.",
       "word": null,
       "no": "Utsikten fra fjellet var utrolig vakker.",
-      "id": "grammar:comparatives:258"
+      "id": "grammar:comparatives:264"
     },
     {
       "topicId": "pastContrast",
@@ -12992,7 +13094,7 @@
       "hint": "Ayer viser til en avsluttet hendelse i går -> indefinido (fui).",
       "word": null,
       "no": "I går dro jeg på kino med vennene mine.",
-      "id": "grammar:pastContrast:259"
+      "id": "grammar:pastContrast:265"
     },
     {
       "topicId": "pastContrast",
@@ -13009,7 +13111,7 @@
       "hint": "Vane i fortiden («hver dag») krever imperfektum (jugaba).",
       "word": null,
       "no": "Da jeg var barn, lekte jeg i parken hver dag.",
-      "id": "grammar:pastContrast:260"
+      "id": "grammar:pastContrast:266"
     },
     {
       "topicId": "pastContrast",
@@ -13026,7 +13128,7 @@
       "hint": "To parallelle bakgrunnshandlinger med mientras bruker imperfektum.",
       "word": null,
       "no": "Mens jeg studerte, hørte broren min på musikk.",
-      "id": "grammar:pastContrast:261"
+      "id": "grammar:pastContrast:267"
     },
     {
       "topicId": "pastContrast",
@@ -13043,7 +13145,7 @@
       "hint": "En plutselig hendelse på et bestemt tidspunkt bruker indefinido av haber: hubo.",
       "word": null,
       "no": "Forrige lørdag skjedde det en ulykke i nærheten av stasjonen.",
-      "id": "grammar:pastContrast:262"
+      "id": "grammar:pastContrast:268"
     },
     {
       "topicId": "pastContrast",
@@ -13060,7 +13162,7 @@
       "hint": "Vær og ramme rundt handlingen beskrives med imperfektum (hacía).",
       "word": null,
       "no": "Da vi kom til stranda, skinte sola mye.",
-      "id": "grammar:pastContrast:263"
+      "id": "grammar:pastContrast:269"
     },
     {
       "topicId": "pastContrast",
@@ -13077,7 +13179,7 @@
       "hint": "De repente («plutselig») markerer et brått skifte -> indefinido (empezó).",
       "word": null,
       "no": "Plutselig begynte det å regne veldig kraftig.",
-      "id": "grammar:pastContrast:264"
+      "id": "grammar:pastContrast:270"
     },
     {
       "topicId": "pastContrast",
@@ -13094,7 +13196,7 @@
       "hint": "El año pasado er et avgrenset tidsrom i fortid -> indefinido (hicimos).",
       "word": null,
       "no": "I fjor gjorde vi en uforglemmelig reise til Valencia.",
-      "id": "grammar:pastContrast:265"
+      "id": "grammar:pastContrast:271"
     },
     {
       "topicId": "pastContrast",
@@ -13111,7 +13213,7 @@
       "hint": "Alder i fortid beskriver bakgrunn og bruker alltid imperfecto (tenía).",
       "word": null,
       "no": "Da jeg var tolv år, flyttet familien min til Bergen.",
-      "id": "grammar:pastContrast:266"
+      "id": "grammar:pastContrast:272"
     },
     {
       "topicId": "pastContrast",
@@ -13128,7 +13230,7 @@
       "hint": "En ny handling som avbryter en pågående bakgrunnshandling bruker indefinido (empezó).",
       "word": null,
       "no": "Mens vi gikk mot stasjonen, begynte det å snø.",
-      "id": "grammar:pastContrast:267"
+      "id": "grammar:pastContrast:273"
     },
     {
       "topicId": "pastContrast",
@@ -13145,7 +13247,7 @@
       "hint": "Vaner i fortid («før pleide folk å ...») bruker imperfecto (escribía).",
       "word": null,
       "no": "Før skrev folk flere brev for hånd enn nå.",
-      "id": "grammar:pastContrast:268"
+      "id": "grammar:pastContrast:274"
     },
     {
       "topicId": "pastContrast",
@@ -13162,7 +13264,7 @@
       "hint": "Plutselig, avsluttet hendelse («i går kveld gikk strømmen») -> indefinido (se fue).",
       "word": null,
       "no": "I går kveld gikk strømmen akkurat da vi lagde middag.",
-      "id": "grammar:pastContrast:269"
+      "id": "grammar:pastContrast:275"
     },
     {
       "topicId": "pastContrast",
@@ -13179,7 +13281,7 @@
       "hint": "Klokkeslett i fortid bruker alltid imperfecto av ser (Eran las nueve).",
       "word": null,
       "no": "Klokka var ni om kvelden da vi kom frem til hotellet.",
-      "id": "grammar:pastContrast:270"
+      "id": "grammar:pastContrast:276"
     },
     {
       "topicId": "pastContrast",
@@ -13196,7 +13298,7 @@
       "hint": "Konkret tidspunkt (la semana pasada) og enkelthendelse -> indefinido (vi).",
       "word": null,
       "no": "Forrige uke traff jeg en venninne på museet.",
-      "id": "grammar:pastContrast:271"
+      "id": "grammar:pastContrast:277"
     },
     {
       "topicId": "pastContrast",
@@ -13213,7 +13315,7 @@
       "hint": "Beskrivelse av hvordan et sted så ut i fortiden bruker imperfecto (era).",
       "word": null,
       "no": "Hotellet der vi sov var lite, men veldig koselig.",
-      "id": "grammar:pastContrast:272"
+      "id": "grammar:pastContrast:278"
     },
     {
       "topicId": "pastContrast",
@@ -13230,7 +13332,7 @@
       "hint": "En rekke avsluttede handlinger etter hverandre bruker indefinido (salí).",
       "word": null,
       "no": "I går våknet jeg tidlig, spiste frokost og dro ut for å løpe.",
-      "id": "grammar:pastContrast:273"
+      "id": "grammar:pastContrast:279"
     },
     {
       "topicId": "pastContrast",
@@ -13247,7 +13349,7 @@
       "hint": "Gjentatt vane i fortiden (todos los veranos) bruker imperfecto (íbamos).",
       "word": null,
       "no": "Hver sommer dro vi for å besøke besteforeldrene våre i nord.",
-      "id": "grammar:pastContrast:274"
+      "id": "grammar:pastContrast:280"
     },
     {
       "topicId": "pastContrast",
@@ -13264,7 +13366,7 @@
       "hint": "Pågående handling etter mientras bruker imperfecto (me daba).",
       "word": null,
       "no": "Telefonen ringte mens jeg tok en dusj.",
-      "id": "grammar:pastContrast:275"
+      "id": "grammar:pastContrast:281"
     },
     {
       "topicId": "pastContrast",
@@ -13281,7 +13383,7 @@
       "hint": "Bestemt årstall (en 2022) og avsluttet engangshendelse -> indefinido (viajé).",
       "word": null,
       "no": "I 2022 reiste jeg for første gang til Madrid med skolen min.",
-      "id": "grammar:pastContrast:276"
+      "id": "grammar:pastContrast:282"
     },
     {
       "topicId": "pastContrast",
@@ -13298,7 +13400,313 @@
       "hint": "Vær som bakgrunnstilstand i fortid bruker vanligvis imperfecto (hacía).",
       "word": null,
       "no": "Den dagen syklet vi ikke fordi det blåste for mye.",
-      "id": "grammar:pastContrast:277"
+      "id": "grammar:pastContrast:283"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ mejor del viaje en tren fue ver las montañas por la ventana.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Los"
+      ],
+      "hint": "Foran adjektivet «mejor» uten substantiv brukes nøytralt lo («det beste»).",
+      "word": null,
+      "no": "Det beste med togreisen var å se fjellene gjennom vinduet.",
+      "id": "grammar:neutralLo:284"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ peor de usar el móvil por la noche es que duermes mal.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Un"
+      ],
+      "hint": "«Det verste» om en situasjon heter alltid Lo peor.",
+      "word": null,
+      "no": "Det verste med å bruke mobilen om natta er at du sover dårlig.",
+      "id": "grammar:neutralLo:285"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "Para mí, ___ más importante es cuidar el medio ambiente.",
+      "answer": "lo",
+      "options": [
+        "lo",
+        "el",
+        "la",
+        "los"
+      ],
+      "hint": "«Det viktigste» uttrykkes med nøytralt lo + más importante.",
+      "word": null,
+      "no": "For meg er det viktigste å ta vare på miljøet.",
+      "id": "grammar:neutralLo:286"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ bueno es que el tren llega directamente al centro de la ciudad.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Los"
+      ],
+      "hint": "«Det gode er at...» heter Lo bueno es que...",
+      "word": null,
+      "no": "Det gode er at toget kommer rett til sentrum av byen.",
+      "id": "grammar:neutralLo:287"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ malo de volar distancias cortas es que contamina mucho.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Un"
+      ],
+      "hint": "Foran adjektivet «malo» alene brukes nøytralt Lo («det dumme / dårlige»).",
+      "word": null,
+      "no": "Det dumme med å fly korte strekninger er at det forurenser mye.",
+      "id": "grammar:neutralLo:288"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "Aquel fue ___ mejor viaje de mi vida.",
+      "answer": "el",
+      "options": [
+        "el",
+        "lo",
+        "la",
+        "los"
+      ],
+      "hint": "Her står substantivet «viaje» (hankjønn entall) rett etter mejor -> bruk el, aldri lo!",
+      "word": null,
+      "no": "Det var den beste reisen i mitt liv.",
+      "id": "grammar:neutralLo:289"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ difícil al principio fue entender a la gente cuando hablaba rápido.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Las"
+      ],
+      "hint": "«Det vanskelige» uten substantiv etter seg bruker nøytralt Lo.",
+      "word": null,
+      "no": "Det vanskelige i starten var å forstå folk når de snakket fort.",
+      "id": "grammar:neutralLo:290"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ interesante de Córdoba es su mezcla de historia y vida tranquila.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Un"
+      ],
+      "hint": "Nøytralt lo + adjektiv i hankjønn entall: Lo interesante.",
+      "word": null,
+      "no": "Det interessante med Córdoba er blandingen av historie og rolig liv.",
+      "id": "grammar:neutralLo:291"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ que más me gusta de España es la comida local.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Los"
+      ],
+      "hint": "«Det som» heter alltid lo que.",
+      "word": null,
+      "no": "Det jeg liker best med Spania, er den lokale maten.",
+      "id": "grammar:neutralLo:292"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "Esta es ___ mejor idea para ahorrar energía en el instituto.",
+      "answer": "la",
+      "options": [
+        "la",
+        "lo",
+        "el",
+        "las"
+      ],
+      "hint": "Her står substantivet «idea» (hunkjønn entall) etter mejor -> la mejor idea.",
+      "word": null,
+      "no": "Dette er den beste ideen for å spare energi på skolen.",
+      "id": "grammar:neutralLo:293"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ único que necesito para el viaje es una mochila pequeña.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Un"
+      ],
+      "hint": "«Det eneste» uttrykkes med nøytralt lo: Lo único que...",
+      "word": null,
+      "no": "Det eneste jeg trenger til reisen, er en liten ryggsekk.",
+      "id": "grammar:neutralLo:294"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "Lo ___ de trabajar el sábado es que ganas experiencia.",
+      "answer": "positivo",
+      "options": [
+        "positivo",
+        "positiva",
+        "positivos",
+        "positivas"
+      ],
+      "hint": "Etter nøytralt lo står adjektivet alltid i hankjønn entall: lo positivo.",
+      "word": null,
+      "no": "Det positive med å jobbe på lørdag er at du får erfaring.",
+      "id": "grammar:neutralLo:295"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "Lo ___ es que no tuvimos que esperar en el aeropuerto.",
+      "answer": "bueno",
+      "options": [
+        "bueno",
+        "buena",
+        "buenos",
+        "bien"
+      ],
+      "hint": "Nøytralt lo tar adjektiv i hankjønn entall: lo bueno (ikke buena eller bien).",
+      "word": null,
+      "no": "Det gode er at vi ikke trengte å vente på flyplassen.",
+      "id": "grammar:neutralLo:296"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ normal en mi barrio es ir al colegio en bicicleta.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Los"
+      ],
+      "hint": "«Det vanlige» om en skikk eller situasjon heter Lo normal.",
+      "word": null,
+      "no": "Det vanlige i nabolaget mitt er å sykle til skolen.",
+      "id": "grammar:neutralLo:297"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ increíble fue ver tantos animales en la reserva natural.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Un"
+      ],
+      "hint": "Nøytralt lo + adjektiv: Lo increíble («det utrolige»).",
+      "word": null,
+      "no": "Det utrolige var å se så mange dyr i naturreservatet.",
+      "id": "grammar:neutralLo:298"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "Lo más ___ antes de un examen es dormir bien.",
+      "answer": "importante",
+      "options": [
+        "importante",
+        "importantes",
+        "importancia",
+        "importar"
+      ],
+      "hint": "Etter lo más brukes adjektiv i entall: lo más importante.",
+      "word": null,
+      "no": "Det viktigste før en prøve er å sove godt.",
+      "id": "grammar:neutralLo:299"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "No entiendo ___ que dices cuando hablas tan rápido.",
+      "answer": "lo",
+      "options": [
+        "lo",
+        "el",
+        "la",
+        "los"
+      ],
+      "hint": "«Det (som) du sier» oversettes med lo que dices.",
+      "word": null,
+      "no": "Jeg forstår ikke det du sier når du snakker så fort.",
+      "id": "grammar:neutralLo:300"
+    },
+    {
+      "topicId": "neutralLo",
+      "topicName": "Nøytralt lo",
+      "level": "A2",
+      "sentence": "___ primero que hacemos al llegar al hotel es dejar las maletas.",
+      "answer": "Lo",
+      "options": [
+        "Lo",
+        "El",
+        "La",
+        "Los"
+      ],
+      "hint": "«Det første (som)» uttrykkes med nøytralt lo + hankjønn entall: Lo primero que.",
+      "word": null,
+      "no": "Det første vi gjør når vi kommer til hotellet, er å sette fra oss koffertene.",
+      "id": "grammar:neutralLo:301"
     },
     {
       "topicId": "subjuntivo",
@@ -13315,7 +13723,7 @@
       "hint": "Espero que utløser subjuntivo av hacer -> haga.",
       "word": null,
       "no": "Jeg håper at det blir fint vær i morgen.",
-      "id": "grammar:subjuntivo:278"
+      "id": "grammar:subjuntivo:302"
     },
     {
       "topicId": "subjuntivo",
@@ -13332,7 +13740,7 @@
       "hint": "Es importante que utløser subjuntivo (-car blir til -ques).",
       "word": null,
       "no": "Det er viktig at du øver hver dag.",
-      "id": "grammar:subjuntivo:279"
+      "id": "grammar:subjuntivo:303"
     },
     {
       "topicId": "subjuntivo",
@@ -13349,7 +13757,7 @@
       "hint": "Nektet mening (no creo que) utløser subjuntivo -> puedan.",
       "word": null,
       "no": "Jeg tror ikke at de kan komme i dag.",
-      "id": "grammar:subjuntivo:280"
+      "id": "grammar:subjuntivo:304"
     },
     {
       "topicId": "subjuntivo",
@@ -13366,7 +13774,7 @@
       "hint": "Quiero que + nytt subjekt bruker subjuntivo av venir -> vengan.",
       "word": null,
       "no": "Jeg vil at vennene mine skal komme på festen min.",
-      "id": "grammar:subjuntivo:281"
+      "id": "grammar:subjuntivo:305"
     },
     {
       "topicId": "subjuntivo",
@@ -13383,7 +13791,7 @@
       "hint": "Es necesario que utløser subjuntivo; g blir j foran a (protejamos).",
       "word": null,
       "no": "Det er nødvendig at vi beskytter miljøet.",
-      "id": "grammar:subjuntivo:282"
+      "id": "grammar:subjuntivo:306"
     },
     {
       "topicId": "subjuntivo",
@@ -13400,7 +13808,7 @@
       "hint": "Etter ojalá brukes alltid subjuntivo -> tenga.",
       "word": null,
       "no": "Forhåpentligvis har jeg mer tid til å reise i sommer.",
-      "id": "grammar:subjuntivo:283"
+      "id": "grammar:subjuntivo:307"
     },
     {
       "topicId": "subjuntivo",
@@ -13417,7 +13825,7 @@
       "hint": "Recomendar que (råd/anbefaling) utløser presente de subjuntivo -> bebas.",
       "word": null,
       "no": "Jeg anbefaler at du drikker mer vann under kampen.",
-      "id": "grammar:subjuntivo:284"
+      "id": "grammar:subjuntivo:308"
     },
     {
       "topicId": "subjuntivo",
@@ -13434,7 +13842,7 @@
       "hint": "Følelsesuttrykk (me alegro de que) utløser subjuntivo -> estés.",
       "word": null,
       "no": "Jeg er glad for at du er så fornøyd med resultatet.",
-      "id": "grammar:subjuntivo:285"
+      "id": "grammar:subjuntivo:309"
     },
     {
       "topicId": "subjuntivo",
@@ -13451,7 +13859,7 @@
       "hint": "Dudar que (tvil) krever subjuntivo av terminar -> termine.",
       "word": null,
       "no": "Jeg tviler på at møtet slutter før klokka fem.",
-      "id": "grammar:subjuntivo:286"
+      "id": "grammar:subjuntivo:310"
     },
     {
       "topicId": "subjuntivo",
@@ -13468,7 +13876,7 @@
       "hint": "Vurdering (es mejor que) utløser subjuntivo -> viajemos.",
       "word": null,
       "no": "Det er bedre at vi reiser med tog for å spare energi.",
-      "id": "grammar:subjuntivo:287"
+      "id": "grammar:subjuntivo:311"
     },
     {
       "topicId": "subjuntivo",
@@ -13485,7 +13893,7 @@
       "hint": "Pedir que (oppfordring/ønske) utløser subjuntivo av leer -> leamos.",
       "word": null,
       "no": "Læreren ber oss om at vi leser teksten høyt.",
-      "id": "grammar:subjuntivo:288"
+      "id": "grammar:subjuntivo:312"
     },
     {
       "topicId": "subjuntivo",
@@ -13502,7 +13910,7 @@
       "hint": "Para que («slik at») krever alltid subjuntivo -> entiendas.",
       "word": null,
       "no": "Jeg forklarer deg planen sakte slik at du forstår den godt.",
-      "id": "grammar:subjuntivo:289"
+      "id": "grammar:subjuntivo:313"
     },
     {
       "topicId": "subjuntivo",
@@ -13519,7 +13927,7 @@
       "hint": "Sentir que (følelse) utløser subjuntivo av poder -> puedas.",
       "word": null,
       "no": "Jeg er lei for at du ikke kan bli med oss på konserten i kveld.",
-      "id": "grammar:subjuntivo:290"
+      "id": "grammar:subjuntivo:314"
     },
     {
       "topicId": "subjuntivo",
@@ -13536,7 +13944,7 @@
       "hint": "Nektet mening (no pienso que) utløser subjuntivo av ser -> sea.",
       "word": null,
       "no": "Jeg tror ikke at den løsningen er nok for klimaet.",
-      "id": "grammar:subjuntivo:291"
+      "id": "grammar:subjuntivo:315"
     },
     {
       "topicId": "subjuntivo",
@@ -13553,7 +13961,7 @@
       "hint": "Es lógico que (vurdering) utløser subjuntivo av exigir -> exijan.",
       "word": null,
       "no": "Det er logisk at ungdom krever mer politisk deltakelse.",
-      "id": "grammar:subjuntivo:292"
+      "id": "grammar:subjuntivo:316"
     },
     {
       "topicId": "subjuntivo",
@@ -13570,7 +13978,7 @@
       "hint": "Ojalá tar alltid subjuntivo -> puedan.",
       "word": null,
       "no": "Forhåpentligvis kan besteforeldrene mine besøke oss neste vår.",
-      "id": "grammar:subjuntivo:293"
+      "id": "grammar:subjuntivo:317"
     },
     {
       "topicId": "subjuntivo",
@@ -13587,7 +13995,7 @@
       "hint": "Følelse/bekymring (me preocupa que) utløser subjuntivo av tener -> tenga.",
       "word": null,
       "no": "Det bekymrer meg at folk ikke har nok fritid.",
-      "id": "grammar:subjuntivo:294"
+      "id": "grammar:subjuntivo:318"
     },
     {
       "topicId": "subjuntivo",
@@ -13604,7 +14012,7 @@
       "hint": "Antes de que utløser alltid subjuntivo (-zar -> -ce: empiece).",
       "word": null,
       "no": "Før prøven begynner, skal vi repetere verbene sammen.",
-      "id": "grammar:subjuntivo:295"
+      "id": "grammar:subjuntivo:319"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13621,7 +14029,7 @@
       "hint": "Bruk imperfektum av haber (había) + partisipp (cenado).",
       "word": null,
       "no": "Da jeg kom hjem, hadde familien min allerede spist middag.",
-      "id": "grammar:pluscuamperfecto:296"
+      "id": "grammar:pluscuamperfecto:320"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13638,7 +14046,7 @@
       "hint": "Nosotros i pluskvamperfektum bruker habíamos + partisipp.",
       "word": null,
       "no": "Før reisen hadde vi allerede kjøpt billettene.",
-      "id": "grammar:pluscuamperfecto:297"
+      "id": "grammar:pluscuamperfecto:321"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13655,7 +14063,7 @@
       "hint": "Ver har uregelrett partisipp: visto.",
       "word": null,
       "no": "Jeg dro ikke på kino fordi jeg allerede hadde sett den filmen.",
-      "id": "grammar:pluscuamperfecto:298"
+      "id": "grammar:pluscuamperfecto:322"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13672,7 +14080,7 @@
       "hint": "Hacer har uregelrett partisipp: hecho.",
       "word": null,
       "no": "Hadde du allerede gjort leksen før du gikk ut?",
-      "id": "grammar:pluscuamperfecto:299"
+      "id": "grammar:pluscuamperfecto:323"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13689,7 +14097,7 @@
       "hint": "Los alumnos (ellos) bruker habían + leído.",
       "word": null,
       "no": "Da timen begynte, hadde elevene allerede lest teksten.",
-      "id": "grammar:pluscuamperfecto:300"
+      "id": "grammar:pluscuamperfecto:324"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13706,7 +14114,7 @@
       "hint": "Etter sa (dijo) bruker spansk había visitado («hadde besøkt»).",
       "word": null,
       "no": "Hun sa til meg at hun aldri hadde besøkt et så fint land.",
-      "id": "grammar:pluscuamperfecto:301"
+      "id": "grammar:pluscuamperfecto:325"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13723,7 +14131,7 @@
       "hint": "Handling som var avsluttet før en annen fortidshandling -> había salido.",
       "word": null,
       "no": "Da vi kom til stasjonen, hadde toget allerede gått.",
-      "id": "grammar:pluscuamperfecto:302"
+      "id": "grammar:pluscuamperfecto:326"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13740,7 +14148,7 @@
       "hint": "Escribir har uregelrett partisipp: escrito -> había escrito.",
       "word": null,
       "no": "Da jeg åpnet skriveboka, så jeg at noen hadde skrevet en lapp.",
-      "id": "grammar:pluscuamperfecto:303"
+      "id": "grammar:pluscuamperfecto:327"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13757,7 +14165,7 @@
       "hint": "Nosotros + imperfektum av haber (habíamos) + probado.",
       "word": null,
       "no": "Vi hadde aldri smakt peruansk mat før den reisen.",
-      "id": "grammar:pluscuamperfecto:304"
+      "id": "grammar:pluscuamperfecto:328"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13774,7 +14182,7 @@
       "hint": "Ellos -> habían + partisippet cerrado.",
       "word": null,
       "no": "De hadde allerede lukket døren da stormen begynte.",
-      "id": "grammar:pluscuamperfecto:305"
+      "id": "grammar:pluscuamperfecto:329"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13791,7 +14199,7 @@
       "hint": "Glemmingen skjedde før du prøvde å gå inn -> había dejado.",
       "word": null,
       "no": "Jeg kom meg ikke inn fordi jeg hadde glemt nøklene hjemme.",
-      "id": "grammar:pluscuamperfecto:306"
+      "id": "grammar:pluscuamperfecto:330"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13808,7 +14216,7 @@
       "hint": "Vosotros -> habíais + partisippet ido.",
       "word": null,
       "no": "Hadde dere allerede vært i Spania før utvekslingen?",
-      "id": "grammar:pluscuamperfecto:307"
+      "id": "grammar:pluscuamperfecto:331"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13825,7 +14233,7 @@
       "hint": "Poner har uregelrett partisipp: puesto -> había puesto.",
       "word": null,
       "no": "Jeg oppdaget at jeg ikke hadde lagt mobilen i sekken.",
-      "id": "grammar:pluscuamperfecto:308"
+      "id": "grammar:pluscuamperfecto:332"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13842,7 +14250,7 @@
       "hint": "Volver har uregelrett partisipp: vuelto -> había vuelto.",
       "word": null,
       "no": "Da jeg ringte Sofía, hadde hun allerede kommet tilbake fra ferien.",
-      "id": "grammar:pluscuamperfecto:309"
+      "id": "grammar:pluscuamperfecto:333"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13859,7 +14267,7 @@
       "hint": "Årsak før en tilstand i fortid -> habíamos caminado.",
       "word": null,
       "no": "Vi var slitne fordi vi hadde gått ti kilometer i fjellet.",
-      "id": "grammar:pluscuamperfecto:310"
+      "id": "grammar:pluscuamperfecto:334"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13876,7 +14284,7 @@
       "hint": "Resolver har uregelrett partisipp: resuelto -> habían resuelto.",
       "word": null,
       "no": "Museet stengte fordi de ennå ikke hadde løst det tekniske problemet.",
-      "id": "grammar:pluscuamperfecto:311"
+      "id": "grammar:pluscuamperfecto:335"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13893,7 +14301,7 @@
       "hint": "Decir har uregelrett partisipp: dicho -> habías dicho.",
       "word": null,
       "no": "Jeg ble veldig overrasket over det du hadde sagt til meg dagen før.",
-      "id": "grammar:pluscuamperfecto:312"
+      "id": "grammar:pluscuamperfecto:336"
     },
     {
       "topicId": "pluscuamperfecto",
@@ -13910,7 +14318,7 @@
       "hint": "Abrir har uregelrett partisipp: abierto -> había abierto.",
       "word": null,
       "no": "Da jeg kom til kafeen, hadde kelneren allerede åpnet vinduene.",
-      "id": "grammar:pluscuamperfecto:313"
+      "id": "grammar:pluscuamperfecto:337"
     },
     {
       "topicId": "serEstarB1",
@@ -13927,7 +14335,7 @@
       "hint": "Estar listo betyr «å være klar».",
       "word": null,
       "no": "Er dere klare til å dra? Toget går om fem minutter.",
-      "id": "grammar:serEstarB1:314"
+      "id": "grammar:serEstarB1:338"
     },
     {
       "topicId": "serEstarB1",
@@ -13944,7 +14352,7 @@
       "hint": "Ser listo betyr «å være smart/klok».",
       "word": null,
       "no": "Søsteren min er veldig smart: hun løser alltid oppgavene raskt.",
-      "id": "grammar:serEstarB1:315"
+      "id": "grammar:serEstarB1:339"
     },
     {
       "topicId": "serEstarB1",
@@ -13961,7 +14369,7 @@
       "hint": "Estar malo betyr «å være syk».",
       "word": null,
       "no": "I dag går jeg ikke på skolen fordi jeg er syk med feber.",
-      "id": "grammar:serEstarB1:316"
+      "id": "grammar:serEstarB1:340"
     },
     {
       "topicId": "serEstarB1",
@@ -13978,7 +14386,7 @@
       "hint": "Når noe smaker godt, brukes estar rico/rica.",
       "word": null,
       "no": "For en paella! Maten smaker veldig godt.",
-      "id": "grammar:serEstarB1:317"
+      "id": "grammar:serEstarB1:341"
     },
     {
       "topicId": "serEstarB1",
@@ -13995,7 +14403,7 @@
       "hint": "Estar verde om frukt betyr «å være umoden».",
       "word": null,
       "no": "Ikke kjøp de bananene ennå, de er umodne.",
-      "id": "grammar:serEstarB1:318"
+      "id": "grammar:serEstarB1:342"
     },
     {
       "topicId": "serEstarB1",
@@ -14012,7 +14420,7 @@
       "hint": "Når du forteller at noe finnes eller forekommer, brukes hay.",
       "word": null,
       "no": "I denne byen er det mye trafikk om morgenen.",
-      "id": "grammar:serEstarB1:319"
+      "id": "grammar:serEstarB1:343"
     },
     {
       "topicId": "serEstarB1",
@@ -14029,7 +14437,7 @@
       "hint": "Ser aburrido betyr «å være kjedelig» (egenskap ved filmen).",
       "word": null,
       "no": "Denne filmen er veldig kjedelig; jeg sovner nesten.",
-      "id": "grammar:serEstarB1:320"
+      "id": "grammar:serEstarB1:344"
     },
     {
       "topicId": "serEstarB1",
@@ -14046,7 +14454,7 @@
       "hint": "Estar aburrido betyr «å kjede seg» (midlertidig følelse).",
       "word": null,
       "no": "I dag regner det hele dagen og barna kjeder seg hjemme.",
-      "id": "grammar:serEstarB1:321"
+      "id": "grammar:serEstarB1:345"
     },
     {
       "topicId": "serEstarB1",
@@ -14063,7 +14471,7 @@
       "hint": "Når du sier hvor et arrangement finner sted, bruker spansk ser (es).",
       "word": null,
       "no": "Avslutningsfesten finner sted i hovedsalen på fredag.",
-      "id": "grammar:serEstarB1:322"
+      "id": "grammar:serEstarB1:346"
     },
     {
       "topicId": "serEstarB1",
@@ -14080,7 +14488,7 @@
       "hint": "Estar bueno/rico om mat og drikke betyr at noe smaker godt.",
       "word": null,
       "no": "Kaffen som faren min lagde smaker kjempegodt.",
-      "id": "grammar:serEstarB1:323"
+      "id": "grammar:serEstarB1:347"
     },
     {
       "topicId": "serEstarB1",
@@ -14097,7 +14505,7 @@
       "hint": "Ser bueno betyr at noe er sunt, nyttig eller av god kvalitet.",
       "word": null,
       "no": "Å spise frukt hver dag er veldig bra for helsen.",
-      "id": "grammar:serEstarB1:324"
+      "id": "grammar:serEstarB1:348"
     },
     {
       "topicId": "serEstarB1",
@@ -14114,7 +14522,7 @@
       "hint": "Ser despierto betyr «å være kvikk/skarp», mens estar despierto betyr «å være våken (ikke sove)».",
       "word": null,
       "no": "Bestefaren min er allerede åtti år, men han er veldig våken og skarp.",
-      "id": "grammar:serEstarB1:325"
+      "id": "grammar:serEstarB1:349"
     },
     {
       "topicId": "serEstarB1",
@@ -14131,7 +14539,7 @@
       "hint": "Estar despierto betyr å ikke sove (tilstand akkurat nå).",
       "word": null,
       "no": "Klokka er to på natta og jeg er fortsatt våken.",
-      "id": "grammar:serEstarB1:326"
+      "id": "grammar:serEstarB1:350"
     },
     {
       "topicId": "serEstarB1",
@@ -14148,7 +14556,7 @@
       "hint": "Estar abierto beskriver tilstanden «åpen (ikke stengt)».",
       "word": null,
       "no": "Butikken er åpen til klokka ni på lørdager.",
-      "id": "grammar:serEstarB1:327"
+      "id": "grammar:serEstarB1:351"
     },
     {
       "topicId": "serEstarB1",
@@ -14165,7 +14573,7 @@
       "hint": "Ser abierto om en person betyr «å være åpen/utadvendt» (personlighet).",
       "word": null,
       "no": "Lucía er en veldig åpen person som det er lett å bli kjent med.",
-      "id": "grammar:serEstarB1:328"
+      "id": "grammar:serEstarB1:352"
     },
     {
       "topicId": "serEstarB1",
@@ -14182,7 +14590,7 @@
       "hint": "Estar seguro betyr «å være sikker/trygg i sin sak», mens ser seguro betyr «å være trygg/sikker».",
       "word": null,
       "no": "Jeg er ikke sikker på om prøven inkluderer dette kapittelet.",
-      "id": "grammar:serEstarB1:329"
+      "id": "grammar:serEstarB1:353"
     },
     {
       "topicId": "serEstarB1",
@@ -14199,7 +14607,7 @@
       "hint": "Ser seguro om et sted eller system betyr «trygg/sikker».",
       "word": null,
       "no": "Dette nabolaget er veldig trygt selv om kvelden.",
-      "id": "grammar:serEstarB1:330"
+      "id": "grammar:serEstarB1:354"
     },
     {
       "topicId": "serEstarB1",
@@ -14216,7 +14624,7 @@
       "hint": "For plasseringen av en bestemt bygning (la biblioteca) brukes estar.",
       "word": null,
       "no": "Hvor ligger folkebiblioteket? Det ligger bak torget.",
-      "id": "grammar:serEstarB1:331"
+      "id": "grammar:serEstarB1:355"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14233,7 +14641,7 @@
       "hint": "Etter si i reelle fremtidsbetingelser bruker spansk presens (aldri futuro).",
       "word": null,
       "no": "Hvis det blir fint vær i morgen, drar vi til fjellet.",
-      "id": "grammar:siClausesIndirect:332"
+      "id": "grammar:siClausesIndirect:356"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14250,7 +14658,7 @@
       "hint": "I hovedsetningen til en reell si-setning kan vi bruke futuro (llamaré).",
       "word": null,
       "no": "Hvis jeg har tid i ettermiddag, ringer jeg deg.",
-      "id": "grammar:siClausesIndirect:333"
+      "id": "grammar:siClausesIndirect:357"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14267,7 +14675,7 @@
       "hint": "Hypotetisk betingelse (med viajaría) bruker imperfektum konjunktiv: tuviera.",
       "word": null,
       "no": "Hvis jeg hadde hatt mer penger, ville jeg reist rundt i hele Latin-Amerika.",
-      "id": "grammar:siClausesIndirect:334"
+      "id": "grammar:siClausesIndirect:358"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14284,7 +14692,7 @@
       "hint": "Etter si + tuviera/pudiera brukes kondisjonalis (-ía) i hovedsetningen.",
       "word": null,
       "no": "Hvis jeg kunne velge hvilket som helst land, ville jeg bodd i Spania ett år.",
-      "id": "grammar:siClausesIndirect:335"
+      "id": "grammar:siClausesIndirect:359"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14301,7 +14709,7 @@
       "hint": "Reell betingelse (si + presens) følges av presens eller ir a + infinitiv.",
       "word": null,
       "no": "Hvis du ikke øver til prøven, kommer du ikke til å bestå.",
-      "id": "grammar:siClausesIndirect:336"
+      "id": "grammar:siClausesIndirect:360"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14318,7 +14726,7 @@
       "hint": "Hypotetisk si-setning med recicláramos krever kondisjonalis (estaría).",
       "word": null,
       "no": "Hvis alle resirkulerte mer, ville planeten vært renere.",
-      "id": "grammar:siClausesIndirect:337"
+      "id": "grammar:siClausesIndirect:361"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14335,7 +14743,7 @@
       "hint": "Tilstand i indirekte tale etter dijo bruker imperfektum (estaba).",
       "word": null,
       "no": "Carlos sa at han var veldig sliten etter reisen.",
-      "id": "grammar:siClausesIndirect:338"
+      "id": "grammar:siClausesIndirect:362"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14352,7 +14760,7 @@
       "hint": "Når du gjengir et ja/nei-spørsmål («spurte om»), brukes si.",
       "word": null,
       "no": "Læreren spurte om vi hadde blitt ferdige med prosjektet.",
-      "id": "grammar:siClausesIndirect:339"
+      "id": "grammar:siClausesIndirect:363"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14369,7 +14777,7 @@
       "hint": "Avsluttet hendelse i fortid i indirekte tale bruker indefinido (viajó).",
       "word": null,
       "no": "Ana fortalte meg at hun sommeren før hadde reist til Colombia.",
-      "id": "grammar:siClausesIndirect:340"
+      "id": "grammar:siClausesIndirect:364"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14386,7 +14794,7 @@
       "hint": "Etter dijo forskyves presens (tengo que) til imperfektum (tenía que).",
       "word": null,
       "no": "Faren min sa til meg at jeg måtte studere mer før prøven.",
-      "id": "grammar:siClausesIndirect:341"
+      "id": "grammar:siClausesIndirect:365"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14403,7 +14811,7 @@
       "hint": "Etter forklarte/sa brukes que («at») foran et utsagn.",
       "word": null,
       "no": "Guiden forklarte at byen var over tusen år gammel.",
-      "id": "grammar:siClausesIndirect:342"
+      "id": "grammar:siClausesIndirect:366"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14420,7 +14828,7 @@
       "hint": "Fremtid i fortid (etter preguntaron) uttrykkes med kondisjonalis (nos veríamos).",
       "word": null,
       "no": "Vennene mine spurte meg hvor vi skulle møtes neste lørdag.",
-      "id": "grammar:siClausesIndirect:343"
+      "id": "grammar:siClausesIndirect:367"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14437,7 +14845,7 @@
       "hint": "Reell betingelse i fremtid bruker si + presens indikativ (hablas), aldri futuro.",
       "word": null,
       "no": "Hvis du snakker saktere, vil alle forstå deg bedre.",
-      "id": "grammar:siClausesIndirect:344"
+      "id": "grammar:siClausesIndirect:368"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14454,7 +14862,7 @@
       "hint": "Hypotetisk betingelse (type 2): si + imperfecto de subjuntivo (fuera) + kondisjonalis.",
       "word": null,
       "no": "Hvis jeg var ordfører, ville jeg bygd flere sykkelfelt.",
-      "id": "grammar:siClausesIndirect:345"
+      "id": "grammar:siClausesIndirect:369"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14471,7 +14879,7 @@
       "hint": "Uregelrett imperfecto de subjuntivo av saber (supiéramos) i hypotetisk si-setning.",
       "word": null,
       "no": "Hvis vi visste svaret, ville vi sagt det til deg med én gang.",
-      "id": "grammar:siClausesIndirect:346"
+      "id": "grammar:siClausesIndirect:370"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14488,7 +14896,7 @@
       "hint": "I reelle si-setninger kan hovedsetningen stå i imperativ (envía).",
       "word": null,
       "no": "Hvis du er i tvil om leksen, send en melding til læreren.",
-      "id": "grammar:siClausesIndirect:347"
+      "id": "grammar:siClausesIndirect:371"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14505,7 +14913,7 @@
       "hint": "Etter si + imperfecto de subjuntivo står hovedsetningen i kondisjonalis (usaría).",
       "word": null,
       "no": "Hvis kollektivtransport var gratis, ville færre brukt bilen.",
-      "id": "grammar:siClausesIndirect:348"
+      "id": "grammar:siClausesIndirect:372"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14522,7 +14930,7 @@
       "hint": "Reell betingelse: si + presens (cogemos) + futuro (llegaremos).",
       "word": null,
       "no": "Hvis vi tar åttebussen, kommer vi frem i tide.",
-      "id": "grammar:siClausesIndirect:349"
+      "id": "grammar:siClausesIndirect:373"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14539,7 +14947,7 @@
       "hint": "Hypotetisk spørsmål med si + ganaras krever kondisjonalis (harías).",
       "word": null,
       "no": "Hva ville du gjort hvis du vant et stipend for å studere i Chile?",
-      "id": "grammar:siClausesIndirect:350"
+      "id": "grammar:siClausesIndirect:374"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14556,7 +14964,7 @@
       "hint": "Kondisjonalis dormiría krever si + imperfecto de subjuntivo (pasara).",
       "word": null,
       "no": "Hvis hun tilbrakte færre timer foran skjermen, ville hun sovet bedre.",
-      "id": "grammar:siClausesIndirect:351"
+      "id": "grammar:siClausesIndirect:375"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14573,7 +14981,7 @@
       "hint": "Reell betingelse med imperativ (avísanos) -> si + presens (necesitáis).",
       "word": null,
       "no": "Hvis dere trenger hjelp med flyttingen, gi oss beskjed denne uka.",
-      "id": "grammar:siClausesIndirect:352"
+      "id": "grammar:siClausesIndirect:376"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14590,7 +14998,7 @@
       "hint": "Hypotetisk si-setning: imperfecto de subjuntivo av poder -> pudiera.",
       "word": null,
       "no": "Hvis jeg kunne snakke fem språk, ville jeg jobbet som tolk.",
-      "id": "grammar:siClausesIndirect:353"
+      "id": "grammar:siClausesIndirect:377"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14607,7 +15015,7 @@
       "hint": "Reell betingelse i fremtid: si + presens (llueve) -> futuro (organizaremos).",
       "word": null,
       "no": "Hvis det regner mye på lørdag, arrangerer vi turneringen i gymsalen.",
-      "id": "grammar:siClausesIndirect:354"
+      "id": "grammar:siClausesIndirect:378"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14624,7 +15032,7 @@
       "hint": "Kondisjonalis reducirían krever si + imperfecto de subjuntivo (invirtieran).",
       "word": null,
       "no": "Hvis landene investerte mer i solenergi, ville de redusert utslippene.",
-      "id": "grammar:siClausesIndirect:355"
+      "id": "grammar:siClausesIndirect:379"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14641,7 +15049,7 @@
       "hint": "Etter dijo forskyves presens (trabaja) til imperfektum (trabajaba).",
       "word": null,
       "no": "Marta sa at hun jobbet i et teknologiselskap siden mai.",
-      "id": "grammar:siClausesIndirect:356"
+      "id": "grammar:siClausesIndirect:380"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14658,7 +15066,7 @@
       "hint": "Oppfordring/råd i fortid (recomendó que) utløser imperfecto de subjuntivo (durmiera).",
       "word": null,
       "no": "Legen anbefalte meg å sove minst åtte timer.",
-      "id": "grammar:siClausesIndirect:357"
+      "id": "grammar:siClausesIndirect:381"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14675,7 +15083,7 @@
       "hint": "Ja/nei-spørsmål og valgspørsmål i indirekte tale innledes med si («om»).",
       "word": null,
       "no": "De spurte meg om jeg foretrakk å studere i Madrid eller Valencia.",
-      "id": "grammar:siClausesIndirect:358"
+      "id": "grammar:siClausesIndirect:382"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14692,7 +15100,7 @@
       "hint": "Presens perfektum (he respondido) forskyves til pluskvamperfektum (había respondido) etter aseguró.",
       "word": null,
       "no": "Pedro forsikret om at han allerede hadde svart på alle viktige e-poster.",
-      "id": "grammar:siClausesIndirect:359"
+      "id": "grammar:siClausesIndirect:383"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14709,7 +15117,7 @@
       "hint": "Et imperativ (¡sed puntuales!) i indirekte tale etter dijo blir til imperfecto de subjuntivo (fuéramos).",
       "word": null,
       "no": "Treneren sa til oss at vi skulle møte presis til kampen.",
-      "id": "grammar:siClausesIndirect:360"
+      "id": "grammar:siClausesIndirect:384"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14726,7 +15134,7 @@
       "hint": "Bakgrunn i indirekte tale etter contaron -> imperfecto (había).",
       "word": null,
       "no": "Besteforeldrene mine fortalte at det ikke fantes mobiltelefoner i ungdommen deres.",
-      "id": "grammar:siClausesIndirect:361"
+      "id": "grammar:siClausesIndirect:385"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14743,7 +15151,7 @@
       "hint": "Løfte om fremtid etter fortidsverb (prometió) bruker kondisjonalis (ayudaría).",
       "word": null,
       "no": "Diego lovet meg at han skulle hjelpe meg med presentasjonen på mandag.",
-      "id": "grammar:siClausesIndirect:362"
+      "id": "grammar:siClausesIndirect:386"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14760,7 +15168,7 @@
       "hint": "Spørreordet i indirekte spørsmål beholder skriftlig aksent: qué.",
       "word": null,
       "no": "Journalisten spurte hva naboene mente om den nye parken.",
-      "id": "grammar:siClausesIndirect:363"
+      "id": "grammar:siClausesIndirect:387"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14777,7 +15185,7 @@
       "hint": "Etter comentó forskyves perfektum (he vivido) til pluskvamperfektum (había vivido).",
       "word": null,
       "no": "Elena kommenterte at hun aldri hadde opplevd en så kald vinter.",
-      "id": "grammar:siClausesIndirect:364"
+      "id": "grammar:siClausesIndirect:388"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14794,7 +15202,7 @@
       "hint": "Pedir que i fortid (pidió que) krever imperfecto de subjuntivo (cerrara).",
       "word": null,
       "no": "Moren min ba meg om å lukke vinduet før jeg gikk ut.",
-      "id": "grammar:siClausesIndirect:365"
+      "id": "grammar:siClausesIndirect:389"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14811,7 +15219,7 @@
       "hint": "Generell opplysning gjengitt etter explicaron -> imperfektum (era).",
       "word": null,
       "no": "De forklarte oss at museet var gratis den første søndagen i måneden.",
-      "id": "grammar:siClausesIndirect:366"
+      "id": "grammar:siClausesIndirect:390"
     },
     {
       "topicId": "siClausesIndirect",
@@ -14828,7 +15236,7 @@
       "hint": "Fremtid (empezarán) etter fortidsverbet anunció forskyves til kondisjonalis (empezarían).",
       "word": null,
       "no": "Rektor kunngjorde at undervisningen ville begynne mandagen etter.",
-      "id": "grammar:siClausesIndirect:367"
+      "id": "grammar:siClausesIndirect:391"
     },
     {
       "topicId": "discourseConnectors",
@@ -14845,7 +15253,7 @@
       "hint": "«Likevel / imidlertid» heter sin embargo.",
       "word": null,
       "no": "Jeg liker å bo i byen; likevel foretrekker jeg å tilbringe sommeren på landet.",
-      "id": "grammar:discourseConnectors:368"
+      "id": "grammar:discourseConnectors:392"
     },
     {
       "topicId": "discourseConnectors",
@@ -14862,7 +15270,7 @@
       "hint": "Foran substantivet la lluvia betyr «til tross for» a pesar de.",
       "word": null,
       "no": "Til tross for regnet dro vi på utendørskonserten.",
-      "id": "grammar:discourseConnectors:369"
+      "id": "grammar:discourseConnectors:393"
     },
     {
       "topicId": "discourseConnectors",
@@ -14879,7 +15287,7 @@
       "hint": "«Derfor / følgelig» heter por lo tanto.",
       "word": null,
       "no": "Kollektivtransport er billig og raskt; derfor lar mange bilen stå hjemme.",
-      "id": "grammar:discourseConnectors:370"
+      "id": "grammar:discourseConnectors:394"
     },
     {
       "topicId": "discourseConnectors",
@@ -14896,7 +15304,7 @@
       "hint": "«Derimot» når du setter to steder opp mot hverandre heter en cambio.",
       "word": null,
       "no": "I Norge er det veldig kaldt om vinteren; i Andalucía, derimot, er klimaet mildt.",
-      "id": "grammar:discourseConnectors:371"
+      "id": "grammar:discourseConnectors:395"
     },
     {
       "topicId": "discourseConnectors",
@@ -14913,7 +15321,7 @@
       "hint": "Når du legger til et nytt positivt argument («dessuten»), bruker du además.",
       "word": null,
       "no": "Å lære språk åpner dører i arbeidslivet; dessuten hjelper det oss å bli kjent med andre kulturer.",
-      "id": "grammar:discourseConnectors:372"
+      "id": "grammar:discourseConnectors:396"
     },
     {
       "topicId": "discourseConnectors",
@@ -14930,7 +15338,7 @@
       "hint": "«Selv om» foran et bøyd verb (puede) heter aunque.",
       "word": null,
       "no": "Turisme skaper mange arbeidsplasser, selv om den også kan skape miljøproblemer.",
-      "id": "grammar:discourseConnectors:373"
+      "id": "grammar:discourseConnectors:397"
     },
     {
       "topicId": "discourseConnectors",
@@ -14947,7 +15355,7 @@
       "hint": "No obstante er et formelt B1-bindeord som betyr «likevel / ikke desto mindre».",
       "word": null,
       "no": "Prosjektet var komplisert; likevel klarte vi å bli ferdige i tide.",
-      "id": "grammar:discourseConnectors:374"
+      "id": "grammar:discourseConnectors:398"
     },
     {
       "topicId": "discourseConnectors",
@@ -14964,7 +15372,7 @@
       "hint": "«På grunn av» foran substantiv heter debido a.",
       "word": null,
       "no": "På grunn av de høye temperaturene lider mange regioner av tørke.",
-      "id": "grammar:discourseConnectors:375"
+      "id": "grammar:discourseConnectors:399"
     },
     {
       "topicId": "discourseConnectors",
@@ -14981,7 +15389,7 @@
       "hint": "For å strukturere starten på en drøfting eller tale brukes En primer lugar.",
       "word": null,
       "no": "For det første vil jeg takke alle for å delta i debatten.",
-      "id": "grammar:discourseConnectors:376"
+      "id": "grammar:discourseConnectors:400"
     },
     {
       "topicId": "discourseConnectors",
@@ -14998,7 +15406,7 @@
       "hint": "Es más forsterker og legger til et enda sterkere argument.",
       "word": null,
       "no": "Overdreven skjermbruk påvirker søvnen; dessuten/endatil reduserer den konsentrasjonen.",
-      "id": "grammar:discourseConnectors:377"
+      "id": "grammar:discourseConnectors:401"
     },
     {
       "topicId": "discourseConnectors",
@@ -15015,7 +15423,7 @@
       "hint": "Por consiguiente uttrykker følge/konsekvens («følgelig / dermed»).",
       "word": null,
       "no": "Byen investerte i ren transport; følgelig ble luftkvaliteten bedre.",
-      "id": "grammar:discourseConnectors:378"
+      "id": "grammar:discourseConnectors:402"
     },
     {
       "topicId": "discourseConnectors",
@@ -15032,7 +15440,7 @@
       "hint": "Mientras que setter to grupper eller synspunkter opp mot hverandre («mens»).",
       "word": null,
       "no": "Noen elever foretrekker å studere alene, mens andre jobber bedre i gruppe.",
-      "id": "grammar:discourseConnectors:379"
+      "id": "grammar:discourseConnectors:403"
     },
     {
       "topicId": "discourseConnectors",
@@ -15049,7 +15457,7 @@
       "hint": "Es decir brukes for å utdype eller forklare noe tydeligere («det vil si»).",
       "word": null,
       "no": "Det er et veldig nyttig språk, det vil si at det lar deg kommunisere i over tjue land.",
-      "id": "grammar:discourseConnectors:380"
+      "id": "grammar:discourseConnectors:404"
     },
     {
       "topicId": "discourseConnectors",
@@ -15066,7 +15474,7 @@
       "hint": "En conclusión brukes for å oppsummere på slutten av en drøftende tekst.",
       "word": null,
       "no": "Avslutningsvis må vi finne en balanse mellom turisme og bærekraft.",
-      "id": "grammar:discourseConnectors:381"
+      "id": "grammar:discourseConnectors:405"
     },
     {
       "topicId": "discourseConnectors",
@@ -15083,7 +15491,7 @@
       "hint": "Foran infinitiv (tener) brukes a pesar de («til tross for å»).",
       "word": null,
       "no": "Til tross for å ha lite budsjett arrangerte teamet en utrolig festival.",
-      "id": "grammar:discourseConnectors:382"
+      "id": "grammar:discourseConnectors:406"
     },
     {
       "topicId": "discourseConnectors",
@@ -15100,7 +15508,7 @@
       "hint": "Por eso viser klar årsak og virkning («derfor»).",
       "word": null,
       "no": "Hun jobbet hardt gjennom hele året; derfor fikk hun den beste karakteren.",
-      "id": "grammar:discourseConnectors:383"
+      "id": "grammar:discourseConnectors:407"
     },
     {
       "topicId": "discourseConnectors",
@@ -15117,7 +15525,7 @@
       "hint": "Por un lado (fulgt av por otro lado) er fast i balansert drøfting.",
       "word": null,
       "no": "På den ene siden lønner det seg å analysere fordelene og risikoene ved kunstig intelligens.",
-      "id": "grammar:discourseConnectors:384"
+      "id": "grammar:discourseConnectors:408"
     },
     {
       "topicId": "discourseConnectors",
@@ -15134,7 +15542,7 @@
       "hint": "Por otro lado introduserer den andre siden av en sak.",
       "word": null,
       "no": "Rapporten peker på to årsaker: mangel på investeringer og, på den andre siden, mangel på ansatte.",
-      "id": "grammar:discourseConnectors:385"
+      "id": "grammar:discourseConnectors:409"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15151,7 +15559,7 @@
       "hint": "Bekreftende creo que uttrykker overbevisning -> indikativ (es).",
       "word": null,
       "no": "Jeg tror at denne planen er veldig realistisk.",
-      "id": "grammar:indicativoVsSubjuntivo:386"
+      "id": "grammar:indicativoVsSubjuntivo:410"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15168,7 +15576,7 @@
       "hint": "Nektet no creo que uttrykker tvil -> konjunktiv (sea).",
       "word": null,
       "no": "Jeg tror ikke at denne planen er tilstrekkelig ennå.",
-      "id": "grammar:indicativoVsSubjuntivo:387"
+      "id": "grammar:indicativoVsSubjuntivo:411"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15185,7 +15593,7 @@
       "hint": "Cuando om en fremtidig handling krever alltid konjunktiv (llegue).",
       "word": null,
       "no": "Når jeg kommer hjem i kveld, skal jeg ringe deg.",
-      "id": "grammar:indicativoVsSubjuntivo:388"
+      "id": "grammar:indicativoVsSubjuntivo:412"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15202,7 +15610,7 @@
       "hint": "Cuando om en fast vane i nåtid bruker indikativ (llego).",
       "word": null,
       "no": "Når jeg kommer hjem fra skolen, spiser jeg alltid litt først.",
-      "id": "grammar:indicativoVsSubjuntivo:389"
+      "id": "grammar:indicativoVsSubjuntivo:413"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15219,7 +15627,7 @@
       "hint": "Uttrykk for sikkerhet (es evidente que) tar indikativ (está).",
       "word": null,
       "no": "Det er tydelig at klimaet endrer seg raskt.",
-      "id": "grammar:indicativoVsSubjuntivo:390"
+      "id": "grammar:indicativoVsSubjuntivo:414"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15236,7 +15644,7 @@
       "hint": "Nektet sannhet (no es verdad que) krever konjunktiv (lleguen).",
       "word": null,
       "no": "Det er ikke sant at de alltid kommer for sent.",
-      "id": "grammar:indicativoVsSubjuntivo:391"
+      "id": "grammar:indicativoVsSubjuntivo:415"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15253,7 +15661,7 @@
       "hint": "Når du leter etter noe ukjent/ønsket (busco un trabajo que ...), bruker du konjunktiv.",
       "word": null,
       "no": "Jeg leter etter en jobb som lar meg lære språk.",
-      "id": "grammar:indicativoVsSubjuntivo:392"
+      "id": "grammar:indicativoVsSubjuntivo:416"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15270,7 +15678,7 @@
       "hint": "Når tingen allerede finnes og er kjent (tengo un trabajo que ...), brukes indikativ.",
       "word": null,
       "no": "Jeg har en jobb som lar meg reise mye.",
-      "id": "grammar:indicativoVsSubjuntivo:393"
+      "id": "grammar:indicativoVsSubjuntivo:417"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15287,7 +15695,7 @@
       "hint": "Et kjent faktum akkurat nå etter aunque tar indikativ (estoy).",
       "word": null,
       "no": "Selv om jeg er sliten i dag, skal jeg gjøre ferdig rapporten.",
-      "id": "grammar:indicativoVsSubjuntivo:394"
+      "id": "grammar:indicativoVsSubjuntivo:418"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15304,7 +15712,7 @@
       "hint": "En usikker fremtidig mulighet etter aunque tar konjunktiv (llueva).",
       "word": null,
       "no": "Selv om det skulle regne i morgen, holder vi festen i bakgården.",
-      "id": "grammar:indicativoVsSubjuntivo:395"
+      "id": "grammar:indicativoVsSubjuntivo:419"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15321,7 +15729,7 @@
       "hint": "Bekreftende pienso que tar indikativ (debemos).",
       "word": null,
       "no": "Jeg mener at alle bør ta vare på fellesområdene.",
-      "id": "grammar:indicativoVsSubjuntivo:396"
+      "id": "grammar:indicativoVsSubjuntivo:420"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15338,7 +15746,7 @@
       "hint": "Nektet no me parece que utløser konjunktiv (resuelva).",
       "word": null,
       "no": "Jeg synes ikke at det tiltaket løser problemet.",
-      "id": "grammar:indicativoVsSubjuntivo:397"
+      "id": "grammar:indicativoVsSubjuntivo:421"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15355,7 +15763,7 @@
       "hint": "Tidsuttrykket en cuanto om fremtid krever konjunktiv (sepa).",
       "word": null,
       "no": "Så snart jeg får vite karakterene, sier jeg fra til deg.",
-      "id": "grammar:indicativoVsSubjuntivo:398"
+      "id": "grammar:indicativoVsSubjuntivo:422"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15372,7 +15780,7 @@
       "hint": "Saber que uttrykker sikker kunnskap -> indikativ (habla).",
       "word": null,
       "no": "Jeg vet at Sofía snakker tre språk flytende.",
-      "id": "grammar:indicativoVsSubjuntivo:399"
+      "id": "grammar:indicativoVsSubjuntivo:423"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15389,7 +15797,7 @@
       "hint": "Quizás med usikker fremtidig plan brukes typisk med konjunktiv (vayamos).",
       "word": null,
       "no": "Kanskje reiser vi til Argentina med familien min neste sommer.",
-      "id": "grammar:indicativoVsSubjuntivo:400"
+      "id": "grammar:indicativoVsSubjuntivo:424"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15406,7 +15814,7 @@
       "hint": "Etter nektende eksistens (no hay nadie que) krever spansk konjunktiv (conozca).",
       "word": null,
       "no": "Det er ingen i klassen som kjenner den sangen.",
-      "id": "grammar:indicativoVsSubjuntivo:401"
+      "id": "grammar:indicativoVsSubjuntivo:425"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15423,7 +15831,7 @@
       "hint": "Cuando + fremtidig mål -> konjunktiv (termine).",
       "word": null,
       "no": "Når jeg er ferdig med skolen, vil jeg studere arkitektur.",
-      "id": "grammar:indicativoVsSubjuntivo:402"
+      "id": "grammar:indicativoVsSubjuntivo:426"
     },
     {
       "topicId": "indicativoVsSubjuntivo",
@@ -15440,7 +15848,7 @@
       "hint": "Bekreftet sikkerhet (es cierto que) tar alltid indikativ (ofrece).",
       "word": null,
       "no": "Det er sikkert at teknologien tilbyr mange fordeler i klasserommet.",
-      "id": "grammar:indicativoVsSubjuntivo:403"
+      "id": "grammar:indicativoVsSubjuntivo:427"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15457,7 +15865,7 @@
       "hint": "Productos ecológicos er flertall -> verbet bøyes i flertall: se venden.",
       "word": null,
       "no": "I denne butikken selges det lokale økologiske produkter.",
-      "id": "grammar:pasivaSeImpersonal:404"
+      "id": "grammar:pasivaSeImpersonal:428"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15474,7 +15882,7 @@
       "hint": "Español er entall -> se habla.",
       "word": null,
       "no": "I hele Latin-Amerika snakkes det spansk, unntatt i Brasil og noen andre land.",
-      "id": "grammar:pasivaSeImpersonal:405"
+      "id": "grammar:pasivaSeImpersonal:429"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15491,7 +15899,7 @@
       "hint": "Upersonlig «man lever» står alltid i 3. person entall: se vive.",
       "word": null,
       "no": "I denne landsbyen lever man veldig rolig hele året.",
-      "id": "grammar:pasivaSeImpersonal:406"
+      "id": "grammar:pasivaSeImpersonal:430"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15508,7 +15916,7 @@
       "hint": "Handlingspassiv i avsluttet fortid dannes med ser i indefinido (fue construida).",
       "word": null,
       "no": "Katedralen ble bygd på 1500-tallet.",
-      "id": "grammar:pasivaSeImpersonal:407"
+      "id": "grammar:pasivaSeImpersonal:431"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15525,7 +15933,7 @@
       "hint": "Upersonlig uttrykk («man kan ikke») -> no se puede + infinitiv.",
       "word": null,
       "no": "På biblioteket kan man ikke snakke høyt.",
-      "id": "grammar:pasivaSeImpersonal:408"
+      "id": "grammar:pasivaSeImpersonal:432"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15542,7 +15950,7 @@
       "hint": "Tre oppramsede ting (papel, vidrio y plástico) gir flertall: se reciclan.",
       "word": null,
       "no": "På skolen vår resirkuleres det papir, glass og plast hver dag.",
-      "id": "grammar:pasivaSeImpersonal:409"
+      "id": "grammar:pasivaSeImpersonal:433"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15559,7 +15967,7 @@
       "hint": "I passiv samsvarsbøyes partisippet med subjektet las normas (hunkjønn flertall) -> aprobadas.",
       "word": null,
       "no": "De nye reglene ble godkjent av parlamentet i går.",
-      "id": "grammar:pasivaSeImpersonal:410"
+      "id": "grammar:pasivaSeImpersonal:434"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15576,7 +15984,7 @@
       "hint": "Fast upersonlig uttrykk for ett ord: ¿Cómo se dice ...?",
       "word": null,
       "no": "Hvordan sier man «bærekraft» på spansk?",
-      "id": "grammar:pasivaSeImpersonal:411"
+      "id": "grammar:pasivaSeImpersonal:435"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15593,7 +16001,7 @@
       "hint": "Den handlende (agenten) i passiv innledes alltid med por.",
       "word": null,
       "no": "Den gamle broen ble tegnet av en spansk arkitekt.",
-      "id": "grammar:pasivaSeImpersonal:412"
+      "id": "grammar:pasivaSeImpersonal:436"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15610,7 +16018,7 @@
       "hint": "Habitaciones er flertall -> se alquilan.",
       "word": null,
       "no": "Her leies det ut rom til studenter i løpet av skoleåret.",
-      "id": "grammar:pasivaSeImpersonal:413"
+      "id": "grammar:pasivaSeImpersonal:437"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15627,7 +16035,7 @@
       "hint": "Resultatet/tilstanden («er åpne nå») uttrykkes med estar + partisipp.",
       "word": null,
       "no": "Vinduene i klasserommet er åpne fordi det er varmt.",
-      "id": "grammar:pasivaSeImpersonal:414"
+      "id": "grammar:pasivaSeImpersonal:438"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15644,7 +16052,7 @@
       "hint": "Upersonlig «man spiser middag» -> 3. person entall: se cena.",
       "word": null,
       "no": "I Spania spiser man middag mye senere enn i Norge.",
-      "id": "grammar:pasivaSeImpersonal:415"
+      "id": "grammar:pasivaSeImpersonal:439"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15661,7 +16069,7 @@
       "hint": "Los resultados er hankjønn flertall -> publicados.",
       "word": null,
       "no": "Resultatene av studien ble publisert i et internasjonalt tidsskrift.",
-      "id": "grammar:pasivaSeImpersonal:416"
+      "id": "grammar:pasivaSeImpersonal:440"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15678,7 +16086,7 @@
       "hint": "Upersonlig forbud («det forbys») uttrykkes med se prohíbe.",
       "word": null,
       "no": "På dette museet er det forbudt å ta bilder med blits.",
-      "id": "grammar:pasivaSeImpersonal:417"
+      "id": "grammar:pasivaSeImpersonal:441"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15695,7 +16103,7 @@
       "hint": "Se pasiva refleja med flertallsverb toman: se toman.",
       "word": null,
       "no": "De viktige beslutningene tas i fellesskap av alle medlemmene.",
-      "id": "grammar:pasivaSeImpersonal:418"
+      "id": "grammar:pasivaSeImpersonal:442"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15712,7 +16120,7 @@
       "hint": "El artículo er hankjønn entall -> ha sido traducido.",
       "word": null,
       "no": "Artikkelen har blitt oversatt til fire språk.",
-      "id": "grammar:pasivaSeImpersonal:419"
+      "id": "grammar:pasivaSeImpersonal:443"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15729,7 +16137,7 @@
       "hint": "Toda la bahía er entall -> se ve.",
       "word": null,
       "no": "Fra toppen ser man hele bukten ved Bilbao.",
-      "id": "grammar:pasivaSeImpersonal:420"
+      "id": "grammar:pasivaSeImpersonal:444"
     },
     {
       "topicId": "pasivaSeImpersonal",
@@ -15746,7 +16154,7 @@
       "hint": "Frutas frescas er flertall -> se compran.",
       "word": null,
       "no": "På sentralmarkedet kjøpes/fås det fersk frukt hver morgen.",
-      "id": "grammar:pasivaSeImpersonal:421"
+      "id": "grammar:pasivaSeImpersonal:445"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15763,7 +16171,7 @@
       "hint": "Llevar + tidsrom + gerundium uttrykker hvor lenge noe har pågått.",
       "word": null,
       "no": "Jeg har studert spansk i fire år på skolen (og gjør det fortsatt).",
-      "id": "grammar:perifrasisVerbales:422"
+      "id": "grammar:perifrasisVerbales:446"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15780,7 +16188,7 @@
       "hint": "«Å fortsette å ...» uttrykkes med seguir + gerundium (sigue leyendo).",
       "word": null,
       "no": "Selv om kurset er over, fortsetter Marta å lese romaner på spansk.",
-      "id": "grammar:perifrasisVerbales:423"
+      "id": "grammar:perifrasisVerbales:447"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15797,7 +16205,7 @@
       "hint": "«Å slutte å gjøre noe» heter dejar de + infinitiv.",
       "word": null,
       "no": "Broren min sluttet å spille dataspill så sent, og nå sover han bedre.",
-      "id": "grammar:perifrasisVerbales:424"
+      "id": "grammar:perifrasisVerbales:448"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15814,7 +16222,7 @@
       "hint": "«Å gjøre noe igjen» heter volver a + infinitiv.",
       "word": null,
       "no": "Jeg likte filmen så godt at jeg vil se den igjen.",
-      "id": "grammar:perifrasisVerbales:425"
+      "id": "grammar:perifrasisVerbales:449"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15831,7 +16239,7 @@
       "hint": "«Å nettopp ha gjort noe» uttrykkes med acabar de + infinitiv.",
       "word": null,
       "no": "Jeg har nettopp levert essayet og føler meg veldig lettet.",
-      "id": "grammar:perifrasisVerbales:426"
+      "id": "grammar:perifrasisVerbales:450"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15848,7 +16256,7 @@
       "hint": "Ponerse a + infinitiv brukes ofte om en plutselig start (se puso a llover).",
       "word": null,
       "no": "Da vi kom ut fra kinoen, begynte det plutselig å regne kraftig.",
-      "id": "grammar:perifrasisVerbales:427"
+      "id": "grammar:perifrasisVerbales:451"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15865,7 +16273,7 @@
       "hint": "«Å pleie å ...» uttrykkes med soler + infinitiv (suelo desayunar).",
       "word": null,
       "no": "På søndager pleier jeg å spise frokost sent med hele familien.",
-      "id": "grammar:perifrasisVerbales:428"
+      "id": "grammar:perifrasisVerbales:452"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15882,7 +16290,7 @@
       "hint": "Estar a punto de + infinitiv betyr «å være i ferd med / rett før å».",
       "word": null,
       "no": "Toget er i ferd med å gå; vi må løpe til perrongen.",
-      "id": "grammar:perifrasisVerbales:429"
+      "id": "grammar:perifrasisVerbales:453"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15899,7 +16307,7 @@
       "hint": "Spørsmål om pågående varighet bruker llevar + gerundium (lleváis viviendo).",
       "word": null,
       "no": "Hvor lenge har dere bodd i denne byen?",
-      "id": "grammar:perifrasisVerbales:430"
+      "id": "grammar:perifrasisVerbales:454"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15916,7 +16324,7 @@
       "hint": "Nektende imperativ av dejar de: no dejes de practicar.",
       "word": null,
       "no": "Ikke slutt å øve selv om du gjør noen feil i starten.",
-      "id": "grammar:perifrasisVerbales:431"
+      "id": "grammar:perifrasisVerbales:455"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15933,7 +16341,7 @@
       "hint": "Gjentakelse i fremtid: volveremos a viajar («skal reise igjen»).",
       "word": null,
       "no": "Neste år skal vi reise til Valencia igjen med klassen.",
-      "id": "grammar:perifrasisVerbales:432"
+      "id": "grammar:perifrasisVerbales:456"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15950,7 +16358,7 @@
       "hint": "Llegar a + infinitiv betyr «å nå frem til / ende opp med å».",
       "word": null,
       "no": "Med stor innsats endte Clara opp med å bli prosjektleder.",
-      "id": "grammar:perifrasisVerbales:433"
+      "id": "grammar:perifrasisVerbales:457"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15967,7 +16375,7 @@
       "hint": "Ponerse a + infinitiv i nosotros indefinido: nos pusimos a estudiar.",
       "word": null,
       "no": "Etter middag satte vi i gang med å øve til muntlig eksamen.",
-      "id": "grammar:perifrasisVerbales:434"
+      "id": "grammar:perifrasisVerbales:458"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -15984,7 +16392,7 @@
       "hint": "Acabar de + infinitiv i 3. person entall: acaba de explicar.",
       "word": null,
       "no": "Læreren har nettopp forklart forskjellene mellom por og para.",
-      "id": "grammar:perifrasisVerbales:435"
+      "id": "grammar:perifrasisVerbales:459"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -16001,7 +16409,7 @@
       "hint": "Seguir + gerundium i fortid: siguió jugándose.",
       "word": null,
       "no": "Til tross for regnet fortsatte kampen å bli spilt uten pause.",
-      "id": "grammar:perifrasisVerbales:436"
+      "id": "grammar:perifrasisVerbales:460"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -16018,7 +16426,7 @@
       "hint": "Soler + infinitiv i flertall: suelen ir.",
       "word": null,
       "no": "Foreldrene mine pleier å dra på fjelltur om høsten.",
-      "id": "grammar:perifrasisVerbales:437"
+      "id": "grammar:perifrasisVerbales:461"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -16035,7 +16443,7 @@
       "hint": "Volver a llover = «å begynne å regne igjen».",
       "word": null,
       "no": "Hvis det ikke begynner å regne igjen snart, kan vi spise lunsj i hagen.",
-      "id": "grammar:perifrasisVerbales:438"
+      "id": "grammar:perifrasisVerbales:462"
     },
     {
       "topicId": "perifrasisVerbales",
@@ -16052,7 +16460,7 @@
       "hint": "Llevar + tidsrom krever alltid gerundium (-ando/-iendo): buscando.",
       "word": null,
       "no": "Jeg har lett etter nøklene i en halvtime, og de dukker ikke opp.",
-      "id": "grammar:perifrasisVerbales:439"
+      "id": "grammar:perifrasisVerbales:463"
     }
   ],
   "verbs": [
