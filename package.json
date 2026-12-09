@@ -17,6 +17,7 @@
     "sync:culture": "node scripts/build-culture-preview.mjs",
     "check:culture": "node scripts/build-culture-preview.mjs --check",
     "build:vercel": "npm run build:app && node scripts/build-vercel-public.mjs",
+    "build:eksamen": "node scripts/build-eksamen-site.mjs",
     "build:school-content": "node scripts/build-school-content.mjs",
     "check:offline-build": "node scripts/build-offline.mjs --check",
     "build:css": "tailwindcss -i ./src/styles/tailwind.css -o ./dist/tailwind.css --minify",
