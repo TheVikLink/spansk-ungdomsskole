@@ -175,6 +175,23 @@ test('Vercel public Express app serves allowlisted assets, redirects legacy path
     assert.match(teacherRes.headers.get('content-security-policy') || '', /script-src 'self'/u);
     await teacherRes.text();
 
+    const undervisningIndex = await fetch(`${origin}/undervisning/`);
+    assert.equal(undervisningIndex.status, 200, 'expected 200 on /undervisning/');
+    await undervisningIndex.text();
+    const freeLesson = await fetch(`${origin}/undervisning/tall/`);
+    assert.equal(freeLesson.status, 200, 'expected 200 on free lesson /undervisning/tall/');
+    await freeLesson.text();
+    const paidLesson = await fetch(`${origin}/undervisning/familie/`, { redirect: 'manual' });
+    assert.equal(paidLesson.status, 302, 'expected paywall 302 on locked lesson /undervisning/familie/');
+    assert.equal(paidLesson.headers.get('location'), '/undervisning/?las=familie');
+
+    const undervisningSource = await readFile(new URL('../../server/undervisning-access.js', import.meta.url), 'utf8');
+    assert.match(
+      undervisningSource,
+      /DEFAULT_UNDERVISNING_DIR\s*=\s*path\.join\(fileURLToPath\(new URL\('\.\.\/',\s*import\.meta\.url\)\),\s*'undervisning'\)/u,
+      'undervisning-access.js must statically reference ../undervisning from import.meta.url for @vercel/nft tracing',
+    );
+
     const missingAudio = await fetch(`${origin}/audio/does-not-exist.mp3`);
     assert.equal(missingAudio.status, 404);
     await missingAudio.arrayBuffer();

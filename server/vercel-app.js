@@ -158,7 +158,6 @@ export function createPublicApp() {
   app.use('/laerer', (_req, res) => res.status(404).end());
 
   app.use(createUndervisningRouter({
-    projectRoot,
     getSecret: () => process.env.LICENSE_SIGNING_SECRET || process.env.SESSION_SECRET || '',
     cookieSecure: process.env.NODE_ENV === 'production',
     enforcePaywall: process.env.UNDERVISNING_PAYWALL !== 'false',

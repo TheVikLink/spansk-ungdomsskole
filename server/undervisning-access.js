@@ -2,6 +2,7 @@ import express from 'express';
 import { constants } from 'node:fs';
 import { access } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createRateLimit } from './rate-limit.js';
 import {
   FREE_SAMPLE_LESSON_IDS,
@@ -12,6 +13,8 @@ import {
   verifySchoolLicenseCode,
   verifyStudentLessonToken,
 } from '../src/domain/school-license.js';
+
+const DEFAULT_UNDERVISNING_DIR = path.join(fileURLToPath(new URL('../', import.meta.url)), 'undervisning');
 
 const LESSON_ID_PATTERN = /^[a-z0-9-]+$/u;
 const ASSET_PATTERN = /^(?:index\.html|elev\.html|arbeidsark\.html|arbeidsark\.pdf|partnerkort\.html|partnerkort\.pdf|partnerkort-a\.html|partnerkort-a\.pdf|partnerkort-b\.html|partnerkort-b\.pdf|lyttemanus\.txt|[a-z0-9-]+\.mp3)$/u;
@@ -49,14 +52,14 @@ function buildCookieHeader(name, value, { maxAgeSeconds, secure, path: cookiePat
 }
 
 export function createUndervisningRouter({
-  projectRoot,
+  projectRoot = null,
   getSecret = () => process.env.LICENSE_SIGNING_SECRET || process.env.SESSION_SECRET || '',
   cookieSecure = process.env.NODE_ENV === 'production',
   enforcePaywall = process.env.UNDERVISNING_PAYWALL !== 'false',
 } = {}) {
   const router = express.Router();
-  const rootDir = path.resolve(projectRoot);
-  const undervisningDir = path.resolve(rootDir, 'undervisning');
+  const customUndervisningDir = projectRoot ? path.resolve(projectRoot, 'undervisning') : null;
+  const undervisningDir = customUndervisningDir || DEFAULT_UNDERVISNING_DIR;
   const cookieName = licenseCookieName(cookieSecure);
   const studentCookieName = studentLessonCookieName(cookieSecure);
   const activateLimiter = createRateLimit({ windowMs: 60_000, limit: 30, scope: 'ip', maxBuckets: 2_000 });
@@ -135,7 +138,9 @@ export function createUndervisningRouter({
     if (!LESSON_ID_PATTERN.test(lessonId)) {
       return res.status(404).json({ error: 'Fant ikke undervisningstimen.' });
     }
-    const elevPath = path.resolve(undervisningDir, lessonId, 'elev.html');
+    const elevPath = customUndervisningDir
+      ? path.resolve(customUndervisningDir, lessonId, 'elev.html')
+      : path.resolve(DEFAULT_UNDERVISNING_DIR, lessonId, 'elev.html');
     if (!elevPath.startsWith(undervisningDir + path.sep)) {
       return res.status(404).json({ error: 'Fant ikke undervisningstimen.' });
     }
@@ -170,9 +175,15 @@ export function createUndervisningRouter({
 
   router.get('/undervisning/', async (_req, res, next) => {
     setSecurityHeaders(res);
-    const filePath = path.join(undervisningDir, 'index.html');
+    const filePath = customUndervisningDir
+      ? path.join(customUndervisningDir, 'index.html')
+      : path.join(DEFAULT_UNDERVISNING_DIR, 'index.html');
     try {
-      await access(filePath, constants.R_OK);
+      if (customUndervisningDir) {
+        await access(filePath, constants.R_OK);
+      } else {
+        await access(path.join(DEFAULT_UNDERVISNING_DIR, 'index.html'), constants.R_OK);
+      }
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       return res.sendFile(filePath);
     } catch {
@@ -186,10 +197,16 @@ export function createUndervisningRouter({
     const requestedAsset = req.params.asset;
 
     if (!requestedAsset && TOP_LEVEL_FILES.has(segment)) {
-      const topFile = path.resolve(undervisningDir, segment);
+      const topFile = customUndervisningDir
+        ? path.resolve(customUndervisningDir, segment)
+        : path.resolve(DEFAULT_UNDERVISNING_DIR, segment);
       if (!topFile.startsWith(undervisningDir + path.sep)) return res.status(404).end();
       try {
-        await access(topFile, constants.R_OK);
+        if (customUndervisningDir) {
+          await access(topFile, constants.R_OK);
+        } else {
+          await access(path.resolve(DEFAULT_UNDERVISNING_DIR, segment), constants.R_OK);
+        }
         res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         return res.sendFile(topFile);
       } catch {
@@ -206,14 +223,19 @@ export function createUndervisningRouter({
       return res.status(404).type('text/plain; charset=utf-8').send('Fant ikke ressursen.');
     }
 
-    const lessonDir = path.resolve(undervisningDir, segment);
-    const resolvedPath = path.resolve(lessonDir, asset);
+    const resolvedPath = customUndervisningDir
+      ? path.resolve(customUndervisningDir, segment, asset)
+      : path.resolve(DEFAULT_UNDERVISNING_DIR, segment, asset);
     if (!resolvedPath.startsWith(undervisningDir + path.sep)) {
       return res.status(404).end();
     }
 
     try {
-      await access(resolvedPath, constants.R_OK);
+      if (customUndervisningDir) {
+        await access(resolvedPath, constants.R_OK);
+      } else {
+        await access(path.resolve(DEFAULT_UNDERVISNING_DIR, segment, asset), constants.R_OK);
+      }
     } catch {
       return res.status(404).type('text/plain; charset=utf-8').send('Fant ikke ressursen.');
     }
@@ -255,7 +277,7 @@ export function createUndervisningRouter({
         return res.redirect(302, `/undervisning/?las=${encodeURIComponent(segment)}`);
       }
       return res.status(402).type('text/plain; charset=utf-8').send(
-        'Denne ressursen krever aktiv skolelisens. Åpne /undervisning/ for å legge inn skolekode eller se Skolepakke med Feide på /school.',
+        'Denne ressursen krever aktiv skolelisens. Åpne /undervisning/ for å legge inn skolekode eller les mer på /laerer/.',
       );
     }
 
