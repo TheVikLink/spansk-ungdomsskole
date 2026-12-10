@@ -240,6 +240,11 @@ for (const viewport of [
       await expect(page.getByRole('heading', { name: /Spanskøving elevene faktisk husker/ })).toBeVisible();
       await expect(page.locator('#packagesTitle')).toContainText('To enkle valg');
       await expect(page.locator('main')).toContainText('Skolelisens: 46 undervisningstimer');
+      await expect(page.locator('main')).toContainText('4 995 kr/år');
+      await expect(page.locator('main')).toContainText('Ingen automatisk fornyelse');
+      await expect(page.locator('main').getByRole('link', { name: 'Bestill skolelisens (EHF)' }).first()).toHaveAttribute('href', /^mailto:ole@spansk123\.no\?/);
+      await expect(page.locator('main')).not.toContainText('7 900');
+      await expect(page.locator('main')).not.toContainText('50 spanskelever');
       await expect(page.locator('main')).not.toContainText('Skolepakke med Feide');
       await expect(page.locator('main')).not.toContainText('Undervisningspakken');
       await expect(page.locator('main')).not.toContainText('3 490');

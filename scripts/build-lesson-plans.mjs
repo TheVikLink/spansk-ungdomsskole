@@ -515,6 +515,8 @@ const sections = [
   renderCatalogSection('Kultur og hverdagsliv', paidCulture),
 ];
 
+const ehfOrderSubject = encodeURIComponent('Bestilling av skolelisens (EHF): Spansk på 1-2-3');
+const ehfOrderBody = encodeURIComponent('Hei Ole Henrik,\n\nVi ønsker å bestille skolelisens for Spansk på 1-2-3 (4 995 kr/år, uten mva., ingen automatisk fornyelse).\n\nSkolenavn:\nKontaktperson:\nBestillerreferanse / ressursnummer (for EHF):');
 const orderSubject = encodeURIComponent('Demo eller prøvekode: Spansk på 1-2-3 (46 undervisningstimer)');
 const orderBody = encodeURIComponent('Hei Ole Henrik,\n\nSkolen vår ønsker en prøvekode eller kort demo for de 46 undervisningstimene i spansk for ungdomsskolen.\n\nSkolenavn:\nKontaktperson:\nAntall spanskgrupper:');
 const catalogDescription = '46 ferdige 45-minutters spansktimer for ungdomsskolen (8.–10. trinn, A0–A1) med lyd, elevark og A4-samtalekort. 4 gratis prøvetimer og skolekode uten konto.';
@@ -540,7 +542,7 @@ const catalogSeo = {
         description: catalogDescription,
         mainEntity: {
           '@type': 'Offer',
-          name: 'Skolelisens for 46 undervisningstimer i spansk (første år)',
+          name: 'Skolelisens for 46 undervisningstimer i spansk (årlig)',
           price: '4995',
           priceCurrency: 'NOK',
           url: `${PUBLIC_ORIGIN}/undervisning/`,
@@ -559,11 +561,12 @@ save('index.html', document('46 undervisningstimer i spansk | Spansk på 1-2-3',
 <header class="portal-header portal-header-compact"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg for 8.–10. trinn med Tavlemodus, lyttedialog i tre hastigheter, utskrivbart elevark og A4-samtalekort.</p></header>
 <section class="package-hero package-hero-compact" aria-labelledby="packageTitle">
 <div class="package-hero-copy">
-<h2 id="packageTitle">4 gratis prøvetimer + 42 timer med skolekode (4 995 kr første år, uten mva.)</h2>
-<p>Ingen elevkontoer og null lagring av elevdata på våre servere. EHF-faktura direkte til skolen.</p>
+<h2 id="packageTitle">4 gratis prøvetimer + 42 timer med skolekode (4 995 kr/år, uten mva.)</h2>
+<p>Flat årspris per ungdomsskole uten automatisk fornyelse. Ingen elevkontoer og null lagring av elevdata på våre servere. EHF-faktura direkte til skolen — fra våren 2027 inngår også 10. trinn muntlig på Spanskeksamen.no.</p>
 </div>
 <div class="package-actions">
 <a class="btn-primary" href="wordkeys-recognizable/index.html">Prøv gratis time</a>
+<a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${ehfOrderSubject}&amp;body=${ehfOrderBody}">Bestill skolelisens (EHF)</a>
 <a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Be om prøvekode</a>
 </div>
 </section>

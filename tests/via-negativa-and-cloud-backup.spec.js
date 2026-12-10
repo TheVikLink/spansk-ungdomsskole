@@ -25,7 +25,9 @@ for (const viewport of [
 
       await expect(page.getByRole('heading', { name: 'Eksamensverksted i spansk' })).toBeVisible();
       await expect(page.locator('.brand-wordmark')).toHaveText('Spanskeksamen.no');
-      await expect(page.locator('.top-nav a')).toHaveCount(5);
+      await expect(page.locator('.top-nav a')).toHaveCount(6);
+      await expect(page.locator('.top-nav a[href="/skole"]')).toHaveCount(0);
+      await expect(page.locator('#for-spansklaereren a[href="/skole"]')).toHaveCount(1);
       await expect(page.locator('a[href*="/school"]')).toHaveCount(0);
       await expect(page.locator('a[href*="undervisning"]')).toHaveCount(0);
       await expect(page.locator('#for-spansklaereren a[href="https://www.spansk123.no/laerer/"]')).toHaveCount(1);
@@ -608,6 +610,7 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830), lazy-loaded standalone
       await page.setViewportSize(viewport);
 
       for (const [slug, headingRe, setCount] of [
+        ['10-trinn', /10\. trinn/, 6],
         ['fsp6219', /FSP6219/, 6],
         ['fsp6222', /FSP6222/, 6],
         ['psp5830', /PSP5830/, 5],
@@ -619,6 +622,14 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830), lazy-loaded standalone
         await expect(page.locator('.seo-faq-item > p').first()).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
       }
+
+      // Dedicated B2B school license page (/skole)
+      await page.goto(`${baseUrl}/skole`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Skolelisens for Spanskeksamen.no');
+      await expect(page.locator('main')).toContainText('4 995 kr/år (uten mva.)');
+      await expect(page.locator('main')).toContainText('Ingen automatisk fornyelse');
+      await expect(page.getByRole('link', { name: 'Bestill med EHF-faktura (skolekode samme dag)' })).toHaveAttribute('href', /^mailto:ole@spansk123\.no\?/);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
       // Open interactive Spanish verb conjugator (/verbboyer)
       await page.goto(`${baseUrl}/verbboyer`);

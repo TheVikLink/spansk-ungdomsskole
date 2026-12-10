@@ -39,10 +39,12 @@ test('loads on allowed spanskeksamen.no HTTPS routes and sanitizes one permitted
   for (const [inputUrl, expectedCanonical] of [
     ['https://www.spanskeksamen.no/?spor=vgs-2&session_id=cs_secret#answer', 'https://www.spanskeksamen.no/'],
     ['https://www.spanskeksamen.no/index.html?kode=secret', 'https://www.spanskeksamen.no/'],
+    ['https://www.spanskeksamen.no/10-trinn?ref=gsc', 'https://www.spanskeksamen.no/10-trinn'],
     ['https://www.spanskeksamen.no/verbboyer?verb=ser&niva=vgs', 'https://www.spanskeksamen.no/verbboyer'],
     ['https://www.spanskeksamen.no/fsp6219/', 'https://www.spanskeksamen.no/fsp6219'],
     ['https://www.spanskeksamen.no/fsp6222', 'https://www.spanskeksamen.no/fsp6222'],
     ['https://www.spanskeksamen.no/psp5830', 'https://www.spanskeksamen.no/psp5830'],
+    ['https://www.spanskeksamen.no/skole', 'https://www.spanskeksamen.no/skole'],
     ['https://www.spanskeksamen.no/about', 'https://www.spanskeksamen.no/about'],
     ['https://www.spanskeksamen.no/contact', 'https://www.spanskeksamen.no/contact'],
     ['https://www.spanskeksamen.no/privacy', 'https://www.spanskeksamen.no/privacy'],

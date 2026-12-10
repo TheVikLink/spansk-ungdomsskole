@@ -5,10 +5,12 @@
     const publicHosts = new Set(['www.spanskeksamen.no', 'spanskeksamen.no']);
     const publicPaths = new Set([
       '/',
+      '/10-trinn',
       '/verbboyer',
       '/fsp6219',
       '/fsp6222',
       '/psp5830',
+      '/skole',
       '/about',
       '/contact',
       '/privacy',

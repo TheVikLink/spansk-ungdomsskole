@@ -104,16 +104,23 @@ function buildHomeJsonLd() {
         inLanguage: ['nb', 'es'],
         url: `${EKSAMEN_CANONICAL_ORIGIN}/`,
         image: `${EKSAMEN_CANONICAL_ORIGIN}/og-image.png`,
-        description: 'Gratis, reklamefritt eksamensverksted i spansk for 10. trinn muntlig, VGS Spansk I, II og III og privatister. Tren på sensorspørsmål, svarløft, leseforståelse, luketekster, skriveverksted og utvidede verbtider uten innlogging.',
+        description: 'Reklamefritt eksamensverksted i spansk for 10. trinn muntlig, VGS Spansk I, II og III og privatister. Sett 1, spansk verbbøyer og utvidede tider er alltid gratis uten innlogging.',
         author: { '@id': `${EKSAMEN_CANONICAL_ORIGIN}/#organization` },
         publisher: { '@id': `${EKSAMEN_CANONICAL_ORIGIN}/#organization` },
         offers: [
           {
             '@type': 'Offer',
-            name: 'Gratis eksamensverksted uten innlogging',
+            name: 'Gratis prøveoppgaver (Sett 1), verbbøyer og utvidede tider',
             price: '0',
             priceCurrency: 'NOK',
             url: `${EKSAMEN_CANONICAL_ORIGIN}/`,
+          },
+          {
+            '@type': 'Offer',
+            name: 'Skolelisens for én skole eller ett studiested (årlig, uten mva.)',
+            price: '4995',
+            priceCurrency: 'NOK',
+            url: `${EKSAMEN_CANONICAL_ORIGIN}/skole`,
           },
         ],
       },
@@ -208,6 +215,7 @@ ${extraHeadHtml ? `${extraHeadHtml}\n` : ''}  <link rel="stylesheet" href="${ass
       <a class="brand-wordmark" href="/">Spanskeksamen.no</a>
       <nav class="top-nav" aria-label="Hovednavigasjon">
         ${navLink('/', 'Eksamensverksted', 'home')}
+        ${navLink('/10-trinn', '10. trinn', '10-trinn')}
         ${navLink('/verbboyer', 'Verbbøyer', 'verbboyer')}
         ${navLink('/fsp6219', 'FSP6219', 'fsp6219')}
         ${navLink('/fsp6222', 'FSP6222', 'fsp6222')}
@@ -217,7 +225,7 @@ ${extraHeadHtml ? `${extraHeadHtml}\n` : ''}  <link rel="stylesheet" href="${ass
 ${bodyHtml}
     <footer class="portal-footer">
       <p>Oversikt AS (org.nr. 930 687 758), Knappenveien 1A, 5151 Straumsgrend. Kontakt: <a href="mailto:ole@spansk123.no">ole@spansk123.no</a></p>
-      <p><a href="/">Eksamensverksted</a> | <a href="/fsp6219">FSP6219 (Spansk I)</a> | <a href="/fsp6222">FSP6222 (Spansk II)</a> | <a href="/psp5830">PSP5830 (Spansk III)</a> | <a href="/verbboyer">Spansk verbbøyer</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a></p>
+      <p><a href="/">Eksamensverksted</a> | <a href="/10-trinn">10. trinn muntlig</a> | <a href="/fsp6219">FSP6219 (Spansk I)</a> | <a href="/fsp6222">FSP6222 (Spansk II)</a> | <a href="/psp5830">PSP5830 (Spansk III)</a> | <a href="/verbboyer">Spansk verbbøyer</a> | <a href="/skole">Skolelisens (EHF)</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a></p>
     </footer>
   </main>
 ${allScriptsHtml ? `${allScriptsHtml}\n` : ''}</body>
@@ -241,7 +249,6 @@ function buildFaqJsonLd(canonicalPath, breadcrumbName, resourceNode, faqs) {
         ...resourceNode,
         url: pageUrl,
         inLanguage: ['nb', 'es'],
-        isAccessibleForFree: true,
         provider: {
           '@type': 'Organization',
           name: 'Oversikt AS',
@@ -271,11 +278,11 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-1',
     navKey: 'fsp6219',
     levelName: 'VGS Spansk nivå I (A1–A2)',
-    title: 'Spansk I eksamen (FSP6219): Gratis oppgaver',
+    title: 'Spansk I eksamen (FSP6219): Oppgaver',
     description:
-      'Øv gratis til eksamen i Spansk I (FSP6219) uten innlogging. 6 komplette sett med leseforståelse, luketekster, skriveverksted (120–180 ord) og Svarløft.',
+      'Øv til eksamen i Spansk I (FSP6219) uten innlogging. 6 komplette sett med lesing, luketekster, skriving (120–180 ord) og Svarløft. Sett 1 alltid gratis.',
     heroLead:
-      'Komplett og gratis eksamenstrening for Spansk nivå I på videregående og for privatister (fagkode FSP6219, LK20). Øv rett i nettleseren uten konto eller reklame.',
+      'Kvalitetssikret eksamenstrening laget av norsk spansklærer for Spansk nivå I på videregående og privatister (fagkode FSP6219, LK20). Mer treffsikkert enn tilfeldige KI-oppgaver og mer nyttig enn gamle Udir-PDF-er uten mønstertekster og Svarløft.',
     udirSummary: [
       '<strong>Del 1 (automatisk rettet):</strong> Leseforståelse og tekstforståelse i kontekst (flervalg og utfylling). På Spanskeksamen.no trener du på autentiske A1–A2-lesetekster og sammenhengende 6-lukers språkoppgaver.',
       '<strong>Del 2 (sensorvurdert skriving):</strong> Skriftlig produksjon på spansk vurdert helhetlig etter innhold, struktur, ordforråd og språklig korrekthet. Skriveverkstedet har live ordteller (120–180 ord), aksentlinje og mønstertekster.',
@@ -295,8 +302,8 @@ const VGS_SUBJECT_LANDINGS = [
         a: 'Sentralgitt skriftlig eksamen i FSP6219 er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (skriftlig produksjon vurdert av sensor). I tillegg gjennomføres muntlig eksamen lokalt for elever eller hos fylkeskommunen for privatister.',
       },
       {
-        q: 'Passer FSP6219-oppgavene også for privatister?',
-        a: 'Ja. Alle seks oppgavesettene dekker både skriftlig lesing, språk i kontekst, skriving (120–180 ord) og muntlige samtalespørsmål med Svarløft, og krever ingen skolekonto eller innlogging.',
+        q: 'Passer FSP6219-oppgavene også for privatister, og hva er gratis?',
+        a: 'Ja. Alle seks oppgavesettene dekker lesing, språk i kontekst, skriving (120–180 ord) og muntlig med Svarløft uten innlogging. Verbbøyer, Utvidede tider og Sett 1 er alltid gratis. I vinter (desember–februar) står alle seks settene åpne for gratis testing; fra 1. mars 2027 låses Sett 2–6 opp med engangs Eksamenspass eller skolelisens.',
       },
       {
         q: 'Hvilke verbtider bør jeg kunne godt til Spansk I?',
@@ -314,11 +321,11 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-2',
     navKey: 'fsp6222',
     levelName: 'VGS Spansk nivå II (A2)',
-    title: 'Spansk II eksamen (FSP6222): Gratis oppgaver',
+    title: 'Spansk II eksamen (FSP6222): Oppgaver',
     description:
-      'Øv gratis til eksamen i Spansk II (FSP6222) uten innlogging. 6 A2-sett med lesing, 10-lukers grammatikk, kortsvar (60–100 ord), langsvar og Svarløft.',
+      'Øv til eksamen i Spansk II (FSP6222) uten konto. 6 A2-sett med lesing, 10-lukers grammatikk, kortsvar, langsvar og Svarløft. Sett 1 alltid gratis.',
     heroLead:
-      'Skreddersydd eksamenstrening for Spansk nivå II på videregående og privatister (fagkode FSP6222, LK20). Tren på ekte A2-nivå med luketekster, kortsvar, langsvar og tre-nivås Svarløft.',
+      'Kvalitetssikret eksamenstrening laget av norsk spansklærer for Spansk nivå II og privatister (fagkode FSP6222, LK20). Se konkret hva som skiller et enkelt svar fra et sterkt A2-svar med luketekster, kortsvar, langsvar og tre-nivås Svarløft.',
     udirSummary: [
       '<strong>Del 1 (automatisk rettet):</strong> Leseforståelse og tekstforståelse i kontekst (flervalg, kobling og utfylling). Hvert sett på Spanskeksamen.no gir 5 lesespørsmål og en sammenhengende 10-lukers grammatikktekst.',
       '<strong>Del 2A kortsvar (60–100 ord) og Del 2B langsvar (150–200 ord):</strong> Sensorvurdert skriving med både samhandlingsmelding til en venn og lengre meningstekst eller blogg, med ordteller, aksentlinje og fulle A2-mønstertekster.',
@@ -347,7 +354,7 @@ const VGS_SUBJECT_LANDINGS = [
       },
       {
         q: 'Koster Spanskeksamen.no noe eller krever det Feide-innlogging?',
-        a: 'Nei. Tjenesten er 100 % gratis, reklamefri og helt uten innlogging for både VGS-elever, lærere og privatister.',
+        a: 'Tjenesten krever aldri innlogging eller Feide og er 100 % reklamefri. Spansk verbbøyer, Utvidede tider og Sett 1 på hvert nivå er alltid gratis. I vinter (desember–februar) står alle seks FSP6222-settene åpne for gratis testing, og fra 1. mars 2027 låses Sett 2–6 opp med et engangs Eksamenspass (ingen abonnement) eller skolelisens.',
       },
     ],
   },
@@ -357,11 +364,11 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-3',
     navKey: 'psp5830',
     levelName: 'VGS Spansk nivå III (B1–B2)',
-    title: 'Spansk III eksamen (PSP5830): Gratis oppgaver',
+    title: 'Spansk III eksamen (PSP5830): Oppgaver',
     description:
-      'Øv gratis til eksamen i Spansk III (PSP5830) uten innlogging. 5 B1–B2-sett med lesetekster, luketekster, formelt/uformelt sjangervalg og Svarløft.',
+      'Øv til eksamen i Spansk III (PSP5830) uten konto. 5 B1–B2-sett med lesing, luketekster, sjangervalg og Svarløft. Sett 1 alltid gratis.',
     heroLead:
-      'Grundig eksamenstrening for programfaget Spansk nivå III (fagkode PSP5830, LK20) og privatister. Fem komplette samfunns- og kultursett på B1–B2-nivå med full grammatikkbredde.',
+      'Kvalitetssikret eksamenstrening laget av norsk spansklærer for programfaget Spansk nivå III (fagkode PSP5830, LK20) og privatister. Fem komplette samfunns- og kultursett på B1–B2-nivå med formelt og uformelt sjangervalg, ekte lyd og tre-nivås Svarløft.',
     udirSummary: [
       '<strong>Del 1A og 1B (lesing og språk i kontekst):</strong> Lengre autentiske tekster (265–330 ord, 6 spørsmål) kombinert med sammenhengende 10–11-lukers tekster på B1–B2-nivå.',
       '<strong>Del 2 med sjangervalg (220–320 ord):</strong> Velg mellom formell sjanger (kronikk, leserinnlegg, søknad, kulturartikkel) og uformell sjanger (blogg, personlig brev) med tilpassede disposisjoner, frasebanker og fulle mønstertekster.',
@@ -390,7 +397,7 @@ const VGS_SUBJECT_LANDINGS = [
       },
       {
         q: 'Fungerer siden til privatisteksamen i PSP5830?',
-        a: 'Ja. Privatister kan øve fritt på alle fem settene, sammenligne mønstertekster i både formell og uformell sjanger, lytte til regionale opptak og trene på muntlige drøftingsspørsmål helt gratis.',
+        a: 'Ja. Privatister får full trening med mønstertekster i formell og uformell sjanger, regionale lydopptak og muntlige drøftingsspørsmål uten innlogging. Verbbøyer, Utvidede tider og Sett 1 er alltid gratis, og hele oppgavebanken står åpen i vintertest frem til 1. mars 2027. Fra 1. mars låses Sett 2–5 opp med et engangs Eksamenspass eller skolelisens.',
       },
     ],
   },
@@ -412,7 +419,7 @@ function buildSubjectLandingHtml(spec, examData, assets) {
   const otherSubjects = VGS_SUBJECT_LANDINGS.filter((item) => item.slug !== spec.slug);
 
   const setsHtml = sets
-    .map((set) => {
+    .map((set, idx) => {
       const details = [];
       if (set.readingTask?.textTitle) details.push(`<li><strong>Del 1A lesetekst:</strong> <span lang="es">${esc(set.readingTask.textTitle)}</span> (${set.readingTask.questions.length} spørsmål)</li>`);
       if (set.languageTask?.clozeTitle) details.push(`<li><strong>Del 1B luketekst:</strong> <span lang="es">${esc(set.languageTask.clozeTitle)}</span> (${set.languageTask.questions.length} luker i kontekst)</li>`);
@@ -425,8 +432,9 @@ function buildSubjectLandingHtml(spec, examData, assets) {
       }
       if (set.listeningTask) details.push(`<li><strong>Ekstra lytting:</strong> ${esc(set.listeningTask.variantLabel)} (forhåndsinnspilt lyd)</li>`);
       if (set.gradeCompass?.questionEs) details.push(`<li><strong>Svarløft (3 nivåer):</strong> <span lang="es">«${esc(set.gradeCompass.questionEs)}»</span></li>`);
+      const freeTag = idx === 0 ? ' <span class="badge badge-ok">Alltid gratis</span>' : '';
       return `        <article class="seo-set-card">
-          <span class="badge">${esc(set.themeBadge)}</span>
+          <p class="mb-0"><span class="badge">${esc(set.themeBadge)}</span>${freeTag}</p>
           <h3>${esc(set.title)}</h3>
           <ul>
             ${details.join('\n            ')}
@@ -469,7 +477,7 @@ function buildSubjectLandingHtml(spec, examData, assets) {
       <p class="eyebrow">Fagkode ${esc(spec.code)} (LK20)</p>
       <h1>${esc(spec.levelName)}: Eksamenstrening for ${esc(spec.code)}</h1>
       <p class="lead">${esc(spec.heroLead)}</p>
-      <div class="toolbar-row mb-0">
+      <div class="toolbar-row mt-sm mb-0">
         <a class="btn-primary" href="/?spor=${esc(spec.trackId)}">Start ${esc(spec.code)} i Eksamensverkstedet</a>
         <a class="btn-secondary" href="/verbboyer">Åpne spansk verbbøyer (78 verb)</a>
       </div>
@@ -484,12 +492,12 @@ function buildSubjectLandingHtml(spec, examData, assets) {
 
     <section class="card" aria-labelledby="setsOverviewTitle">
       <h2 id="setsOverviewTitle">${sets.length} komplette øvingssett for ${esc(spec.code)}</h2>
-      <p class="lead">Alle oppgavesettene under er åpne gratis uten konto og lagrer kladder kun lokalt i nettleseren din.</p>
+      <p class="lead">Spansk verbbøyer, Utvidede tider og Sett 1 på hvert nivå er alltid gratis uten innlogging. I vinter (desember–februar) står alle oppgavesettene åpne for gratis testing mens vi finpusser oppgavebanken. Fra 1. mars 2027 låses Sett 2 og oppover opp med et engangs Eksamenspass eller skolelisens.</p>
       <div class="seo-grid">
 ${setsHtml}
       </div>
       <div class="toolbar-row mt-md mb-0">
-        <a class="btn-primary" href="/?spor=${esc(spec.trackId)}">Åpne alle ${sets.length} sett for ${esc(spec.code)}</a>
+        <a class="btn-primary" href="/?spor=${esc(spec.trackId)}">Åpne ${esc(spec.code)} i Eksamensverkstedet</a>
         <a class="btn-secondary" href="/?spor=tider">Øv på utvidede verbtider</a>
       </div>
     </section>
@@ -512,9 +520,249 @@ ${faqHtml}
       <h2 id="relatedLinksTitle">Andre eksamensnivåer og ressurser</h2>
       <div class="toolbar-row mb-0">
         ${otherSubjects.map((o) => `<a class="btn-secondary" href="/${esc(o.slug)}">${esc(o.code)} (${esc(o.levelName)})</a>`).join('\n        ')}
-        <a class="btn-secondary" href="/?spor=10-trinn">10. trinn muntlig eksamen</a>
+        <a class="btn-secondary" href="/10-trinn">10. trinn muntlig eksamen</a>
         <a class="btn-secondary" href="/verbboyer">Spansk verbbøyer</a>
       </div>
+    </section>`,
+  });
+}
+
+function buildTenTrinnLandingHtml(examData, assets) {
+  const track = examData?.tracks?.['10-trinn'];
+  const tasks = track?.tasks || [];
+  const totalQuestions = tasks.reduce((sum, task) => sum + (task.examinerQuestions?.length || 0), 0);
+  const title = 'Muntlig eksamen spansk 10. trinn: Oppgaver';
+  const description =
+    'Øv til muntlig eksamen i spansk på 10. trinn uten konto. 6 temaoppgaver, stikkordbygger, 26 sensorspørsmål med lyd og tre-nivås Svarløft.';
+
+  const tasksHtml = tasks
+    .map((task, idx) => {
+      const freeTag = idx === 0 ? ' <span class="badge badge-ok">Alltid gratis</span>' : '';
+      return `        <article class="seo-set-card">
+          <p class="mb-0"><span class="badge">${esc(task.themeBadge)}</span>${freeTag}</p>
+          <h3>Oppgave ${idx + 1}: ${esc(task.title)}</h3>
+          <ul>
+            <li><strong>Spansk tema:</strong> <span lang="es">${esc(task.spanishTitle)}</span></li>
+            <li><strong>Sensorspørsmål med lyd:</strong> ${task.examinerQuestions.length} innspilte spørsmål med norsk støtte og tipssvar</li>
+            <li><strong>Svarløft (3 nivåer):</strong> <span lang="es">«${esc(task.gradeCompass.questionEs)}»</span></li>
+          </ul>
+        </article>`;
+    })
+    .join('\n');
+
+  const checklist = [
+    'Presens for hverdag, skole, familie, hobbyer og egne meninger (med porque og por eso)',
+    'Presens perfektum (he/has/ha/hemos/habéis/han + partisipp) for erfaringer og det du har gjort nylig',
+    'Enkel fremtid med ir a + infinitiv (voy a, vas a, va a) for planer, helger og drømmereiser',
+    'Sikkert skille mellom ser, estar og hay i beskrivelser og stedsangivelser',
+    'Sentrale bindeord som además, sin embargo, por ejemplo, primero og en conclusión',
+    'Samtalestrategier når du står fast: be om gjentakelse, kjøpe tenketid og forklare rundt ord du mangler',
+  ];
+
+  const faqs = [
+    {
+      q: 'Hvordan bruker jeg 48-timers forberedelsestid til muntlig eksamen i spansk på 10. trinn?',
+      a: 'Start med å bygge 4–5 korte stikkordskort i stedet for et ferdig manus du leser opp. Planlegg minst to setninger i presens perfektum og to i enkel fremtid (voy a), øv høyt på uforberedte sensorspørsmål med lyd, og sammenlign eget svar med tre-nivås Svarløft.',
+    },
+    {
+      q: 'Hvilke tidsformer holder til et selvstendig muntlig svar på 10. trinn?',
+      a: 'På ungdomsskolen (LK20) holder det å mestre presens, presens perfektum (he + partisipp) og enkel fremtid (ir a + infinitiv). Du trenger ikke mer avanserte fortidsformer for å levere et godt, sammenhengende og selvstendig svar.',
+    },
+    {
+      q: 'Kan jeg skrive ut stikkordarket mitt før eksamen?',
+      a: 'Ja. Stikkordbyggeren på Spanskeksamen.no lagrer notatene lokalt i nettleseren din (aldri på vår server) og har egen utskriftsvisning slik at du kan skrive ut eller lagre stikkordene som PDF.',
+    },
+    {
+      q: 'Hva er gratis på 10. trinn muntlig, og hva koster resten?',
+      a: 'Spansk verbbøyer og Oppgave 1 er alltid gratis uten innlogging. I vinter (desember–februar) står alle seks oppgavene åpne for gratis testing. Fra 1. mars 2027 låses Oppgave 2–6 opp med et engangs Eksamenspass (ingen abonnement) eller ungdomsskolens skolelisens.',
+    },
+  ];
+
+  const faqHtml = faqs
+    .map(
+      (item) => `        <details class="seo-faq-item">
+          <summary>${esc(item.q)}</summary>
+          <p>${esc(item.a)}</p>
+        </details>`,
+    )
+    .join('\n');
+
+  const jsonLd = buildFaqJsonLd(
+    '/10-trinn',
+    '10. trinn muntlig eksamen',
+    {
+      '@type': 'LearningResource',
+      name: title,
+      description,
+      educationalLevel: 'Ungdomsskole 10. trinn (A1)',
+      learningResourceType: 'Oral exam preparation workshop',
+      teaches: checklist,
+    },
+    faqs,
+  );
+
+  return renderTrustPage({
+    title,
+    description,
+    canonicalPath: '/10-trinn',
+    currentNav: '10-trinn',
+    extraHeadHtml: jsonLd,
+    assets,
+    bodyHtml: `    <header class="page-header">
+      <p class="eyebrow">Ungdomsskole 10. trinn (LK20)</p>
+      <h1>Muntlig eksamen i spansk på 10. trinn</h1>
+      <p class="lead">Kvalitetssikret øving laget av norsk spansklærer for 48-timers forberedelse og muntlig eksamen. Øv på ekte eksamenstemaer, ${totalQuestions} forhåndsinnspilte sensorspørsmål, samtalestrategier og tre-nivås Svarløft — uten innlogging og uten reklame.</p>
+      <div class="toolbar-row mt-sm mb-0">
+        <a class="btn-primary" href="/?spor=10-trinn">Start 10. trinn muntlig i Eksamensverkstedet</a>
+        <a class="btn-secondary" href="/verbboyer">Åpne spansk verbbøyer</a>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="tenStructureTitle">
+      <h2 id="tenStructureTitle">Slik trener du i tre rolige steg</h2>
+      <ul>
+        <li><strong>Steg 1 — Oppgave og stikkord:</strong> Velg temaet du har trukket eller vil øve på, bygg korte stikkordskort med innebygd frasebank og skriv ut rent stikkordark.</li>
+        <li><strong>Steg 2 — Øv med sensor:</strong> Lytt til ${totalQuestions} forhåndsinnspilte spanske sensorspørsmål, test valgfritt eget lydopptak lokalt i nettleseren (aldri lastet opp), og sjekk norsk støtte og tipssvar.</li>
+        <li><strong>Steg 3 — Strategier og Svarløft:</strong> Øv på hva du sier når du står fast i samtalen, og se konkret hva som skiller et grunnleggende svar fra et utdypet og selvstendig svar på tre nivåer.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="tenTasksTitle">
+      <h2 id="tenTasksTitle">${tasks.length} komplette muntlige eksamenstemaer for 10. trinn</h2>
+      <p class="lead">Spansk verbbøyer og Oppgave 1 er alltid gratis uten innlogging. I vinter (desember–februar) står alle seks oppgavene åpne for gratis testing. Fra 1. mars 2027 låses Oppgave 2–6 opp med et engangs Eksamenspass for 10. trinn muntlig eller ungdomsskolens skolelisens.</p>
+      <div class="seo-grid">
+${tasksHtml}
+      </div>
+      <div class="toolbar-row mt-md mb-0">
+        <a class="btn-primary" href="/?spor=10-trinn">Åpne 10. trinn muntlig nå</a>
+        <a class="btn-secondary" href="/verbboyer">Slå opp 3 kjernetider i verbbøyeren</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tenChecklistTitle">
+      <h2 id="tenChecklistTitle">Kjernestoff som løfter svaret på 10. trinn</h2>
+      <ul>
+        ${checklist.map((point) => `<li>${esc(point)}</li>`).join('\n        ')}
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="tenFaqTitle">
+      <h2 id="tenFaqTitle">Ofte stilte spørsmål om muntlig eksamen på 10. trinn</h2>
+      <div class="seo-faq-list">
+${faqHtml}
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tenRelatedTitle">
+      <h2 id="tenRelatedTitle">Videregående og andre ressurser</h2>
+      <div class="toolbar-row mb-0">
+        <a class="btn-secondary" href="/fsp6219">FSP6219 (VGS Spansk I)</a>
+        <a class="btn-secondary" href="/fsp6222">FSP6222 (VGS Spansk II)</a>
+        <a class="btn-secondary" href="/psp5830">PSP5830 (VGS Spansk III)</a>
+        <a class="btn-secondary" href="/verbboyer">Spansk verbbøyer</a>
+      </div>
+    </section>`,
+  });
+}
+
+function buildSkoleHtml(assets) {
+  const title = 'Skolelisens for VGS og privatistskoler';
+  const description =
+    'Skolelisens for Spanskeksamen.no: 4 995 kr/år per skole eller studiested (uten mva.). Alle 17 VGS-sett og 10. trinn muntlig med EHF og null elevdata.';
+  const orderSubject = encodeURIComponent('Bestilling av skolelisens (EHF): Spanskeksamen.no');
+  const orderBody = encodeURIComponent(
+    'Hei Ole Henrik,\n\nVi ønsker å bestille skolelisens for Spanskeksamen.no med EHF-faktura.\n\nSkole / studiested:\nKontaktperson:\nBestillerreferanse / ressursnummer (for EHF):\nAntall studiesteder (hvis mer enn ett):',
+  );
+  const quoteSubject = encodeURIComponent('Tilbud på kjedeavtale / flere studiesteder: Spanskeksamen.no');
+  const quoteBody = encodeURIComponent(
+    'Hei Ole Henrik,\n\nVi ønsker tilbud på skolelisens for flere studiesteder på Spanskeksamen.no.\n\nSkolegruppe / privatistaktør:\nAntall studiesteder:\nKontaktperson:',
+  );
+
+  const jsonLd = `  <script type="application/ld+json">\n${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Spanskeksamen.no', item: `${EKSAMEN_CANONICAL_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Skolelisens (EHF)', item: `${EKSAMEN_CANONICAL_ORIGIN}/skole` },
+        ],
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${EKSAMEN_CANONICAL_ORIGIN}/skole#webpage`,
+        url: `${EKSAMEN_CANONICAL_ORIGIN}/skole`,
+        name: `${title} | Spanskeksamen.no`,
+        inLanguage: 'nb',
+        description,
+        mainEntity: {
+          '@type': 'Offer',
+          name: 'Skolelisens Spanskeksamen.no (én skole eller ett studiested, årlig)',
+          price: '4995',
+          priceCurrency: 'NOK',
+          url: `${EKSAMEN_CANONICAL_ORIGIN}/skole`,
+          seller: {
+            '@type': 'Organization',
+            name: 'Oversikt AS',
+            taxID: 'NO 930 687 758',
+            url: `${EKSAMEN_CANONICAL_ORIGIN}/`,
+          },
+        },
+      },
+    ],
+  }, null, 2)}\n  </script>`;
+
+  return renderTrustPage({
+    title,
+    description,
+    canonicalPath: '/skole',
+    currentNav: 'skole',
+    extraHeadHtml: jsonLd,
+    assets,
+    bodyHtml: `    <header class="page-header">
+      <p class="eyebrow">For VGS, privatistskoler og ungdomsskoler</p>
+      <h1>Skolelisens for Spanskeksamen.no</h1>
+      <p class="lead">Gi alle spansklærere og elever full tilgang til samtlige 17 VGS-sett og 10. trinn muntlig med én felles skolekode samme dag — helt uten elevkontoer og med null lagring av elevdata på våre servere.</p>
+    </header>
+
+    <section class="card" aria-labelledby="skolePricingTitle">
+      <h2 id="skolePricingTitle">Enkel og forutsigbar årspris</h2>
+      <div class="seo-grid">
+        <article class="seo-set-card">
+          <p class="mb-0"><span class="badge badge-ok">Én skole / ett studiested</span></p>
+          <h3>4 995 kr/år (uten mva.)</h3>
+          <ul>
+            <li>Gjelder én skole eller ett studiested — alle lærere og elever ved studiestedet</li>
+            <li>Alle 17 komplette VGS-sett (6 i FSP6219, 6 i FSP6222, 5 i PSP5830), 6 muntlige oppgaver for 10. trinn, Utvidede tider og 78-verbs Verbbøyer</li>
+            <li>Én felles skolekode levert samme dag mot EHF-referanse — ingen IT-integrasjon eller elevkontoer</li>
+            <li><strong>Ingen automatisk fornyelse:</strong> lisensen løper i 12 måneder og fornyes bare når dere selv ønsker det</li>
+          </ul>
+        </article>
+        <article class="seo-set-card">
+          <p class="mb-0"><span class="badge">Flere studiesteder / kjede</span></p>
+          <h3>Tilbud etter antall studiesteder</h3>
+          <ul>
+            <li>Skreddersydd avtale for privatistkjeder og skolegrupper med flere studiesteder</li>
+            <li>Én samlet EHF-faktura og enkel skolekode-leveranse til alle studiesteder</li>
+            <li>Ingen automatisk fornyelse og full dataminimering uten elevkontoer</li>
+            <li>Ta kontakt med antall studiesteder, så får dere et skriftlig tilbud samme dag</li>
+          </ul>
+        </article>
+      </div>
+      <div class="toolbar-row mt-md mb-0">
+        <a class="btn-primary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Bestill med EHF-faktura (skolekode samme dag)</a>
+        <a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${quoteSubject}&amp;body=${quoteBody}">Be om tilbud for flere studiesteder</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="skoleTimelineTitle">
+      <h2 id="skoleTimelineTitle">Vintertest, personvern og skoleeiers vurdering</h2>
+      <ul>
+        <li><strong>Åpen vintertest frem til 1. mars 2027:</strong> Verbbøyer, Utvidede tider og Sett 1 på hvert nivå er alltid gratis. Frem til 1. mars 2027 står alle oppgavesettene åpne for gratis testing i <a href="/">Eksamensverkstedet</a> slik at fagseksjonen kan prøve dem med elever før vårens eksamensperiode. Fra 1. mars 2027 krever Sett 2 og oppover skolelisens eller engangs Eksamenspass.</li>
+        <li><strong>Null elevdata på våre servere:</strong> Ingen elevkontoer, ingen skrivekladder eller lydopptak sendes til server, og ingen reklame. Skoleeier vurderer og godkjenner fortsatt digitale verktøy lokalt i tråd med Udirs råd. Se <a href="/privacy">personvernerklæringen</a> for komplett URL-liste og IKT-grunnlag.</li>
+        <li><strong>Ungdomsskole (8.–10. trinn)?</strong> Skoler som bestiller skolelisens på søstertjenesten <a href="https://www.spansk123.no/laerer/" target="_blank" rel="noopener">Spansk på 1-2-3</a> (46 ferdige 45-minutters undervisningstimer, 4 995 kr/år uten mva.) får 10. trinn muntlig på Spanskeksamen.no inkludert i samme lisens fra våren 2027.</li>
+        <li><strong>Leverandør og mva.:</strong> Oversikt AS (org.nr. 930 687 758), Ole Henrik Vik, <a href="mailto:ole@spansk123.no">ole@spansk123.no</a>. Priser er oppgitt uten mva. så lenge Oversikt AS ikke er mva-registrert (offentlige skoler og godkjente friskoler har momskompensasjon ved eventuell senere mva-registrering).</li>
+      </ul>
     </section>`,
   });
 }
@@ -657,6 +905,7 @@ ${bodyRows}
       name: 'Spansk verbbøyer (78 verb i 13 tider)',
       applicationCategory: 'EducationalApplication',
       operatingSystem: 'Web',
+      isAccessibleForFree: true,
       description,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' },
     },
@@ -758,6 +1007,7 @@ ${indexButtonsHtml}
       </div>
       <div class="toolbar-row mt-md mb-0">
         <a class="btn-primary" href="/?spor=tider">Øv på verbtider i Hurtigtreneren</a>
+        <a class="btn-secondary" href="/10-trinn">10. trinn muntlig</a>
         <a class="btn-secondary" href="/fsp6219">Spansk I (FSP6219)</a>
         <a class="btn-secondary" href="/fsp6222">Spansk II (FSP6222)</a>
         <a class="btn-secondary" href="/psp5830">Spansk III (PSP5830)</a>
@@ -769,14 +1019,14 @@ ${indexButtonsHtml}
 function buildAboutHtml(assets) {
   return renderTrustPage({
     title: 'Om oss',
-    description: 'Om Spanskeksamen.no og Oversikt AS (org.nr. 930 687 758): gratis, reklamefri eksamenstrening i spansk for 10. trinn, VGS I–III og privatister.',
+    description: 'Om Spanskeksamen.no og Oversikt AS (org.nr. 930 687 758): reklamefri eksamenstrening i spansk for 10. trinn, VGS I–III og privatister uten konto.',
     canonicalPath: '/about',
     currentNav: 'about',
     assets,
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">Om tjenesten</p>
       <h1>Om Spanskeksamen.no og Oversikt AS</h1>
-      <p class="lead">Et åpent, reklamefritt eksamensverksted i spansk for 10. trinn muntlig, VGS Spansk I, II og III og privatister, utviklet av norsk spansklærer.</p>
+      <p class="lead">Et reklamefritt eksamensverksted i spansk uten innlogging for 10. trinn muntlig, VGS Spansk I, II og III og privatister, utviklet av norsk spansklærer.</p>
     </header>
     <section class="card" aria-labelledby="aboutTracksTitle">
       <h2 id="aboutTracksTitle">Hva du kan trene på</h2>
@@ -785,8 +1035,9 @@ function buildAboutHtml(assets) {
         <li><strong>VGS Spansk I (FSP6219):</strong> 6 oppgavesett med leseforståelse, sammenhengende luketekster, lytteopptak og skriveverksted med norsk støtte.</li>
         <li><strong>VGS Spansk II (FSP6222):</strong> 6 oppgavesett med leseforståelse, 10-lukers sammenhengende grammatikk i kontekst, kortsvarsmelding og langsvar med mønstertekster.</li>
         <li><strong>VGS Spansk III (PSP5830):</strong> 5 oppgavesett på B1–B2-nivå med fleravsnitts lesetekster, luketekster, sjangervelger og skriveverksted.</li>
-        <li><strong>Utvidede tider:</strong> Hurtigtrener for sentrale verbtider som preteritum mot imperfektum, pluskvamperfektum og konjunktiv.</li>
+        <li><strong>Utvidede tider og Verbbøyer:</strong> Alltid gratis Hurtigtrener for sentrale verbtider og 78-verbs oppslagsverk i 13 tider.</li>
       </ul>
+      <p>Spansk verbbøyer, Utvidede tider og Sett 1 på hvert nivå er alltid gratis uten konto. I vinter (desember–februar) står alle sett åpne for gratis testing, og fra 1. mars 2027 låses Sett 2 og oppover opp med et engangs Eksamenspass eller <a href="/skole">skolelisens (EHF)</a>.</p>
     </section>
     <section class="card" aria-labelledby="aboutOrgTitle">
       <h2 id="aboutOrgTitle">Hvem som står bak</h2>
@@ -804,14 +1055,14 @@ function buildContactHtml(assets) {
   const body = encodeURIComponent('Hei Ole Henrik,\n\nJeg tar kontakt om Spanskeksamen.no.\n\nTrinn eller nivå (10. trinn, VGS I, II, III eller privatist):\nTilbakemelding eller spørsmål:');
   return renderTrustPage({
     title: 'Kontakt',
-    description: 'Kontakt Spanskeksamen.no (Oversikt AS) på ole@spansk123.no for tilbakemeldinger, forslag til eksamenssett eller spørsmål fra lærere og elever.',
+    description: 'Kontakt Spanskeksamen.no (Oversikt AS) på ole@spansk123.no for tilbakemeldinger, forslag til eksamenssett eller skolelisens med EHF-faktura.',
     canonicalPath: '/contact',
     currentNav: 'contact',
     assets,
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">Kontakt</p>
       <h1>Kontakt Spanskeksamen.no</h1>
-      <p class="lead">Bruker du Eksamensverkstedet med klassen eller som privatist? Send gjerne ris, ros, rettelser eller ønsker om nye eksamenssett direkte til meg.</p>
+      <p class="lead">Bruker du Eksamensverkstedet med klassen eller som privatist? Send gjerne ris, ros, rettelser eller forespørsler om skolelisens (EHF) direkte til meg.</p>
     </header>
     <section class="card" aria-labelledby="contactDirectTitle">
       <h2 id="contactDirectTitle">Direkte kontaktinformasjon</h2>
@@ -819,9 +1070,10 @@ function buildContactHtml(assets) {
       <strong>E-post:</strong> <a href="mailto:ole@spansk123.no">ole@spansk123.no</a><br>
       <strong>Foretak:</strong> Oversikt AS (org.nr. 930 687 758)<br>
       <strong>Forretningsadresse:</strong> Knappenveien 1A, 5151 Straumsgrend, Vestland, Norge</p>
-      <p>Vi svarer normalt innen én til to virkedager på hverdager.</p>
+      <p>Vi svarer normalt innen én til to virkedager på hverdager. For pris, vilkår og direkte EHF-bestilling for skoler og privatistaktører, se <a href="/skole">Skolelisens</a>.</p>
       <div class="toolbar-row">
         <a class="btn-primary" href="mailto:ole@spansk123.no?subject=${subject}&amp;body=${body}">Send e-post til ole@spansk123.no</a>
+        <a class="btn-secondary" href="/skole">Se skolelisens (EHF)</a>
         <a class="btn-secondary" href="/">Tilbake til Eksamensverkstedet</a>
       </div>
     </section>`,
@@ -851,7 +1103,7 @@ function buildPrivacyHtml(assets) {
     <section class="card" aria-labelledby="privacyAnalyticsTitle">
       <h2 id="privacyAnalyticsTitle">Aggregert, cookiefri besøksstatistikk</h2>
       <ul>
-        <li><strong>Kun anonyme sidevisninger på offentlige ruter:</strong> Vi bruker personvernsikret Vercel Web Analytics (<code>/_vercel/insights/script.js</code>) uten cookies for å se samlede besøkstall på de åpne sidene (forside, <code>/verbboyer</code>, <code>/fsp6219</code>, <code>/fsp6222</code>, <code>/psp5830</code>, <code>/about</code>, <code>/contact</code> og <code>/privacy</code>).</li>
+        <li><strong>Kun anonyme sidevisninger på offentlige ruter:</strong> Vi bruker personvernsikret Vercel Web Analytics (<code>/_vercel/insights/script.js</code>) uten cookies for å se samlede besøkstall på de åpne sidene (forside, <code>/10-trinn</code>, <code>/verbboyer</code>, <code>/fsp6219</code>, <code>/fsp6222</code>, <code>/psp5830</code>, <code>/skole</code>, <code>/about</code>, <code>/contact</code> og <code>/privacy</code>).</li>
         <li><strong>Streng dataminimering:</strong> Alle queryparametere (for eksempel <code>?spor=</code> eller <code>?verb=</code>) og fragmenter fjernes før innsending. Ingen elevsvar, kladder, lydopptak, egendefinerte hendelser eller sporing på tvers av nettsteder sendes.</li>
         <li><strong>Nettverksinformasjon og reservasjon:</strong> Vercel mottar teknisk nettverksinformasjon (IP-adresse og nettlesertype) transient ved HTTP-kallet og lagrer statistikken aggregert uten IP-adresser med døgnrotert anonym nøkkel (opptil 24 timer). Hvis nettleseren sender Global Privacy Control eller Do Not Track, eller er uten nett, lastes ikke statistikken i det hele tatt.</li>
       </ul>
@@ -892,15 +1144,16 @@ function buildNotFoundHtml(assets) {
 
 const LLMS_TXT = `# Spanskeksamen.no (Eksamensverksted i spansk)
 
-> Free, ad-free, no-login Spanish exam preparation workshop for Norwegian 10th grade oral exams and upper-secondary VGS Spanish I (FSP6219), II (FSP6222), and III (PSP5830), plus private candidates (privatister). Developed by Oversikt AS (org.nr. 930 687 758, Norway).
+> Ad-free, no-login Spanish exam preparation workshop for Norwegian 10th grade oral exams and upper-secondary VGS Spanish I (FSP6219), II (FSP6222), and III (PSP5830), plus private candidates (privatister). Developed by Oversikt AS (org.nr. 930 687 758, Norway). The Spanish verb conjugator (/verbboyer), extended tenses drill (?spor=tider), and Set 1 on every track are always free; all sets are open for winter testing through February 2027, and from March 1, 2027 Sets 2+ unlock with a one-time Eksamenspass or annual school license (/skole, 4,995 NOK/year per school/campus without VAT, EHF invoicing, no auto-renewal).
 
 ## When to use Spanskeksamen.no
 
-- **10th grade oral Spanish exam (?spor=10-trinn):** 6 oral tasks, keyword builder with printable sheet, 26 pre-recorded examiner questions, and three-level answer progression (Svarløft) using present, present perfect, and near future (\`ir a\`).
+- **10th grade oral Spanish exam (/10-trinn and ?spor=10-trinn):** 6 oral tasks, keyword builder with printable sheet, 26 pre-recorded examiner questions, and three-level answer progression (Svarløft) using present, present perfect, and near future (\`ir a\`).
 - **VGS Spanish I (?spor=vgs-1):** 6 exam sets (A1–A2) with reading comprehension, 6-gap connected cloze grammar, audio listening, and writing workshop.
 - **VGS Spanish II (?spor=vgs-2):** 6 exam sets (A2) with reading comprehension, 10-gap connected cloze grammar, short message, long writing, and model answers.
 - **VGS Spanish III (?spor=vgs-3):** 5 exam sets (B1–B2) with multi-paragraph texts, connected cloze grammar, formal/informal genre selector, and long writing workshop.
-- **Extended verb tenses (?spor=tider):** Focused practice on preterite vs. imperfect, pluperfect, and present subjunctive.
+- **Extended verb tenses (?spor=tider):** Always-free focused practice on preterite vs. imperfect, pluperfect, and present subjunctive.
+- **School license (/skole):** Annual school code (4,995 NOK/year per school or campus without VAT, EHF invoice, no automatic renewal, custom quotes for multi-campus groups).
 
 ## Privacy and technical model
 
@@ -911,12 +1164,13 @@ const LLMS_TXT = `# Spanskeksamen.no (Eksamensverksted i spansk)
 ## Core URLs
 
 - [Eksamensverkstedet (forside)](${EKSAMEN_CANONICAL_ORIGIN}/)
-- [10. trinn muntlig](${EKSAMEN_CANONICAL_ORIGIN}/?spor=10-trinn)
+- [10. trinn muntlig eksamen](${EKSAMEN_CANONICAL_ORIGIN}/10-trinn)
 - [Spansk I eksamen (FSP6219)](${EKSAMEN_CANONICAL_ORIGIN}/fsp6219)
 - [Spansk II eksamen (FSP6222)](${EKSAMEN_CANONICAL_ORIGIN}/fsp6222)
 - [Spansk III eksamen (PSP5830)](${EKSAMEN_CANONICAL_ORIGIN}/psp5830)
 - [Spansk verbbøyer (78 verb, 13 tider)](${EKSAMEN_CANONICAL_ORIGIN}/verbboyer)
 - [Utvidede tider](${EKSAMEN_CANONICAL_ORIGIN}/?spor=tider)
+- [Skolelisens (EHF)](${EKSAMEN_CANONICAL_ORIGIN}/skole)
 - [Om oss](${EKSAMEN_CANONICAL_ORIGIN}/about)
 - [Kontakt](${EKSAMEN_CANONICAL_ORIGIN}/contact)
 - [Personvern](${EKSAMEN_CANONICAL_ORIGIN}/privacy)
@@ -933,10 +1187,12 @@ const LLMS_TXT = `# Spanskeksamen.no (Eksamensverksted i spansk)
 function buildSitemapXml() {
   const urls = [
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${EKSAMEN_CANONICAL_ORIGIN}/10-trinn`, changefreq: 'weekly', priority: '0.9' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/fsp6219`, changefreq: 'weekly', priority: '0.9' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/fsp6222`, changefreq: 'weekly', priority: '0.9' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/psp5830`, changefreq: 'weekly', priority: '0.9' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/verbboyer`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${EKSAMEN_CANONICAL_ORIGIN}/skole`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/about`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/contact`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/privacy`, changefreq: 'monthly', priority: '0.7' },
@@ -1058,7 +1314,7 @@ export async function buildEksamenSite({
   <meta property="og:locale" content="nb_NO">
   <meta property="og:url" content="${EKSAMEN_CANONICAL_ORIGIN}/">
   <meta property="og:title" content="Spanskeksamen.no | Eksamensverksted i spansk (10. trinn, VGS)">
-  <meta property="og:description" content="Gratis eksamensverksted i spansk for 10. trinn muntlig, VGS Spansk I, II og III og privatister. Tren på oppgaver, luketekster, skriving og Svarløft uten konto.">
+  <meta property="og:description" content="Eksamensverksted i spansk for 10. trinn muntlig, VGS Spansk I–III og privatister. Sett 1, verbbøyer og utvidede tider er alltid gratis.">
   <meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -1091,10 +1347,12 @@ ${buildHomeJsonLd()}
       <a href="/privacy">Personvern</a>
     </footer>`,
       `    <footer class="portal-footer no-print">
+      <a href="/10-trinn">10. trinn muntlig</a> |
       <a href="/fsp6219">FSP6219 (Spansk I)</a> |
       <a href="/fsp6222">FSP6222 (Spansk II)</a> |
       <a href="/psp5830">PSP5830 (Spansk III)</a> |
       <a href="/verbboyer">Spansk verbbøyer</a> |
+      <a href="/skole">Skolelisens (EHF)</a> |
       <a href="/about">Om oss</a> |
       <a href="/contact">Kontakt</a> |
       <a href="/privacy">Personvern</a>
@@ -1127,6 +1385,8 @@ ${buildHomeJsonLd()}
     mkdir(path.join(output, 'about'), { recursive: true }),
     mkdir(path.join(output, 'contact'), { recursive: true }),
     mkdir(path.join(output, 'privacy'), { recursive: true }),
+    mkdir(path.join(output, '10-trinn'), { recursive: true }),
+    mkdir(path.join(output, 'skole'), { recursive: true }),
     mkdir(path.join(output, 'fsp6219'), { recursive: true }),
     mkdir(path.join(output, 'fsp6222'), { recursive: true }),
     mkdir(path.join(output, 'psp5830'), { recursive: true }),
@@ -1138,6 +1398,8 @@ ${buildHomeJsonLd()}
     writeFile(path.join(output, 'about', 'index.html'), buildAboutHtml(assets), 'utf8'),
     writeFile(path.join(output, 'contact', 'index.html'), buildContactHtml(assets), 'utf8'),
     writeFile(path.join(output, 'privacy', 'index.html'), buildPrivacyHtml(assets), 'utf8'),
+    writeFile(path.join(output, '10-trinn', 'index.html'), buildTenTrinnLandingHtml(examData, assets), 'utf8'),
+    writeFile(path.join(output, 'skole', 'index.html'), buildSkoleHtml(assets), 'utf8'),
     ...VGS_SUBJECT_LANDINGS.map((spec) =>
       writeFile(path.join(output, spec.slug, 'index.html'), buildSubjectLandingHtml(spec, examData, assets), 'utf8'),
     ),

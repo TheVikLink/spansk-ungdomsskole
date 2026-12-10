@@ -27,8 +27,11 @@ for (const viewport of [
       await page.goto(`${server.url}/undervisning/`);
 
       await expect(page.getByRole('heading', { name: 'Undervisningstimer i spansk' })).toBeVisible();
-      await expect(page.locator('main')).toContainText('4 gratis prøvetimer + 42 timer med skolekode');
+      await expect(page.locator('main')).toContainText('4 gratis prøvetimer + 42 timer med skolekode (4 995 kr/år, uten mva.)');
+      await expect(page.locator('main')).toContainText('uten automatisk fornyelse');
+      await expect(page.getByRole('link', { name: 'Bestill skolelisens (EHF)' })).toHaveAttribute('href', /^mailto:ole@spansk123\.no\?/);
       await expect(page.locator('main')).toContainText('Ingen elevkontoer');
+      await expect(page.locator('main')).not.toContainText('4 995 kr første år');
       await expect(page.locator('main')).not.toContainText('Skolepakke med Feide');
       await expect(page.locator('main')).not.toContainText('Undervisningspakken');
       await expect(page.locator('main')).not.toContainText('3 490');

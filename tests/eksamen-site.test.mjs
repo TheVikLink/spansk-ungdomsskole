@@ -19,6 +19,8 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       'about/index.html',
       'contact/index.html',
       'privacy/index.html',
+      '10-trinn/index.html',
+      'skole/index.html',
       'fsp6219/index.html',
       'fsp6222/index.html',
       'psp5830/index.html',
@@ -76,12 +78,15 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     assert.equal(org?.taxID, 'NO 930 687 758');
     assert.equal(app?.url, `${EKSAMEN_CANONICAL_ORIGIN}/`);
     assert.equal(app?.offers?.[0]?.price, '0');
+    assert.equal(app?.offers?.[1]?.price, '4995');
 
     // Verify all text/HTML trust, SEO landing & discovery files contain no middle dots, numeric grades, or Feide clutter
     for (const rel of [
       'about/index.html',
       'contact/index.html',
       'privacy/index.html',
+      '10-trinn/index.html',
+      'skole/index.html',
       'fsp6219/index.html',
       'fsp6222/index.html',
       'psp5830/index.html',
@@ -95,12 +100,13 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       const content = await readFile(path.join(out, rel), 'utf8');
       assert.equal(content.includes('\u00b7'), false, `${rel} must not contain middle dot U+00B7`);
       assert.equal(content.includes('Skolepakke med Feide'), false, `${rel} must not mention Skolepakke med Feide`);
+      assert.equal(content.includes('eks. mva.'), false, `${rel} must not contain eks. mva.`);
       assert.equal(/karakterkompass/i.test(content), false, `${rel} must not contain Karakterkompass`);
       assert.equal(/\bkarakter\s+[1-6]/i.test(content), false, `${rel} must not contain numeric grade labels`);
       assert.equal(content.includes('speechSynthesis'), false, `${rel} must not contain speechSynthesis`);
     }
 
-    // Verify dedicated SEO landing pages (FSP6219, FSP6222, PSP5830, verbboyer) have canonical, JSON-LD, crisp title/meta lengths, set counts, and strict level boundaries
+    // Verify dedicated SEO landing pages (FSP6219, FSP6222, PSP5830) have canonical, JSON-LD, crisp title/meta lengths, set counts, and accurate freemium wording
     for (const [slug, expectedCode, expectedSpor, expectedSets] of [
       ['fsp6219', 'FSP6219', '/?spor=vgs-1', 6],
       ['fsp6222', 'FSP6222', '/?spor=vgs-2', 6],
@@ -116,15 +122,60 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.ok(html.includes(expectedCode), `expected ${expectedCode} in /${slug}`);
       assert.ok(html.includes(expectedSpor), `expected deep link ${expectedSpor} in /${slug}`);
       assert.ok(html.includes(`${expectedSets} komplette øvingssett for ${expectedCode}`), `expected ${expectedSets} sets heading in /${slug}`);
+      assert.ok(html.includes('1. mars 2027'), `expected 1. mars 2027 winter-test timeline in /${slug}`);
+      assert.ok(html.includes('Alltid gratis'), `expected Alltid gratis badge on Set 1 in /${slug}`);
+      assert.equal(html.includes('100 % gratis'), false, `/${slug} must not claim 100 % gratis`);
+      assert.equal(html.includes('Alle oppgavesettene under er åpne gratis'), false, `/${slug} must not claim all sets are permanently free`);
       const setCardCount = (html.match(/class="seo-set-card"/g) || []).length;
       assert.equal(setCardCount, expectedSets, `expected ${expectedSets} .seo-set-card elements in /${slug}, got ${setCardCount}`);
       const pageLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
       assert.ok(pageLdMatch, `expected JSON-LD in /${slug}`);
       const pageLd = JSON.parse(pageLdMatch[1]);
       assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'BreadcrumbList'));
-      assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'LearningResource'));
+      const learningResource = pageLd['@graph'].find((n) => n['@type'] === 'LearningResource');
+      assert.ok(learningResource);
+      assert.equal(learningResource.isAccessibleForFree, undefined, `/${slug} JSON-LD must not set isAccessibleForFree: true`);
       assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'FAQPage'));
     }
+
+    // Verify dedicated 10. trinn muntlig SEO landing page (/10-trinn)
+    const tenTrinnHtml = await readFile(path.join(out, '10-trinn', 'index.html'), 'utf8');
+    assert.match(tenTrinnHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/10-trinn">`, 'u'));
+    const tenTitleMatch = tenTrinnHtml.match(/<title>([^<]+)<\/title>/u);
+    const tenDescMatch = tenTrinnHtml.match(/<meta name="description" content="([^"]+)"/u);
+    assert.ok(tenTitleMatch && tenTitleMatch[1].length <= 65, `expected <= 65 char title on /10-trinn, got ${tenTitleMatch?.[1]?.length}`);
+    assert.ok(tenDescMatch && tenDescMatch[1].length >= 110 && tenDescMatch[1].length <= 165, `expected 110..165 char description on /10-trinn, got ${tenDescMatch?.[1]?.length}`);
+    assert.equal((tenTrinnHtml.match(/class="seo-set-card"/g) || []).length, 6, 'expected 6 .seo-set-card elements in /10-trinn');
+    assert.ok(tenTrinnHtml.includes('/?spor=10-trinn'));
+    assert.ok(tenTrinnHtml.includes('1. mars 2027'));
+    assert.equal(tenTrinnHtml.includes('100 % gratis'), false, '/10-trinn must not claim 100 % gratis');
+    const tenLower = tenTrinnHtml.toLowerCase();
+    for (const forbiddenTerm of ['indefinido', 'imperfektum', 'imperfecto', 'gerundium', 'subjuntivo']) {
+      assert.equal(tenLower.includes(forbiddenTerm), false, `/10-trinn must not mention ${forbiddenTerm}`);
+    }
+    const tenLdMatch = tenTrinnHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
+    assert.ok(tenLdMatch, 'expected JSON-LD in /10-trinn');
+    const tenLd = JSON.parse(tenLdMatch[1]);
+    assert.ok(tenLd['@graph'].some((n) => n['@type'] === 'BreadcrumbList'));
+    assert.ok(tenLd['@graph'].some((n) => n['@type'] === 'LearningResource' && n.isAccessibleForFree === undefined));
+    assert.ok(tenLd['@graph'].some((n) => n['@type'] === 'FAQPage'));
+
+    // Verify dedicated B2B school license page (/skole) stays clean and separate from B2C top-nav
+    const skoleHtml = await readFile(path.join(out, 'skole', 'index.html'), 'utf8');
+    assert.match(skoleHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/skole">`, 'u'));
+    assert.ok(skoleHtml.includes('4 995 kr/år (uten mva.)'));
+    assert.ok(skoleHtml.includes('Ingen automatisk fornyelse'));
+    assert.ok(skoleHtml.includes('Bestill med EHF-faktura (skolekode samme dag)'));
+    assert.ok(skoleHtml.includes('Tilbud etter antall studiesteder'));
+    assert.equal(skoleHtml.includes('19 900'), false, '/skole should quote multi-campus deals on request rather than hardcoding 19 900');
+    const skoleLdMatch = skoleHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
+    assert.ok(skoleLdMatch, 'expected JSON-LD in /skole');
+    const skoleLd = JSON.parse(skoleLdMatch[1]);
+    assert.equal(skoleLd['@graph'].find((n) => n['@type'] === 'WebPage')?.mainEntity?.price, '4995');
+    const topNavMatch = indexHtml.match(/<nav class="top-nav"[\s\S]*?<\/nav>/u);
+    assert.ok(topNavMatch && !topNavMatch[0].includes('/skole'), 'top-nav must keep /skole out of B2C navigation');
+    assert.ok(topNavMatch && topNavMatch[0].includes('/10-trinn'), 'top-nav should link to /10-trinn');
+    assert.ok(indexHtml.includes('href="/skole">Skolelisens (EHF)</a>'), 'index.html should link calmly to /skole');
 
     const aboutHtml = await readFile(path.join(out, 'about', 'index.html'), 'utf8');
     assert.ok(aboutHtml.includes('FSP6219):</strong> 6 oppgavesett'), 'expected 6 oppgavesett for FSP6219 on /about');
@@ -133,8 +184,8 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     assert.ok(llmsTxt.includes('VGS Spanish I (?spor=vgs-1):** 6 exam sets'), 'expected 6 exam sets for VGS Spanish I in llms.txt');
     assert.ok(llmsTxt.includes('VGS Spanish II (?spor=vgs-2):** 6 exam sets'), 'expected 6 exam sets for VGS Spanish II in llms.txt');
 
-    // Verify title & meta description length hygiene on homepage, /verbboyer, and trust pages, plus noindex on 404.html
-    for (const rel of ['index.html', 'verbboyer/index.html', 'about/index.html', 'contact/index.html', 'privacy/index.html']) {
+    // Verify title & meta description length hygiene on homepage, /verbboyer, /skole, and trust pages, plus noindex on 404.html
+    for (const rel of ['index.html', 'verbboyer/index.html', 'skole/index.html', 'about/index.html', 'contact/index.html', 'privacy/index.html']) {
       const html = await readFile(path.join(out, rel), 'utf8');
       const titleMatch = html.match(/<title>([^<]+)<\/title>/u);
       const descMatch = html.match(/<meta name="description" content="([^"]+)"/u);
@@ -157,6 +208,7 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     // Verify open Spanish verb conjugator (/verbboyer) and its generated 78-verb x 13-tense dataset
     const verbHtml = await readFile(path.join(out, 'verbboyer', 'index.html'), 'utf8');
     assert.match(verbHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/verbboyer">`, 'u'));
+    assert.ok(verbHtml.includes('"isAccessibleForFree": true'), '/verbboyer must remain isAccessibleForFree: true');
     assert.ok(verbHtml.includes('class="table-wrapper"'), 'expected responsive table-wrapper in /verbboyer');
     assert.ok(verbHtml.includes(`<script src="/assets/${verbboyerDataJsAsset}" defer></script>`));
     assert.ok(verbHtml.includes(`<script src="/assets/${verbboyerJsAsset}" defer></script>`));
@@ -182,10 +234,12 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     const sitemap = await readFile(path.join(out, 'sitemap.xml'), 'utf8');
     for (const expectedUrl of [
       `${EKSAMEN_CANONICAL_ORIGIN}/`,
+      `${EKSAMEN_CANONICAL_ORIGIN}/10-trinn`,
       `${EKSAMEN_CANONICAL_ORIGIN}/fsp6219`,
       `${EKSAMEN_CANONICAL_ORIGIN}/fsp6222`,
       `${EKSAMEN_CANONICAL_ORIGIN}/psp5830`,
       `${EKSAMEN_CANONICAL_ORIGIN}/verbboyer`,
+      `${EKSAMEN_CANONICAL_ORIGIN}/skole`,
       `${EKSAMEN_CANONICAL_ORIGIN}/about`,
       `${EKSAMEN_CANONICAL_ORIGIN}/contact`,
       `${EKSAMEN_CANONICAL_ORIGIN}/privacy`,
@@ -251,7 +305,7 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     assert.match(csp, /script-src 'self'/u);
     assert.match(csp, /media-src 'self' blob:/u);
     assert.match(csp, /connect-src 'self'/u);
-    for (const htmlRoute of ['/', '/index.html', '/about', '/contact', '/privacy', '/fsp6219', '/fsp6222', '/psp5830', '/verbboyer']) {
+    for (const htmlRoute of ['/', '/index.html', '/10-trinn', '/skole', '/about', '/contact', '/privacy', '/fsp6219', '/fsp6222', '/psp5830', '/verbboyer']) {
       const routeHeader = vercelConfig.headers.find((h) => h.source === htmlRoute);
       assert.ok(routeHeader, `expected CSP header block for ${htmlRoute} in eksamen-site/vercel.json`);
       const routeCsp = routeHeader.headers.find((h) => h.key === 'Content-Security-Policy')?.value || '';
