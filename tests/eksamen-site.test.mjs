@@ -46,6 +46,7 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     const indexHtml = await readFile(path.join(out, 'index.html'), 'utf8');
     assert.match(indexHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/">`, 'u'));
     assert.match(indexHtml, /href="\/" aria-current="page">Spanskeksamen\.no<\/a>/u);
+    assert.match(indexHtml, /href="https:\/\/www\.spansk123\.no\/laerer\/"/u);
     assert.equal(indexHtml.includes('Skolepakke med Feide'), false);
     assert.equal(indexHtml.includes('\u00b7'), false);
 

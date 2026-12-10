@@ -40,7 +40,8 @@ for (const viewport of [
       await expect(page.locator('.top-nav')).toHaveCount(0);
       await expect(page.locator('a[href*="/school"]')).toHaveCount(0);
       await expect(page.locator('a[href*="undervisning"]')).toHaveCount(0);
-      await expect(page.locator('a[href*="laerer"]')).toHaveCount(0);
+      await expect(page.locator('#for-spansklaereren a[href="https://www.spansk123.no/laerer/"]')).toHaveCount(1);
+      await expect(page.locator('a[href*="laerer"]')).toHaveCount(1);
       await expect(page.locator('#for-spansklaereren')).not.toContainText('Feide');
       await expect(page.locator('#for-spansklaereren')).not.toContainText('DBA');
 

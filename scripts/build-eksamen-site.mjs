@@ -735,7 +735,7 @@ function buildAboutHtml() {
     </section>
     <section class="card" aria-labelledby="aboutOrgTitle">
       <h2 id="aboutOrgTitle">Hvem som står bak</h2>
-      <p>Spanskeksamen.no utvikles og driftes av det norske selskapet <strong>Oversikt AS</strong> (org.nr. 930 687 758), grunnlagt av spansklærer og utvikler Ole Henrik Vik. Tjenesten er 100 % reklamefri, krever ingen konto og bruker kun forhåndsinnspilte spanske lydopptak (aldri kunstig talesyntese).</p>
+      <p>Spanskeksamen.no utvikles og driftes av det norske selskapet <strong>Oversikt AS</strong> (org.nr. 930 687 758), grunnlagt av spansklærer og utvikler Ole Henrik Vik. Tjenesten er 100 % reklamefri, krever ingen konto og bruker kun forhåndsinnspilte spanske lydopptak (aldri kunstig talesyntese). For løpende øving på ungdomsskolen (8.–10. trinn) driver vi også søstertjenesten <a href="https://www.spansk123.no/laerer/">Spansk på 1-2-3</a>.</p>
       <p><strong>Foretak:</strong> Oversikt AS (org.nr. 930 687 758)<br>
       <strong>Adresse:</strong> Knappenveien 1A, 5151 Straumsgrend, Vestland, Norge<br>
       <strong>Daglig leder:</strong> Ole Henrik Vik<br>
