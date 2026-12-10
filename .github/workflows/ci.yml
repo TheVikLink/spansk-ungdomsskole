@@ -25,5 +25,8 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
+      - name: Install ffmpeg for audio pipeline tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
       - name: Run fast checks and core browser tests
         run: npm run check:fast && npx playwright test tests/via-negativa-and-cloud-backup.spec.js tests/exam-and-teacher-pages.spec.js tests/undervisning-pakke.spec.js tests/busy-teacher-journey.spec.js --browser chromium
