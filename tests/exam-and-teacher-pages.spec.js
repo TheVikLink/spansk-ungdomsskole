@@ -85,6 +85,21 @@ for (const viewport of [
 
       await page.getByRole('button', { name: /Trekk tilfeldig eksamensoppgave/ }).click();
 
+      // Conversation strategies (10. trinn LK20): phrase insertion into outline + interactive scenario drill
+      await expect(page.locator('#section-samtalestrategier')).toBeVisible();
+      await expect(page.locator('#section-samtalestrategier .strategy-card')).toHaveCount(4);
+      await expect(page.locator('#section-samtalestrategier [data-strategy-scenario]')).toHaveCount(6);
+      const firstStrategyPhraseBtn = page.locator('#section-samtalestrategier .strategy-phrase-btn').first();
+      await firstStrategyPhraseBtn.click();
+      await expect(page.locator('#section-samtalestrategier .strategy-insert-status')).toContainText('Lagt til i stikkordarket');
+      await expect(page.locator('textarea[data-draft-field="closing"]')).toHaveValue(/Un momento, por favor\./);
+      const firstScenarioOpt = page.locator('#section-samtalestrategier [data-strategy-scenario="1"] .quiz-option-btn').first();
+      await firstScenarioOpt.click();
+      await expect(firstScenarioOpt).toBeFocused();
+      await expect(page.locator('#section-samtalestrategier [data-strategy-scenario="1"] .quiz-feedback')).toContainText('[Be om gjentakelse]');
+      await page.getByRole('button', { name: 'Nullstill situasjonsøving' }).click();
+      await expect(page.locator('#section-samtalestrategier [data-strategy-scenario="1"] .quiz-feedback')).toBeHidden();
+
       // Timer & examiner trainer & grade compass (verify local DOM update preserves focus)
       await page.getByRole('button', { name: 'Start timer' }).click();
       await page.getByRole('button', { name: 'Pause' }).click();
@@ -100,10 +115,15 @@ for (const viewport of [
 
       // 2. VGS Spansk I & II
       await page.getByRole('button', { name: 'VGS Spansk I', exact: true }).click();
+      await expect(page.locator('#section-sprak .exam-context-note')).toContainText('FSP6219');
+      await expect(page.locator('#section-sprak .cloze-passage')).toBeVisible();
+      await expect(page.locator('#section-sprak')).not.toContainText('[Ser og estar]');
       const firstVgsBtn = page.locator('#section-sprak .quiz-question').first().locator('.quiz-option-btn').first();
       await firstVgsBtn.click();
       await expect(firstVgsBtn).toBeFocused();
-      await expect(page.locator('#section-sprak .quiz-feedback').first()).toBeVisible();
+      await expect(page.locator('#section-sprak button[data-cloze-blank="1"]')).toHaveText(/\[1\] [✓✗] /);
+      await expect(page.locator('#section-sprak .quiz-feedback').first()).toContainText('[Ser og estar]');
+      await expect(page.locator('#section-kompass .compass-card')).toHaveCount(3);
 
       await expect(page.locator('#vgsWritingAccentHint')).toBeVisible();
       const vgsWriting = page.locator('#vgsWritingTextarea');
@@ -132,6 +152,7 @@ for (const viewport of [
       await expect(page.getByRole('heading', { name: /VGS Spansk II: Skriftlig og muntlig eksamen/ })).toBeVisible();
       expect(await page.locator('#workshopRoot').innerText()).not.toMatch(/\b(?:null|undefined)\b/);
       await expect(page.locator('#section-lytting')).toHaveCount(0);
+      await expect(page.locator('#section-sprak .exam-context-note')).toContainText('FSP6222');
       await expect(page.locator('#section-sprak .cloze-passage')).toBeVisible();
       await expect(page.locator('#section-sprak')).not.toContainText('[Imperfektum]');
       const vgs2Blank1Opt = page.locator('#section-sprak .quiz-question').first().locator('.quiz-option-btn').first();
@@ -139,6 +160,7 @@ for (const viewport of [
       await expect(vgs2Blank1Opt).toBeFocused();
       await expect(page.locator('#section-sprak button[data-cloze-blank="1"]')).toHaveText(/\[1\] [✓✗] /);
       await expect(page.locator('#section-sprak .quiz-feedback').first()).toContainText('[Imperfektum]');
+      await expect(page.locator('#section-kompass .compass-card')).toHaveCount(3);
 
       await expect(page.locator('#section-kortskriving')).toBeVisible();
       const vgs2Short = page.locator('#vgsShortWritingTextarea');
@@ -166,12 +188,14 @@ for (const viewport of [
       await expect(page.locator('.topic-selector-grid .topic-card-btn')).toHaveCount(5);
       await expect(page.locator('#section-lytting')).toContainText('Spania (es-ES)');
       await expect(page.locator('#section-lytting')).toContainText('Prøvemodus');
+      await expect(page.locator('#section-sprak .exam-context-note')).toContainText('PSP5830');
       await expect(page.locator('#section-sprak .cloze-passage')).toBeVisible();
       await expect(page.locator('#section-lesing .reading-passage p')).toHaveCount(3);
       const vgs3Blank1Opt = page.locator('#section-sprak .quiz-question').first().locator('.quiz-option-btn').first();
       await vgs3Blank1Opt.click();
       await expect(vgs3Blank1Opt).toBeFocused();
       await expect(page.locator('#section-sprak button[data-cloze-blank="1"]')).toHaveText(/\[1\] [✓✗] /);
+      await expect(page.locator('#section-kompass .compass-card')).toHaveCount(3);
 
       // Verify interactive formell / uformell genre toggle and new democracy & art sets
       const uformellBtn = page.locator('#section-skriving [data-writing-genre="uformell"]');

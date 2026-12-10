@@ -159,6 +159,7 @@
 
   let quizAnswers = {};
   let tenseAnswers = {};
+  let strategyAnswers = {};
 
   // Persistent module-scope audio player (never recreated on quiz/button state changes)
   const examAudio = typeof Audio === 'function' ? new Audio() : null;
@@ -365,7 +366,7 @@
     return appendChildren(node, ...children);
   }
 
-  function insertTextAtCursor(textarea, text) {
+  function insertTextAtCursor(textarea, text, { focusTarget = true } = {}) {
     if (!textarea) return;
     const start = textarea.selectionStart ?? textarea.value.length;
     const end = textarea.selectionEnd ?? start;
@@ -375,8 +376,10 @@
     const inserted = spacer + text;
     textarea.value = before + inserted + after;
     const caret = start + inserted.length;
-    textarea.focus();
-    textarea.setSelectionRange(caret, caret);
+    if (focusTarget) {
+      textarea.focus();
+      textarea.setSelectionRange(caret, caret);
+    }
     textarea.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
@@ -802,20 +805,201 @@
     return sectionEl;
   }
 
-  function renderGradeCompass(compass) {
+  function renderConversationStrategiesSection(strategies, insertPhraseIntoOutline) {
+    if (!strategies) return null;
+
+    const sectionEl = el('section', {
+      className: 'card strategies-section no-print',
+      id: 'section-samtalestrategier',
+      'aria-labelledby': 'strategiesTitle',
+    });
+
+    const insertStatusEl = el('p', {
+      className: 'strategy-insert-status hidden',
+      role: 'status',
+      'aria-live': 'polite',
+    });
+
+    appendChildren(
+      sectionEl,
+      el('h2', { id: 'strategiesTitle', textContent: strategies.title }),
+      el('p', { className: 'lead', textContent: strategies.subtitle }),
+      strategies.lk20Note ? el('p', { className: 'exam-context-note', textContent: strategies.lk20Note }) : null,
+      insertStatusEl,
+    );
+
+    const categoryGrid = el(
+      'div',
+      { className: 'strategy-grid' },
+      (strategies.categories || []).map((cat) =>
+        el(
+          'article',
+          { className: 'strategy-card', dataset: { strategyCategory: cat.id } },
+          el('h3', { textContent: cat.title }),
+          el('p', { className: 'status-note mt-0', textContent: cat.when }),
+          el(
+            'div',
+            { className: 'strategy-phrase-list' },
+            (cat.phrases || []).map((phrase) =>
+              el(
+                'button',
+                {
+                  type: 'button',
+                  className: 'strategy-phrase-btn',
+                  dataset: { strategyPhrase: phrase.es },
+                  onClick: () => {
+                    const targetLabel = insertPhraseIntoOutline(phrase.es);
+                    insertStatusEl.classList.remove('hidden');
+                    insertStatusEl.textContent = `Lagt til i stikkordarket (${targetLabel}): «${phrase.es}»`;
+                  },
+                },
+                el('span', { className: 'strategy-phrase-es', lang: 'es', textContent: phrase.es }),
+                el('span', { className: 'strategy-phrase-no', textContent: phrase.no }),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    sectionEl.append(categoryGrid);
+
+    const scenarios = strategies.scenarios || [];
+    if (scenarios.length > 0) {
+      const drillWrap = el('div', { className: 'strategy-drill-wrap' });
+      drillWrap.append(
+        el('h3', { textContent: 'Øv på situasjoner: Hva sier du til sensor når...' }),
+        el('p', {
+          className: 'status-note',
+          textContent: 'Velg svaret som best holder samtalen i gang på spansk.',
+        }),
+      );
+
+      const shuffledScenarios = scenarios.map((sc, idx) => {
+        const key = `10-trinn:strategy:${idx}`;
+        return {
+          sc,
+          idx,
+          key,
+          shuffled: getShuffledOptions(key, sc.options, sc.correctIndex),
+        };
+      });
+
+      const scoreStrong = el('strong', { role: 'status', 'aria-live': 'polite' });
+      const resetBtn = el('button', {
+        type: 'button',
+        className: 'btn-secondary',
+        textContent: 'Nullstill situasjonsøving',
+      });
+      const scoreRow = el('div', { className: 'toolbar-row mb-0 hidden' }, scoreStrong, resetBtn);
+      const repainters = [];
+
+      const updateStrategyScore = () => {
+        let answered = 0;
+        let correct = 0;
+        for (const entry of shuffledScenarios) {
+          const chosen = strategyAnswers[entry.key];
+          if (typeof chosen === 'number') {
+            answered += 1;
+            if (chosen === entry.shuffled.correctIndex) correct += 1;
+          }
+        }
+        if (answered > 0) {
+          scoreRow.classList.remove('hidden');
+          scoreStrong.textContent = `Samtalestrategier: ${correct} av ${scenarios.length} riktige (${answered} besvart).`;
+        } else {
+          scoreRow.classList.add('hidden');
+          scoreStrong.textContent = '';
+        }
+      };
+
+      resetBtn.addEventListener('click', () => {
+        shuffledScenarios.forEach((entry) => delete strategyAnswers[entry.key]);
+        repainters.forEach((fn) => fn());
+        updateStrategyScore();
+      });
+
+      shuffledScenarios.forEach(({ sc, idx, key, shuffled }) => {
+        const qBox = el('div', { className: 'quiz-question', dataset: { strategyScenario: String(idx + 1) } });
+        qBox.append(el('strong', { textContent: `${idx + 1}. ${sc.situation}` }));
+
+        const opts = el('div', { className: 'quiz-options' });
+        const feedbackEl = el('div', { className: 'quiz-feedback hidden', role: 'status', 'aria-live': 'polite' });
+        const optionButtons = [];
+
+        const paintScenario = () => {
+          const chosen = strategyAnswers[key];
+          const hasChosen = typeof chosen === 'number';
+          optionButtons.forEach((btn, oIdx) => {
+            btn.className = 'quiz-option-btn';
+            if (hasChosen && chosen === oIdx) {
+              btn.classList.add(oIdx === shuffled.correctIndex ? 'selected-correct' : 'selected-wrong');
+            }
+          });
+          if (hasChosen) {
+            const isRight = chosen === shuffled.correctIndex;
+            const tagPrefix = sc.strategyTag ? `[${sc.strategyTag}] ` : '';
+            feedbackEl.className = `quiz-feedback ${isRight ? 'ok' : 'wrong'}`;
+            feedbackEl.textContent = `${tagPrefix}${isRight ? 'Riktig!' : `Bedre strategi: ${shuffled.options[shuffled.correctIndex]}`} ${sc.explanation}`;
+          } else {
+            feedbackEl.className = 'quiz-feedback hidden';
+            feedbackEl.textContent = '';
+          }
+        };
+
+        repainters.push(paintScenario);
+
+        shuffled.options.forEach((optText, oIdx) => {
+          const btn = el('button', {
+            type: 'button',
+            className: 'quiz-option-btn',
+            lang: 'es',
+            textContent: optText,
+            onClick: () => {
+              strategyAnswers[key] = oIdx;
+              paintScenario();
+              updateStrategyScore();
+              btn.focus();
+            },
+          });
+          optionButtons.push(btn);
+          opts.append(btn);
+        });
+
+        paintScenario();
+        qBox.append(opts, feedbackEl);
+        drillWrap.append(qBox);
+      });
+
+      updateStrategyScore();
+      drillWrap.append(scoreRow);
+      sectionEl.append(drillWrap);
+    }
+
+    return sectionEl;
+  }
+
+  function renderGradeCompass(
+    compass,
+    {
+      title = 'Svarløft: Slik bygger du ut svaret',
+      leadPrefix = 'Sammenlign tre svar på samme spørsmål: ',
+      disclaimer = 'Eksemplene viser hvordan du kan utvide et kort svar med begrunnelse, bindeord og tidsformskifte. På eksamen gjør sensor alltid en helhetsvurdering av hele samtalen, forståelsen og uttalen.',
+    } = {},
+  ) {
     if (!compass) return null;
     return el(
       'section',
       { className: 'card compass-section no-print', id: 'section-kompass', 'aria-labelledby': 'compassTitle' },
-      el('h2', { id: 'compassTitle', textContent: 'Svarløft: Slik bygger du ut svaret' }),
-      el('p', {
-        className: 'lead',
-        textContent: `Sammenlign tre svar på samme spørsmål: «${compass.questionEs}»`,
-      }),
+      el('h2', { id: 'compassTitle', textContent: title }),
+      el(
+        'p',
+        { className: 'lead' },
+        document.createTextNode(leadPrefix),
+        el('span', { lang: 'es', textContent: `«${compass.questionEs}»` }),
+      ),
       el('p', {
         className: 'status-note',
-        textContent:
-          'Eksemplene viser hvordan du kan utvide et kort svar med begrunnelse, bindeord og tidsformskifte. På eksamen gjør sensor alltid en helhetsvurdering av hele samtalen, forståelsen og uttalen.',
+        textContent: disclaimer,
       }),
       el(
         'div',
@@ -824,7 +1008,7 @@
           el(
             'article',
             { className: `compass-card ${index === 2 ? 'grade-high' : ''}` },
-            el('h4', { textContent: lvl.grade }),
+            el('h3', { textContent: lvl.grade }),
             el('small', { textContent: lvl.label }),
             el('p', { className: 'compass-spanish', lang: 'es', textContent: lvl.spanish }),
             el('p', { className: 'status-note', textContent: lvl.norwegianWhy }),
@@ -903,6 +1087,7 @@
       renderSectionJumpNav([
         { id: 'section-oppgave', label: 'Oppgave' },
         { id: 'section-stikkord', label: 'Stikkordark' },
+        { id: 'section-samtalestrategier', label: 'Samtalestrategier' },
         { id: 'section-sensor', label: 'Sensor' },
         { id: 'section-kompass', label: 'Svarløft' },
       ]),
@@ -1158,6 +1343,17 @@
 
     const rightCol = el('div', null, phraseCard, timerAndChecklist);
     container.append(el('div', { className: 'split-grid' }, outlineCard, rightCol));
+    if (track.conversationStrategies) {
+      container.append(
+        renderConversationStrategiesSection(track.conversationStrategies, (phraseText) => {
+          const isFocusedOutline = activeTextarea && textareaRefs.includes(activeTextarea) && document.body.contains(activeTextarea);
+          const targetIdx = isFocusedOutline ? textareaRefs.indexOf(activeTextarea) : textareaRefs.length - 1;
+          const target = textareaRefs[targetIdx] || textareaRefs[0];
+          insertTextAtCursor(target, phraseText, { focusTarget: false });
+          return outlineFields[targetIdx]?.label || 'Stikkordark';
+        }),
+      );
+    }
     container.append(renderExaminerTrainer(task.examinerQuestions, 'Sensorsamtale: Øv på uforberedte oppfølgingsspørsmål', 'section-sensor'));
     container.append(renderGradeCompass(task.gradeCompass));
 
@@ -1765,6 +1961,7 @@
     } else {
       jumpLinks.push({ id: 'section-skriving', label: 'Del 2: Skriving' });
     }
+    if (activeSet.gradeCompass) jumpLinks.push({ id: 'section-kompass', label: 'Svarløft' });
     if (activeSet.listeningTask) jumpLinks.push({ id: 'section-lytting', label: 'Ekstra: Lytting' });
     if (activeSet.oralTask) jumpLinks.push({ id: 'section-muntlig', label: 'Muntlig' });
 
@@ -1891,6 +2088,16 @@
         fieldLabelText: 'Din tekst på spansk',
       }),
     );
+
+    if (activeSet.gradeCompass) {
+      container.append(
+        renderGradeCompass(activeSet.gradeCompass, {
+          title: `Svarløft (${track.label}): Slik løfter du svaret`,
+          disclaimer:
+            'Eksemplene viser tre språklige nivåer på samme oppgavespørsmål, fra kort og grunnleggende til utdypet og selvstendig. På eksamen gjør sensor alltid en helhetsvurdering av innhold, struktur, ordforråd og språklig presisjon.',
+        }),
+      );
+    }
 
     if (activeSet.listeningTask) {
       container.append(

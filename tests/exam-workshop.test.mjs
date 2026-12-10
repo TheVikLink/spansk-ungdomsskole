@@ -165,6 +165,29 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
   assert.equal(tenSerialized.includes('imperfektum'), false, '10. trinn track must not mention imperfektum');
   assert.equal(tenSerialized.includes('imperfecto'), false, '10. trinn track must not mention imperfecto');
 
+  // Ensure 10. trinn conversationStrategies covers LK20 oral repair strategies without advanced tenses
+  const strategies = data.tracks['10-trinn']?.conversationStrategies;
+  assert.ok(strategies && typeof strategies === 'object', 'expected conversationStrategies on 10-trinn');
+  assert.ok(Array.isArray(strategies.categories) && strategies.categories.length >= 4, 'expected >= 4 strategy categories');
+  const totalStrategyPhrases = strategies.categories.reduce((sum, cat) => {
+    assert.ok(cat.id && cat.title && cat.when, 'strategy category must define id, title and when');
+    assert.ok(Array.isArray(cat.phrases) && cat.phrases.length >= 4, `expected >= 4 phrases in ${cat.id}`);
+    for (const p of cat.phrases) {
+      assert.ok(p.es && p.no, `expected es and no text for phrase in ${cat.id}`);
+    }
+    return sum + cat.phrases.length;
+  }, 0);
+  assert.ok(totalStrategyPhrases >= 16, `expected >= 16 strategy phrases, got ${totalStrategyPhrases}`);
+  assert.ok(Array.isArray(strategies.scenarios) && strategies.scenarios.length >= 6, 'expected >= 6 strategy scenarios');
+  for (const sc of strategies.scenarios) {
+    assert.ok(sc.situation && sc.strategyTag && sc.explanation, 'strategy scenario must define situation, strategyTag and explanation');
+    assert.ok(Array.isArray(sc.options) && sc.options.length >= 3, 'strategy scenario must define >= 3 options');
+    assert.ok(sc.correctIndex >= 0 && sc.correctIndex < sc.options.length, 'strategy scenario correctIndex must be in bounds');
+  }
+  const strategiesSerialized = JSON.stringify(strategies).toLowerCase();
+  assert.equal(strategiesSerialized.includes('gerundium'), false, '10. trinn conversationStrategies must not mention gerundium');
+  assert.equal(strategiesSerialized.includes('subjuntivo'), false, '10. trinn conversationStrategies must not mention subjuntivo');
+
   // Ensure 10. trinn Svarløft never uses gerundium, accidental subjuntivo, or numeric grade labels
   for (const task of tenTasks) {
     assert.deepEqual(
@@ -229,25 +252,40 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
         assert.equal(set.readingTask.questions.length, 5, `expected 5 reading questions for ${set.id}`);
       }
       assert.ok(set.languageTask.questions.length >= 5);
+      assert.ok(
+        typeof set.languageTask.examNote === 'string' && set.languageTask.examNote.includes('Udir'),
+        `expected Udir examNote in ${vgsId}:${set.id} languageTask`,
+      );
 
-      if (vgsId === 'vgs-2' || vgsId === 'vgs-3') {
-        const clozeMatches = String(set.languageTask.clozeText || '').match(/\[\[\d+\]\]/g) || [];
-        const clozeWords = countWords(set.languageTask.clozeText);
-        assert.ok(clozeMatches.length >= 10, `expected >= 10 cloze gaps in ${vgsId}:${set.id}`);
-        if (vgsId === 'vgs-3') {
-          assert.ok(clozeWords >= 140, `expected longer vgs-3 cloze text (>= 140w) in ${set.id}, got ${clozeWords}`);
-        }
-        assert.equal(
-          clozeMatches.length,
-          set.languageTask.questions.length,
-          `cloze gap count must match questions length in ${vgsId}:${set.id}`,
-        );
-        for (let idx = 0; idx < clozeMatches.length; idx += 1) {
-          assert.equal(clozeMatches[idx], `[[${idx + 1}]]`, `expected sequential token [[${idx + 1}]] in ${vgsId}:${set.id}`);
-        }
-        for (const q of set.languageTask.questions) {
-          assert.ok(typeof q.grammarTag === 'string' && q.grammarTag.length > 0, `expected grammarTag in ${vgsId}:${set.id}`);
-        }
+      const clozeMatches = String(set.languageTask.clozeText || '').match(/\[\[\d+\]\]/g) || [];
+      const clozeWords = countWords(set.languageTask.clozeText);
+      const minGaps = vgsId === 'vgs-1' ? 6 : 10;
+      assert.ok(clozeMatches.length >= minGaps, `expected >= ${minGaps} cloze gaps in ${vgsId}:${set.id}`);
+      if (vgsId === 'vgs-3') {
+        assert.ok(clozeWords >= 140, `expected longer vgs-3 cloze text (>= 140w) in ${set.id}, got ${clozeWords}`);
+      }
+      assert.equal(
+        clozeMatches.length,
+        set.languageTask.questions.length,
+        `cloze gap count must match questions length in ${vgsId}:${set.id}`,
+      );
+      for (let idx = 0; idx < clozeMatches.length; idx += 1) {
+        assert.equal(clozeMatches[idx], `[[${idx + 1}]]`, `expected sequential token [[${idx + 1}]] in ${vgsId}:${set.id}`);
+      }
+      for (const q of set.languageTask.questions) {
+        assert.ok(typeof q.grammarTag === 'string' && q.grammarTag.length > 0, `expected grammarTag in ${vgsId}:${set.id}`);
+      }
+
+      assert.ok(set.gradeCompass && typeof set.gradeCompass === 'object', `expected gradeCompass in ${vgsId}:${set.id}`);
+      assert.ok(typeof set.gradeCompass.questionEs === 'string' && set.gradeCompass.questionEs.length > 0, `expected gradeCompass.questionEs in ${vgsId}:${set.id}`);
+      assert.deepEqual(
+        Array.from(set.gradeCompass.levels, (l) => l.grade),
+        ['Grunnleggende', 'Sammenhengende', 'Utdypet og selvstendig'],
+        `expected non-numeric Svarløft levels for ${vgsId}:${set.id}`,
+      );
+      for (const lvl of set.gradeCompass.levels) {
+        assert.ok(lvl.label && lvl.spanish && lvl.norwegianWhy, `expected complete Svarløft level fields in ${vgsId}:${set.id}`);
+        assert.ok(Array.isArray(lvl.highlights) && lvl.highlights.length >= 3, `expected >= 3 Svarløft highlights in ${vgsId}:${set.id}`);
       }
 
       const verifyWritingModels = (label, writingBlock, minTop, maxTop = Infinity) => {
@@ -318,6 +356,7 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
 
   const vgs2Serialized = JSON.stringify(data.tracks['vgs-2']).toLowerCase();
   assert.equal(vgs2Serialized.includes('subjuntivo'), false, 'vgs-2 must not mention subjuntivo grammar drills');
+  assert.equal(vgs2Serialized.includes('pudiera'), false, 'vgs-2 must not contain imperfecto de subjuntivo (pudiera)');
   assert.equal(vgs2Serialized.includes('pluscuamperfecto'), false, 'vgs-2 must not mention pluscuamperfecto');
   assert.equal(vgs2Serialized.includes('pluskvamperfektum'), false, 'vgs-2 must not mention pluskvamperfektum');
 

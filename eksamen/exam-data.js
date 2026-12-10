@@ -744,6 +744,133 @@
             },
           },
         ],
+        conversationStrategies: {
+          title: 'Samtalestrategier til muntlig eksamen',
+          subtitle:
+            'I LK20 vurderes evnen til å holde samtalen i gang på spansk, også når du glemmer et ord eller trenger tid til å tenke. Klikk på en frase for å legge den inn i stikkordarket ditt, og øv på typiske eksamenssituasjoner under.',
+          lk20Note:
+            'Tips til muntlig eksamen: Det er helt normalt å glemme et ord eller ikke få med seg et spørsmål med en gang. Når du ber om gjentakelse eller forklarer deg rundt ordet på spansk i stedet for å bytte til norsk, viser du trygg muntlig kommunikasjon.',
+          categories: [
+            {
+              id: 'tenketid',
+              title: 'Kjøp deg tenketid',
+              when: 'Når du trenger to sekunder for å tenke ut svaret uten å bli helt stille.',
+              phrases: [
+                { es: 'Un momento, por favor.', no: 'Et øyeblikk, vær så snill.' },
+                { es: 'Es una buena pregunta.', no: 'Det er et godt spørsmål.' },
+                { es: 'A ver, creo que...', no: 'La meg se, jeg tror at...' },
+                { es: 'Pues, en mi opinión...', no: 'Vel, etter min mening...' },
+              ],
+            },
+            {
+              id: 'gjentakelse',
+              title: 'Be om gjentakelse eller forklaring',
+              when: 'Når sensor snakker fort eller bruker et ord du ikke kjenner.',
+              phrases: [
+                { es: 'Perdón, ¿puedes repetir la pregunta?', no: 'Unnskyld, kan du gjenta spørsmålet?' },
+                { es: '¿Puedes hablar un poco más despacio, por favor?', no: 'Kan du snakke litt saktere, vær så snill?' },
+                { es: 'No entiendo esa palabra. ¿Qué significa?', no: 'Jeg forstår ikke det ordet. Hva betyr det?' },
+                { es: '¿Quieres decir...?', no: 'Mener du...?' },
+              ],
+            },
+            {
+              id: 'omskriving',
+              title: 'Forklar deg rundt et ord (omskriving)',
+              when: 'Når du glemmer et ord, og beskriver det med enkle spanske ord i stedet.',
+              phrases: [
+                { es: 'No recuerdo la palabra, pero es una cosa que...', no: 'Jeg husker ikke ordet, men det er en ting som...' },
+                { es: 'Es un lugar donde...', no: 'Det er et sted der...' },
+                { es: 'Es una persona que...', no: 'Det er en person som...' },
+                { es: 'Es parecido a...', no: 'Det ligner på...' },
+              ],
+            },
+            {
+              id: 'reaksjon',
+              title: 'Reager og hold samtalen i gang',
+              when: 'For å vise aktiv lytting, gi eksempler og bygge ut svaret selvstendig.',
+              phrases: [
+                { es: 'Sí, claro. Por ejemplo, ...', no: 'Ja, selvfølgelig. For eksempel, ...' },
+                { es: 'No estoy seguro, pero creo que...', no: 'Jeg er ikke sikker, men jeg tror at...' },
+                { es: 'Además, puedo añadir que...', no: 'I tillegg kan jeg legge til at...' },
+                { es: 'En resumen, pienso que...', no: 'Kort sagt synes jeg at...' },
+              ],
+            },
+          ],
+          scenarios: [
+            {
+              situation: 'Sensor stiller et oppfølgingsspørsmål ganske raskt, og du får ikke med deg alt.',
+              options: [
+                'Perdón, ¿puedes repetir la pregunta un poco más despacio, por favor?',
+                'No sé nada. Siguiente pregunta.',
+                '¿Podemos hablar en noruego, por favor?',
+              ],
+              correctIndex: 0,
+              strategyTag: 'Be om gjentakelse',
+              explanation:
+                'Å be høflig om gjentakelse og lavere tempo på spansk holder samtalen på målspråket og viser trygg kommunikasjon.',
+            },
+            {
+              situation: 'Du vil snakke om «bibliotek», men glemmer plutselig ordet «biblioteca». Hva sier du på spansk?',
+              options: [
+                'Es un lugar grande donde hay muchos libros y donde la gente lee.',
+                'No recuerdo la palabra, así que termino aquí.',
+                'Es una comida muy buena de España.',
+              ],
+              correctIndex: 0,
+              strategyTag: 'Omskriving',
+              explanation:
+                'Med «Es un lugar donde...» forklarer du begrepet rundt ordet du mangler, slik at sensor forstår deg helt uten norsk.',
+            },
+            {
+              situation: 'Sensor spør om noe uventet, og du trenger noen sekunder til å samle tankene.',
+              options: [
+                'Es una buena pregunta. A ver, creo que...',
+                'No tengo tiempo para responder.',
+                'Sí, adiós.',
+              ],
+              correctIndex: 0,
+              strategyTag: 'Kjøp deg tenketid',
+              explanation:
+                '«Es una buena pregunta. A ver, creo que...» høres naturlig ut på spansk og gir deg tid til å velge riktige verb og bindeord.',
+            },
+            {
+              situation: 'Sensor bruker ordet «costumbre» i spørsmålet sitt, og du er usikker på hva det betyr.',
+              options: [
+                'Perdón, no entiendo la palabra «costumbre». ¿Qué significa?',
+                'Sí, me gusta mucho el fútbol.',
+                'No quiero responder hoy.',
+              ],
+              correctIndex: 0,
+              strategyTag: 'Be om forklaring',
+              explanation:
+                'Det er mye bedre å spørre «¿Qué significa?» på spansk enn å gjette vilt og svare på noe helt annet.',
+            },
+            {
+              situation: 'Du har glemt ordet «trener» (entrenador), men vil fortelle om personen som leder fotballtreningen din.',
+              options: [
+                'No recuerdo la palabra, pero es la persona que organiza el entrenamiento de fútbol.',
+                'Es un edificio cerca de mi casa.',
+                'No tengo palabras para esto.',
+              ],
+              correctIndex: 0,
+              strategyTag: 'Omskriving',
+              explanation:
+                '«Es la persona que...» gjør at du kan beskrive yrker og roller tydelig med enkle ord i presens.',
+            },
+            {
+              situation: 'Du har svart kort «Sí, me gusta mucho España», og vil utvide svaret selv før sensor må dra det ut av deg.',
+              options: [
+                'Sí, claro. Por ejemplo, me gustan la comida y el clima, y además quiero practicar más español.',
+                'Sí. Nada más.',
+                'No, gracias.',
+              ],
+              correctIndex: 0,
+              strategyTag: 'Hold samtalen i gang',
+              explanation:
+                'Ved å legge til «Por ejemplo, ...» og «además...» bygger du ut svaret selvstendig og viser både ordforråd og sammenheng.',
+            },
+          ],
+        },
       },
       'vgs-1': {
         id: 'vgs-1',
@@ -887,38 +1014,55 @@
               ],
             },
             languageTask: {
-              title: 'Del 1B: Grammatikk og språk i kontekst',
-              instruction: 'Velg formen som passer best i setningen.',
+              title: 'Del 1B: Språk i sammenhengende tekst (A1–A2)',
+              examNote:
+                'Om Udir-eksamen (FSP6219): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (skriftlig produksjon vurdert av sensor). Denne luketeksten trener språksikkerheten i sammenheng som hjelper deg i både lesing og skriving.',
+              instruction: 'Les den sammenhengende teksten om en skoleuke i Valencia og velg ordet eller verbformen som passer best i hver luke.',
+              clozeTitle: 'Mi semana en el instituto',
+              clozeText:
+                'Valencia [[1]] (estar/ser) en la costa este de España y es una ciudad muy animada. Esta semana nosotros [[2]] (haber) hablado por videollamada con una clase de Bergen, en Noruega. A mi hermano Mateo [[3]] (gustar) mucho los videojuegos, [[4]] yo prefiero salir con mis amigas después de clase. Ahora mismo estoy descansando en el salón [[5]] mi amiga Carla. El próximo sábado nosotras [[6]] (ir) a ir en bicicleta hasta la playa si hace buen tiempo.',
               questions: [
                 {
-                  prompt: 'Esta semana nosotros ___ hablado con una clase de Noruega.',
+                  prompt: '«Valencia ___ en la costa este de España...» (beliggenhet)',
+                  options: ['está', 'es', 'son', 'hay'],
+                  correctIndex: 0,
+                  grammarTag: 'Ser og estar',
+                  explanation: 'Geografisk beliggenhet («ligger på kysten») uttrykkes alltid med «estar» -> «está».',
+                },
+                {
+                  prompt: '«Esta semana nosotros ___ hablado por videollamada...»',
                   options: ['hemos', 'habéis', 'han', 'vamos'],
                   correctIndex: 0,
-                  explanation: 'Presens perfektum med «nosotros» bruker hjelpeverbet «hemos» + participio.',
+                  grammarTag: 'Presens perfektum',
+                  explanation: 'Presens perfektum med «nosotros» bruker hjelpeverbet «hemos» + participio («hemos hablado»).',
                 },
                 {
-                  prompt: 'El próximo sábado Lucía y Carla ___ a ir en bicicleta.',
-                  options: ['van', 'va', 'voy', 'son'],
-                  correctIndex: 0,
-                  explanation: 'Enkel fremtid for flertall (Lucía y Carla = ellas) er «van a + infinitiv».',
-                },
-                {
-                  prompt: 'A Mateo ___ mucho los videojuegos.',
+                  prompt: '«A mi hermano Mateo ___ mucho los videojuegos...»',
                   options: ['le gustan', 'le gusta', 'les gustan', 'me gusta'],
                   correctIndex: 0,
+                  grammarTag: 'Gustar',
                   explanation: 'Subjektet «los videojuegos» står i flertall -> «le gustan» (for én person, Mateo).',
                 },
                 {
-                  prompt: 'Valencia ___ en la costa de España, pero la ciudad ___ muy grande.',
-                  options: ['está ... es', 'es ... está', 'hay ... es', 'está ... hay'],
+                  prompt: '«...mucho los videojuegos, ___ yo prefiero salir con mis amigas...» (motsetning)',
+                  options: ['pero', 'porque', 'cuando', 'por eso'],
                   correctIndex: 0,
-                  explanation: 'Plassering bruker «está», mens beskrivelse/egenskap bruker «es».',
+                  grammarTag: 'Bindeord',
+                  explanation: 'Her er det en tydelig kontrast mellom Mateo og fortelleren -> «pero» (men).',
                 },
                 {
-                  prompt: '«Aunque» i setningen «aunque mi hermano quiere quedarse en casa» betyr:',
-                  options: ['selv om', 'fordi', 'derfor', 'først'],
+                  prompt: '«Ahora mismo estoy descansando en el salón ___ mi amiga Carla.» (sammen med)',
+                  options: ['con', 'para', 'entre', 'desde'],
                   correctIndex: 0,
-                  explanation: '«Aunque» betyr «selv om» og skaper en kontrast i setningen.',
+                  grammarTag: 'Preposisjon',
+                  explanation: '«Sammen med» en person uttrykkes med preposisjonen «con».',
+                },
+                {
+                  prompt: '«El próximo sábado nosotras ___ a ir en bicicleta hasta la playa...»',
+                  options: ['vamos', 'van', 'voy', 'somos'],
+                  correctIndex: 0,
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: 'Fremtidsplan for «nosotras» («vi») er «vamos a + infinitiv».',
                 },
               ],
             },
@@ -1000,6 +1144,38 @@
                   tipEs:
                     'Porque usas el idioma en una situación real y aprendes cómo viven otros jóvenes de tu edad.',
                   audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Cómo es un viernes típico para ti y qué has hecho esta semana?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Kort, forståelig nåtid uten utdyping',
+                  spanish:
+                    'El viernes voy al instituto y después como en casa. Me gusta la música y el deporte. El sábado veo a mis amigos.',
+                  norwegianWhy:
+                    'Forståelig, men bare enkle hovedsetninger i presens uten å svare på hva som har skjedd denne uka eller binde tankene sammen.',
+                  highlights: ['Enkel presens', 'Mangler presens perfektum', 'Få bindeord'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelig hverdag med tidsformskifte og bindeord',
+                  spanish:
+                    'Normalmente los viernes termino las clases a las tres y entreno natación con mis amigas. Esta semana he tenido bastante tarea de matemáticas, pero también he escuchado música española para practicar. En Noruega cenamos más temprano que en Valencia.',
+                  norwegianWhy:
+                    'Kombinerer presens og presens perfektum (he tenido, he escuchado), bruker bindeord (pero, también) og sammenligner kort med Valencia.',
+                  highlights: ['Presens + perfektum', 'Bindeord og kontrast', 'Kulturpoeng om måltider'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Levende A1–A2-svar med tre tider og personlig vinkling',
+                  spanish:
+                    'Normalmente los viernes termino el instituto a las tres, descanso un poco en casa y después entreno natación con mi club. Sin embargo, esta semana ha sido especial porque hemos tenido una videollamada en español con estudiantes de Valencia y he aprendido muchas palabras nuevas. Además, hoy estoy preparando mi presentación oral para la próxima semana. Mañana voy a caminar por la montaña con mis abuelos si hace buen tiempo, porque me encanta pasar tiempo en la naturaleza.',
+                  norwegianWhy:
+                    'Viser trygg A1–A2-kontroll med presens, presens perfektum, gerundium (estoy preparando) og enkel fremtid (voy a caminar), bundet sammen med sin embargo og además.',
+                  highlights: ['Fire tider/uttrykk på nivå I', 'Naturlige bindeord', 'Konkrete detaljer og begrunnelse'],
                 },
               ],
             },
@@ -1134,43 +1310,55 @@
               ],
             },
             languageTask: {
-              title: 'Del 1B: Grammatikk og språk i kontekst',
-              instruction: 'Velg riktig ord eller verbform.',
+              title: 'Del 1B: Språk i sammenhengende tekst (A1–A2)',
+              examNote:
+                'Om Udir-eksamen (FSP6219): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (skriftlig produksjon vurdert av sensor). Denne luketeksten trener språksikkerheten i sammenheng som hjelper deg i både lesing og skriving.',
+              instruction: 'Les reisedagboken fra Oaxaca og velg ordet eller verbformen som passer best i hver luke.',
+              clozeTitle: 'Dos días en Oaxaca',
+              clozeText:
+                'Nuestro hotel pequeño [[1]] (estar/ser) muy cerca del centro histórico de Oaxaca. Esta mañana nosotros [[2]] (haber) caminado por el mercado local y hemos probado chocolate caliente. En el mercado [[3]] (haber/estar) muchas frutas tropicales y artesanías de colores. También he comprado [[4]] mochila pequeña para llevar mi agua y mi cuaderno. Mañana por la mañana [[5]] (ir) a visitar las ruinas antiguas de Monte Albán [[6]] tomar el autobús hacia la costa del Pacífico.',
               questions: [
                 {
-                  prompt: 'El hotel ___ cerca del centro histórico.',
+                  prompt: '«Nuestro hotel pequeño ___ muy cerca del centro histórico...» (beliggenhet)',
                   options: ['está', 'es', 'son', 'hay'],
                   correctIndex: 0,
-                  explanation: 'Beliggenhet uttrykkes alltid med «estar» -> «está».',
+                  grammarTag: 'Ser og estar',
+                  explanation: 'Plassering og beliggenhet («ligger rett ved») uttrykkes alltid med «estar» -> «está».',
                 },
                 {
-                  prompt: 'Esta mañana nosotros ___ caminado por el mercado.',
+                  prompt: '«Esta mañana nosotros ___ caminado por el mercado local...»',
                   options: ['hemos', 'somos', 'vamos', 'estamos'],
                   correctIndex: 0,
-                  explanation: 'Presens perfektum av «caminar» for «nosotros» er «hemos caminado».',
+                  grammarTag: 'Presens perfektum',
+                  explanation: 'Presens perfektum for «nosotros» dannes med «hemos» + participio («hemos caminado»).',
                 },
                 {
-                  prompt: 'En el mercado ___ muchas frutas tropicales.',
+                  prompt: '«En el mercado ___ muchas frutas tropicales...» (det finnes)',
                   options: ['hay', 'están', 'son', 'tienen'],
                   correctIndex: 0,
-                  explanation: '«Det finnes / det er» med ubestemt flertall bruker «hay».',
+                  grammarTag: 'Hay, ser og estar',
+                  explanation: '«Det finnes / det er» foran ubestemt flertall («muchas frutas») bruker alltid «hay».',
                 },
                 {
-                  prompt: 'Mañana ___ a visitar las ruinas de Monte Albán.',
+                  prompt: '«También he comprado ___ mochila pequeña...» (ubestemt artikkel)',
+                  options: ['una', 'un', 'unos', 'el'],
+                  correctIndex: 0,
+                  grammarTag: 'Artikkel',
+                  explanation: '«Mochila» er hunkjønn entall og nevnes for første gang -> ubestemt artikkel «una».',
+                },
+                {
+                  prompt: '«Mañana por la mañana ___ a visitar las ruinas antiguas...» (vi skal)',
                   options: ['vamos', 'hemos', 'estamos', 'tenemos'],
                   correctIndex: 0,
-                  explanation: '«Vamos a + infinitiv» uttrykker fremtidsplan for «vi».',
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: '«Vamos a + infinitiv» uttrykker en planlagt handling i nær fremtid for «vi».',
                 },
                 {
-                  prompt: 'Hva betyr «antes de tomar el autobús»?',
-                  options: [
-                    'før vi tar bussen',
-                    'etter at vi har tatt bussen',
-                    'mens vi sitter på bussen',
-                    'uten å ta bussen',
-                  ],
+                  prompt: '«...visitar las ruinas antiguas de Monte Albán ___ tomar el autobús...» (før vi tar)',
+                  options: ['antes de', 'porque', 'aunque', 'pero'],
                   correctIndex: 0,
-                  explanation: '«Antes de + infinitiv» betyr «før man gjør noe».',
+                  grammarTag: 'Preposisjonsuttrykk',
+                  explanation: '«Antes de + infinitiv» betyr «før man gjør noe» («antes de tomar el autobús»).',
                 },
               ],
             },
@@ -1245,6 +1433,38 @@
                 },
               ],
             },
+            gradeCompass: {
+              questionEs: '¿Cómo es un viaje ideal para ti y qué quieres ver en América Latina?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkle ønsker uten konkrete detaljer',
+                  spanish:
+                    'Quiero viajar a México. Hace calor y la comida es buena. Voy a ver la playa y comprar regalos.',
+                  norwegianWhy:
+                    'Kort og lett å forstå, men lite konkret om kultur, steder eller erfaringer, og mangler overganger.',
+                  highlights: ['Enkel presens og ir a', 'Lite spesifikt ordforråd', 'Ingen sammenbinding'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Riktig ser/estar/hay og tydelige reiseplaner',
+                  spanish:
+                    'Un viaje ideal para mí es visitar una ciudad histórica como Oaxaca o Cartagena. Me gusta caminar por el centro donde hay mercados coloridos y comida tradicional. Este año he aprendido sobre México en clase, así que quiero probar tacos auténticos y practicar español con la gente local.',
+                  norwegianWhy:
+                    'Skiller tydelig mellom es og hay, knytter sammen tidligere læring (he aprendido) med konkrete planer og bruker así que.',
+                  highlights: ['Sikker ser og hay', 'Perfektum + begrunnelse', 'Konkrete kulturdetaljer'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Variert og personlig A1–A2-refleksjon med tre tider',
+                  spanish:
+                    'Para mí, un viaje ideal combina cultura, naturaleza y buena comida. Me interesa mucho Oaxaca, que está en el sur de México, porque hay mercados tradicionales, música en las calles y ruinas antiguas muy cerca de la ciudad. Este semestre he visto un documental sobre la cocina mexicana y he aprendido varias frases útiles para pedir comida. Sin embargo, también es importante viajar con calma y respetar las costumbres locales. Algún día voy a recorrer la región en autobús y hablar español todos los días.',
+                  norwegianWhy:
+                    'Presis bruk av está vs. hay vs. es, presens perfektum (he visto, he aprendido), kontrast med sin embargo og tydelig fremtidsplan (voy a recorrer).',
+                  highlights: ['Ser, estar og hay i samspill', 'Perfektum + enkel fremtid', 'Kontrast og refleksjon'],
+                },
+              ],
+            },
           },
           {
             id: 'vgs1-miljo-fremtid',
@@ -1312,38 +1532,55 @@
               ],
             },
             languageTask: {
-              title: 'Del 1B: Grammatikk og språk i kontekst',
-              instruction: 'Velg riktig alternativ.',
+              title: 'Del 1B: Språk i sammenhengende tekst (A1–A2)',
+              examNote:
+                'Om Udir-eksamen (FSP6219): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (skriftlig produksjon vurdert av sensor). Denne luketeksten trener språksikkerheten i sammenheng som hjelper deg i både lesing og skriving.',
+              instruction: 'Les teksten om miljøprosjektet i Valparaíso og velg ordet eller verbformen som passer best i hver luke.',
+              clozeTitle: 'Un proyecto verde en Valparaíso',
+              clozeText:
+                'En un instituto de Valparaíso, Sofía y sus compañeros [[1]] (haber) empezado un proyecto muy útil para cuidar el barrio. En el puerto [[2]] (haber/estar) mucha gente los fines de semana y a veces queda plástico en las escaleras. [[3]], los estudiantes recogen la basura cada martes y separan el papel y el vidrio. Para ayudar al planeta, tú también [[4]] (poder) llevar una botella reutilizable [[5]] caminar al colegio cuando hace buen tiempo. El próximo mes el instituto [[6]] (ir) a organizar una gran jornada de limpieza.',
               questions: [
                 {
-                  prompt: 'Sofía y sus amigos ___ empezado un proyecto muy útil.',
+                  prompt: '«Sofía y sus compañeros ___ empezado un proyecto muy útil...»',
                   options: ['han', 'ha', 'hemos', 'van'],
                   correctIndex: 0,
-                  explanation: 'Flertall «Sofía y sus amigos» (= ellos) tar «han» i presens perfektum.',
+                  grammarTag: 'Presens perfektum',
+                  explanation: 'Flertallssubjektet «Sofía y sus compañeros» (= ellos) tar «han» i presens perfektum.',
                 },
                 {
-                  prompt: 'Para ayudar al planeta, tú ___ usar menos plástico.',
-                  options: ['puedes', 'puede', 'podemos', 'pueden'],
-                  correctIndex: 0,
-                  explanation: '«Tú»-formen av stammeendringsverbet «poder» (o->ue) er «puedes».',
-                },
-                {
-                  prompt: 'En el puerto ___ mucha gente los fines de semana.',
+                  prompt: '«En el puerto ___ mucha gente los fines de semana...» (det er / finnes)',
                   options: ['hay', 'están', 'tienen', 'son'],
                   correctIndex: 0,
+                  grammarTag: 'Hay, ser og estar',
                   explanation: '«Hay mucha gente» betyr «det er mange folk».',
                 },
                 {
-                  prompt: 'El próximo mes el instituto ___ a organizar una jornada de limpieza.',
-                  options: ['va', 'van', 'voy', 'ha'],
+                  prompt: '«___, los estudiantes recogen la basura cada martes...» (Derfor)',
+                  options: ['Por eso', 'Aunque', 'Pero', 'Antes'],
                   correctIndex: 0,
-                  explanation: '«El instituto» er entall -> «va a organizar».',
+                  grammarTag: 'Bindeord',
+                  explanation: '«Por eso» betyr «derfor» og viser en tydelig konsekvens av at det ligger plast igjen.',
                 },
                 {
-                  prompt: '«Por eso» brukes for å uttrykke:',
-                  options: ['konsekvens / derfor', 'motsetning / men', 'eksempel', 'tidspunkt'],
+                  prompt: '«Para ayudar al planeta, tú también ___ llevar una botella reutilizable...»',
+                  options: ['puedes', 'puede', 'podemos', 'pueden'],
                   correctIndex: 0,
-                  explanation: '«Por eso» betyr «derfor».',
+                  grammarTag: 'Presens (stammeendring)',
+                  explanation: '«Tú»-formen av stammeendringsverbet «poder» (o -> ue) er «puedes».',
+                },
+                {
+                  prompt: '«...llevar una botella reutilizable ___ caminar al colegio...» (og)',
+                  options: ['y', 'pero', 'porque', 'sin'],
+                  correctIndex: 0,
+                  grammarTag: 'Bindeord',
+                  explanation: 'Her knyttes to gode miljøvaner sammen -> bindeordet «y» (og).',
+                },
+                {
+                  prompt: '«El próximo mes el instituto ___ a organizar una gran jornada de limpieza.»',
+                  options: ['va', 'van', 'voy', 'ha'],
+                  correctIndex: 0,
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: '«El instituto» er 3. person entall -> «va a organizar».',
                 },
               ],
             },
@@ -1413,6 +1650,38 @@
                   tipEs:
                     'Me gustaría organizar un mercado de ropa usada o poner más papeleras para reciclar en el patio.',
                   audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Qué haces en tu vida diaria para cuidar el medio ambiente?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Kort svar uten begrunnelse eller tidsformskifte',
+                  spanish:
+                    'Reciclo en casa y voy al colegio en bicicleta. No me gusta la basura en la calle.',
+                  norwegianWhy:
+                    'Tydelig hovedpoeng, men kort og uten forklaring på hvorfor eller hva du eller skolen skal gjøre fremover.',
+                  highlights: ['Enkel presens', 'Ingen bindeord', 'Mangler plan fremover'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Konkrete vaner med begrunnelse og skoleeksempel',
+                  spanish:
+                    'En casa siempre separamos el plástico, el papel y el vidrio porque queremos cuidar la naturaleza. Además, normalmente voy al instituto en autobús o a pie. Este año nuestra clase ha hablado sobre el plástico en el mar y por eso llevo mi propia botella de agua.',
+                  norwegianWhy:
+                    'Kombinerer vaner i presens med presens perfektum (ha hablado), bruker porque, además og por eso og gir konkrete eksempler.',
+                  highlights: ['Presens + perfektum', 'Årsak og konsekvens (porque / por eso)', 'Variert miljøordforråd'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Nyansert A1–A2-svar med kontrast og konkret fremtidsplan',
+                  spanish:
+                    'Para mí, cuidar el medio ambiente empieza con decisiones pequeñas cada día. Normalmente camino al instituto, apago las luces cuando salgo de mi habitación y compro ropa de segunda mano cuando puedo. Además, este mes hemos participado en una campaña escolar para reducir el uso de plástico en la cafetería. Sin embargo, todavía hay demasiada basura en los parques después del fin de semana. Por eso, el próximo mes vamos a organizar una jornada de limpieza en el barrio con otras clases.',
+                  norwegianWhy:
+                    'God struktur fra hverdagsvaner til utfordring og konkret løsning, med riktig hay, perfektum (hemos participado), sin embargo, por eso og enkel fremtid (vamos a organizar).',
+                  highlights: ['Tre tider + hay', 'Problem og konkret løsning', 'Sterke bindeord og flyt'],
                 },
               ],
             },
@@ -1503,6 +1772,8 @@
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst',
+              examNote:
+                'Om Udir-eksamen (FSP6222): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse i kontekst, bl.a. flervalg og utfylling) og Del 2 (sensorvurdert skriving med kortsvar og langsvar). Denne sammenhengende luketeksten trener språklig presisjon på A2-nivå uten isolert pugg.',
               instruction: 'Les den sammenhengende teksten og velg riktig ord eller verbform for hver luke.',
               clozeTitle: 'Un fin de semana sin móvil',
               clozeText:
@@ -1573,7 +1844,7 @@
                 },
                 {
                   prompt: '«También me ___ organizar un día sin pantallas...» (jeg ville likt)',
-                  options: ['gustaría', 'gustó', 'gustaba', 'gusta'],
+                  options: ['gustaría', 'gustó', 'gustaba', 'gustaron'],
                   correctIndex: 0,
                   grammarTag: 'Kondisjonalis',
                   explanation: 'Høflig ønske eller hypotetisk idé («jeg ville likt») bruker condicional simple: «me gustaría».',
@@ -1719,6 +1990,38 @@
                 },
               ],
             },
+            gradeCompass: {
+              questionEs: '¿Qué ventajas y desventajas tiene el móvil en la vida de los jóvenes?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Kort mening i presens uten erfaring eller nyansering',
+                  spanish:
+                    'El móvil es bueno para hablar con amigos y escuchar música. Pero a veces es malo porque pierdes tiempo.',
+                  norwegianWhy:
+                    'Greit hovedpoeng, men svært generelt. Mangler både fortidserfaring, nøytralt lo og konkret fremtidsplan.',
+                  highlights: ['Kun presens', 'Enkle adjektiver (bueno / malo)', 'Mangler personlig eksempel'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelig tosidig vurdering med nøytralt lo og preteritum',
+                  spanish:
+                    'Por un lado, lo bueno es que el móvil nos ayuda a comunicarnos rápido y practicar español. Por otro lado, lo peor es que las notificaciones nos distraen mucho antes de dormir. La semana pasada apagué las notificaciones durante tres días y me concentré mucho mejor en clase.',
+                  norwegianWhy:
+                    'Bruker por un lado / por otro lado, nøytralt lo (lo bueno, lo peor), objektspronomen (nos ayuda, nos distraen) og en konkret erfaring i preteritum (apagué, me concentré).',
+                  highlights: ['Nøytralt lo + bindeord', 'Objektspronomen i kontekst', 'Konkret eksempel i preteritum'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Sikker A2-bredde med fortidskontrast, kondisjonalis og råd',
+                  spanish:
+                    'Cuando tenía trece años, pasaba las tardes en el parque sin mirar ninguna pantalla, pero el año pasado empecé a usar varias redes sociales cada noche. Por un lado, lo bueno es que podemos hablar con amigos de otros países y aprender cosas nuevas. Sin embargo, lo más importante es mantener el equilibrio: el mes pasado dejé el cargador en la cocina y dormí muchísimo mejor. Te recomiendo probarlo antes de tu próximo examen. La próxima semana voy a proponer una tarde sin pantallas, porque en mi opinión sería genial pasar más tiempo juntos.',
+                  norwegianWhy:
+                    'Treffer hele A2-spekteret på Spansk II: imperfektum vs. preteritum (tenía/pasaba vs. empecé/dejé/dormí), nøytralt lo, objektspronomen (te recomiendo probarlo), ir a + infinitiv og enkel kondisjonalis (sería genial).',
+                  highlights: ['Imperfektum vs. preteritum', 'Nøytralt lo + objektspronomen', 'Ir a + enkel kondisjonalis'],
+                },
+              ],
+            },
           },
           {
             id: 'vgs2-reiseliv-miljo',
@@ -1789,6 +2092,8 @@
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst',
+              examNote:
+                'Om Udir-eksamen (FSP6222): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse i kontekst, bl.a. flervalg og utfylling) og Del 2 (sensorvurdert skriving med kortsvar og langsvar). Denne sammenhengende luketeksten trener språklig presisjon på A2-nivå uten isolert pugg.',
               instruction: 'Les den sammenhengende teksten om bærekraftig ferie og velg riktig ord eller verbform for hver luke.',
               clozeTitle: 'Vacaciones más sostenibles',
               clozeText:
@@ -1852,7 +2157,7 @@
                 },
                 {
                   prompt: '«...a mí también me ___ alquilar una bicicleta...» (jeg ville likt)',
-                  options: ['gustaría', 'gustó', 'gustaba', 'gusta'],
+                  options: ['gustaría', 'gustó', 'gustaba', 'gustaron'],
                   correctIndex: 0,
                   grammarTag: 'Kondisjonalis',
                   explanation: 'Et ønske om hva man gjerne ville gjort uttrykkes med condicional simple: «me gustaría».',
@@ -1947,7 +2252,7 @@
                 'Lo más importante es apoyar a los negocios locales.',
                 'Sin embargo, el avión es más rápido para distancias largas.',
                 'El próximo verano voy a...',
-                'Si pudiera elegir, viajaría en tren por...',
+                'En mi opinión, viajaría en tren por...',
               ],
               checklist: [
                 {
@@ -2002,6 +2307,38 @@
                   tipEs:
                     'El verano pasado fui a la montaña con mi familia y caminamos mucho. El próximo verano voy a viajar en tren y me gustaría conocer un pueblo nuevo.',
                   audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Cómo podemos viajar de una manera más sostenible?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkelt poeng uten fortidserfaring eller nyansering',
+                  spanish:
+                    'Podemos viajar en tren y en autobús. El avión contamina mucho. A mí me gusta la naturaleza y las ciudades pequeñas.',
+                  norwegianWhy:
+                    'Forståelig, men mangler sammenligning med tidligere reisevaner, konkrete begrunnelser og variasjon i tidsformer.',
+                  highlights: ['Enkel presens', 'Ingen fortidskontrast', 'Få bindeord'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Kontrast mellom før og nå med nøytralt lo',
+                  spanish:
+                    'Antes mi familia siempre viajaba en avión a la costa en julio, pero el verano pasado fuimos en tren por el sur de Noruega. Lo bueno es que el tren contamina menos y ves paisajes muy bonitos desde la ventana. Sin embargo, a veces cuesta más dinero que volar.',
+                  norwegianWhy:
+                    'Viser klar kontrast mellom imperfektum (viajaba) og preteritum (fuimos), bruker nøytralt lo (Lo bueno es que) og veier inn en ulempe med sin embargo.',
+                  highlights: ['Imperfektum + preteritum', 'Nøytralt lo', 'Fordel og ulempe'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Helhetlig A2-svar med konkrete råd, objektspronomen og kondisjonalis',
+                  spanish:
+                    'Cuando era niño, siempre íbamos al mismo hotel en julio y las playas estaban llenas de turistas. Sin embargo, el verano pasado probamos una ruta en tren y paramos en pueblos pequeños donde comimos productos locales. Por un lado, lo mejor es que disfrutas del camino y apoyas a la gente del lugar; por otro lado, lo peor es que el viaje dura un poco más. Si buscas una experiencia tranquila, te recomiendo visitar Asturias en septiembre. El próximo verano voy a viajar en tren a Valencia y me gustaría alquilar una bicicleta para explorar la costa.',
+                  norwegianWhy:
+                    'Kombinerer imperfektum og preteritum naturlig, løfter vurderingen med lo mejor / lo peor, bruker objektspronomen (te recomiendo) og avslutter med ir a + infinitiv og enkel kondisjonalis (me gustaría).',
+                  highlights: ['Sikker fortidskontrast', 'Objektspronomen + nøytralt lo', 'Plan (voy a) + ønske (me gustaría)'],
                 },
               ],
             },
@@ -2075,6 +2412,8 @@
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst',
+              examNote:
+                'Om Udir-eksamen (FSP6222): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse i kontekst, bl.a. flervalg og utfylling) og Del 2 (sensorvurdert skriving med kortsvar og langsvar). Denne sammenhengende luketeksten trener språklig presisjon på A2-nivå uten isolert pugg.',
               instruction: 'Les den sammenhengende teksten og velg riktig ord eller verbform for hver luke.',
               clozeTitle: 'Mi nuevo horario de la tarde',
               clozeText:
@@ -2138,7 +2477,7 @@
                 },
                 {
                   prompt: '«...y a mí me ___ ganar...» (jeg ville elsket)',
-                  options: ['encantaría', 'encantó', 'encantaba', 'encanta'],
+                  options: ['encantaría', 'encantó', 'encantaba', 'encantaron'],
                   correctIndex: 0,
                   grammarTag: 'Kondisjonalis',
                   explanation: 'Et sterkt ønske eller drøm («jeg ville elsket») uttrykkes med condicional simple: «me encantaría».',
@@ -2291,6 +2630,38 @@
                 },
               ],
             },
+            gradeCompass: {
+              questionEs: '¿Es buena idea tener un trabajo de fin de semana durante el instituto?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Kort standpunkt uten drøfting eller tidsformskifte',
+                  spanish:
+                    'Sí, es una buena idea porque ganas dinero. Pero los exámenes son difíciles y necesitas descansar.',
+                  norwegianWhy:
+                    'Tydelig mening, men veldig kort og uten konkret fortidserfaring, nøytralt lo eller egen plan.',
+                  highlights: ['Kort ja-svar', 'Kun presens', 'Mangler konkret eksempel'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Fordeler og ulemper med nøytralt lo og egen erfaring',
+                  spanish:
+                    'En mi opinión, depende de cuántas horas trabajas. Por un lado, lo bueno es que ahorras tu propio dinero y conoces a gente nueva. Por otro lado, lo peor es que tienes menos tiempo para los deberes. El otoño pasado empecé a ayudar en una cafetería y aprendí a organizar mejor mi semana.',
+                  norwegianWhy:
+                    'Nyanserer svaret med depende de, por un lado / por otro lado og nøytralt lo, og støtter poenget med preteritum (empecé, aprendí).',
+                  highlights: ['Nyansert standpunkt', 'Nøytralt lo (lo bueno / lo peor)', 'Preteritum som bevis'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Modent A2-svar med imperfektum, preteritum, råd og kondisjonalis',
+                  spanish:
+                    'Cuando yo estaba en noveno curso, tenía todas las tardes libres y pasaba mucho tiempo viendo series. Sin embargo, el otoño pasado encontré un trabajo los sábados en una cafetería pequeña. El primer día estuve bastante nervioso, pero mis compañeros me ayudaron muchísimo. Por un lado, lo mejor es que ganas independencia; por otro lado, lo más importante es no descuidar los estudios. En tu lugar, yo probaría un par de meses con pocas horas. Este semestre voy a ahorrar parte de mi sueldo y me gustaría viajar a España en julio.',
+                  norwegianWhy:
+                    'Viser trygg A2-mestring: imperfektum (estaba, tenía, pasaba) mot preteritum (encontré, estuve, me ayudaron), objektspronomen, nøytralt lo, enkel kondisjonalis (probaría, me gustaría) og ir a + infinitiv.',
+                  highlights: ['Imperfektum + preteritum', 'Objektspronomen + nøytralt lo', 'Råd i kondisjonalis + fremtidsplan'],
+                },
+              ],
+            },
           },
         ],
       },
@@ -2391,6 +2762,8 @@
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              examNote:
+                'Om Udir-eksamen (PSP5830): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (sensorvurdert skriftlig produksjon med sjanger- og registerkrav). Denne sammenhengende luketeksten trener presis B1–B2-grammatikk i kontekst.',
               instruction: 'Les hele den sammenhengende teksten nøye og velg riktig ord eller verbform for hver av de ti lukene.',
               clozeTitle: 'Una semana fuera del ruido digital',
               clozeText:
@@ -2733,6 +3106,38 @@
                 },
               ],
             },
+            gradeCompass: {
+              questionEs: '¿Deberían los institutos prohibir las redes sociales o enseñar a usarlas con sentido crítico?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkel mening uten drøfting eller B1–B2-strukturer',
+                  spanish:
+                    'Creo que no es bueno prohibir todo porque las redes sociales son útiles. Pero los jóvenes usan demasiado el móvil y deben estudiar más.',
+                  norwegianWhy:
+                    'Svarer på spørsmålet, men blir stående på et enkelt A2-nivå uten konkrete eksempler, nyanser eller konjunktiv og kondisjonalis.',
+                  highlights: ['Klart standpunkt', 'Enkelt ordforråd', 'Mangler drøfting og B1–B2-tider'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Balansert drøfting med konkret eksempel og bindeord',
+                  spanish:
+                    'Por un lado, entiendo por qué muchos adultos se preocupan por la comparación constante y la falta de concentración en clase. Sin embargo, prohibirlo todo tampoco resuelve el problema fuera del horario escolar. En varios institutos los estudiantes analizaron cómo funcionan los algoritmos y muchos decidieron cambiar sus hábitos por iniciativa propia.',
+                  norwegianWhy:
+                    'God saklig tone, tydelig motargument (Sin embargo) og konkret eksempel fra teksten. Mangler likevel mer avanserte hypotetiske og konjunktive strukturer.',
+                  highlights: ['Saklig argumentasjon', 'Konkret eksempel i preteritum', 'Kan løftes med kondisjonalis/subjuntivo'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Selvstendig B1–B2-drøfting med før-fortid, si-setning og subjuntivo',
+                  spanish:
+                    'Aunque las prohibiciones estrictas pueden reducir las distracciones a corto plazo, no abordan el fondo del problema: muchos jóvenes nunca habían reflexionado sobre los intereses comerciales que hay detrás de los algoritmos. Por un lado, las plataformas digitales permiten conectar con comunidades culturales amplias; no obstante, también convierten la vida cotidiana en un escaparate permanente. Si los centros educativos integraran talleres de alfabetización digital crítica desde el comienzo de la secundaria, el alumnado dispondría de herramientas reales para decidir con autonomía. Por eso es fundamental que docentes y estudiantes mantengan un diálogo abierto en lugar de basarse solo en el miedo.',
+                  norwegianWhy:
+                    'Treffer B1–B2 presist: presist akademisk ordforråd (alfabetización digital, escaparate), pluscuamperfecto (habían reflexionado), hypotetisk si-setning + kondisjonalis (integraran -> dispondría) og subjuntivo (es fundamental que mantengan).',
+                  highlights: ['Pluscuamperfecto + presist register', 'Hypotetisk si-setning + kondisjonalis', 'Subjuntivo i konklusjon'],
+                },
+              ],
+            },
           },
           {
             id: 'vgs3-baerekraft-turisme',
@@ -2819,6 +3224,8 @@
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              examNote:
+                'Om Udir-eksamen (PSP5830): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (sensorvurdert skriftlig produksjon med sjanger- og registerkrav). Denne sammenhengende luketeksten trener presis B1–B2-grammatikk i kontekst.',
               instruction: 'Les den sammenhengende teksten om masseturisme og ansvarlig reising og velg riktig ord eller verbform for hver av de elleve lukene.',
               clozeTitle: 'Más allá del turismo de masas',
               clozeText:
@@ -3168,6 +3575,38 @@
                 },
               ],
             },
+            gradeCompass: {
+              questionEs: '¿Cómo se puede equilibrar el turismo con la calidad de vida de los vecinos?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkle fakta uten drøfting av tiltak eller konfliktlinjer',
+                  spanish:
+                    'El turismo da trabajo a muchas personas, pero en verano hay demasiada gente en Barcelona. Los turistas deben respetar las ciudades.',
+                  norwegianWhy:
+                    'Peker på en reell spenning, men mangler årsaksforklaringer, konkrete tiltak og varierte B1–B2-setningsstrukturer.',
+                  highlights: ['Kort hovedpoeng', 'Enkle strukturer', 'Mangler konkrete løsninger'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelige årsaker og eksempler fra både Spania og Latin-Amerika',
+                  spanish:
+                    'Por un lado, el turismo es un motor económico muy importante para muchas regiones costeras. Sin embargo, los pisos turísticos han subido los alquileres y han cambiado el carácter de los barrios tradicionales. Por eso, varios ayuntamientos limitan las licencias, mientras en Costa Rica el ecoturismo controla el número diario de visitantes.',
+                  norwegianWhy:
+                    'God oversikt og sammenligning mellom Spania og Costa Rica med presise fagord (motor económico, pisos turísticos, ecoturismo). Kan løftes med hypotetisk refleksjon og subjuntivo.',
+                  highlights: ['Konkrete årsakssammenhenger', 'Sammenligning Spania og Costa Rica', 'Saklig register'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Nyansert B1–B2-argumentasjon med før-fortid, si-setning og subjuntivo',
+                  spanish:
+                    'Durante años, muchas ciudades impulsaron el turismo masivo sin prever hasta qué punto la saturación había transformado la vida cotidiana de sus vecinos. No obstante, la solución no consiste en rechazar a los visitantes, sino en regular el sector con criterios sostenibles. Si los municipios limitaran las viviendas turísticas e invirtieran las tasas en transporte público, protegerían el acceso a la vivienda sin perder los beneficios económicos. Al mismo tiempo, modelos como el ecoturismo en Costa Rica demuestran que es imprescindible que tanto las leyes como los viajeros elijan opciones responsables y respeten el ritmo de las comunidades anfitrionas.',
+                  norwegianWhy:
+                    'Viser full B1–B2-modenhet: nyansering (no consiste en..., sino en...), pluscuamperfecto (había transformado), hypotetisk si-setning + kondisjonalis (limitaran/invirtieran -> protegerían) og subjuntivo (es imprescindible que elijan y respeten).',
+                  highlights: ['Pluscuamperfecto + presis kontrast', 'Hypotetisk si-setning + kondisjonalis', 'Subjuntivo og presise samfunnsbegreper'],
+                },
+              ],
+            },
           },
           {
             id: 'vgs3-utdanning-arbeid',
@@ -3254,6 +3693,8 @@
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              examNote:
+                'Om Udir-eksamen (PSP5830): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (sensorvurdert skriftlig produksjon med sjanger- og registerkrav). Denne sammenhengende luketeksten trener presis B1–B2-grammatikk i kontekst.',
               instruction: 'Les hele teksten om Sofías opphold i Madrid og velg riktig ord eller verbform for hver av de ti lukene.',
               clozeTitle: 'La primera experiencia laboral en Madrid',
               clozeText:
@@ -3527,6 +3968,38 @@
                 },
               ],
             },
+            gradeCompass: {
+              questionEs: '¿Qué aporta estudiar o hacer prácticas en un país hispanohablante?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Kort svar uten nyanser eller konkret eksemplifisering',
+                  spanish:
+                    'Estudiar en España es muy bueno porque practicas español todos los días y conoces nuevos amigos. También ayuda para conseguir un trabajo.',
+                  norwegianWhy:
+                    'Riktig poeng, men overfladisk. Mangler refleksjon om utfordringer, kulturell forståelse og avanserte verbformer.',
+                  highlights: ['Kort og generelt', 'Enkel presens', 'Ingen drøfting av utfordringer'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Konkrete fordeler og utfordringer med god flyt',
+                  spanish:
+                    'Vivir un trimestre en una ciudad como Madrid no solo mejora tu vocabulario, sino que también te enseña cómo hablan las personas en la vida real. Al principio puede resultar difícil seguir conversaciones rápidas con modismos locales, pero convivir con una familia anfitriona y participar en actividades de voluntariado te da mucha confianza para el futuro laboral.',
+                  norwegianWhy:
+                    'Viser tydelig sammenheng med no solo... sino que también, tar med en realistisk utfordring og bruker presise ord (modismos, familia anfitriona, voluntariado).',
+                  highlights: ['No solo... sino que también', 'Realistisk nyansering', 'Godt fag- og samfunnsvokabular'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Selvstendig B1–B2-refleksjon med før-fortid, kondisjonalis og subjuntivo',
+                  spanish:
+                    'Antes de salir al extranjero, muchos estudiantes creen que dominar la gramática basta, porque nunca habían experimentado lo rápido que cambia el español cotidiano según la región. Sin embargo, una estancia internacional desarrolla competencias que van más allá del aula: empatía, escucha activa y flexibilidad intercultural. Si alguien dudara sobre solicitar una beca o unas prácticas en el mundo hispanohablante, le diría que no espere a hablar de manera perfecta, ya que cometer errores forma parte del aprendizaje. Ojalá más centros educativos fomenten estos intercambios para preparar a los jóvenes ante un mercado laboral cada vez más global.',
+                  norwegianWhy:
+                    'Kombinerer pluscuamperfecto (habían experimentado), hypotetisk si-setning + kondisjonalis (dudara -> le diría), og subjuntivo både i råd og ønske (que no espere, Ojalá ... fomenten) med et naturlig og variert register.',
+                  highlights: ['Pluscuamperfecto + kontrast', 'Hypotetisk si-setning + kondisjonalis', 'Subjuntivo i råd og ønske'],
+                },
+              ],
+            },
           },
           {
             id: 'vgs3-demokrati-politikk',
@@ -3613,6 +4086,8 @@
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              examNote:
+                'Om Udir-eksamen (PSP5830): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (sensorvurdert skriftlig produksjon med sjanger- og registerkrav). Denne sammenhengende luketeksten trener presis B1–B2-grammatikk i kontekst.',
               instruction: 'Les teksten om en skoledebatt om demokrati og velg riktig ord eller verbform for hver av de elleve lukene.',
               clozeTitle: 'Un debate escolar sobre la participación ciudadana',
               clozeText:
@@ -3900,6 +4375,38 @@
                 },
               ],
             },
+            gradeCompass: {
+              questionEs: '¿Tienen los jóvenes menos interés por la política o participan de otra manera?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkel påstand uten nyansering eller eksempler',
+                  spanish:
+                    'Muchos jóvenes no votan porque los partidos políticos discuten demasiado. Pero a los jóvenes les importa el clima y el futuro.',
+                  norwegianWhy:
+                    'Riktig observasjon, men kort og uten å forklare hvordan unge faktisk deltar eller hvordan demokratiet kan styrkes.',
+                  highlights: ['Enkel årsak', 'Kort og uutviklet', 'Mangler konkrete eksempler'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelig kontrast mellom partipolitikk og nye deltakelsesformer',
+                  spanish:
+                    'Aunque la participación electoral juvenil suele ser más baja, esto no significa que los jóvenes sean indiferentes. Al contrario, siguen con atención temas como la vivienda, la igualdad y el cambio climático. Sin embargo, muchos prefieren el voluntariado, las asociaciones locales o campañas digitales porque sienten que el debate parlamentario está demasiado polarizado.',
+                  norwegianWhy:
+                    'Nyanserer påstanden med aunque og al contrario, bruker presis politisk terminologi (participación electoral, debate parlamentario) og viser én subjuntivo-form (sean).',
+                  highlights: ['Nyansert motargument', 'Presist samfunnsordforråd', 'Konkrete deltakelsesformer'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Moden B1–B2-drøfting med før-fortid, si-setning og subjuntivo',
+                  spanish:
+                    'Reducir el compromiso juvenil a las cifras de abstención resulta engañoso: antes de organizar nuestro último foro escolar, muchos estudiantes nunca habían asistido a un pleno municipal, no por apatía, sino porque nadie les había explicado cómo influir realmente. Lejos de mostrarse indiferentes, los jóvenes en países como Chile, Colombia o España impulsan asambleas vecinales y presupuestos participativos para exigir que las instituciones rindan cuentas. Si los municipios escucharan de forma regular a los consejos juveniles y los institutos reforzaran la verificación de fuentes frente a la desinformación, la confianza democrática crecería notablemente. En definitiva, es esencial que toda sociedad ofrezca espacios reales donde la voz joven cuente.',
+                  norwegianWhy:
+                    'Høyt B1–B2-nivå med pluscuamperfecto (habían asistido/explicado), presise faguttrykk (abstención, presupuestos participativos, rendir cuentas), si-setning + kondisjonalis (escucharan/reforzaran -> crecería) og subjuntivo (rindan, ofrezca, cuente).',
+                  highlights: ['Pluscuamperfecto + fagbegreper', 'Hypotetisk si-setning + kondisjonalis', 'Sikker subjuntivo i flere ledd'],
+                },
+              ],
+            },
           },
           {
             id: 'vgs3-kunst-samfunn',
@@ -3987,6 +4494,8 @@
             },
             languageTask: {
               title: 'Del 1B: Grammatikk i sammenhengende tekst (B1–B2)',
+              examNote:
+                'Om Udir-eksamen (PSP5830): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (sensorvurdert skriftlig produksjon med sjanger- og registerkrav). Denne sammenhengende luketeksten trener presis B1–B2-grammatikk i kontekst.',
               instruction: 'Les teksten om et museumsbesøk i Madrid og velg riktig ord eller verbform for hver av de elleve lukene.',
               clozeTitle: 'Frente al Guernica en Madrid',
               clozeText:
@@ -4271,6 +4780,38 @@
                   tipEs:
                     'Me interesa mucho Frida Kahlo porque usaba colores y símbolos personales para hablar de la identidad, el dolor y la fuerza de las mujeres.',
                   audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Por qué puede el arte ser una voz importante en una sociedad democrática?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkelt kulturreferat uten dypere refleksjon',
+                  spanish:
+                    'El arte es importante porque muestra la historia y las emociones. Por ejemplo, Picasso pintó el Guernica y en muchas ciudades hay murales bonitos.',
+                  norwegianWhy:
+                    'Nevner riktige eksempler, men knytter dem ikke til demokrati, samfunnskritikk eller mer komplekse språkstrukturer.',
+                  highlights: ['Kort kulturreferanse', 'Enkle setninger', 'Mangler drøfting av demokrati'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelig kobling mellom kunsthistorie, gatekunst og samfunnsdebatt',
+                  spanish:
+                    'El arte no sirve solamente para decorar museos, sino también para preservar la memoria colectiva y abrir preguntas difíciles. Cuando Pablo Picasso pintó el Guernica en 1937, denunció el sufrimiento de la población civil, y los muralistas mexicanos llevaron la historia a los edificios públicos. Hoy el arte urbano en ciudades como Bogotá o Valparaíso cumple un papel parecido al invitar a los vecinos a dialogar.',
+                  norwegianWhy:
+                    'God historisk linje fra Picasso og meksikansk muralismo til moderne gatekunst, med tydelig bindeordbruk (no... sino también) og godt kulturvokabular.',
+                  highlights: ['Historisk linje + samtid', 'Presise kulturbegreper', 'God sammenheng'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Analytisk B1–B2-refleksjon med før-fortid, kondisjonalis og subjuntivo',
+                  spanish:
+                    'A lo largo de la historia hispanohablante, el arte ha actuado como espejo crítico en momentos en que muchos ciudadanos todavía no habían asimilado la magnitud de un conflicto o una injusticia. Tanto el «Guernica» de Picasso como los murales de Diego Rivera o la obra simbólica de Frida Kahlo demostraron que la creación artística puede dar voz a quienes raramente aparecen en el discurso oficial. Por un lado, las ciudades siguen debatiendo cómo regular el arte urbano; no obstante, lo más valioso de la cultura en el espacio público es su capacidad para fomentar el pensamiento crítico. Si las instituciones invirtieran más en educación artística, fortalecerían una ciudadanía más empática. Por ello resulta fundamental que toda democracia proteja la libertad creativa.',
+                  norwegianWhy:
+                    'Analytisk B1–B2-svar med pluscuamperfecto (no habían asimilado), nøytralt lo (lo más valioso), hypotetisk si-setning + kondisjonalis (invirtieran -> fortalecerían) og subjuntivo (resulta fundamental que proteja).',
+                  highlights: ['Pluscuamperfecto + nøytralt lo', 'Hypotetisk si-setning + kondisjonalis', 'Subjuntivo og presist kulturspråk'],
                 },
               ],
             },

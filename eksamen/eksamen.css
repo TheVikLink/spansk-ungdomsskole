@@ -528,9 +528,102 @@ h3 {
   background: #f4fbf6;
 }
 
+.compass-card h3,
 .compass-card h4 {
   margin: 0;
   font-size: 1.05rem;
+}
+
+.strategy-insert-status {
+  margin: 0.65rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.55rem;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid #86efac;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.strategy-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+@media (min-width: 720px) {
+  .strategy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.strategy-card {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.strategy-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.strategy-phrase-list {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.strategy-phrase-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  border: 1.5px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.strategy-phrase-btn:hover {
+  border-color: var(--accent);
+  background: #fff8f3;
+}
+
+.strategy-phrase-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.strategy-phrase-es {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.strategy-phrase-no {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.strategy-drill-wrap {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.strategy-drill-wrap h3 {
+  margin: 0 0 0.25rem;
 }
 
 .compass-spanish {
@@ -1031,6 +1124,7 @@ h3 {
   .phrase-bank-card,
   .timer-box,
   .examiner-section,
+  .strategies-section,
   .compass-section,
   .portal-footer,
   textarea {
