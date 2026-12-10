@@ -199,6 +199,7 @@ Sitemap: ${PUBLIC_CANONICAL_ORIGIN}/sitemap.xml
 
 function renderTrustPageShell({ title, description, canonicalPath, bodyHtml }) {
   const canonicalUrl = `${PUBLIC_CANONICAL_ORIGIN}${canonicalPath}`;
+  const fullTitle = `${title} | Spansk på 1-2-3`;
   return `<!doctype html>
 <html lang="nb">
 <head>
@@ -207,8 +208,18 @@ function renderTrustPageShell({ title, description, canonicalPath, bodyHtml }) {
   <meta name="theme-color" content="#dc2626">
   <meta name="description" content="${description}">
   <link rel="canonical" href="${canonicalUrl}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spansk på 1-2-3">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:title" content="${fullTitle}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="${PUBLIC_CANONICAL_ORIGIN}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   ${FAVICON_LINK}
-  <title>${title} | Spansk på 1-2-3</title>
+  <title>${fullTitle}</title>
   <link rel="stylesheet" href="/undervisning/time.css">
 </head>
 <body>
@@ -264,7 +275,7 @@ Oversikt AS driver også det frittstående, reklamefrie **Eksamensverkstedet** f
 export function renderAboutHtml() {
   return renderTrustPageShell({
     title: 'Om oss',
-    description: 'Om Spansk på 1-2-3 og Oversikt AS (org.nr. 930 687 758): enkel spanskøving med smart repetisjon (SM-2), 1-klikks Drive/OneDrive-lagring og 46 undervisningstimer for ungdomsskolen.',
+    description: 'Om Spansk på 1-2-3 og Oversikt AS (org.nr. 930 687 758): gratis spanskøving med smart repetisjon (SM-2) og 46 undervisningstimer for ungdomsskolen.',
     canonicalPath: '/about',
     bodyHtml: `    <header>
       <h1>Om Spansk på 1-2-3 og Oversikt AS</h1>
@@ -396,7 +407,7 @@ Spansk på 1-2-3 er bygget etter prinsippet om streng dataminimering: **ingen el
 export function renderPrivacyHtml() {
   return renderTrustPageShell({
     title: 'Personvern',
-    description: 'Personvernerklæring for Spansk på 1-2-3 (Oversikt AS): null elevkontoer, null elevdata på server, 1-klikks lagring i egen Google Drive eller OneDrive, og tilstandsløs skolekode for 46 undervisningstimer.',
+    description: 'Personvern på Spansk på 1-2-3 (Oversikt AS): null elevkontoer, null elevdata på server, 1-klikks Google Drive/OneDrive-lagring og tilstandsløs skolekode.',
     canonicalPath: '/privacy',
     bodyHtml: `    <header>
       <h1>Personvern på Spansk på 1-2-3</h1>

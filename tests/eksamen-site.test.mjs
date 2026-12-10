@@ -81,7 +81,7 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.equal(content.includes('speechSynthesis'), false, `${rel} must not contain speechSynthesis`);
     }
 
-    // Verify dedicated SEO landing pages (FSP6219, FSP6222, PSP5830, verbboyer) have canonical, JSON-LD, and strict level boundaries
+    // Verify dedicated SEO landing pages (FSP6219, FSP6222, PSP5830, verbboyer) have canonical, JSON-LD, crisp title/meta lengths, and strict level boundaries
     for (const [slug, expectedCode, expectedSpor] of [
       ['fsp6219', 'FSP6219', '/?spor=vgs-1'],
       ['fsp6222', 'FSP6222', '/?spor=vgs-2'],
@@ -89,6 +89,11 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     ]) {
       const html = await readFile(path.join(out, slug, 'index.html'), 'utf8');
       assert.match(html, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/${slug}">`, 'u'));
+      const titleMatch = html.match(/<title>([^<]+)<\/title>/u);
+      const descMatch = html.match(/<meta name="description" content="([^"]+)"/u);
+      assert.ok(titleMatch && titleMatch[1].length <= 65, `expected <= 65 char title on /${slug}, got ${titleMatch?.[1]?.length}`);
+      assert.ok(descMatch && descMatch[1].length >= 110 && descMatch[1].length <= 165, `expected 110..165 char description on /${slug}, got ${descMatch?.[1]?.length}`);
+      assert.match(html, new RegExp(`<meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image\\.png">`, 'u'));
       assert.ok(html.includes(expectedCode), `expected ${expectedCode} in /${slug}`);
       assert.ok(html.includes(expectedSpor), `expected deep link ${expectedSpor} in /${slug}`);
       const pageLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
@@ -98,6 +103,19 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'LearningResource'));
       assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'FAQPage'));
     }
+
+    // Verify title & meta description length hygiene on homepage, /verbboyer, and trust pages, plus noindex on 404.html
+    for (const rel of ['index.html', 'verbboyer/index.html', 'about/index.html', 'contact/index.html', 'privacy/index.html']) {
+      const html = await readFile(path.join(out, rel), 'utf8');
+      const titleMatch = html.match(/<title>([^<]+)<\/title>/u);
+      const descMatch = html.match(/<meta name="description" content="([^"]+)"/u);
+      assert.ok(titleMatch && titleMatch[1].length <= 65, `expected <= 65 char title on ${rel}, got ${titleMatch?.[1]?.length}`);
+      assert.ok(descMatch && descMatch[1].length >= 100 && descMatch[1].length <= 165, `expected 100..165 char description on ${rel}, got ${descMatch?.[1]?.length}`);
+      assert.match(html, new RegExp(`<meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image\\.png">`, 'u'));
+    }
+    const notFoundHtml = await readFile(path.join(out, '404.html'), 'utf8');
+    assert.match(notFoundHtml, /<meta name="robots" content="noindex,follow">/u);
+    assert.equal(notFoundHtml.includes('<link rel="canonical"'), false, '404.html must not emit a self-canonical tag');
 
     // FSP6222 stays strictly on A2 (never lists subjuntivo / pluscuamperfecto drills)
     const fsp6222Html = (await readFile(path.join(out, 'fsp6222', 'index.html'), 'utf8')).toLowerCase();

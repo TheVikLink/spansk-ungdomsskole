@@ -30,13 +30,37 @@ function slug(name) {
     .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 }
 
+const PUBLIC_ORIGIN = 'https://www.spansk123.no';
+const OG_IMAGE_URL = `${PUBLIC_ORIGIN}/og-image.png`;
 const FAVICON_LINK = '<meta name="theme-color" content="#dc2626"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 192 192\'%3E%3Crect width=\'192\' height=\'192\' rx=\'36\' fill=\'%23dc2626\'/%3E%3Ctext x=\'96\' y=\'122\' text-anchor=\'middle\' font-size=\'96\'%3E%F0%9F%87%AA%F0%9F%87%B8%3C/text%3E%3C/svg%3E">';
 
-function document(title, css, body, bodyClass = '') {
+function document(title, css, body, bodyClass = '', seo = {}) {
   const bodyAttr = bodyClass ? ` class="${escape(bodyClass)}"` : '';
+  const headParts = [];
+  if (seo.description) headParts.push(`<meta name="description" content="${escape(seo.description)}">`);
+  if (seo.robots) headParts.push(`<meta name="robots" content="${escape(seo.robots)}">`);
+  if (seo.canonical) headParts.push(`<link rel="canonical" href="${escape(seo.canonical)}">`);
+  if (seo.canonical && seo.description) {
+    headParts.push(
+      '<meta property="og:type" content="website">',
+      '<meta property="og:site_name" content="Spansk på 1-2-3">',
+      '<meta property="og:locale" content="nb_NO">',
+      `<meta property="og:url" content="${escape(seo.canonical)}">`,
+      `<meta property="og:title" content="${escape(title)}">`,
+      `<meta property="og:description" content="${escape(seo.description)}">`,
+      `<meta property="og:image" content="${OG_IMAGE_URL}">`,
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+      '<meta name="twitter:card" content="summary_large_image">',
+    );
+  }
+  if (seo.jsonLd) {
+    headParts.push(`<script type="application/ld+json">${JSON.stringify(seo.jsonLd)}</script>`);
+  }
+  const extraHead = headParts.length ? `\n${headParts.join('\n')}` : '';
   return `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${FAVICON_LINK}
-<title>${escape(title)}</title><link rel="stylesheet" href="${css}"></head>
+<title>${escape(title)}</title>${extraHead}<link rel="stylesheet" href="${css}"></head>
 <body${bodyAttr}><main>${body}</main></body></html>
 `;
 }
@@ -300,6 +324,14 @@ for (const lesson of [...themes, ...culture]) {
   }
 
   const free = isFreeLessonId(id);
+  const topic = formatTopicLabel(lesson.category || packs.get(lesson.pack)?.title || recognition.title);
+  const group = lesson.pack ? 'culture' : 'theme';
+  const level = (id === 'wordkeys-recognizable' || id === 'hilsener' || id === 'tall') ? 'A0–A1' : 'A1';
+  const grade = LESSON_GRADE_BY_ID[id];
+  if (!grade || !GRADE_LABELS[grade]) {
+    throw Error('Mangler klassetrinn-mapping i LESSON_GRADE_BY_ID for: ' + id);
+  }
+  const topicGroup = LESSON_TOPIC_GROUP_BY_ID[id] || 'hverdag';
   const title = escape(lesson.title);
   const goal = escape(lesson.goal);
   const audio = lesson.pack === 'un-dia-en-mexico' ? 'marked-oaxaca.mp3' : id + '.mp3';
@@ -312,9 +344,9 @@ To stemmer. Rolig tempo med korte pauser. Les bare replikkene.
 ${script}
 `);
 
-  save(id + '/partnerkort.html', document(lesson.title, '../time.css', printNav + renderPartnerCards(lesson, title, id)));
-  save(id + '/partnerkort-a.html', document(`${lesson.title} – Samtalekort A`, '../time.css', printNav + '<div class="pair pair-infogap pair-single">' + renderSinglePartnerCard(lesson, title, 'A') + '</div>'));
-  save(id + '/partnerkort-b.html', document(`${lesson.title} – Samtalekort B`, '../time.css', printNav + '<div class="pair pair-infogap pair-single">' + renderSinglePartnerCard(lesson, title, 'B') + '</div>'));
+  save(id + '/partnerkort.html', document(lesson.title, '../time.css', printNav + renderPartnerCards(lesson, title, id), '', { robots: 'noindex,follow' }));
+  save(id + '/partnerkort-a.html', document(`${lesson.title} – Samtalekort A`, '../time.css', printNav + '<div class="pair pair-infogap pair-single">' + renderSinglePartnerCard(lesson, title, 'A') + '</div>', '', { robots: 'noindex,follow' }));
+  save(id + '/partnerkort-b.html', document(`${lesson.title} – Samtalekort B`, '../time.css', printNav + '<div class="pair pair-infogap pair-single">' + renderSinglePartnerCard(lesson, title, 'B') + '</div>', '', { robots: 'noindex,follow' }));
 
   const worksheetWriting = lesson.writing.map(([prompt]) => `<li><p>${escape(prompt)}</p>${writeLines}</li>`).join('');
   const worksheetListening = lesson.questions.map(([question]) => `<li><p>${escape(question)}</p>${writeLines}</li>`).join('');
@@ -326,7 +358,7 @@ ${script}
 <section><h2>3. Lytteøvelse</h2><p>Lytt to ganger og skriv svarene på linjene.</p><ol class="worksheet-list">${worksheetListening}</ol></section>
 <p class="worksheet-foot">4. Snakk i par: Læreren deler ut Samtalekort A og B.</p>
 </article>`;
-  save(id + '/arbeidsark.html', document(`${lesson.title} (Elevark)`, '../time.css', worksheetBody));
+  save(id + '/arbeidsark.html', document(`${lesson.title} (Elevark)`, '../time.css', worksheetBody, '', { robots: 'noindex,follow' }));
 
   const route = lesson.pack ? 'gloser/' + lesson.pack : 'time/' + lesson.ids.join(',');
   const studentGlossHref = lesson.pack
@@ -361,7 +393,7 @@ ${studentListening}
 <section id="steg-4"><h2>4. Snakk i par (15 min)</h2><p>Du får Samtalekort A eller Samtalekort B av læreren. Hold kortet skjult for partneren din, still spørsmål på spansk og lytt til svaret. Bytt roller når dere er ferdige.</p></section>
 <section id="steg-5"><h2>5. Hent fram ordene igjen (5 min)</h2><p>Legg bort kortene. Si én ny setning med to av ordene. La partneren stille et spørsmål. Neste spansktime kan du åpne spansk123.no i samme nettleser og bruke «Repeter gloser» på Start – fremgangen lagres automatisk lokalt på enheten, uten konto.</p></section>
 <script src="../writing.js" defer></script>`;
-  save(id + '/elev.html', document(`${lesson.title} (Elevside)`, '../time.css', studentBody, 'role-student'));
+  save(id + '/elev.html', document(`${lesson.title} (Elevside)`, '../time.css', studentBody, 'role-student', { robots: 'noindex,follow' }));
 
   const schoolActivityId = lesson.category ? `vocabulary.${id}.v1` : 'vocabulary.all.v1';
   const teacherNav = '<nav><a href="../index.html">Alle undervisningstimer</a><a href="elev.html?laerer=1">Åpne elevsiden</a></nav>';
@@ -407,16 +439,46 @@ ${list(lesson.questions.map(([, answer]) => answer))}
 <p>Lytt etter om begge kan stille et spørsmål, forstå partnerens svar og bruke opplysningen til å løse oppgaven.</p></details>
 <script src="../teacher.js" defer></script>
 <script src="../analytics.js" defer></script>`;
-  save(id + '/index.html', document(`${lesson.title} (Lærerside)`, '../time.css', teacherBody, 'role-teacher'));
+  const titleEnd = /[.!?]$/u.test(lesson.title) ? '' : '.';
+  const teacherSeo = free
+    ? {
+        description: `Gratis 45-minutters spansktime (${GRADE_LABELS[grade]}, ${level}): ${lesson.title}${titleEnd} Inkluderer ${vocabulary.length} gloser, skriveøkt, lyttedialog, elevark og A4-samtalekort.`,
+        canonical: `${PUBLIC_ORIGIN}/undervisning/${id}/index.html`,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Spansk på 1-2-3', item: `${PUBLIC_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'Undervisningstimer', item: `${PUBLIC_ORIGIN}/undervisning/` },
+                { '@type': 'ListItem', position: 3, name: lesson.title, item: `${PUBLIC_ORIGIN}/undervisning/${id}/index.html` },
+              ],
+            },
+            {
+              '@type': 'LearningResource',
+              name: `${lesson.title} (45-minutters spansktime)`,
+              description: lesson.goal,
+              url: `${PUBLIC_ORIGIN}/undervisning/${id}/index.html`,
+              inLanguage: ['nb', 'es'],
+              educationalLevel: `${GRADE_LABELS[grade]} (${level})`,
+              learningResourceType: 'Lesson plan',
+              timeRequired: 'PT45M',
+              isAccessibleForFree: true,
+              provider: {
+                '@type': 'Organization',
+                name: 'Oversikt AS',
+                taxID: 'NO 930 687 758',
+                url: `${PUBLIC_ORIGIN}/`,
+              },
+            },
+          ],
+        },
+      }
+    : { robots: 'noindex,follow' };
+  const teacherTitle = free ? `${lesson.title} – Gratis spansktime | Spansk på 1-2-3` : `${lesson.title} (Lærerside)`;
+  save(id + '/index.html', document(teacherTitle, '../time.css', teacherBody, 'role-teacher', teacherSeo));
 
-  const topic = formatTopicLabel(lesson.category || packs.get(lesson.pack)?.title || recognition.title);
-  const group = lesson.pack ? 'culture' : 'theme';
-  const level = (id === 'wordkeys-recognizable' || id === 'hilsener' || id === 'tall') ? 'A0–A1' : 'A1';
-  const grade = LESSON_GRADE_BY_ID[id];
-  if (!grade || !GRADE_LABELS[grade]) {
-    throw Error('Mangler klassetrinn-mapping i LESSON_GRADE_BY_ID for: ' + id);
-  }
-  const topicGroup = LESSON_TOPIC_GROUP_BY_ID[id] || 'hverdag';
   const entry = {
     id,
     title,
@@ -454,7 +516,45 @@ const sections = [
 
 const orderSubject = encodeURIComponent('Demo eller prøvekode: Spansk på 1-2-3 (46 undervisningstimer)');
 const orderBody = encodeURIComponent('Hei Ole Henrik,\n\nSkolen vår ønsker en prøvekode eller kort demo for de 46 undervisningstimene i spansk for ungdomsskolen.\n\nSkolenavn:\nKontaktperson:\nAntall spanskgrupper:');
-save('index.html', document('Undervisningstimer i spansk for ungdomsskolen', 'time.css', `<div class="brand-topbar"><a class="brand-wordmark" href="../index.html">Spansk på 1-2-3</a><nav class="top-nav" aria-label="Hovednavigasjon"><a href="../index.html">Øvingsapp</a><a href="../laerer/index.html">For lærere</a><a href="index.html" aria-current="page">Undervisningstimer</a></nav></div>
+const catalogDescription = '46 ferdige 45-minutters spansktimer for ungdomsskolen (8.–10. trinn, A0–A1) med lyd, elevark og A4-samtalekort. 4 gratis prøvetimer og skolekode uten konto.';
+const catalogSeo = {
+  description: catalogDescription,
+  canonical: `${PUBLIC_ORIGIN}/undervisning/`,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Spansk på 1-2-3', item: `${PUBLIC_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Undervisningstimer i spansk', item: `${PUBLIC_ORIGIN}/undervisning/` },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${PUBLIC_ORIGIN}/undervisning/#catalog`,
+        url: `${PUBLIC_ORIGIN}/undervisning/`,
+        name: '46 undervisningstimer i spansk | Spansk på 1-2-3',
+        inLanguage: 'nb',
+        description: catalogDescription,
+        mainEntity: {
+          '@type': 'Offer',
+          name: 'Skolelisens for 46 undervisningstimer i spansk (første år)',
+          price: '4995',
+          priceCurrency: 'NOK',
+          url: `${PUBLIC_ORIGIN}/undervisning/`,
+          seller: {
+            '@type': 'Organization',
+            name: 'Oversikt AS',
+            taxID: 'NO 930 687 758',
+            url: `${PUBLIC_ORIGIN}/`,
+          },
+        },
+      },
+    ],
+  },
+};
+save('index.html', document('46 undervisningstimer i spansk | Spansk på 1-2-3', 'time.css', `<div class="brand-topbar"><a class="brand-wordmark" href="../index.html">Spansk på 1-2-3</a><nav class="top-nav" aria-label="Hovednavigasjon"><a href="../index.html">Øvingsapp</a><a href="../laerer/index.html">For lærere</a><a href="index.html" aria-current="page">Undervisningstimer</a></nav></div>
 <header class="portal-header"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg for ungdomsskolen (8., 9. og 10. trinn, A0–A1) med gloseøkt, skriving, lytteøvelse, utskrivbart elevark og A4-samtalekort med informasjonskløft.</p></header>
 <section class="package-hero" aria-labelledby="packageTitle">
 <h2 id="packageTitle">46 ferdige undervisningstimer – låses opp med skolekode uten elevkontoer</h2>
@@ -500,4 +600,4 @@ save('index.html', document('Undervisningstimer i spansk for ungdomsskolen', 'ti
 ${sections.join('\n')}
 <footer class="portal-footer"><a href="/laerer/">For lærere</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a> | <a href="/besoksstatistikk.html">Besøksstatistikk</a></footer>
 <script src="analytics.js" defer></script>
-<script src="pakke.js" defer></script>`));
+<script src="pakke.js" defer></script>`, '', catalogSeo));

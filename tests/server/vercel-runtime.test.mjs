@@ -173,14 +173,39 @@ test('Vercel public Express app serves allowlisted assets, redirects legacy path
     assert.equal(teacherRes.status, 200, 'expected 200 on /laerer/');
     assert.equal(teacherRes.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
     assert.match(teacherRes.headers.get('content-security-policy') || '', /script-src 'self'/u);
-    await teacherRes.text();
+    const teacherHtml = await teacherRes.text();
+    assert.match(teacherHtml, /<link rel="canonical" href="https:\/\/www\.spansk123\.no\/laerer\/">/u);
+    assert.match(teacherHtml, /<meta property="og:image" content="https:\/\/www\.spansk123\.no\/og-image\.png">/u);
+    const teacherDesc = teacherHtml.match(/<meta name="description" content="([^"]+)"/u);
+    assert.ok(teacherDesc && teacherDesc[1].length <= 165, `expected <= 165 char meta description on /laerer/, got ${teacherDesc?.[1]?.length}`);
+    const teacherLd = teacherHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
+    assert.ok(teacherLd, 'expected JSON-LD on /laerer/');
+    assert.ok(JSON.parse(teacherLd[1])['@graph'].some((n) => n['@type'] === 'BreadcrumbList'));
 
     const undervisningIndex = await fetch(`${origin}/undervisning/`);
     assert.equal(undervisningIndex.status, 200, 'expected 200 on /undervisning/');
-    await undervisningIndex.text();
+    const undervisningHtml = await undervisningIndex.text();
+    assert.match(undervisningHtml, /<link rel="canonical" href="https:\/\/www\.spansk123\.no\/undervisning\/">/u);
+    assert.match(undervisningHtml, /<meta property="og:image" content="https:\/\/www\.spansk123\.no\/og-image\.png">/u);
+    const undervisningDesc = undervisningHtml.match(/<meta name="description" content="([^"]+)"/u);
+    assert.ok(undervisningDesc && undervisningDesc[1].length <= 165, `expected <= 165 char meta description on /undervisning/, got ${undervisningDesc?.[1]?.length}`);
+    const undervisningLd = undervisningHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
+    assert.ok(undervisningLd, 'expected JSON-LD on /undervisning/');
+    assert.ok(JSON.parse(undervisningLd[1])['@graph'].some((n) => n['@type'] === 'CollectionPage'));
+
     const freeLesson = await fetch(`${origin}/undervisning/tall/`);
     assert.equal(freeLesson.status, 200, 'expected 200 on free lesson /undervisning/tall/');
-    await freeLesson.text();
+    const freeLessonHtml = await freeLesson.text();
+    assert.match(freeLessonHtml, /<link rel="canonical" href="https:\/\/www\.spansk123\.no\/undervisning\/tall\/index\.html">/u);
+    assert.match(freeLessonHtml, /<meta property="og:image" content="https:\/\/www\.spansk123\.no\/og-image\.png">/u);
+    assert.equal(freeLessonHtml.includes('noindex'), false, 'free sample lesson must remain indexable');
+    const freeStudentPage = await fetch(`${origin}/undervisning/tall/elev.html`);
+    assert.equal(freeStudentPage.status, 200);
+    assert.match(await freeStudentPage.text(), /<meta name="robots" content="noindex,follow">/u);
+    const freeWorksheetPage = await fetch(`${origin}/undervisning/tall/arbeidsark.html`);
+    assert.equal(freeWorksheetPage.status, 200);
+    assert.match(await freeWorksheetPage.text(), /<meta name="robots" content="noindex,follow">/u);
+
     const paidLesson = await fetch(`${origin}/undervisning/familie/`, { redirect: 'manual' });
     assert.equal(paidLesson.status, 302, 'expected paywall 302 on locked lesson /undervisning/familie/');
     assert.equal(paidLesson.headers.get('location'), '/undervisning/?las=familie');
@@ -287,6 +312,8 @@ test('Vercel public Express app supports Markdown content negotiation, agent-fri
       assert.match(htmlRes.headers.get('vary') || '', /\bAccept\b/i);
       const htmlBody = await htmlRes.text();
       assert.match(htmlBody, /<link rel="canonical" href="https:\/\/www\.spansk123\.no\/">/u);
+      const homeDesc = htmlBody.match(/<meta name="description" content="([^"]+)"/u);
+      assert.ok(homeDesc && homeDesc[1].length <= 165, `expected <= 165 char meta description on /, got ${homeDesc?.[1]?.length}`);
       assert.match(htmlBody, /<meta property="og:image" content="https:\/\/www\.spansk123\.no\/og-image\.png">/u);
       assert.match(htmlBody, /<meta property="og:type" content="website">/u);
       const ldMatch = htmlBody.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
@@ -354,6 +381,10 @@ test('Vercel public Express app supports Markdown content negotiation, agent-fri
       assert.match(htmlRes.headers.get('vary') || '', /\bAccept\b/i);
       const html = await htmlRes.text();
       assert.equal(html.includes('\u00b7'), false);
+      assert.match(html, /<meta property="og:image" content="https:\/\/www\.spansk123\.no\/og-image\.png">/u);
+      assert.match(html, new RegExp(`<link rel="canonical" href="https://www\\.spansk123\\.no${trustPath}">`, 'u'));
+      const trustDesc = html.match(/<meta name="description" content="([^"]+)"/u);
+      assert.ok(trustDesc && trustDesc[1].length <= 165, `expected <= 165 char meta description on ${trustPath}, got ${trustDesc?.[1]?.length}`);
       assert.equal(html.includes('Undervisningspakken'), false, `${trustPath} must not contain Undervisningspakken`);
       assert.equal(html.includes('3 490'), false, `${trustPath} must not contain 3 490`);
       assert.equal(html.includes('på tvers av enheter og skoleår'), false, `${trustPath} must not claim cross-device SM-2 sync`);

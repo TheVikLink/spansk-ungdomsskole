@@ -120,24 +120,27 @@ function buildHomeJsonLd() {
   }, null, 2);
 }
 
-function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHtml, extraHeadHtml = '', extraScriptsHtml = '' }) {
-  const canonicalUrl = `${EKSAMEN_CANONICAL_ORIGIN}${canonicalPath}`;
+function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHtml, extraHeadHtml = '', extraScriptsHtml = '', robots = '' }) {
+  const canonicalUrl = canonicalPath ? `${EKSAMEN_CANONICAL_ORIGIN}${canonicalPath}` : '';
   const navLink = (href, label, key) => `<a href="${href}"${currentNav === key ? ' aria-current="page"' : ''}>${label}</a>`;
+  const canonicalTag = canonicalUrl ? `\n  <link rel="canonical" href="${canonicalUrl}">` : '';
+  const robotsTag = robots ? `\n  <meta name="robots" content="${esc(robots)}">` : '';
+  const ogUrlTag = canonicalUrl ? `\n  <meta property="og:url" content="${canonicalUrl}">` : '';
   return `<!doctype html>
 <html lang="nb">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#dc2626">
-  <meta name="description" content="${esc(description)}">
-  <link rel="canonical" href="${canonicalUrl}">
+  <meta name="description" content="${esc(description)}">${robotsTag}${canonicalTag}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spanskeksamen.no">
-  <meta property="og:locale" content="nb_NO">
-  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:locale" content="nb_NO">${ogUrlTag}
   <meta property="og:title" content="${esc(title)} | Spanskeksamen.no">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   ${FAVICON_LINK}
   <title>${esc(title)} | Spanskeksamen.no</title>
@@ -216,9 +219,9 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-1',
     navKey: 'fsp6219',
     levelName: 'VGS Spansk nivå I (A1–A2)',
-    title: 'Spansk I eksamen (FSP6219): Gratis oppgaver, luketekster og skriveverksted',
+    title: 'Spansk I eksamen (FSP6219): Gratis oppgaver',
     description:
-      'Forbered deg til sentralgitt og muntlig eksamen i Spansk nivå I (FSP6219) uten innlogging. 3 komplette sett med leseforståelse, luketekster, skriveverksted (120–180 ord), Svarløft og spanske lytteopptak.',
+      'Øv gratis til eksamen i Spansk I (FSP6219) uten innlogging. 3 komplette sett med leseforståelse, luketekster, skriveverksted (120–180 ord) og Svarløft.',
     heroLead:
       'Komplett og gratis eksamenstrening for Spansk nivå I på videregående og for privatister (fagkode FSP6219, LK20). Øv rett i nettleseren uten konto eller reklame.',
     udirSummary: [
@@ -259,9 +262,9 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-2',
     navKey: 'fsp6222',
     levelName: 'VGS Spansk nivå II (A2)',
-    title: 'Spansk II eksamen (FSP6222): Gratis oppgaver, kortsvar, langsvar og Svarløft',
+    title: 'Spansk II eksamen (FSP6222): Gratis oppgaver',
     description:
-      'Øv gratis til eksamen i Spansk nivå II (FSP6222) uten innlogging. 3 komplette A2-sett med leseforståelse, 10-lukers sammenhengende grammatikk, Del 2A kortsvarsmelding (60–100 ord), Del 2B langsvar (150–200 ord) og Svarløft.',
+      'Øv gratis til eksamen i Spansk II (FSP6222) uten innlogging. 3 A2-sett med lesing, 10-lukers grammatikk, kortsvar (60–100 ord), langsvar og Svarløft.',
     heroLead:
       'Skreddersydd eksamenstrening for Spansk nivå II på videregående og privatister (fagkode FSP6222, LK20). Tren på ekte A2-nivå med luketekster, kortsvar, langsvar og tre-nivås Svarløft.',
     udirSummary: [
@@ -302,9 +305,9 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-3',
     navKey: 'psp5830',
     levelName: 'VGS Spansk nivå III (B1–B2)',
-    title: 'Spansk III eksamen (PSP5830): Gratis B1–B2 oppgaver, sjangervalg og luketekster',
+    title: 'Spansk III eksamen (PSP5830): Gratis oppgaver',
     description:
-      'Forbered deg til eksamen i programfaget Spansk nivå III (PSP5830) uten innlogging. 5 komplette B1–B2-sett med lange lesetekster, 10–11-lukers grammatikk, formelt og uformelt sjangervalg (220–320 ord) og Svarløft.',
+      'Øv gratis til eksamen i Spansk III (PSP5830) uten innlogging. 5 B1–B2-sett med lesetekster, luketekster, formelt/uformelt sjangervalg og Svarløft.',
     heroLead:
       'Grundig eksamenstrening for programfaget Spansk nivå III (fagkode PSP5830, LK20) og privatister. Fem komplette samfunns- og kultursett på B1–B2-nivå med full grammatikkbredde.',
     udirSummary: [
@@ -591,7 +594,7 @@ ${bodyRows}
   ];
 
   const description =
-    'Gratis norsk spansk verbbøyer uten reklame eller innlogging. Slå opp 78 viktige spanske verb i alle 13 tider (presens, preteritum, imperfektum, kondisjonalis, subjuntivo, imperativ) med norsk oversettelse.';
+    'Gratis norsk spansk verbbøyer uten reklame eller innlogging. Slå opp 78 spanske verb i alle 13 tider med norsk oversettelse og søk på bøyde former.';
 
   const jsonLd = buildFaqJsonLd(
     '/verbboyer',
@@ -608,7 +611,7 @@ ${bodyRows}
   );
 
   return renderTrustPage({
-    title: 'Spansk verbbøyer: Bøy 78 spanske verb i alle 13 tider gratis',
+    title: 'Spansk verbbøyer: 78 verb i 13 tider gratis',
     description,
     canonicalPath: '/verbboyer',
     currentNav: 'verbboyer',
@@ -712,7 +715,7 @@ ${indexButtonsHtml}
 function buildAboutHtml() {
   return renderTrustPage({
     title: 'Om oss',
-    description: 'Om Spanskeksamen.no (Eksamensverksted i spansk) og Oversikt AS (org.nr. 930 687 758): gratis eksamenstrening uten innlogging for 10. trinn muntlig, VGS Spansk I, II og III og privatister.',
+    description: 'Om Spanskeksamen.no og Oversikt AS (org.nr. 930 687 758): gratis, reklamefri eksamenstrening i spansk for 10. trinn, VGS I–III og privatister.',
     canonicalPath: '/about',
     currentNav: 'about',
     bodyHtml: `    <header class="page-header">
@@ -746,7 +749,7 @@ function buildContactHtml() {
   const body = encodeURIComponent('Hei Ole Henrik,\n\nJeg tar kontakt om Spanskeksamen.no.\n\nTrinn eller nivå (10. trinn, VGS I, II, III eller privatist):\nTilbakemelding eller spørsmål:');
   return renderTrustPage({
     title: 'Kontakt',
-    description: 'Kontakt Oversikt AS og Spanskeksamen.no: e-post ole@spansk123.no for tilbakemeldinger, forslag til nye eksamensoppgaver eller spørsmål fra spansklærere og elever.',
+    description: 'Kontakt Spanskeksamen.no (Oversikt AS) på ole@spansk123.no for tilbakemeldinger, forslag til eksamenssett eller spørsmål fra lærere og elever.',
     canonicalPath: '/contact',
     currentNav: 'contact',
     bodyHtml: `    <header class="page-header">
@@ -804,7 +807,8 @@ function buildNotFoundHtml() {
   return renderTrustPage({
     title: 'Fant ikke siden',
     description: 'Siden ble ikke funnet på Spanskeksamen.no.',
-    canonicalPath: '/404.html',
+    canonicalPath: '',
+    robots: 'noindex,follow',
     currentNav: '',
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">404</p>
@@ -944,9 +948,11 @@ export async function buildEksamenSite({
   <meta property="og:site_name" content="Spanskeksamen.no">
   <meta property="og:locale" content="nb_NO">
   <meta property="og:url" content="${EKSAMEN_CANONICAL_ORIGIN}/">
-  <meta property="og:title" content="Spanskeksamen.no | Eksamensverksted i spansk (10. trinn og VGS I–III)">
-  <meta property="og:description" content="Gratis, reklamefritt eksamensverksted i spansk for 10. trinn muntlig, VGS Spansk I, II og III og privatister. Øv uten innlogging.">
+  <meta property="og:title" content="Spanskeksamen.no | Eksamensverksted i spansk (10. trinn, VGS)">
+  <meta property="og:description" content="Gratis eksamensverksted i spansk for 10. trinn muntlig, VGS Spansk I, II og III og privatister. Tren på oppgaver, luketekster, skriving og Svarløft uten konto.">
   <meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
 ${buildHomeJsonLd()}
@@ -955,7 +961,7 @@ ${buildHomeJsonLd()}
   const builtIndex = rawIndex
     .replace(
       '<title>Eksamensverksted i spansk | 10. trinn og VGS I, II og III</title>',
-      '<title>Spanskeksamen.no | Eksamensverksted i spansk (10. trinn og VGS I–III)</title>',
+      '<title>Spanskeksamen.no | Eksamensverksted i spansk (10. trinn, VGS)</title>',
     )
     .replace(
       '  <link rel="stylesheet" href="eksamen.css">',
