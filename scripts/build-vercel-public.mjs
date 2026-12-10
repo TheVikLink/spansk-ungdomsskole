@@ -17,7 +17,7 @@ export async function buildVercelPublic({ rootDir = repositoryRoot, outputDir = 
 
   const required = [
     'index.html', 'manifest.webmanifest', 'sw.js', 'dist/tailwind.css', 'audio', 'undervisning',
-    'eksamen', 'laerer', 'server/public/school.js', 'server/public/school.css', 'server/content-media',
+    'eksamen', 'laerer',
   ];
   if (visitorAnalytics) required.push('src/visitor-analytics.js', 'src/visitor-analytics-privacy.html');
   await Promise.all(required.map((file) => access(path.join(root, file), constants.R_OK)));
@@ -46,8 +46,6 @@ export async function buildVercelPublic({ rootDir = repositoryRoot, outputDir = 
     copyFile('index.html'), copyFile('manifest.webmanifest'), copyFile('sw.js'),
     copyFile('dist/tailwind.css'), copyFile('undervisning', 'undervisning', filterUndervisningPublic),
     copyFile('eksamen'), copyFile('laerer'),
-    copyFile('server/public/school.js', 'school.js'), copyFile('server/public/school.css', 'school.css'),
-    copyFile('server/content-media', 'audio/school-content'),
   ]);
 
   if (visitorAnalytics) {

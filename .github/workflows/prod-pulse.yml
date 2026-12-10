@@ -51,16 +51,25 @@ jobs:
           PROD_URL: ${{ inputs.target_url || 'https://www.spansk123.no' }}
         run: npm run test:prod-pulse
 
-      - name: Probe school staging /healthz
+      - name: Probe Spanskeksamen.no and /eksamen/ redirect
         run: |
           node --input-type=module -e '
-            const res = await fetch("https://app.spansk123.no/healthz", { signal: AbortSignal.timeout(15_000) });
-            const body = await res.json().catch(() => ({}));
-            if (res.status !== 200 || body.status !== "ok" || body.securityJournal !== "ok") {
-              console.error("Staging /healthz feilet:", res.status, JSON.stringify(body));
+            const examRes = await fetch("https://www.spanskeksamen.no/", { signal: AbortSignal.timeout(15_000) });
+            const examHtml = await examRes.text();
+            if (examRes.status !== 200 || !examHtml.includes("Spanskeksamen.no")) {
+              console.error("Spanskeksamen.no feilet:", examRes.status);
               process.exit(1);
             }
-            console.log("Staging /healthz OK:", JSON.stringify(body));
+            const redirRes = await fetch("https://www.spansk123.no/eksamen/?spor=vgs-2", {
+              redirect: "manual",
+              signal: AbortSignal.timeout(15_000),
+            });
+            const loc = redirRes.headers.get("location");
+            if (redirRes.status !== 301 || loc !== "https://www.spanskeksamen.no/?spor=vgs-2") {
+              console.error("/eksamen/ redirect feilet:", redirRes.status, loc);
+              process.exit(1);
+            }
+            console.log("Spanskeksamen.no og 301-viderekobling OK");
           '
 
       - name: Upload failure diagnostics
@@ -86,5 +95,5 @@ jobs:
             --kind alert \
             --title "Syntetisk produksjonspuls feilet" \
             --environment "${{ inputs.target_url || 'https://www.spansk123.no' }}" \
-            --summary "6-timers produksjonspuls eller staging /healthz feilet. Åpne GitHub Actions-loggen og feilartifaktene." \
+            --summary "6-timers produksjonspuls på www.spansk123.no eller www.spanskeksamen.no feilet. Åpne GitHub Actions-loggen og feilartifaktene." \
             --run-url "$MONITOR_RUN_URL"

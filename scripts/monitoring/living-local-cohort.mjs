@@ -237,7 +237,7 @@ async function runGrammarSlice(page, count = 1) {
   return completed;
 }
 
-async function ensureStudentOnboarded(page, { spec, target, runDiagnosisOnDay1 = false, hasPriorState }) {
+async function ensureStudentOnboarded(page, { spec, target, hasPriorState }) {
   await page.goto(`${target}/`, { waitUntil: 'domcontentloaded' });
   if (hasPriorState) {
     await page.locator('#mainApp').waitFor({ state: 'visible', timeout: 12_000 });
@@ -254,39 +254,6 @@ async function ensureStudentOnboarded(page, { spec, target, runDiagnosisOnDay1 =
     await trackCard.click();
   }
   await page.locator('#studentNameInput').fill(spec.displayName);
-
-  if (runDiagnosisOnDay1) {
-    await page.locator('#welcomeDiagnosisBtn').click();
-    await page.locator('#diagnosisPanel').waitFor({ state: 'visible', timeout: 10_000 });
-    for (let step = 0; step < 30; step++) {
-      const homeVisible = await page.locator('#homePage').isVisible().catch(() => false);
-      const diagHidden = await page.locator('#diagnosisPanel').isHidden().catch(() => true);
-      if (homeVisible && diagHidden) break;
-
-      const panel = page.locator('#diagnosisPanel');
-      if (await panel.locator('[data-diagnosis-feedback]').isVisible().catch(() => false)) {
-        await panel.locator('[data-feedback-next]').click();
-        continue;
-      }
-      const mode = await panel.getAttribute('data-response-mode');
-      const accepted = await panel.getAttribute('data-accepted-answer');
-      if (mode === 'typed') {
-        const input = page.locator('#diagnosisAnswerInput');
-        await input.fill(accepted || 'hola');
-        await input.press('Enter');
-      } else if (accepted) {
-        const matching = panel.getByRole('button', { name: accepted, exact: true });
-        if (await matching.count()) await matching.first().click();
-        else await panel.locator('[data-option-id]').first().click();
-      } else {
-        await panel.locator('[data-option-id]').first().click();
-      }
-      await panel.locator('[data-feedback-next]').click();
-    }
-    await page.locator('#homePage').waitFor({ state: 'visible', timeout: 12_000 });
-    return 'day1-diagnosis';
-  }
-
   await page.locator('.login-btn-primary').click();
   await page.locator('#mainApp').waitFor({ state: 'visible', timeout: 12_000 });
   return 'day1-direct';
@@ -296,7 +263,6 @@ async function runUngdomsskoleDaglig({ page, spec, options, hasPriorState, scree
   const branch = await ensureStudentOnboarded(page, {
     spec,
     target: options.target,
-    runDiagnosisOnDay1: true,
     hasPriorState,
   });
   await captureStepScreenshot(page, screenshotCtx, spec.id, 'home', screenshots);
@@ -342,13 +308,13 @@ async function runVgsEksamen({ page, spec, options, hasPriorState, dateIso, scre
   }
   await page.locator('#listeningExercise .study-header button').click();
 
-  // Navigate to /eksamen/ without ?spor= and verify vgs-2 level inheritance + persistent exam draft
-  await page.goto(`${options.target}/eksamen/`, { waitUntil: 'domcontentloaded' });
+  // Navigate via /eksamen/?spor=vgs-2 (redirects to https://www.spanskeksamen.no/?spor=vgs-2) and verify persistent exam draft
+  await page.goto(`${options.target}/eksamen/?spor=vgs-2`, { waitUntil: 'domcontentloaded' });
   const vgs2Tab = page.locator('.track-tab[data-track="vgs-2"]');
   await vgs2Tab.waitFor({ state: 'visible', timeout: 10_000 });
   const pressed = await vgs2Tab.getAttribute('aria-pressed');
   if (pressed !== 'true') {
-    throw new Error(`Forventet nivåarv til vgs-2 på /eksamen/, men aria-pressed="${pressed}"`);
+    throw new Error(`Forventet aktivt spor vgs-2 på Spanskeksamen.no, men aria-pressed="${pressed}"`);
   }
 
   const writingBox = page.locator('#vgsShortWritingTextarea, #vgsWritingTextarea, textarea[data-draft-field]').first();

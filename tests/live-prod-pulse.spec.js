@@ -136,7 +136,7 @@ test.describe('Lag 3: Syntetisk produksjonspuls', () => {
     const analyticsRequests = await attachAnalyticsHygiene(page);
     const guards = await attachRuntimeGuards(page);
 
-    const htmlRoutes = ['/eksamen/', '/laerer/', '/undervisning/', '/school', '/about', '/privacy'];
+    const htmlRoutes = ['/laerer/', '/undervisning/', '/about', '/contact', '/privacy'];
     for (const route of htmlRoutes) {
       const resp = await page.goto(`${baseUrl}${route}`, { waitUntil: 'domcontentloaded' });
       expect(resp, `${route}: missing response`).not.toBeNull();
@@ -144,12 +144,20 @@ test.describe('Lag 3: Syntetisk produksjonspuls', () => {
       await guards.assertClean(`Prod-puls (${route})`);
     }
 
+    const legacySchoolResp = await page.request.get(`${baseUrl}/school`, { maxRedirects: 0 });
+    expect(legacySchoolResp.status(), '/school must permanently redirect to /laerer/').toBe(301);
+    expect(legacySchoolResp.headers()['location']).toBe('/laerer/');
+
+    const legacyExamResp = await page.request.get(`${baseUrl}/eksamen/?spor=vgs-2`, { maxRedirects: 0 });
+    expect(legacyExamResp.status(), '/eksamen/ must permanently redirect to Spanskeksamen.no').toBe(301);
+    expect(legacyExamResp.headers()['location']).toBe('https://www.spanskeksamen.no/?spor=vgs-2');
+
     const llmsResp = await page.request.get(`${baseUrl}/llms.txt`);
     expect(llmsResp.status(), '/llms.txt must return HTTP 200').toBe(200);
     expect(analyticsRequests, 'Public route pulse must NEVER trigger /_vercel/insights/ requests').toEqual([]);
   });
 
-  test('live stikkprøve: Tavlemodus, mobil nivåsjekk/spam-vern, sikkerhetskopi, flertydige gloser og eksamen-nivåarv', async ({ page }) => {
+  test('live stikkprøve: Tavlemodus, mobil spam-vern, sikkerhetskopi, flertydige gloser og Spanskeksamen.no', async ({ page }) => {
     test.setTimeout(90000);
     const analyticsRequests = await attachAnalyticsHygiene(page);
     const guards = await attachRuntimeGuards(page);
@@ -182,53 +190,52 @@ test.describe('Lag 3: Syntetisk produksjonspuls', () => {
     await expect(openBoardBtn).toBeFocused();
     await guards.assertClean('Prod-stikkprøve (Tavlemodus)');
 
-    // 2. Mobil 390×844: skjult footer, tom Svar-validering, spam-klikk på Neste, én hovedvisning og Mitt nivå
+    // 2. Mobil 390×844: forenklet startskjerm, skjult footer i quiz, spam-klikk på Neste, én hovedvisning og Min fremgang
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: 'domcontentloaded' });
 
     await page.locator('#studentNameInput').fill('QA Retest');
-    await page.locator('#welcomeDiagnosisBtn').click();
-    await expect(page.locator('#diagnosisPanel')).toBeVisible();
+    await page.locator('.login-btn-primary').click();
+    await expect(page.locator('#homePage')).toBeVisible();
+    await page.locator('#homeStartMixedQuizBtn').click();
+    await expect(page.locator('#mixedQuizStudy')).toBeVisible();
     await expect(page.locator('.app-footer')).toBeHidden();
-    await assertSingleVisibleMainView(page, 'Prod-stikkprøve (Nivåsjekk)');
+    await assertSingleVisibleMainView(page, 'Prod-stikkprøve (Dagens quiz)');
 
-    for (let step = 0; step < 8; step++) {
-      const panel = page.locator('#diagnosisPanel');
-      const mode = await panel.getAttribute('data-response-mode');
-      if (mode === 'typed') {
-        await panel.getByRole('button', { name: 'Svar', exact: true }).click();
-        await expect(page.locator('#diagnosisInputHint')).toBeVisible();
-        await expect(panel.locator('[data-diagnosis-feedback]')).toHaveCount(0);
-        await page.locator('#diagnosisAnswerInput').fill('feil');
-        await page.locator('#diagnosisAnswerInput').press('Enter');
-        break;
-      }
-      await panel.locator('[data-option-id]').first().click();
-      await panel.locator('[data-feedback-next]').click();
+    const q = page.locator('#mixedQuizQuestion .mixed-quiz-question');
+    await expect(q).toBeVisible();
+    const mode = await q.getAttribute('data-response-mode');
+    if (mode === 'typed') {
+      await page.locator('#mixedQuizAnswerInput').fill('feil');
+      await page.locator('#mixedQuizAnswerInput').press('Enter');
+    } else if (mode === 'select') {
+      await page.locator('#mixedQuizSelect').selectOption({ index: 1 });
+      await page.locator('#mixedQuizQuestion button:has-text("Sjekk svar")').click();
+    } else {
+      await page.locator('#mixedQuizQuestion [data-mixed-answer]').first().click();
     }
 
-    const diagNext = page.locator('#diagnosisPanel [data-feedback-next]');
-    await expect(diagNext).toBeVisible();
-    const beforeCounter = Number.parseInt(await page.locator('#diagnosisPanel .card-counter').innerText(), 10);
-    const nextBox = await diagNext.boundingBox();
+    const nextBtn = page.locator('#mixedQuizFeedback [data-feedback-next]');
+    await expect(nextBtn).toBeVisible();
+    const beforeCounter = Number.parseInt(await page.locator('#mixedQuizCounter').innerText(), 10);
+    const nextBox = await nextBtn.boundingBox();
     expect(nextBox).not.toBeNull();
-    await page.mouse.dblclick(nextBox.x + nextBox.width / 2, nextBox.y + nextBox.height / 2);
     await page.mouse.dblclick(nextBox.x + nextBox.width / 2, nextBox.y + nextBox.height / 2);
     expect(new URL(page.url()).pathname).toBe('/');
     await expect(page.locator('.app-footer')).toBeHidden();
-    const afterCounter = Number.parseInt(await page.locator('#diagnosisPanel .card-counter').innerText(), 10);
+    const afterCounter = Number.parseInt(await page.locator('#mixedQuizCounter').innerText(), 10);
     expect(afterCounter - beforeCounter).toBeLessThanOrEqual(1);
 
     page.once('dialog', (dialog) => dialog.accept());
-    await page.locator('#diagnosisCancelBtn').click();
+    await page.locator('#mixedQuizStudy button:has-text("Avslutt")').click();
     await expect(page.locator('#homePage')).toBeVisible();
-    await assertSingleVisibleMainView(page, 'Prod-stikkprøve (etter avbrutt Nivåsjekk)');
+    await assertSingleVisibleMainView(page, 'Prod-stikkprøve (etter avsluttet quiz)');
 
     await page.locator('#navBrainmap').click();
     await expect(page.locator('#brainmapPage')).toBeVisible();
-    await guards.assertClean('Prod-stikkprøve (Mitt nivå 390px)');
+    await guards.assertClean('Prod-stikkprøve (Min fremgang 390px)');
 
     // 3. Sikkerhetskopi-nedlasting (Last ned fremgang)
     await openNavItem(page, '.logout-btn');
@@ -243,9 +250,6 @@ test.describe('Lag 3: Syntetisk produksjonspuls', () => {
     expect(dlPath).toBeTruthy();
     const exported = JSON.parse(await readFile(dlPath, 'utf8'));
     expect(exported.studentName).toBe('QA Retest');
-
-    // Bytt nivå til VGS Spansk II i samme Innstillinger-modal før neste steg
-    await modal.locator('input[name="settingsPracticeLevel"][value="vgs2"]').check();
     await modal.getByRole('button', { name: 'Lagre', exact: true }).click();
     await expect(modal).toBeHidden();
 
@@ -264,10 +268,11 @@ test.describe('Lag 3: Syntetisk produksjonspuls', () => {
     await page.locator('#typedVocabInput').press('Enter');
     await expect(page.locator('#typedVocabFeedback [data-alt-meaning-note]')).toContainText('Betyr også: i morgen.');
 
-    // 5. Nivåarv til /eksamen/ uten ?spor=
-    await page.goto(`${baseUrl}/eksamen/`, { waitUntil: 'domcontentloaded' });
+    // 5. Egen eksamensplattform via 301-viderekobling fra /eksamen/?spor=vgs-2 til Spanskeksamen.no
+    await page.goto(`${baseUrl}/eksamen/?spor=vgs-2`, { waitUntil: 'domcontentloaded' });
+    expect(page.url()).toBe('https://www.spanskeksamen.no/?spor=vgs-2');
     await expect(page.locator('.track-tab[data-track="vgs-2"]')).toHaveAttribute('aria-pressed', 'true');
-    await guards.assertClean('Prod-stikkprøve (/eksamen/ nivåarv)');
+    await guards.assertClean('Prod-stikkprøve (Spanskeksamen.no)');
     expect(analyticsRequests, 'Prod spot-check must NEVER trigger /_vercel/insights/ requests').toEqual([]);
   });
 });

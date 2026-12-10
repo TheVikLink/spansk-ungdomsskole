@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="6bb901f08c3baadf">
+    <meta name="app-build" content="6063f77d3594b73c">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -54357,7 +54357,7 @@ Vil du øve på ${pronoun} likevel?`
             if (Array.isArray(cardPool)) clearCultureVocabularyContext();
             if (currentCultureSetId) cardPool = getCultureVocabularyCards(currentCultureSetId);
             const newLimit = options.newLimit ?? getLimitValue('newCardsLimit', 10);
-            const reviewLimit = options.reviewLimit ?? getLimitValue('reviewCardsLimit', 50);
+            const reviewLimit = options.reviewLimit ?? getLimitValue('reviewCardsLimit', DEFAULT_DAILY_REVIEW_LIMIT);
             sessionTimeLimitMinutes = getLimitValue('sessionTimeLimit', 0);
             currentVocabMode = mode;
             isCustomStudySession = false;
@@ -54366,9 +54366,12 @@ Vil du øve på ${pronoun} likevel?`
             const availableCards = Array.isArray(cardPool) ? cardPool : cards;
             const newCards = Array.isArray(cardPool) ? availableCards : getFilteredCards();
             const allDueItems = getDueCards(availableCards);
+            const isScopedPackSession = Boolean(currentCultureSetId || Array.isArray(cardPool));
             const effectiveReviewLimit = options.reviewLimit !== undefined
                 ? options.reviewLimit
-                : getActiveVocabBacklogPlan(allDueItems.length).effectiveReviewLimit;
+                : (isScopedPackSession
+                    ? Math.max(reviewLimit, availableCards.length * 2)
+                    : getActiveVocabBacklogPlan(allDueItems.length).effectiveReviewLimit);
             const dueCards = markTypedReviewItems(allDueItems.slice(0, effectiveReviewLimit));
             const filteredNewCards = getNewCards(newCards).slice(0, newLimit * 2);
 

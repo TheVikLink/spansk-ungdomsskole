@@ -516,30 +516,6 @@ export function formatCohortFailureEmail({ target, journal, runUrl = '', secrets
   });
 }
 
-export function formatFeideFailureEmail({ target, journal, runUrl = '', secrets = [] }) {
-  const dateIso = journal?.date || new Date().toISOString().slice(0, 10);
-  const summary = journal?.error || 'Daglig levende Feide-elev feilet.';
-  const detailLines = [
-    `Mål: ${target || journal?.target || 'https://app.spansk123.no'}`,
-    `Fase nådd: ${journal?.phaseReached || 'ukjent'}`,
-    `Lekser lest: ${journal?.assignmentsVisible ?? 0}`,
-    `Svar sendt: ${journal?.answersSubmitted ?? 0}`,
-    `Gjenværende kapasitet i leksebank: ${journal?.remainingBankAttempts ?? 'ukjent'}`,
-    `Eksport uten råtekst bekreftet: ${journal?.exportVerified ? 'ja' : 'nei'}`,
-    `Utlogging bekreftet: ${journal?.logoutVerified ? 'ja' : 'nei'}`,
-  ];
-
-  return formatAlertEmail({
-    title: 'Levende Feide-elev feilet',
-    environment: target || 'https://app.spansk123.no',
-    summary,
-    details: detailLines.join('\n'),
-    runUrl,
-    dateIso,
-    secrets,
-  });
-}
-
 export function formatDailyHealthReportEmail({
   dateIso = new Date().toISOString().slice(0, 10),
   checks = [],
@@ -560,7 +536,7 @@ export function formatDailyHealthReportEmail({
     ...(warnings.length ? ['', 'Merknader:', ...warnings.map((w) => `- ${w}`)] : []),
     ...(runUrl ? ['', `Workflow-logg: ${runUrl}`] : []),
     'Nettside: https://www.spansk123.no',
-    'Staging skole: https://app.spansk123.no/school',
+    'Spanskeksamen.no: https://www.spanskeksamen.no',
   ];
 
   const html = renderEmailShell({
@@ -574,7 +550,7 @@ export function formatDailyHealthReportEmail({
     runUrl,
     footerLinks: [
       { label: 'www.spansk123.no', href: 'https://www.spansk123.no' },
-      { label: 'Staging skole', href: 'https://app.spansk123.no/school' },
+      { label: 'www.spanskeksamen.no', href: 'https://www.spanskeksamen.no' },
     ],
   });
 
@@ -627,11 +603,6 @@ async function runCli() {
       ? JSON.parse(fs.readFileSync(opts.journalPath, 'utf8'))
       : null;
     message = formatCohortFailureEmail({ target: opts.target || opts.environment, journal, runUrl: opts.runUrl });
-  } else if (opts.kind === 'feide-failure') {
-    const journal = opts.journalPath && fs.existsSync(opts.journalPath)
-      ? JSON.parse(fs.readFileSync(opts.journalPath, 'utf8'))
-      : null;
-    message = formatFeideFailureEmail({ target: opts.target || opts.environment, journal, runUrl: opts.runUrl });
   } else if (opts.kind === 'daily-report') {
     const report = opts.reportPath && fs.existsSync(opts.reportPath)
       ? JSON.parse(fs.readFileSync(opts.reportPath, 'utf8'))

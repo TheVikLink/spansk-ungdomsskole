@@ -1,9 +1,6 @@
 import { expect, test } from '@playwright/test';
 import path from 'node:path';
-import { readFileSync } from 'node:fs';
-import { startSchoolFixture } from './helpers/school-server.js';
 import { pathToFileURL } from 'node:url';
-import { setTimeout as delay } from 'node:timers/promises';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).href;
 
@@ -130,84 +127,5 @@ test('elev fullfører alle grammatikkleksjoner og mestrer hvert tema over flere 
   expect(await missingSkills(allSkills)).toEqual([]);
   for (const stats of await cards.locator('.grammar-topic-stats').allTextContents()) {
     expect(stats.trim()).toMatch(/^100% riktig \(\d+ øvelser\)$/);
-  }
-});
-
-test('skoleelev løser hver enkelt grammatikkoppgave gjennom tildelte lekser', async ({ browser, page: student }) => {
-  const { grammar } = JSON.parse(readFileSync(path.resolve('server/content-catalog.json'), 'utf8'));
-  const rateLimitWindows = Math.floor(grammar.length / 50);
-  test.setTimeout(Math.max(300_000, (rateLimitWindows + 3) * 65_000));
-  const school = await startSchoolFixture();
-  const teacherContext = await browser.newContext();
-  try {
-    const teacher = await teacherContext.newPage();
-    for (const [page, account] of [[teacher, 'Syntetisk lærer'], [student, 'Syntetisk elev A']]) {
-      await page.goto(`${school.origin}/school`);
-      await page.getByRole('link', { name: 'Åpne lokal testinnlogging' }).click();
-      await page.getByRole('button', { name: account, exact: true }).click();
-    }
-    await student.getByRole('link', { name: 'Mine lekser', exact: true }).click();
-    await teacher.getByLabel('Klassenavn').fill('Grammatikkgruppen');
-    await teacher.getByRole('button', { name: 'Opprett klasse' }).click();
-    const classRow = teacher.locator('li').filter({ hasText: 'Grammatikkgruppen' });
-    await classRow.getByRole('button', { name: 'Inviter elev' }).click();
-    const invitation = teacher.getByRole('status').filter({ hasText: 'Invitasjonskode:' });
-    const code = (await invitation.innerText()).match(/Invitasjonskode:\s*([\w-]+)/)[1];
-    await student.getByLabel('Engangskode fra spansklæreren').fill(code);
-    await student.getByRole('button', { name: 'Bli med i klassen' }).click();
-    await expect(student.getByText(/Forespørselen er sendt/)).toBeVisible();
-    await teacher.reload();
-    await classRow.getByRole('button', { name: /Forespørsler/ }).click();
-    await teacher.getByRole('button', { name: 'Godkjenn elev' }).click();
-    await expect(teacher.getByText('Ingen ventende elevforespørsler.')).toBeVisible();
-    await teacher.reload();
-    await expect(classRow).toContainText('1 elev');
-
-    const topicIds = [...new Set(grammar.map(ex => ex.topicId))];
-    expect(topicIds.length).toBeGreaterThan(0);
-    let answersInWindow = 0;
-    let windowStartedAt;
-    for (const topicId of topicIds) {
-      const exercises = grammar.filter(ex => ex.topicId === topicId);
-      const title = exercises[0].topicName;
-      await test.step(title, async () => {
-        await teacher.getByLabel('Øvingsområde og tema').selectOption(`grammar.${topicId}.v1`);
-        await teacher.getByLabel('Tittel på lekse').fill(title);
-        await teacher.getByLabel('Antall oppgaver').fill(String(exercises.length));
-        await teacher.getByRole('button', { name: 'Publiser lekse' }).click();
-        await expect(teacher.getByRole('status').filter({ hasText: `«${title}»` })).toContainText('publisert til 1');
-        await student.reload();
-        const row = student.locator('li').filter({ has: student.getByText(title, { exact: true }) });
-        await row.getByRole('button', { name: 'Start lekse' }).click();
-        const remaining = new Set(exercises);
-        for (let i = 1; i <= exercises.length; i++) {
-          const number = student.getByText(`Oppgave ${i} av ${exercises.length}`, { exact: true });
-          await expect(number).toBeVisible();
-          const prompt = await student.locator('.question-prompt').textContent();
-          const meaning = await student.locator('.question-meaning').allTextContents();
-          const exercise = exercises.find(ex => prompt === ex.sentence && (ex.no || '') === meaning.join('\n'));
-          expect(exercise, prompt).toBeDefined();
-          expect(remaining.delete(exercise), `Oppgaven ble gjentatt: ${prompt}`).toBe(true);
-          await student.getByRole('radio', { name: exercise.answer, exact: true }).check();
-          // The school API accepts 50 answer submissions per minute on the same route.
-          if (answersInWindow === 50) {
-            await delay(Math.max(0, 60_100 - (Date.now() - windowStartedAt)));
-            answersInWindow = 0;
-          }
-          await student.getByRole('button', { name: 'Sjekk svaret' }).click();
-          await expect(student.getByRole('status')).toContainText(/Riktig\..*Svar lagret\./);
-          if (answersInWindow === 0) windowStartedAt = Date.now();
-          answersInWindow++;
-          await student.getByRole('button', { name: i === exercises.length ? 'Se resultat' : 'Neste oppgave' }).click();
-        }
-        expect(remaining.size).toBe(0);
-        await expect(student.getByRole('heading', { name: 'Leksen er gjennomført' })).toBeVisible();
-        await student.reload();
-        await expect(row).toContainText(`${exercises.length}/${exercises.length} besvart`);
-      });
-    }
-  } finally {
-    await teacherContext.close();
-    await school.close();
   }
 });

@@ -6,7 +6,6 @@ import {
   formatAlertEmail,
   formatCohortFailureEmail,
   formatDailyHealthReportEmail,
-  formatFeideFailureEmail,
   resolveEmailConfig,
   sendMonitoringEmail,
 } from '../scripts/monitoring/notify-email.mjs';
@@ -195,12 +194,13 @@ test('email formatters never emit middle dots and classify OK/ADVARSEL/FEIL accu
     checks: [{ label: 'Oppetid', value: 'OK', level: 'ok' }],
   });
   assert.match(okReport.subject, /\[Spansk123 OK\]/);
+  assert.match(okReport.text, /https:\/\/www\.spanskeksamen\.no/);
   assert.equal(okReport.html.includes('\u00B7'), false);
 
   const warnReport = formatDailyHealthReportEmail({
     dateIso: '2026-12-09',
     checks: [{ label: 'Oppetid', value: 'OK', level: 'ok' }],
-    warnings: ['Feide leksebank har bare 3 forsøk igjen'],
+    warnings: ['Overvåking har en merknad'],
   });
   assert.match(warnReport.subject, /\[Spansk123 ADVARSEL\]/);
 
@@ -213,12 +213,6 @@ test('email formatters never emit middle dots and classify OK/ADVARSEL/FEIL accu
   });
   assert.match(failCohort.subject, /\[Spansk123 FEIL\]/);
   assert.equal(failCohort.text.includes('\u00B7'), false);
-
-  const failFeide = formatFeideFailureEmail({
-    target: 'https://app.spansk123.no',
-    journal: { date: '2026-12-09', phaseReached: 'login', error: 'Feide login failed' },
-  });
-  assert.match(failFeide.subject, /Levende Feide-elev feilet/);
 
   const alert = formatAlertEmail({
     title: 'Puls feilet',

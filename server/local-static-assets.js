@@ -1,13 +1,10 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { getSchoolContentAudioPath } from './activity-catalog.js';
 import { HOME_MARKDOWN, attachAgentReadinessRoutes, prefersMarkdown } from './agent-readiness.js';
 import { createUndervisningRouter } from './undervisning-access.js';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const schoolJs = fileURLToPath(new URL('./public/school.js', import.meta.url));
-const schoolCss = fileURLToPath(new URL('./public/school.css', import.meta.url));
 
 export function attachLocalStaticAssets(app) {
   const sendPublicFile = (file) => (_req, res) => res.sendFile(path.join(projectRoot, file));
@@ -22,16 +19,8 @@ export function attachLocalStaticAssets(app) {
   }, sendPublicFile('index.html'));
   app.get('/manifest.webmanifest', sendPublicFile('manifest.webmanifest'));
   app.get('/sw.js', (_req, res, next) => { res.type('application/javascript'); next(); }, sendPublicFile('sw.js'));
-  app.get('/school.js', (_req, res) => res.type('js').sendFile(schoolJs));
-  app.get('/school.css', (_req, res) => res.type('css').sendFile(schoolCss));
   attachAgentReadinessRoutes(app, {
-    projectRoot,
     infoCsp: "default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
-  });
-  app.get('/audio/school-content/:filename', (req, res) => {
-    const assetPath = getSchoolContentAudioPath(req.params.filename);
-    if (!assetPath) return res.status(404).end();
-    return res.sendFile(assetPath, (error) => { if (error && !res.headersSent) res.status(404).end(); });
   });
   app.use(createUndervisningRouter({
     projectRoot,

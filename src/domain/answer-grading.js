@@ -1,6 +1,5 @@
 /**
- * Pure, DOM-free answer normalization and grading shared between the local
- * practice app and the school homework server (`server/activity-catalog.js`).
+ * Pure, DOM-free answer normalization and grading for the local practice app.
  *
  * Security & privacy invariant: functions in this module operate strictly in
  * memory and never log or persist raw student free-text responses.

@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import express from 'express';
 import { createServer } from 'node:http';
 import { copyFile, mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -69,87 +68,7 @@ async function withServer(app, run) {
   }
 }
 
-test('Vercel Express adapter lazily initializes the runtime once and reuses it for warm requests', async () => {
-  const { createLazyFunctionApp } = await import('../../server/vercel-app.js');
-  let initializeCount = 0;
-  const runtime = express();
-  runtime.get('/healthz', (_req, res) => res.json({ status: 'ok' }));
-  const app = createLazyFunctionApp(async () => {
-    initializeCount += 1;
-    await new Promise((resolve) => setTimeout(resolve, 10));
-    return { app: runtime };
-  });
-
-  await withServer(app, async (origin) => {
-    const home = await fetch(origin, { redirect: 'manual' });
-    assert.equal(home.status, 200);
-    assert.equal(home.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
-    assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
-    assert.equal(home.headers.get('referrer-policy'), 'same-origin');
-    assert.match(home.headers.get('content-security-policy') || '', /default-src 'none'/u);
-    assert.match(home.headers.get('content-type') || '', /^text\/html/u);
-    assert.match(await home.text(), /Spansk på 1-2-3/u);
-    assert.equal(initializeCount, 0, 'the no-login homepage must not require the school database');
-    const responses = await Promise.all([fetch(`${origin}/healthz`), fetch(`${origin}/healthz`), fetch(`${origin}/healthz`)]);
-    assert.deepEqual(responses.map((response) => response.status), [200, 200, 200]);
-    assert.deepEqual(await Promise.all(responses.map((response) => response.json())), [
-      { status: 'ok' }, { status: 'ok' }, { status: 'ok' },
-    ]);
-    assert.equal(initializeCount, 1);
-  });
-});
-
-test('Vercel Express adapter logs a safe startup code, returns no-store 503 and retries', async (t) => {
-  const { createLazyFunctionApp } = await import('../../server/vercel-app.js');
-  const log = t.mock.method(console, 'error', () => {});
-  let initializeCount = 0;
-  const runtime = express();
-  runtime.get('/healthz', (_req, res) => res.json({ status: 'ok' }));
-  const app = createLazyFunctionApp(async () => {
-    initializeCount += 1;
-    if (initializeCount === 1) throw new Error('postgres://private-secret');
-    return { app: runtime };
-  });
-
-  await withServer(app, async (origin) => {
-    const failed = await fetch(`${origin}/healthz`);
-    assert.equal(failed.status, 503);
-    assert.equal(failed.headers.get('cache-control'), 'no-store');
-    assert.deepEqual(await failed.json(), { error: 'Tjenesten er midlertidig utilgjengelig' });
-    assert.deepEqual(log.mock.calls.map((call) => call.arguments), [['School runtime initialization failed: RUNTIME_INIT_FAILED']]);
-    const recovered = await fetch(`${origin}/healthz`);
-    assert.equal(recovered.status, 200);
-    assert.equal(initializeCount, 2);
-    assert.equal(log.mock.callCount(), 1);
-  });
-});
-
-test('startup diagnostics classify actual config failures and never expose arbitrary error content', async () => {
-  const { startupFailureCode } = await import('../../server/startup-diagnostics.js');
-  const { loadConfig } = await import('../../server/config.js');
-  let missingIssuer;
-  try { loadConfig({}); } catch (error) { missingIssuer = error; }
-  assert.equal(startupFailureCode(missingIssuer), 'CONFIG_MISSING_OIDC_ISSUER');
-  assert.equal(startupFailureCode(new Error('SESSION_SECRET must be at least 32 characters')), 'CONFIG_SESSION_SECRET_INVALID');
-  assert.equal(startupFailureCode(Object.assign(new Error('postgres://user:private-secret@host'), { code: '28P01', detail: 'private-secret' })), 'DATABASE_AUTH_FAILED');
-  assert.equal(startupFailureCode(Object.assign(new Error('private-secret'), { code: 'SELF_SIGNED_CERT_IN_CHAIN' })), 'DATABASE_TLS_UNTRUSTED');
-  assert.equal(startupFailureCode(Object.assign(new Error('private-secret'), { code: 'ERR_INVALID_URL', input: 'private-secret' })), 'CONFIG_URL_INVALID');
-  for (const error of [null, 'private-secret', new Error('Missing required configuration: private-secret'), { code: 'private-secret', stack: 'private-secret' }, new Error('postgres://private-secret')]) {
-    assert.equal(startupFailureCode(error), 'RUNTIME_INIT_FAILED');
-  }
-});
-
-test('database startup diagnostics identify the failing pool without exposing driver details', async () => {
-  const { DatabaseStartupError, startupFailureCode } = await import('../../server/startup-diagnostics.js');
-  const cause = Object.assign(new Error('postgres://runtime:private-secret@host'), { code: '28P01', detail: 'private-secret' });
-  for (const target of ['APP', 'JOURNAL']) {
-    assert.equal(startupFailureCode(new DatabaseStartupError(target, cause)), `${target}_DATABASE_AUTH_FAILED`);
-    assert.equal(startupFailureCode(new DatabaseStartupError(target, new Error('private-secret'))), `${target}_RUNTIME_INIT_FAILED`);
-  }
-  assert.equal(startupFailureCode(new DatabaseStartupError('private-secret', cause)), 'RUNTIME_INIT_FAILED');
-});
-
-test('Vercel public build stages only the explicit public assets and keeps private school HTML out of the CDN directory', async () => {
+test('Vercel public build stages only the explicit public assets and keeps private files out of the CDN directory', async () => {
   const { buildVercelPublic } = await import('../../scripts/build-vercel-public.mjs');
   const root = await mkdtemp(path.join(os.tmpdir(), 'spansk-vercel-build-'));
   const output = path.join(root, 'public-output');
@@ -164,9 +83,7 @@ test('Vercel public build stages only the explicit public assets and keeps priva
       put('eksamen/index.html', 'Eksamensverkstedet'), put('laerer/index.html', 'For lærere'),
       put('undervisning/index.html', 'Katalog'), put('dist/tailwind.css', 'body {}'), put('audio/listening/test.wav', 'audio'),
       put('audio/.DS_Store', 'desktop metadata'),
-      put('server/public/school.js', 'school client'), put('server/public/school.css', 'school styles'),
-      put('server/public/school.html', 'private no-store shell'), put('server/content-media/abc.wav', 'immutable content audio'),
-      put('server/content-catalog.json', '{"private":"do not publish"}'), put('README.md', 'internal'),
+      put('README.md', 'internal'),
       put('Certificate of incorporation .pdf', 'private business document'), put('.env', 'secret'),
       put('googleda8e06f12dba466d.html', 'verification'),
       put('images/og-image.png', 'png-bytes'),
@@ -180,8 +97,8 @@ test('Vercel public build stages only the explicit public assets and keeps priva
     };
     const staged = (await files(output)).sort();
     assert.deepEqual(staged, [
-      'audio/listening/test.wav', 'audio/school-content/abc.wav', 'dist/tailwind.css',
-      'eksamen/index.html', 'googleda8e06f12dba466d.html', 'index.html', 'laerer/index.html', 'manifest.webmanifest', 'og-image.png', 'school.css', 'school.js', 'sw.js', 'undervisning/index.html',
+      'audio/listening/test.wav', 'dist/tailwind.css',
+      'eksamen/index.html', 'googleda8e06f12dba466d.html', 'index.html', 'laerer/index.html', 'manifest.webmanifest', 'og-image.png', 'sw.js', 'undervisning/index.html',
     ]);
     assert.equal(await readFile(path.join(output, 'index.html'), 'utf8'), '<h1>Local app</h1>');
   } finally {
@@ -221,25 +138,25 @@ test('build-culture-preview skips docs/kultur previews on Vercel when docs/ is e
   }
 });
 
-test('Vercel Express adapter serves allowlisted public student assets without loading the school database and keeps private files isolated', async () => {
-  const { createLazyFunctionApp } = await import('../../server/vercel-app.js');
-  let initializeCount = 0;
-  const runtime = express();
-  runtime.use((_req, res) => res.status(404).json({ error: 'Not found in school runtime' }));
-  const app = createLazyFunctionApp(async () => {
-    initializeCount += 1;
-    return { app: runtime };
-  });
+test('Vercel public Express app serves allowlisted assets, redirects legacy paths cleanly, and keeps private files isolated', async () => {
+  const { createPublicApp } = await import('../../server/vercel-app.js');
+  const app = createPublicApp();
 
   await withServer(app, async (origin) => {
+    const home = await fetch(origin, { redirect: 'manual' });
+    assert.equal(home.status, 200);
+    assert.equal(home.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+    assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(home.headers.get('referrer-policy'), 'same-origin');
+    assert.match(home.headers.get('content-security-policy') || '', /default-src 'none'/u);
+    assert.match(home.headers.get('content-type') || '', /^text\/html/u);
+    assert.match(await home.text(), /Spansk på 1-2-3/u);
+
     const publicAssets = [
-      ['/', 'public, max-age=0, must-revalidate'],
       ['/index.html', 'public, max-age=0, must-revalidate'],
       ['/dist/tailwind.css', 'public, max-age=0, must-revalidate'],
       ['/sw.js', 'public, max-age=0, must-revalidate'],
       ['/manifest.webmanifest', 'public, max-age=0, must-revalidate'],
-      ['/school.js', 'public, max-age=0, must-revalidate'],
-      ['/school.css', 'public, max-age=0, must-revalidate'],
       ['/besoksstatistikk.html', 'public, max-age=0, must-revalidate'],
       ['/favicon.ico', 'public, max-age=86400'],
       ['/audio/uttale/refold-v1/ESPhoneticWritingSystem_1_word.mp3', 'public, max-age=86400, immutable'],
@@ -251,88 +168,20 @@ test('Vercel Express adapter serves allowlisted public student assets without lo
       assert.equal(response.headers.get('cache-control'), expectedCacheControl, `expected Cache-Control for ${assetPath}`);
       await response.arrayBuffer();
     }
-    assert.equal(initializeCount, 0, 'serving allowlisted public assets must not initialize the school runtime');
 
-    const missingAudio = await fetch(`${origin}/audio/does-not-exist.mp3`);
-    assert.equal(missingAudio.status, 404);
-    await missingAudio.arrayBuffer();
-    assert.equal(initializeCount, 0, 'missing audio must return 404 without initializing the school runtime');
-
-    const cultureRedirect = await fetch(`${origin}/docs/kultur/jul-spania-chile/index.html`, { redirect: 'manual' });
-    assert.equal(cultureRedirect.status, 302);
-    assert.equal(cultureRedirect.headers.get('location'), '/undervisning/jul-spania-chile/elev.html');
-    assert.equal(initializeCount, 0, 'redirecting docs/kultur links must not initialize the school runtime');
-
-    for (const privatePath of ['/server/public/school.html', '/server/content-catalog.json']) {
-      const response = await fetch(`${origin}${privatePath}`);
-      assert.equal(response.status, 404, `expected private path ${privatePath} to fall through to runtime 404`);
-      assert.deepEqual(await response.json(), { error: 'Not found in school runtime' });
-    }
-    assert.equal(initializeCount, 1);
-  });
-});
-
-test('service worker never fulfills navigate requests with a cached redirected response', async () => {
-  const swSource = await readFile(new URL('../../sw.js', import.meta.url), 'utf8');
-  assert.match(
-    swSource,
-    /if\s*\(\s*cached\s*&&\s*!\(\s*request\.mode\s*===\s*['"]navigate['"]\s*&&\s*cached\.redirected\s*\)\s*\)\s*return\s+cached;/u,
-    'expected sw.js to guard against returning cached redirected responses on navigate requests',
-  );
-});
-
-test('Vercel Express adapter serves Norwegian Feide school info page on GET /school when school runtime config is missing', async (t) => {
-  const { createLazyFunctionApp } = await import('../../server/vercel-app.js');
-  const { loadConfig } = await import('../../server/config.js');
-  const log = t.mock.method(console, 'error', () => {});
-  const app = createLazyFunctionApp(async () => {
-    loadConfig({});
-  });
-
-  await withServer(app, async (origin) => {
-    for (const targetPath of [
-      '/school',
-      '/school/',
-      '/school?activity=vocabulary.tall.v1&title=%3Cscript%3Ealert(1)%3C%2Fscript%3E',
-    ]) {
-      const response = await fetch(`${origin}${targetPath}`);
-      assert.equal(response.status, 200, `expected 200 HTML info page on ${targetPath}`);
-      assert.match(response.headers.get('content-type') || '', /^text\/html/u);
-      assert.equal(response.headers.get('cache-control'), 'no-store');
-      assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
-      assert.equal(response.headers.get('referrer-policy'), 'same-origin');
-      assert.equal(response.headers.get('x-frame-options'), 'DENY');
-      assert.match(response.headers.get('content-security-policy') || '', /style-src 'self'; img-src 'self' data:/u);
-      const html = await response.text();
-      assert.match(html, /Skolepakke med Feide/u);
-      assert.match(html, /rel="icon"/u);
-      assert.match(html, /mailto:ole@spansk123\.no/u);
-      assert.equal(html.includes('\u00b7'), false, 'school info HTML must not contain middle dot U+00B7');
-      assert.equal(html.includes('<script>'), false, 'query parameters must never be reflected into HTML');
-      assert.equal(html.includes('Undervisningspakken'), false, '/school must not contain Undervisningspakken');
-      assert.equal(html.includes('3 490'), false, '/school must not contain 3 490');
-      assert.equal(html.includes('på tvers av enheter og skoleår'), false, '/school must not claim cross-device SM-2 sync');
-    }
-
-    const health = await fetch(`${origin}/healthz`);
-    assert.equal(health.status, 503);
-    assert.deepEqual(await health.json(), { error: 'Tjenesten er midlertidig utilgjengelig' });
-    assert.equal(log.mock.calls[0]?.arguments?.[0], 'School runtime initialization failed: CONFIG_MISSING_OIDC_ISSUER');
-
-    // Allowlisted lesson context on /school shows safe Norwegian banner without reflecting untrusted input
-    const lessonInfoRes = await fetch(`${origin}/school?activity=vocabulary.tall.v1&title=Hvor%20mange%20billetter%3F`);
-    assert.equal(lessonInfoRes.status, 200);
-    const lessonInfoHtml = await lessonInfoRes.text();
-    assert.match(lessonInfoHtml, /Du valgte «Hvor mange billetter\?» som digital Feide-lekse\./u);
-    assert.match(lessonInfoHtml, /4 995 kr/u);
-    assert.equal(lessonInfoHtml.includes('eks. mva.'), false, 'school info HTML must not contain eks. mva.');
-
-    // Public teacher landing page loads without initializing the school runtime
     const teacherRes = await fetch(`${origin}/laerer/`);
     assert.equal(teacherRes.status, 200, 'expected 200 on /laerer/');
     assert.equal(teacherRes.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
     assert.match(teacherRes.headers.get('content-security-policy') || '', /script-src 'self'/u);
     await teacherRes.text();
+
+    const missingAudio = await fetch(`${origin}/audio/does-not-exist.mp3`);
+    assert.equal(missingAudio.status, 404);
+    await missingAudio.arrayBuffer();
+
+    const cultureRedirect = await fetch(`${origin}/docs/kultur/jul-spania-chile/index.html`, { redirect: 'manual' });
+    assert.equal(cultureRedirect.status, 302);
+    assert.equal(cultureRedirect.headers.get('location'), '/undervisning/jul-spania-chile/elev.html');
 
     // Legacy /eksamen/ paths permanently redirect to the dedicated https://www.spanskeksamen.no/ domain
     for (const [legacyExamPath, expectedTarget] of [
@@ -348,10 +197,13 @@ test('Vercel Express adapter serves Norwegian Feide school info page on GET /sch
       assert.equal(examRedirect.headers.get('location'), expectedTarget);
     }
 
-    // Friendly redirects for common short paths
+    // Retired Feide /school paths and short paths permanently redirect to /laerer/ and trust anchors
     for (const [shortPath, target] of [
-      ['/skole', '/school'],
-      ['/school.html', '/school'],
+      ['/school', '/laerer/'],
+      ['/school/', '/laerer/'],
+      ['/school.html', '/laerer/'],
+      ['/skole', '/laerer/'],
+      ['/skole/', '/laerer/'],
       ['/for-laerere', '/laerer/'],
       ['/besoksstatistikk', '/besoksstatistikk.html'],
       ['/personvern', '/privacy'],
@@ -362,40 +214,25 @@ test('Vercel Express adapter serves Norwegian Feide school info page on GET /sch
       assert.equal(redirectRes.headers.get('location'), target);
     }
 
-    // Unknown top-level paths return 404 (not 503) when school runtime config is missing
-    const unknownHtmlRes = await fetch(`${origin}/finnes-ikke`, { headers: { Accept: 'text/html' } });
-    assert.equal(unknownHtmlRes.status, 404);
-    assert.match(unknownHtmlRes.headers.get('content-type') || '', /^text\/html/u);
-    assert.match(await unknownHtmlRes.text(), /Fant ikke siden/u);
+    for (const privatePath of ['/server/vercel-app.js', '/package.json', '/.env']) {
+      const response = await fetch(`${origin}${privatePath}`, { headers: { Accept: 'application/json' } });
+      assert.equal(response.status, 404, `expected private path ${privatePath} to return 404`);
+      assert.deepEqual(await response.json(), { error: 'Fant ikke siden.' });
+    }
   });
 });
 
-test('Vercel Express adapter keeps 503 on GET /school for non-config runtime failures and serves real runtime when configured', async (t) => {
-  const { createLazyFunctionApp } = await import('../../server/vercel-app.js');
-  t.mock.method(console, 'error', () => {});
-
-  const failingApp = createLazyFunctionApp(async () => {
-    throw new Error('postgres://private-secret');
-  });
-  await withServer(failingApp, async (origin) => {
-    const response = await fetch(`${origin}/school`);
-    assert.equal(response.status, 503);
-    assert.deepEqual(await response.json(), { error: 'Tjenesten er midlertidig utilgjengelig' });
-  });
-
-  const runtime = express();
-  runtime.get('/school', (_req, res) => res.status(200).type('html').send('<h1>Ekstern Feide-innlogging</h1>'));
-  const configuredApp = createLazyFunctionApp(async () => ({ app: runtime }));
-  await withServer(configuredApp, async (origin) => {
-    const response = await fetch(`${origin}/school`);
-    assert.equal(response.status, 200);
-    assert.equal(await response.text(), '<h1>Ekstern Feide-innlogging</h1>');
-  });
+test('service worker never fulfills navigate requests with a cached redirected response', async () => {
+  const swSource = await readFile(new URL('../../sw.js', import.meta.url), 'utf8');
+  assert.match(
+    swSource,
+    /if\s*\(\s*cached\s*&&\s*!\(\s*request\.mode\s*===\s*['"]navigate['"]\s*&&\s*cached\.redirected\s*\)\s*\)\s*return\s+cached;/u,
+    'expected sw.js to guard against returning cached redirected responses on navigate requests',
+  );
 });
 
-test('Vercel Express adapter supports Markdown content negotiation, agent-friendly 404s, discovery files, and trust anchors without loading the school runtime', async (t) => {
-  const { createLazyFunctionApp } = await import('../../server/vercel-app.js');
-  const { loadConfig } = await import('../../server/config.js');
+test('Vercel public Express app supports Markdown content negotiation, agent-friendly 404s, discovery files, and trust anchors', async () => {
+  const { createPublicApp } = await import('../../server/vercel-app.js');
   const { prefersMarkdown } = await import('../../server/agent-readiness.js');
   const { FREE_SAMPLE_LESSON_IDS } = await import('../../src/domain/school-license.js');
 
@@ -406,12 +243,7 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
   assert.equal(prefersMarkdown({ headers: { accept: '*/*' } }), false);
   assert.equal(prefersMarkdown({ headers: {} }), false);
 
-  t.mock.method(console, 'error', () => {});
-  let initializeCount = 0;
-  const app = createLazyFunctionApp(async () => {
-    initializeCount += 1;
-    loadConfig({});
-  });
+  const app = createPublicApp();
 
   await withServer(app, async (origin) => {
     // 1. Homepage Markdown negotiation & Vary: Accept
@@ -449,7 +281,7 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       assert.equal(JSON.stringify(softApp?.offers || []).includes('Undervisningspakken'), false);
     }
 
-    // 2. Discovery & media endpoints without initializing school runtime
+    // 2. Discovery & media endpoints
     const llmsRes = await fetch(`${origin}/llms.txt`);
     assert.equal(llmsRes.status, 200);
     const llmsBody = await llmsRes.text();
@@ -478,7 +310,7 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
     ]) {
       assert.ok(sitemapBody.includes(`<loc>${expectedUrl}</loc>`), `expected ${expectedUrl} in sitemap.xml`);
     }
-    assert.equal(sitemapBody.includes('<loc>https://www.spansk123.no/school</loc>'), false, 'sitemap.xml must not advertise frozen /school route');
+    assert.equal(sitemapBody.includes('<loc>https://www.spansk123.no/school</loc>'), false, 'sitemap.xml must not advertise retired /school route');
     assert.equal(sitemapBody.includes('<loc>https://www.spansk123.no/eksamen/</loc>'), false, 'sitemap.xml must not list /eksamen/ after move to spanskeksamen.no');
 
     const robotsRes = await fetch(`${origin}/robots.txt`);
@@ -512,7 +344,7 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       assert.match(mdRes.headers.get('content-type') || '', /^text\/markdown/u);
       const mdBody = await mdRes.text();
       assert.ok(mdBody.length >= 500);
-      assert.equal(html.includes('Skolepakke med Feide'), false, `${trustPath} must not pitch frozen Skolepakke med Feide`);
+      assert.equal(html.includes('Skolepakke med Feide'), false, `${trustPath} must not pitch retired Skolepakke med Feide`);
       if (trustPath === '/privacy') {
         assert.match(html, /Google Drive/u);
         assert.match(html, /OneDrive/u);
@@ -524,8 +356,6 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
         assert.equal(mdBody.includes('auth.dataporten.no'), false);
       }
     }
-
-    assert.equal(initializeCount, 0, 'public discovery and trust-anchor routes must not initialize school runtime');
 
     // 4. Agent-friendly 404s across Markdown, HTML, and JSON
     const md404 = await fetch(`${origin}/__ora-404-probe-test`, { headers: { Accept: 'text/markdown' } });
@@ -542,42 +372,11 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
     assert.equal(html404.status, 404);
     assert.match(html404.headers.get('content-type') || '', /^text\/html/u);
     assert.match(html404.headers.get('vary') || '', /\bAccept\b/i);
+    assert.match(await html404.text(), /Fant ikke siden/u);
 
     const json404 = await fetch(`${origin}/__ora-404-probe-test`, { headers: { Accept: 'application/json' } });
     assert.equal(json404.status, 404);
     assert.match(json404.headers.get('content-type') || '', /^application\/json/u);
     assert.match(json404.headers.get('vary') || '', /\bAccept\b/i);
-  });
-});
-
-test('School Express app returns Markdown 404 for non-API routes when Accept: text/markdown is sent', async () => {
-  const { createSchoolApp } = await import('../../server/app.js');
-  const { loadConfig } = await import('../../server/config.js');
-  const config = loadConfig({
-    NODE_ENV: 'production', DATABASE_SSL: 'true',
-    DATABASE_URL: 'postgres://app:synthetic@db.example.test:5432/app',
-    SECURITY_JOURNAL_DATABASE_URL: 'postgres://journal:synthetic@journal.example.test:5432/journal',
-    PUBLIC_ORIGIN: 'https://app.example.test', OIDC_ISSUER: 'https://auth.dataporten.no',
-    OIDC_CLIENT_ID: 'synthetic-client', OIDC_CLIENT_SECRET: 'synthetic-production-client-secret',
-    SESSION_SECRET: 'synthetic-production-session-secret-123456',
-    FEIDE_ADMIN_REQUIRED_ACR: 'urn:synthetic:strong',
-  });
-  const pool = { async query() { throw new Error('unexpected query'); }, async connect() { throw new Error('unexpected connect'); } };
-  const { app } = createSchoolApp({ config, appPool: pool, journalPool: pool });
-
-  await withServer(app, async (origin) => {
-    const md404 = await fetch(`${origin}/__ora-404-probe-test`, {
-      headers: { Accept: 'text/markdown', 'x-forwarded-proto': 'https' },
-    });
-    assert.equal(md404.status, 404);
-    assert.match(md404.headers.get('content-type') || '', /^text\/markdown/u);
-    assert.match(md404.headers.get('vary') || '', /\bAccept\b/i);
-    assert.match(await md404.text(), /\/llms\.txt/u);
-
-    const api404 = await fetch(`${origin}/api/does-not-exist`, {
-      headers: { Accept: 'text/markdown', 'x-forwarded-proto': 'https' },
-    });
-    assert.equal(api404.status, 404);
-    assert.match(api404.headers.get('content-type') || '', /^application\/json/u);
   });
 });

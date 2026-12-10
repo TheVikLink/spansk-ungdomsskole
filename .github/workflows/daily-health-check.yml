@@ -62,22 +62,22 @@ jobs:
               checks.push({ label: "Oppetid (www.spansk123.no)", value: `FEIL (${err.message})`, level: "fail" });
             }
 
-            // 2. Staging app.spansk123.no /healthz (app + security journal)
+            // 2. Live www.spanskeksamen.no uptime
             try {
-              const res = await fetch("https://app.spansk123.no/healthz", {
+              const res = await fetch("https://www.spanskeksamen.no/", {
                 headers: { "user-agent": "Spansk123-Daily-Health/1.0" },
                 signal: AbortSignal.timeout(15_000),
               });
-              const body = await res.json().catch(() => ({}));
-              if (res.status === 200 && body.status === "ok" && body.securityJournal === "ok") {
-                checks.push({ label: "Skole staging (/healthz)", value: "OK (app og sikkerhetsjournal friske)", level: "ok" });
+              const html = await res.text();
+              if (res.status === 200 && html.includes("Spanskeksamen.no")) {
+                checks.push({ label: "Oppetid (www.spanskeksamen.no)", value: "OK (HTTP 200)", level: "ok" });
               } else {
                 hasCriticalFailure = true;
-                checks.push({ label: "Skole staging (/healthz)", value: `FEIL (HTTP ${res.status}, ${JSON.stringify(body)})`, level: "fail" });
+                checks.push({ label: "Oppetid (www.spanskeksamen.no)", value: `FEIL (HTTP ${res.status})`, level: "fail" });
               }
             } catch (err) {
               hasCriticalFailure = true;
-              checks.push({ label: "Skole staging (/healthz)", value: `FEIL (${err.message})`, level: "fail" });
+              checks.push({ label: "Oppetid (www.spanskeksamen.no)", value: `FEIL (${err.message})`, level: "fail" });
             }
 
             // 3. Optional Vercel latest deployment status for spansk123-www
@@ -106,9 +106,8 @@ jobs:
             // 4. Inspect latest completed GitHub Actions workflow runs
             const monitoredWorkflows = [
               { file: "prod-pulse.yml", label: "Produksjonspuls (6t)" },
-              { file: "nightly-chaos.yml", label: "Nattlig kaos, kanari og PG17" },
+              { file: "nightly-chaos.yml", label: "Nattlig kaos og kanari" },
               { file: "living-local-cohort.yml", label: "Levende lokal-kohort (6 profiler)" },
-              { file: "living-feide-student.yml", label: "Levende Feide-elev (staging)" },
             ];
 
             for (const wf of monitoredWorkflows) {
@@ -136,32 +135,6 @@ jobs:
               } catch {
                 checks.push({ label: wf.label, value: "Kunne ikke lese status", level: "warn" });
               }
-            }
-
-            // 5. Inspect latest Feide canary artifact for low homework bank capacity warning
-            try {
-              const artRaw = execFileSync(
-                "gh",
-                ["api", `repos/${repo}/actions/artifacts?name=living-feide-student-report&per_page=5`],
-                { encoding: "utf8" },
-              );
-              const art = (JSON.parse(artRaw).artifacts || []).find((a) => !a.expired);
-              if (art) {
-                const zipBuf = execFileSync("gh", ["api", `repos/${repo}/actions/artifacts/${art.id}/zip`]);
-                fs.writeFileSync("/tmp/feide-report.zip", zipBuf);
-                execFileSync("unzip", ["-qo", "/tmp/feide-report.zip", "-d", "/tmp/feide-report"]);
-                const latestPath = "/tmp/feide-report/living-feide-latest.json";
-                if (fs.existsSync(latestPath)) {
-                  const feideJournal = JSON.parse(fs.readFileSync(latestPath, "utf8"));
-                  if (feideJournal.lowCapacityWarning) {
-                    warnings.push(
-                      `Feide leksebank i staging har lav gjenværende forsøkskapasitet (${feideJournal.remainingBankAttempts} forsøk igjen). Publiser gjerne et par nye syntetiske lekser i staging-klassen.`,
-                    );
-                  }
-                }
-              }
-            } catch {
-              // Optional enrichment; never fail the morning report on artifact inspection.
             }
 
             fs.mkdirSync("reports/monitoring", { recursive: true });

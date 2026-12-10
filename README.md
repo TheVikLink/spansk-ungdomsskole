@@ -1,18 +1,17 @@
 # 🇪🇸 Spansk på 1-2-3
 
-En interaktiv læringsplattform for **norsk ungdomsskole (8.–10. trinn)** og **videregående skole (VGS Spansk I og II)**, utviklet av **Oversikt AS** (org.nr. 930 687 758).
+En interaktiv læringsplattform for **norsk ungdomsskole (8.–10. trinn)**, utviklet av **Oversikt AS** (org.nr. 930 687 758), sammen med det frittstående eksamensverkstedet **Spanskeksamen.no**.
 
-**[🚀 Prøv appen på www.spansk123.no](https://www.spansk123.no/)**
+**[🚀 Prøv appen på www.spansk123.no](https://www.spansk123.no/)** | **[🎓 Eksamensverksted på www.spanskeksamen.no](https://www.spanskeksamen.no/)**
 
-Se også [prosjektstatus](docs/STATUS.md), [arkitekturoversikt](ARCHITECTURE.md), [besøksstatistikk og personvern](docs/besoksstatistikk.md) og [Feide-underlaget](docs/feide/README.md).
+Se også [prosjektstatus](docs/STATUS.md), [arkitekturoversikt](ARCHITECTURE.md) og [besøksstatistikk og personvern](docs/besoksstatistikk.md).
 
 ## Produktflater
 
-- **Øvingsappen (`/`):** Gratis lokal-først klasseromsapp uten innlogging bygget rundt smart repetisjon (SM-2) på tvers av kapitler og trinn, med læringsfeed, 823 gloser (591 A0–A1, 232 A2–B1), 827 godkjente enkeltordopptak, 50 verb i 12 tider, 20 grammatikktemaer, 8 innføringsleksjoner, Kunnskapskartet (86 ferdigheter), 9 lyttehistorier, 5 diktater, Refold-uttaleskole, spill og lokal ukeslekse. Fungerer både på nett og offline via service worker.
-- **Eksamensverkstedet (`/eksamen/`):** Gratis eksamensforberedelse uten innlogging for 10. trinn muntlig (LK20), VGS Spansk I (A2), VGS Spansk II (A2–B1) og utvidede verbtider, med 30 innspilte eksamenslydspor, Svarløft og lokal kladdelagring.
-- **For spansklærere (`/laerer/`):** Viser smart repetisjon (glemselskurven), trinnvis oversikt for 8.–10. trinn og VGS, 1-klikks elevforhåndsvisning (`/?demo=laerer`), budsjett- og EHF-grunnlag, og **Kapittel-QR (`#kapittel-qr`)** for å lage delbare gloselenker og skannbare QR-koder direkte i nettleseren.
-- **46 undervisningstimer (`/undervisning/`):** 46 ferdige 45-minutters undervisningstimer (39 glosetemaer og 7 kultur- og hverdagslivstimer) med separat lærerside og elevside, autentiske lyttedialoger i tre hastigheter, tospråklige elevark (PDF) og utskrivbare A/B-samtalekort (PDF). Fire prøvetimer er åpne for alle, og de øvrige 42 inngår i Skolepakke med Feide (låst opp med tilstandsløs skolekode uten elevdata i skyen).
-- **Skolepakke med Feide (`/school`):** Digital leksetildeling, klasseinvitasjon med lærergodkjenning, «Fra læreren»-prioritet i læringsfeeden, minimert læreroversikt i ordforråd, grammatikk, verb og lytting, samt alle 46 undervisningstimer (via skolekode). Aktiveres per skole eller kommune etter signert skole- og databehandleravtale (DBA).
+- **Øvingsappen (`https://www.spansk123.no/`):** Gratis lokal-først klasseromsapp for ungdomsskolen (8.–10. trinn, A0–A1) uten innlogging, bygget rundt smart repetisjon (SM-2 med ferievern), godkjent enkeltordlyd, 3 ungdomsskoletider (presens, nær fremtid `ir a`, presens perfektum), grammatikk, lyttehistorier, Preposisjonsjakt og 1-klikks sikkerhetskopi til elevens egen Google Drive eller OneDrive. Fungerer både på nett og offline via service worker.
+- **Spanskeksamen.no (`https://www.spanskeksamen.no/`):** Frittstående, 100 % statisk eksamensverksted uten innlogging for 10. trinn muntlig (LK20), VGS Spansk I (A2), VGS Spansk II (A2–B1), VGS Spansk III (B1–B2) og utvidede verbtider, med 30 innspilte eksamenslydspor, Svarløft og lokal kladdelagring. Gamle `/eksamen/`-lenker videresender `301` hit.
+- **For spansklærere (`/laerer/`):** Oversikt for 8.–10. trinn, 1-klikks elevforhåndsvisning (`/?demo=laerer`), budsjett- og EHF-grunnlag, og **Kapittel-QR (`#kapittel-qr`)** for å lage delbare gloselenker og skannbare QR-koder direkte i nettleseren.
+- **46 undervisningstimer (`/undervisning/`):** 46 ferdige 45-minutters undervisningstimer (39 glosetemaer og 7 kultur- og hverdagslivstimer) med separat lærerside og elevside, Tavlemodus, autentiske lyttedialoger i tre hastigheter, tospråklige elevark (PDF) og utskrivbare A/B-samtalekort (PDF). Fire prøvetimer er åpne for alle, og de øvrige 42 låses opp med tilstandsløs skolekode (`SP123.*`) helt uten kontoer eller elevdatabase.
 
 ---
 
@@ -116,20 +115,19 @@ Alle 30 eksamenslydfiler registreres i [`eksamen/exam-audio-manifest.json`](eksa
 
 ---
 
-## 🏫 Skolepakke med Feide (`/school`)
+## 🏫 Skolelisens uten elevdata (Skolekode `SP123.*`)
 
-Skolemodusen i `server/` gir Feide/OIDC-innlogging, klasseinvitasjon med lærergodkjenning, 1-klikks leksetildeling fra de 46 undervisningstimene, «Fra læreren»-prioritet øverst i elevens læringsfeed og samlet læreroversikt for **ordforråd, grammatikk, verb og lytting**.
+Skoler kjøper tilgang til samtlige **46 ferdige undervisningstimer** (inkludert lærersider, elevsider, Tavlemodus, lyttedialoger og PDF-materiell) med én tilstandsløs skolekode per skole. Det opprettes ingen elevkontoer og lagres null elevdata på våre servere; skoleeier gjør likevel sin lokale vurdering av digitale læremidler i tråd med Udirs råd.
 
-- **Minimal datainnsamling:** Skrivesvar rettes i minnet av [`src/domain/answer-grading.js`](src/domain/answer-grading.js) og [`server/activity-catalog.js`](server/activity-catalog.js) og lagres aldri i databasen; kun minimerte læringsutfall (`correct`/`incorrect`, forsøk, hint og økttilknytning) lagres under Row-Level Security (RLS) i PostgreSQL, med separat `journalPool` for sikkerhetskritiske tilbakekallinger.
-- **Offentlig visning og aktivering:** Når skoleruntime ikke er konfigurert på den offentlige tjenesten, viser `/school` en informasjonsside med prisoversikt, DBA-underlag (bilag A–D) og direkte bestilling av 15-minutters demo. Aktivering med ekte elevdata skjer per skole eller kommune etter signert skole- og databehandleravtale (DBA), lokal gjennomlytting av valgt lyd (`spansk-ungdomsskole-4or0`) og produksjonsklargjøring av kundebundne PG 17.12-databaser og varig retensjon (`spansk-ungdomsskole-twkq`, `spansk-ungdomsskole-zq9b`). Se [prosjektstatus](docs/STATUS.md) og [Feide-underlaget](docs/feide/README.md).
+*(Den tidligere eksperimentelle Feide/OIDC/PostgreSQL-skolebackenden er permanent arkivert i git-taggen `archive/feide-backend-2026-12`.)*
 
 ### Priser (Oversikt AS, ikke mva-registrert)
 
 | Pakke | Pris | Innhold og personvern |
 | --- | --- | --- |
-| **Øvingsapp (smart repetisjon), Eksamensverksted, Kapittel-QR og 4 prøvetimer** | **0 kr** | Åpen bruk uten innlogging; all lagring skjer lokalt i nettleseren med JSON-sikkerhetskopi |
-| **Skolepakke med Feide (`/school`)** | **4 995 kr** første år (deretter **7 900 kr**/år) | Feide-innlogging, digital lekseflyt, minimert læreroversikt, alle 46 undervisningstimer (via skolekode) og komplett DBA/DPIA-pakke |
-| **Kommune- eller fylkespakke** | **19 900 kr** per år | Felles lisens for inntil 5 skoler |
+| **Øvingsapp (8.–10. trinn), Spanskeksamen.no, Kapittel-QR og 4 prøvetimer** | **0 kr** | Åpen bruk uten innlogging; all lagring skjer lokalt i nettleseren med 1-klikks sikkerhetskopi til elevens egen Google Drive eller OneDrive |
+| **Skolelisens for 46 undervisningstimer** | **4 995 kr** per skoleår | Tilstandsløs skolekode (`SP123.*`) for hele spanskseksjonen, 46 komplette 45-minutters opplegg med Tavlemodus, elevsider, lyd og PDF-er |
+| **Kommune- eller fylkespakke** | **19 900 kr** per år | Felles skolekode for inntil 5 skoler |
 
 ---
 
@@ -172,10 +170,10 @@ Prosjektet krever **Node.js `>=22.12 <23`**.
 | --- | --- |
 | `npm run doctor` | Rask helse- og synkroniseringskontroll (bygg-ID, kataloger, `docs/STATUS.md`, `ARCHITECTURE.md`, git og Beads). Støtter `--json` (`npm run doctor -- --json`). |
 | `npm run check:fast` | Kjører alle synkroniserings-, innholds-, katalog-, Tailwind- og offline-kontroller pluss `node --test tests/*.test.mjs` på få sekunder. |
-| `npm run build:app` | Fullt appbygg: bygger undervisningstimer, synkroniserer gloser, kultur, uttale, enkeltordlyd og `src/data/`-kataloger, kompilerer `dist/tailwind.css`, stempler `APP_BUILD` i `index.html`/`sw.js` og bygger `server/content-catalog.json`. |
-| `npm run build:vercel` | Kjører `npm run build:app` og stager offentlige statiske filer i `public/` (`eksamen/`, `laerer/`, `audio/`, gratis prøvetimer). Valgfritt flagg `--visitor-analytics`. |
+| `npm run build:app` | Fullt appbygg: bygger undervisningstimer, synkroniserer gloser, kultur, uttale, enkeltordlyd og `src/data/`-kataloger, kompilerer `dist/tailwind.css` og stempler `APP_BUILD` i `index.html`/`sw.js`. |
+| `npm run build:vercel` | Kjører `npm run build:app` og stager offentlige statiske filer i `public/` (`laerer/`, `audio/`, gratis prøvetimer). Valgfritt flagg `--visitor-analytics`. |
+| `npm run build:eksamen` | Bygger det frittstående statiske eksamensnettstedet `eksamen-site/dist/` for `https://www.spanskeksamen.no/`. |
 | `npm run build:css` | Kompilerer og minimerer `src/styles/tailwind.css` til `dist/tailwind.css`. |
-| `npm run build:school-content` | Bygger skolekatalogen og innholdsadresserte lydkopier til `server/content-catalog.json` og `server/content-media/`. |
 | `node scripts/build-lesson-plans.mjs [--check]` | Genererer eller kontrollerer alle 46 undervisningstimer under `undervisning/`. |
 | `node scripts/print-lesson-cards.mjs [lesson-id]` | Genererer PDF-er (`arbeidsark.pdf`, `partnerkort.pdf`, `partnerkort-a.pdf`, `partnerkort-b.pdf`) med Playwright Chromium for alle timer eller én valgt time. |
 
@@ -195,7 +193,7 @@ Prosjektet krever **Node.js `>=22.12 <23`**.
   - `npm run export:exam-audio-batches` eksporterer manus for 10. trinn og VGS til `output/exam-audio-batches/`.
   - `npm run process:exam-audio -- --input <fil> --batch <batchId>` (opsjoner: `--mode split|whole`, `--min-silence`, `--silence-db`, `--skip-loudnorm`, `--dry-run`) kutter eller konverterer eksamensopptak og oppdaterer `eksamen/exam-data.js` og `eksamen/exam-audio-manifest.json`.
 
-### Undervisningstimer, skolekoder og lokal skolemodus
+### Undervisningstimer og skolekoder
 
 - **Forhåndsvisning av undervisningstimene:** `npm run preview:undervisning` starter lokal Express-server på `http://127.0.0.1:4173` med aktiv paywall og skriver ut en ferdig testkode og 1-klikks opplåsingslenke. Miljøvariabler: `PORT`, `PREVIEW_SCHOOL`, `PREVIEW_EXPIRES`, `LICENSE_SIGNING_SECRET`.
 - **Generere skolekoder:**
@@ -203,18 +201,6 @@ Prosjektet krever **Node.js `>=22.12 <23`**.
   npm run license:create -- --school="Eksempel ungdomsskole" --expires=2027-08-31 [--plan=undervisningspakke|skolepakke|kommunepakke] [--id=skole-01] [--origin=https://www.spansk123.no]
   ```
   Krever `LICENSE_SIGNING_SECRET` eller `SESSION_SECRET` (minst 16 tegn) i miljøvariabler eller `.env`. Sett `UNDERVISNING_PAYWALL=false` for å skru av lisenssperren i lokal utvikling.
-- **Lokal skolemodus (Docker PostgreSQL + syntetisk OIDC):**
-  ```bash
-  npm run build:app
-  npm run setup:school-demo
-  npm run school:db:up
-  npm run school:migrate
-  npm run school:seed
-  # I separate terminaler:
-  npm run school:oidc
-  npm run school:start
-  ```
-  Øvrige driftskommandoer: `npm run school:db:stop`, `npm run school:retention`, `npm run school:bootstrap-admin`, `npm run school:owner`.
 
 ### Innholdsaudit
 
@@ -226,17 +212,15 @@ Prosjektet krever **Node.js `>=22.12 <23`**.
 
 | Kommando | Dekning |
 | --- | --- |
-| `npm run test:all` | Full leveranseport: leksjonssjekk, alle `check:*`-kontroller, enhetstester (`tests/*.test.mjs`), skolebackend (`tests/server/*.test.mjs`) og alle Playwright-nettlesertester (`npm run test:browser`). |
-| `npm run test:school` | 21 server-, PGlite-, OIDC-, RLS- og gjenopprettingstester i `tests/server/*.test.mjs`. |
+| `npm run test:all` | Full leveranseport: leksjonssjekk, alle `check:*`-kontroller, enhetstester (`tests/*.test.mjs`), server- og lisenstester (`npm run test:server`) og alle Playwright-nettlesertester (`npm run test:browser`). |
+| `npm run test:server` | Server-, ruting-, tillitsrute- og skolekodetester i `tests/server/*.test.mjs`. |
 | `npm run test:browser` | Kjører hele Playwright-suiten i Chromium (styrt av `scripts/test-browser.mjs`). |
 | `npm run test:elevreiser` | Følger syntetiske elever gjennom standardgloser, kulturgloser, grammatikk og verbbøying i Chromium. |
-| `npm run test:school:postgres` | Verifiserer HTTP-flyt, roller/RLS og `pg_dump`/`pg_restore`-gjenoppretting mot kjørende lokal PostgreSQL og OIDC. |
-| `npm run test:school:postgres:ui` | Verifiserer lærer- og elevflyt i headless Chromium mot lokal PostgreSQL og OIDC. |
 | `npm run audit:student-video` | Kjører modell-elev-videoaudit og etterprosesserer rapport i `output/student-agent-audit/latest`. |
 
 ### Deploy til produksjon
 
-Produksjon på `https://www.spansk123.no/` publiseres automatisk fra grenen `main` via Vercel-prosjektet `spansk123-www`. Kjør alltid `npm run build:app` og `npm run test:all` før autorisert levering til `main`, og verifiser offentlig release med `vercel ls spansk123-www` og HTTP-sjekk mot `https://www.spansk123.no/`.
+Produksjon publiseres automatisk fra grenen `main` via to Vercel-prosjekter: `spansk123-www` (`https://www.spansk123.no/`) og `spanskeksamen-www` (`https://www.spanskeksamen.no/`). Kjør alltid `npm run build:app` og `npm run test:all` før autorisert levering til `main`, og verifiser offentlig release mot begge domener.
 
 For frittstående offline-publisering (GitHub Pages, Netlify eller skolens HTTPS-server): kjør `npm run build:app` og `npm run check:offline-build`, og publiser `index.html`, `dist/tailwind.css`, `sw.js`, `manifest.webmanifest`, `PILOT.md` og `audio/`-mappene sammen med bevarte relative stier. Nettleserens offline-cache og PWA-installasjon krever HTTPS eller `localhost`. Etter oppdatering varsler service workeren en åpen økt slik at eleven kan fullføre økten og velge «Last inn oppdateringen» uten å miste lokal fremgang.
 
@@ -257,10 +241,8 @@ For frittstående offline-publisering (GitHub Pages, Netlify eller skolens HTTPS
 ├── undervisning/                   # 46 ferdige 45-minutters timer (/undervisning/)
 │   ├── index.html, time.css, pakke.js, teacher.js, writing.js, analytics.js
 │   └── <tema>/                     # index.html, elev.html, arbeidsark.{html,pdf}, partnerkort*.{html,pdf}, lyd
-├── server/                         # Express 5 + PostgreSQL (RLS + journalPool) for /school og Vercel-ruting
-│   ├── vercel-app.js, agent-readiness.js, undervisning-access.js
-│   ├── migrations/ & journal-migrations/
-│   └── public/                     # school.{html,js,css}
+├── server/                         # Minimal Express 5 uten database (ruting, skolekoder og tillitsruter)
+│   ├── vercel-app.js, agent-readiness.js, undervisning-access.js, rate-limit.js, local-static-assets.js
 ├── src/                            # Modulære JS-, data-, lyd- og stilkilder
 │   ├── domain/                     # DOM-fri logikk: answer-grading.js, sm2.js, audio-paths.js, school-license.js
 │   ├── data/                       # JSON-kataloger: verbs, listening-stories, dictation-stories, diagnosis, grammar-lessons, learning-catalog
@@ -332,7 +314,7 @@ Pull requests er velkomne. For større endringer, åpne gjerne en issue først.
 
 ## 📄 Lisens
 
-MIT License — fri bruk i undervisning for den åpne kildekoden og standardøvingsappen. Kommersielle skolelisenser (Skolepakke med Feide) forvaltes av Oversikt AS.
+MIT License — fri bruk i undervisning for den åpne kildekoden og standardøvingsappen. Kommersielle skolelisenser (46 undervisningstimer med skolekode) forvaltes av Oversikt AS.
 
 ## 🙏 Kreditt
 
