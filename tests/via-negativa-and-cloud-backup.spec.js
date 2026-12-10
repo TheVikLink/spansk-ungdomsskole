@@ -596,10 +596,13 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830), lazy-loaded standalone
     await expect(page.locator('#workshopRoot')).toContainText('Hurtigtrener');
     expect(requestedPaths.some((p) => p.includes('/assets/track-tider.'))).toBe(true);
 
-    // Direct deep link /?spor=vgs-2 loads only track-vgs-2 (not vgs-1 or vgs-3)
+    // Direct deep link /?spor=vgs-2 loads only track-vgs-2 (not vgs-1 or vgs-3) with VGS II header & collapsible rules
     requestedPaths.length = 0;
     await page.goto(`${baseUrl}/?spor=vgs-2`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('VGS Spansk II (FSP6222)');
     await expect(page.locator('.topic-card-btn')).toHaveCount(6);
+    await expect(page.locator('.rule-banner-details')).not.toHaveAttribute('open', '');
+    await expect(page.locator('.models-disclosure > summary').first()).toContainText('kommenterte mønstertekster');
     expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-2.'))).toBe(true);
     expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-1.'))).toBe(false);
     expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-3.'))).toBe(false);
@@ -618,6 +621,10 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830), lazy-loaded standalone
         await page.goto(`${baseUrl}/${slug}`);
         await expect(page.getByRole('heading', { level: 1 })).toContainText(headingRe);
         await expect(page.locator('.seo-set-card')).toHaveCount(setCount);
+        if (slug !== '10-trinn') {
+          await expect(page.locator('.proof-preview-grid .compass-card')).toHaveCount(2);
+          await expect(page.locator('.seo-set-card.is-clickable .seo-set-cta')).toBeVisible();
+        }
         await page.locator('.seo-faq-item > summary').first().click();
         await expect(page.locator('.seo-faq-item > p').first()).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);

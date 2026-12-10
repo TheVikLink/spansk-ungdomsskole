@@ -126,7 +126,11 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.ok(html.includes('Alltid gratis'), `expected Alltid gratis badge on Set 1 in /${slug}`);
       assert.equal(html.includes('100 % gratis'), false, `/${slug} must not claim 100 % gratis`);
       assert.equal(html.includes('Alle oppgavesettene under er åpne gratis'), false, `/${slug} must not claim all sets are permanently free`);
-      const setCardCount = (html.match(/class="seo-set-card"/g) || []).length;
+      assert.equal(html.includes('mens vi finpusser oppgavebanken'), false, `/${slug} must not include unfinished beta wording`);
+      assert.ok(html.includes('class="proof-preview-grid"'), `expected Svarløft proof preview on /${slug}`);
+      assert.ok(html.includes(`href="${expectedSpor}#section-lesing"`), `expected direct Sett 1 deep link on /${slug}`);
+      assert.ok(html.includes('class="seo-set-card is-clickable"'), `expected clickable Sett 1 card on /${slug}`);
+      const setCardCount = (html.match(/class="seo-set-card(?:\s+is-clickable)?"/g) || []).length;
       assert.equal(setCardCount, expectedSets, `expected ${expectedSets} .seo-set-card elements in /${slug}, got ${setCardCount}`);
       const pageLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
       assert.ok(pageLdMatch, `expected JSON-LD in /${slug}`);

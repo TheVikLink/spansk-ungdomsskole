@@ -140,10 +140,50 @@
     'vgs-3': 'VGS Spansk III',
     tider: 'Utvidede tider',
   };
+  const TRACK_HEADER_COPY = {
+    '10-trinn': {
+      eyebrow: 'Eksamensverkstedet for norsk skole',
+      title: 'Eksamensverksted i spansk',
+      lead: 'Bygg stikkord, øv på uforberedte sensorspørsmål, se hvordan du bygger ut enkle svar til mer selvstendige svar, og tren på skriftlig Del 1 og Del 2. Alle notater lagres bare lokalt i din nettleser og sendes aldri til skyen.',
+      docTitle: 'Spanskeksamen.no | Eksamensverksted i spansk (10. trinn, VGS)',
+    },
+    'vgs-1': {
+      eyebrow: 'Fagkode FSP6219 (LK20) — VGS Spansk I og privatist',
+      title: 'VGS Spansk I (FSP6219)',
+      lead: '6 komplette prøveeksamener på A1–A2-nivå med lesing, luketekster, skriving med kommenterte mønstertekster, lytting og Svarløft. Alt lagres bare lokalt i nettleseren.',
+      docTitle: 'VGS Spansk I (FSP6219) | Spanskeksamen.no',
+    },
+    'vgs-2': {
+      eyebrow: 'Fagkode FSP6222 (LK20) — VGS Spansk II og privatist',
+      title: 'VGS Spansk II (FSP6222)',
+      lead: '6 komplette prøveeksamener på A2-nivå med lesing, 10-lukers grammatikk, kortsvar, langsvar, kommenterte mønstertekster og Svarløft. Alt lagres bare lokalt i nettleseren.',
+      docTitle: 'VGS Spansk II (FSP6222) | Spanskeksamen.no',
+    },
+    'vgs-3': {
+      eyebrow: 'Fagkode PSP5830 (LK20) — VGS Spansk III og privatist',
+      title: 'VGS Spansk III (PSP5830)',
+      lead: '5 komplette prøveeksamener på B1–B2-nivå med lesing, luketekster, formelt/uformelt sjangervalg, lytting og Svarløft. Alt lagres bare lokalt i nettleseren.',
+      docTitle: 'VGS Spansk III (PSP5830) | Spanskeksamen.no',
+    },
+    tider: {
+      eyebrow: 'Alltid gratis — uten innlogging',
+      title: 'Hurtigtrener for spanske verbtider',
+      lead: 'Øv målrettet på gerundium, preteritum, imperfektum, pluskvamperfektum og konjunktiv i kontekst.',
+      docTitle: 'Utvidede verbtider | Spanskeksamen.no',
+    },
+  };
+  const headerEyebrowEl = document.getElementById('workshopHeaderEyebrow');
+  const headerTitleEl = document.getElementById('workshopHeaderTitle');
+  const headerLeadEl = document.getElementById('workshopHeaderLead');
+  const initialDocTitle = typeof document !== 'undefined' ? document.title : '';
   const trackLoadPromises = new Map();
   const trackLoadErrors = new Map();
 
   let activeTrack = resolveInitialTrack();
+  let pendingInitialHash =
+    typeof window !== 'undefined' && window.location && typeof window.location.hash === 'string'
+      ? window.location.hash.replace(/^#/u, '')
+      : '';
   let selectedTaskId = DATA.tracks?.['10-trinn']?.tasks?.[0]?.id || '';
   let tenTrinnStep = 'oppgave';
   let selectedVgsSetByTrack = {
@@ -673,8 +713,30 @@
     }
   }
 
+  function updatePageHeaderForTrack(trackId) {
+    const copy = TRACK_HEADER_COPY[trackId] || TRACK_HEADER_COPY['10-trinn'];
+    if (headerEyebrowEl) headerEyebrowEl.textContent = copy.eyebrow;
+    if (headerTitleEl) headerTitleEl.textContent = copy.title;
+    if (headerLeadEl) headerLeadEl.textContent = copy.lead;
+    if (typeof document !== 'undefined') {
+      document.title = trackId === '10-trinn' ? (initialDocTitle || copy.docTitle) : copy.docTitle;
+    }
+  }
+
+  function scrollToPendingInitialHash() {
+    if (!pendingInitialHash) return;
+    const hashId = pendingInitialHash;
+    pendingInitialHash = '';
+    if (!/^section-[a-z0-9-]+$/u.test(hashId)) return;
+    const target = document.getElementById(hashId);
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ block: 'start' });
+    }
+  }
+
   function switchTrack(nextTrack) {
     if (nextTrack === activeTrack) return;
+    pendingInitialHash = '';
     stopTimer();
     stopExamAudio();
     activeTrack = nextTrack;
@@ -683,6 +745,7 @@
     try {
       const url = new URL(window.location.href);
       url.searchParams.set('spor', nextTrack);
+      url.hash = '';
       window.history.replaceState({}, '', url.toString());
     } catch {
       // Ignore history errors on file:// if restricted.
@@ -2067,8 +2130,12 @@
       ),
       el(
         'details',
-        { className: 'no-print mt-md' },
-        el('summary', { textContent: 'Sammenlign mønstertekster (grunnleggende vs. utdypet)' }),
+        { className: 'models-disclosure no-print mt-md' },
+        el('summary', {
+          textContent: effective.models.some((m) => Array.isArray(m.grammarHighlights) && m.grammarHighlights.length > 0)
+            ? `Se ${effective.models.length} kommenterte mønstertekster (grunnleggende vs. utdypet med markert grammatikk)`
+            : `Se ${effective.models.length} kommenterte mønstertekster (grunnleggende vs. utdypet)`,
+        }),
         el(
           'div',
           { className: 'models-stack' },
@@ -2138,29 +2205,13 @@
       renderSectionJumpNav(jumpLinks),
       el(
         'section',
-        { className: 'rule-banner no-print' },
-        el('strong', { textContent: track.tensesRuleTitle }),
-        el('span', { textContent: track.tensesRuleBody }),
-        el(
-          'div',
-          { className: 'vgs-tense-cta' },
-          el('button', {
-            type: 'button',
-            className: 'btn-secondary',
-            textContent: tenseCta.label,
-            onClick: () => {
-              selectedTenseCategoryId = tenseCta.categoryId;
-              switchTrack('tider');
-            },
-          }),
-        ),
-      ),
-      el(
-        'section',
         { className: 'card no-print' },
         el('span', { className: 'badge', textContent: track.badge }),
         el('h2', { className: 'mt-xs', textContent: track.title }),
-        el('p', { className: 'lead', textContent: track.subtitle }),
+        el('p', {
+          className: 'status-note mt-xs mb-0',
+          textContent: `Velg et av de ${sets.length} eksamenssettene under og start rett på Del 1A.`,
+        }),
         el(
           'div',
           { className: 'topic-selector-grid', role: 'group', 'aria-label': `Velg eksamenssett for ${track.label}` },
@@ -2182,6 +2233,35 @@
               el('strong', { textContent: s.title }),
             ),
           ),
+        ),
+      ),
+      el(
+        'section',
+        { className: 'rule-banner rule-banner-compact no-print' },
+        el(
+          'details',
+          { className: 'rule-banner-details' },
+          el(
+            'summary',
+            null,
+            el('strong', { textContent: track.tensesRuleTitle }),
+            el('span', { className: 'rule-banner-toggle', textContent: 'Vis grammatikk- og nivåmål' }),
+          ),
+          el('p', { className: 'rule-banner-body', textContent: track.tensesRuleBody }),
+          track.subtitle ? el('p', { className: 'rule-banner-body', textContent: track.subtitle }) : null,
+        ),
+        el(
+          'div',
+          { className: 'vgs-tense-cta' },
+          el('button', {
+            type: 'button',
+            className: 'btn-secondary',
+            textContent: tenseCta.label,
+            onClick: () => {
+              selectedTenseCategoryId = tenseCta.categoryId;
+              switchTrack('tider');
+            },
+          }),
         ),
       ),
     );
@@ -2459,6 +2539,7 @@
 
   function render() {
     updateTrackTabs();
+    updatePageHeaderForTrack(activeTrack);
     activeTextarea = null;
     audioPlayback.listeners.clear();
     if (!isTrackLoaded(activeTrack)) {
@@ -2475,6 +2556,7 @@
     } else {
       root.replaceChildren(renderTenseTrainerTrack());
     }
+    scrollToPendingInitialHash();
   }
 
   document.addEventListener('visibilitychange', () => {

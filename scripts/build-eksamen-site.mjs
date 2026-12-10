@@ -278,6 +278,7 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-1',
     navKey: 'fsp6219',
     levelName: 'VGS Spansk nivå I (A1–A2)',
+    cefrLabel: 'A1–A2-svar',
     title: 'Spansk I eksamen (FSP6219): Oppgaver',
     description:
       'Øv til eksamen i Spansk I (FSP6219) uten innlogging. 6 komplette sett med lesing, luketekster, skriving (120–180 ord) og Svarløft. Sett 1 alltid gratis.',
@@ -321,11 +322,14 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-2',
     navKey: 'fsp6222',
     levelName: 'VGS Spansk nivå II (A2)',
+    cefrLabel: 'A2-svar',
+    eyebrow: 'Fagkode FSP6222 (LK20) — VGS Spansk II og privatist',
+    h1: 'Øv på ekte FSP6222-oppgaver – og se nøyaktig hva som løfter et A2-svar',
     title: 'Spansk II eksamen (FSP6222): Oppgaver',
     description:
       'Øv til eksamen i Spansk II (FSP6222) uten konto. 6 A2-sett med lesing, 10-lukers grammatikk, kortsvar, langsvar og Svarløft. Sett 1 alltid gratis.',
     heroLead:
-      'Kvalitetssikret eksamenstrening laget av norsk spansklærer for Spansk nivå II og privatister (fagkode FSP6222, LK20). Se konkret hva som skiller et enkelt svar fra et sterkt A2-svar med luketekster, kortsvar, langsvar og tre-nivås Svarløft.',
+      'Laget av norsk spansklærer for VGS Spansk II og privatister (LK20). Få 6 komplette prøveeksamener med fasit, 10-lukers grammatikk, 12 kommenterte mønstertekster for Del 2A og 2B og Svarløft – der gamle Udir-PDF-er mangler fasit og ChatGPT ofte bommer på A2-nivået.',
     udirSummary: [
       '<strong>Del 1 (automatisk rettet):</strong> Leseforståelse og tekstforståelse i kontekst (flervalg, kobling og utfylling). Hvert sett på Spanskeksamen.no gir 5 lesespørsmål og en sammenhengende 10-lukers grammatikktekst.',
       '<strong>Del 2A kortsvar (60–100 ord) og Del 2B langsvar (150–200 ord):</strong> Sensorvurdert skriving med både samhandlingsmelding til en venn og lengre meningstekst eller blogg, med ordteller, aksentlinje og fulle A2-mønstertekster.',
@@ -364,6 +368,7 @@ const VGS_SUBJECT_LANDINGS = [
     trackId: 'vgs-3',
     navKey: 'psp5830',
     levelName: 'VGS Spansk nivå III (B1–B2)',
+    cefrLabel: 'B1–B2-svar',
     title: 'Spansk III eksamen (PSP5830): Oppgaver',
     description:
       'Øv til eksamen i Spansk III (PSP5830) uten konto. 5 B1–B2-sett med lesing, luketekster, sjangervalg og Svarløft. Sett 1 alltid gratis.',
@@ -433,15 +438,51 @@ function buildSubjectLandingHtml(spec, examData, assets) {
       if (set.listeningTask) details.push(`<li><strong>Ekstra lytting:</strong> ${esc(set.listeningTask.variantLabel)} (forhåndsinnspilt lyd)</li>`);
       if (set.gradeCompass?.questionEs) details.push(`<li><strong>Svarløft (3 nivåer):</strong> <span lang="es">«${esc(set.gradeCompass.questionEs)}»</span></li>`);
       const freeTag = idx === 0 ? ' <span class="badge badge-ok">Alltid gratis</span>' : '';
-      return `        <article class="seo-set-card">
+      const cardClass = idx === 0 ? 'seo-set-card is-clickable' : 'seo-set-card';
+      const setActionHtml = idx === 0
+        ? `\n          <a class="seo-set-cta" href="/?spor=${esc(spec.trackId)}#section-lesing">Start Sett 1 gratis nå →</a>`
+        : '';
+      return `        <article class="${cardClass}">
           <p class="mb-0"><span class="badge">${esc(set.themeBadge)}</span>${freeTag}</p>
           <h3>${esc(set.title)}</h3>
           <ul>
             ${details.join('\n            ')}
-          </ul>
+          </ul>${setActionHtml}
         </article>`;
     })
     .join('\n');
+
+  const firstCompass = sets[0]?.gradeCompass;
+  const proofLevels = Array.isArray(firstCompass?.levels) && firstCompass.levels.length >= 3
+    ? [firstCompass.levels[0], firstCompass.levels[firstCompass.levels.length - 1]]
+    : [];
+  const proofPreviewHtml = proofLevels.length === 2
+    ? `    <section class="card proof-preview-section" aria-labelledby="proofPreviewTitle">
+      <p class="eyebrow">Bevis fra Sett 1</p>
+      <h2 id="proofPreviewTitle">Slik ser Svarløft ut i praksis for ${esc(spec.code)}</h2>
+      <p class="lead">Samme eksamensspørsmål: <span lang="es">«${esc(firstCompass.questionEs)}»</span> — se forskjellen mellom et kort basissvar og et sterkt ${esc(spec.cefrLabel || 'eksamenssvar')}:</p>
+      <div class="proof-preview-grid">
+${proofLevels
+  .map(
+    (lvl, idx) => `        <article class="compass-card${idx === 1 ? ' grade-high' : ''}">
+          <h3>${esc(lvl.grade)}</h3>
+          <small>${esc(lvl.label)}</small>
+          <p class="compass-spanish" lang="es">${esc(lvl.spanish)}</p>
+          <p class="status-note">${esc(lvl.norwegianWhy)}</p>
+          <ul class="compass-highlights">
+            ${lvl.highlights.map((h) => `<li>${esc(h)}</li>`).join('\n            ')}
+          </ul>
+        </article>`,
+  )
+  .join('\n')}
+      </div>
+      <div class="toolbar-row mt-md mb-0">
+        <a class="btn-secondary" href="/?spor=${esc(spec.trackId)}#section-kompass">Se alle tre nivåene i Sett 1</a>
+      </div>
+    </section>
+
+`
+    : '';
 
   const faqHtml = spec.faqs
     .map(
@@ -474,32 +515,32 @@ function buildSubjectLandingHtml(spec, examData, assets) {
     extraHeadHtml: jsonLd,
     assets,
     bodyHtml: `    <header class="page-header">
-      <p class="eyebrow">Fagkode ${esc(spec.code)} (LK20)</p>
-      <h1>${esc(spec.levelName)}: Eksamenstrening for ${esc(spec.code)}</h1>
+      <p class="eyebrow">${esc(spec.eyebrow || `Fagkode ${spec.code} (LK20)`)}</p>
+      <h1>${esc(spec.h1 || `${spec.levelName}: Eksamenstrening for ${spec.code}`)}</h1>
       <p class="lead">${esc(spec.heroLead)}</p>
       <div class="toolbar-row mt-sm mb-0">
-        <a class="btn-primary" href="/?spor=${esc(spec.trackId)}">Start ${esc(spec.code)} i Eksamensverkstedet</a>
-        <a class="btn-secondary" href="/verbboyer">Åpne spansk verbbøyer (78 verb)</a>
+        <a class="btn-primary" href="/?spor=${esc(spec.trackId)}#section-lesing">Prøv Sett 1 gratis nå (ingen innlogging)</a>
       </div>
+      <p class="hero-cta-note">Full prøveeksamen med fasit og mønstertekster. Klar på 5 sekunder.</p>
     </header>
+
+${proofPreviewHtml}    <section class="card" aria-labelledby="setsOverviewTitle">
+      <h2 id="setsOverviewTitle">${sets.length} komplette øvingssett for ${esc(spec.code)}</h2>
+      <p class="lead">Spansk verbbøyer, Utvidede tider og Sett 1 på hvert nivå er alltid gratis uten innlogging. I vinter (desember–februar) står alle oppgavesettene åpne for gratis testing, og fra 1. mars 2027 låses Sett 2 og oppover opp med et engangs Eksamenspass (ingen abonnement) eller skolelisens.</p>
+      <div class="seo-grid">
+${setsHtml}
+      </div>
+      <div class="toolbar-row mt-md mb-0">
+        <a class="btn-primary" href="/?spor=${esc(spec.trackId)}">Åpne alle ${sets.length} ${esc(spec.code)}-sett i Eksamensverkstedet</a>
+        <a class="btn-secondary" href="/?spor=tider">Øv på utvidede verbtider</a>
+      </div>
+    </section>
 
     <section class="card" aria-labelledby="udirStructureTitle">
       <h2 id="udirStructureTitle">Slik er eksamen i ${esc(spec.code)} bygget opp</h2>
       <ul>
         ${spec.udirSummary.map((line) => `<li>${line}</li>`).join('\n        ')}
       </ul>
-    </section>
-
-    <section class="card" aria-labelledby="setsOverviewTitle">
-      <h2 id="setsOverviewTitle">${sets.length} komplette øvingssett for ${esc(spec.code)}</h2>
-      <p class="lead">Spansk verbbøyer, Utvidede tider og Sett 1 på hvert nivå er alltid gratis uten innlogging. I vinter (desember–februar) står alle oppgavesettene åpne for gratis testing mens vi finpusser oppgavebanken. Fra 1. mars 2027 låses Sett 2 og oppover opp med et engangs Eksamenspass eller skolelisens.</p>
-      <div class="seo-grid">
-${setsHtml}
-      </div>
-      <div class="toolbar-row mt-md mb-0">
-        <a class="btn-primary" href="/?spor=${esc(spec.trackId)}">Åpne ${esc(spec.code)} i Eksamensverkstedet</a>
-        <a class="btn-secondary" href="/?spor=tider">Øv på utvidede verbtider</a>
-      </div>
     </section>
 
     <section class="card" aria-labelledby="grammarChecklistTitle">
