@@ -208,6 +208,10 @@ test('Vercel public Express app serves allowlisted assets, redirects legacy path
       ['/eksamen/?spor=vgs-2', 'https://www.spanskeksamen.no/?spor=vgs-2'],
       ['/eksamen/?spor=10-trinn', 'https://www.spanskeksamen.no/?spor=10-trinn'],
       ['/eksamen/?spor=%3Cscript%3Ealert(1)%3C%2Fscript%3E', 'https://www.spanskeksamen.no/'],
+      ['/fsp6219', 'https://www.spanskeksamen.no/fsp6219'],
+      ['/fsp6222/', 'https://www.spanskeksamen.no/fsp6222'],
+      ['/psp5830', 'https://www.spanskeksamen.no/psp5830'],
+      ['/verbboyer', 'https://www.spanskeksamen.no/verbboyer'],
     ]) {
       const examRedirect = await fetch(`${origin}${legacyExamPath}`, { redirect: 'manual' });
       assert.equal(examRedirect.status, 301, `expected 301 for ${legacyExamPath}`);

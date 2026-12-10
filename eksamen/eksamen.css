@@ -1096,6 +1096,340 @@ h3 {
   max-width: 100%;
 }
 
+/* Open SEO landing pages (FSP6219, FSP6222, PSP5830) and Spanish Verb Conjugator */
+.seo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+@media (min-width: 720px) {
+  .seo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.seo-set-card {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.seo-set-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.seo-set-card ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.92rem;
+}
+
+.seo-faq-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.seo-faq-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.75rem 0.95rem;
+}
+
+.seo-faq-item > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.seo-faq-item > p {
+  margin: 0.55rem 0 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.verb-search-wrap {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.verb-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.65rem;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.verb-search-input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.verb-filter-row,
+.verb-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.verb-filter-btn,
+.verb-chip-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verb-filter-btn[aria-pressed="true"],
+.verb-chip-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.verb-filter-btn:focus-visible,
+.verb-chip-btn:focus-visible,
+.verb-index-btn:focus-visible,
+.table-wrapper:focus-visible,
+.verb-table-wrap:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.verb-detail-head {
+  margin-bottom: 0.85rem;
+}
+
+.verb-tense-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .verb-tense-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .verb-tense-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.verb-tense-card {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 0.75rem 0.85rem;
+}
+
+.verb-table-wrap {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+.verb-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.92rem;
+}
+
+.verb-table caption {
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--ink);
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px solid var(--line);
+  margin-bottom: 0.35rem;
+}
+
+.verb-table th,
+.verb-table td {
+  text-align: left;
+  padding: 0.36rem 0.45rem;
+  border-bottom: 1px solid #f0ebe3;
+  vertical-align: top;
+}
+
+.verb-table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.verb-table tbody th {
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.verb-table tbody td {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 0.8rem;
+  margin-top: 0.75rem;
+}
+
+.ref-verbs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.92rem;
+  --label-2: "Norsk";
+  --label-3: "Presens (yo)";
+  --label-4: "Preteritum (yo)";
+  --label-5: "Imperfektum (yo)";
+  --label-6: "Perfektum (yo)";
+}
+
+.ref-verbs-table caption {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.ref-verbs-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.ref-verbs-table th,
+.ref-verbs-table td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #efeae2;
+}
+
+.ref-verbs-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: #ffffff;
+  font-weight: 700;
+}
+
+@container (width < 600px) {
+  .ref-verbs-table,
+  .ref-verbs-table thead,
+  .ref-verbs-table tbody,
+  .ref-verbs-table tr,
+  .ref-verbs-table th,
+  .ref-verbs-table td {
+    display: block;
+  }
+
+  .ref-verbs-table thead {
+    display: none;
+  }
+
+  .ref-verbs-table tr {
+    border-bottom: 1.5px solid var(--line);
+    padding: 0.45rem 0.75rem;
+  }
+
+  .ref-verbs-table tbody th {
+    position: static;
+    padding: 0.25rem 0;
+    font-size: 1rem;
+    border-bottom: none;
+  }
+
+  .ref-verbs-table tbody td {
+    padding: 0.2rem 0;
+    border-bottom: none;
+  }
+
+  .ref-verbs-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; color: var(--ink-muted); }
+  .ref-verbs-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; color: var(--ink-muted); }
+  .ref-verbs-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; color: var(--ink-muted); }
+  .ref-verbs-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--ink-muted); }
+  .ref-verbs-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 600; color: var(--ink-muted); }
+}
+
+.verb-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.verb-index-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-radius: 0.65rem;
+  border: 1.5px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.verb-index-btn:hover {
+  border-color: var(--accent);
+  background: #fff8f3;
+}
+
+.verb-index-btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #fffbeb;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.verb-index-btn span {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.verb-index-btn small {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
 .print-mirror,
 .print-only {
   display: none;

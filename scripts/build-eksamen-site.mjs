@@ -2,12 +2,57 @@ import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+import {
+  IMPERATIVE_PRONOUNS,
+  SUBJECT_PRONOUNS,
+  VERB_TENSE_LABELS,
+  deriveImperfectoSubjuntivoSeVariant,
+  getVerbConjugationForms,
+  isImperativeTense,
+} from '../src/domain/verb-conjugation.js';
 
 export const EKSAMEN_CANONICAL_ORIGIN = 'https://www.spanskeksamen.no';
-const SITEMAP_LASTMOD = '2026-12-09';
+const SITEMAP_LASTMOD = '2026-12-10';
 const FAVICON_LINK = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 192 192\'%3E%3Crect width=\'192\' height=\'192\' rx=\'36\' fill=\'%23dc2626\'/%3E%3Ctext x=\'96\' y=\'122\' text-anchor=\'middle\' font-size=\'96\'%3E%F0%9F%87%AA%F0%9F%87%B8%3C/text%3E%3C/svg%3E">';
 
 const repositoryRoot = fileURLToPath(new URL('../', import.meta.url));
+
+function esc(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function normalizeSearchToken(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+const VERB_TENSE_ORDER = [
+  'presente',
+  'futuro',
+  'perfecto',
+  'gerundio',
+  'indefinido',
+  'imperfecto',
+  'futuroSimple',
+  'condicional',
+  'imperativoAfirmativo',
+  'imperativoNegativo',
+  'subjuntivo',
+  'pluscuamperfecto',
+  'imperfectoSubjuntivo',
+];
+
+const QUICK_VERBS = ['ser', 'estar', 'tener', 'ir', 'hacer', 'poder', 'querer', 'decir', 'saber', 'venir', 'hablar', 'levantarse'];
+const TOP_REFERENCE_VERBS = ['ser', 'estar', 'tener', 'ir', 'hacer', 'poder', 'querer', 'decir', 'saber', 'venir', 'salir', 'ver', 'hablar', 'comer', 'vivir'];
 
 function buildHomeJsonLd() {
   return JSON.stringify({
@@ -75,7 +120,7 @@ function buildHomeJsonLd() {
   }, null, 2);
 }
 
-function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHtml }) {
+function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHtml, extraHeadHtml = '', extraScriptsHtml = '' }) {
   const canonicalUrl = `${EKSAMEN_CANONICAL_ORIGIN}${canonicalPath}`;
   const navLink = (href, label, key) => `<a href="${href}"${currentNav === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<!doctype html>
@@ -84,11 +129,19 @@ function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHt
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#dc2626">
-  <meta name="description" content="${description}">
+  <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${canonicalUrl}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spanskeksamen.no">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:title" content="${esc(title)} | Spanskeksamen.no">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   ${FAVICON_LINK}
-  <title>${title} | Spanskeksamen.no</title>
-  <link rel="stylesheet" href="/eksamen.css">
+  <title>${esc(title)} | Spanskeksamen.no</title>
+${extraHeadHtml ? `${extraHeadHtml}\n` : ''}  <link rel="stylesheet" href="/eksamen.css">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Hopp til hovedinnhold</a>
@@ -97,6 +150,10 @@ function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHt
       <a class="brand-wordmark" href="/">Spanskeksamen.no</a>
       <nav class="top-nav" aria-label="Hovednavigasjon">
         ${navLink('/', 'Eksamensverksted', 'home')}
+        ${navLink('/fsp6219', 'FSP6219', 'fsp6219')}
+        ${navLink('/fsp6222', 'FSP6222', 'fsp6222')}
+        ${navLink('/psp5830', 'PSP5830', 'psp5830')}
+        ${navLink('/verbboyer', 'Verbbøyer', 'verbboyer')}
         ${navLink('/about', 'Om oss', 'about')}
         ${navLink('/contact', 'Kontakt', 'contact')}
         ${navLink('/privacy', 'Personvern', 'privacy')}
@@ -105,12 +162,551 @@ function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHt
 ${bodyHtml}
     <footer class="portal-footer">
       <p>Oversikt AS (org.nr. 930 687 758), Knappenveien 1A, 5151 Straumsgrend. Kontakt: <a href="mailto:ole@spansk123.no">ole@spansk123.no</a></p>
-      <p><a href="/">Eksamensverksted</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a></p>
+      <p><a href="/">Eksamensverksted</a> | <a href="/fsp6219">FSP6219 (Spansk I)</a> | <a href="/fsp6222">FSP6222 (Spansk II)</a> | <a href="/psp5830">PSP5830 (Spansk III)</a> | <a href="/verbboyer">Spansk verbbøyer</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a></p>
     </footer>
   </main>
-</body>
+${extraScriptsHtml ? `${extraScriptsHtml}\n` : ''}</body>
 </html>
 `;
+}
+
+function buildFaqJsonLd(canonicalPath, breadcrumbName, resourceNode, faqs) {
+  const pageUrl = `${EKSAMEN_CANONICAL_ORIGIN}${canonicalPath}`;
+  return `  <script type="application/ld+json">\n${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Spanskeksamen.no', item: `${EKSAMEN_CANONICAL_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: breadcrumbName, item: pageUrl },
+        ],
+      },
+      {
+        ...resourceNode,
+        url: pageUrl,
+        inLanguage: ['nb', 'es'],
+        isAccessibleForFree: true,
+        provider: {
+          '@type': 'Organization',
+          name: 'Oversikt AS',
+          taxID: 'NO 930 687 758',
+          url: `${EKSAMEN_CANONICAL_ORIGIN}/`,
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  }, null, 2)}\n  </script>`;
+}
+
+const VGS_SUBJECT_LANDINGS = [
+  {
+    slug: 'fsp6219',
+    code: 'FSP6219',
+    trackId: 'vgs-1',
+    navKey: 'fsp6219',
+    levelName: 'VGS Spansk nivå I (A1–A2)',
+    title: 'Spansk I eksamen (FSP6219): Gratis oppgaver, luketekster og skriveverksted',
+    description:
+      'Forbered deg til sentralgitt og muntlig eksamen i Spansk nivå I (FSP6219) uten innlogging. 3 komplette sett med leseforståelse, luketekster, skriveverksted (120–180 ord), Svarløft og spanske lytteopptak.',
+    heroLead:
+      'Komplett og gratis eksamenstrening for Spansk nivå I på videregående og for privatister (fagkode FSP6219, LK20). Øv rett i nettleseren uten konto eller reklame.',
+    udirSummary: [
+      '<strong>Del 1 (automatisk rettet):</strong> Leseforståelse og tekstforståelse i kontekst (flervalg og utfylling). På Spanskeksamen.no trener du på autentiske A1–A2-lesetekster og sammenhengende 6-lukers språkoppgaver.',
+      '<strong>Del 2 (sensorvurdert skriving):</strong> Skriftlig produksjon på spansk vurdert helhetlig etter innhold, struktur, ordforråd og språklig korrekthet. Skriveverkstedet har live ordteller (120–180 ord), aksentlinje og mønstertekster.',
+      '<strong>Svarløft og muntlig del:</strong> Hvert sett inneholder tre-nivås Svarløft (Grunnleggende, Sammenhengende, Utdypet og selvstendig), muntlige spørsmål og ekstra lytteøving fra Spania og Mexico.',
+    ],
+    grammarChecklist: [
+      'Presens av regelrette, uregelrette og stammeendringsverb (bl.a. poder, querer, tener, ir, ser, estar)',
+      'Presens perfektum (he/has/ha/hemos/habéis/han + partisipp) om erfaringer nylig',
+      'Enkel fremtid med ir a + infinitiv for planer og ønsker fremover',
+      'Sikkert skille mellom ser, estar og hay i beskrivelser og stedsangivelser',
+      'Gustar i entall og flertall (me gusta vs. me gustan, le gusta vs. le gustan)',
+      'Sentrale bindeord som porque, pero, además, aunque, sin embargo og por eso',
+    ],
+    faqs: [
+      {
+        q: 'Hva består skriftlig eksamen i Spansk I (FSP6219) av etter LK20?',
+        a: 'Sentralgitt skriftlig eksamen i FSP6219 er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (skriftlig produksjon vurdert av sensor). I tillegg gjennomføres muntlig eksamen lokalt for elever eller hos fylkeskommunen for privatister.',
+      },
+      {
+        q: 'Passer FSP6219-oppgavene også for privatister?',
+        a: 'Ja. Alle tre oppgavesettene dekker både skriftlig lesing, språk i kontekst, skriving (120–180 ord) og muntlige samtalespørsmål med Svarløft, og krever ingen skolekonto eller innlogging.',
+      },
+      {
+        q: 'Hvilke verbtider bør jeg kunne godt til Spansk I?',
+        a: 'På nivå I (A1–A2) bør du beherske presens, presens perfektum, enkel fremtid (ir a + infinitiv) og gerundium (estar + -ando/-iendo), samt kjenne igjen enkle fortidsfortellinger. Bruk gjerne vår åpne spanske verbbøyer for rask oversikt.',
+      },
+      {
+        q: 'Lagres tekstene jeg skriver i skriveverkstedet på noen server?',
+        a: 'Nei. Alle kladder lagres kun lokalt i din egen nettleser (localStorage) og sendes aldri til Oversikt AS eller noen tredjepart.',
+      },
+    ],
+  },
+  {
+    slug: 'fsp6222',
+    code: 'FSP6222',
+    trackId: 'vgs-2',
+    navKey: 'fsp6222',
+    levelName: 'VGS Spansk nivå II (A2)',
+    title: 'Spansk II eksamen (FSP6222): Gratis oppgaver, kortsvar, langsvar og Svarløft',
+    description:
+      'Øv gratis til eksamen i Spansk nivå II (FSP6222) uten innlogging. 3 komplette A2-sett med leseforståelse, 10-lukers sammenhengende grammatikk, Del 2A kortsvarsmelding (60–100 ord), Del 2B langsvar (150–200 ord) og Svarløft.',
+    heroLead:
+      'Skreddersydd eksamenstrening for Spansk nivå II på videregående og privatister (fagkode FSP6222, LK20). Tren på ekte A2-nivå med luketekster, kortsvar, langsvar og tre-nivås Svarløft.',
+    udirSummary: [
+      '<strong>Del 1 (automatisk rettet):</strong> Leseforståelse og tekstforståelse i kontekst (flervalg, kobling og utfylling). Hvert sett på Spanskeksamen.no gir 5 lesespørsmål og en sammenhengende 10-lukers grammatikktekst.',
+      '<strong>Del 2A kortsvar (60–100 ord) og Del 2B langsvar (150–200 ord):</strong> Sensorvurdert skriving med både samhandlingsmelding til en venn og lengre meningstekst eller blogg, med ordteller, aksentlinje og fulle A2-mønstertekster.',
+      '<strong>Svarløft og muntlig del:</strong> Sammenlign tre besvarelser (Grunnleggende, Sammenhengende, Utdypet og selvstendig) på hvert tema, og øv på muntlige oppfølgingsspørsmål.',
+    ],
+    grammarChecklist: [
+      'Sikker veksling mellom preteritum (indefinido) for avsluttede hendelser og imperfektum (imperfecto) for bakgrunn og vaner før',
+      'Presens og nær fremtid med ir a + infinitiv i naturlige planer',
+      'Enkel kondisjonalis (condicional simple) for ønsker, forslag og råd (me gustaría, sería, viajaría, probaría)',
+      'Direkte og indirekte objektspronomen (te escribo, te recomiendo, lo probé, nos ayudaron)',
+      'Nøytralt lo for vurderinger (lo mejor, lo peor, lo bueno es que, lo más importante)',
+      'Artikler, determinativer, preposisjoner og faste meldingsfraser (Gracias por escribirme, Espero que estés bien)',
+    ],
+    faqs: [
+      {
+        q: 'Hva skiller Del 2A og Del 2B i Spansk II (FSP6222)?',
+        a: 'I Del 2 skriver du både kortere samhandlings- eller formidlingstekster (som en personlig svarmelding på 60–100 ord) og lengre sammenhengende tekster (150–200 ord) der du forteller, sammenligner og begrunner egne meninger på A2-nivå.',
+      },
+      {
+        q: 'Trenger jeg konjunktiv eller før-fortid på FSP6222?',
+        a: 'Nei, på Spansk II (A2) er kjernefokuset trygg kontroll på presens, nær fremtid (ir a + infinitiv), preteritum mot imperfektum, enkel kondisjonalis, objektspronomen og nøytralt lo, i tillegg til faste høflighetsfraser som «Espero que estés bien».',
+      },
+      {
+        q: 'Hvordan fungerer Svarløft-eksemplene?',
+        a: 'For hvert tema ser du tre eksempelsvar på samme spørsmål: Grunnleggende, Sammenhengende og Utdypet og selvstendig. Det viser konkret hvordan bindeord, fortidskontrast og nøytralt lo løfter språket uten tallkarakterer.',
+      },
+      {
+        q: 'Koster Spanskeksamen.no noe eller krever det Feide-innlogging?',
+        a: 'Nei. Tjenesten er 100 % gratis, reklamefri og helt uten innlogging for både VGS-elever, lærere og privatister.',
+      },
+    ],
+  },
+  {
+    slug: 'psp5830',
+    code: 'PSP5830',
+    trackId: 'vgs-3',
+    navKey: 'psp5830',
+    levelName: 'VGS Spansk nivå III (B1–B2)',
+    title: 'Spansk III eksamen (PSP5830): Gratis B1–B2 oppgaver, sjangervalg og luketekster',
+    description:
+      'Forbered deg til eksamen i programfaget Spansk nivå III (PSP5830) uten innlogging. 5 komplette B1–B2-sett med lange lesetekster, 10–11-lukers grammatikk, formelt og uformelt sjangervalg (220–320 ord) og Svarløft.',
+    heroLead:
+      'Grundig eksamenstrening for programfaget Spansk nivå III (fagkode PSP5830, LK20) og privatister. Fem komplette samfunns- og kultursett på B1–B2-nivå med full grammatikkbredde.',
+    udirSummary: [
+      '<strong>Del 1A og 1B (lesing og språk i kontekst):</strong> Lengre autentiske tekster (265–330 ord, 6 spørsmål) kombinert med sammenhengende 10–11-lukers tekster på B1–B2-nivå.',
+      '<strong>Del 2 med sjangervalg (220–320 ord):</strong> Velg mellom formell sjanger (kronikk, leserinnlegg, søknad, kulturartikkel) og uformell sjanger (blogg, personlig brev) med tilpassede disposisjoner, frasebanker og fulle mønstertekster.',
+      '<strong>Svarløft, lytting og muntlig:</strong> Tre-nivås Svarløft på alle 5 temaer (medier, masseturisme, utdanning/arbeid, demokrati/politikk og kunst), pluss regionale lytteopptak fra Spania (es-ES) og Colombia (es-CO).',
+    ],
+    grammarChecklist: [
+      'Sammenhengende fortidssystem: preteritum (indefinido), imperfektum (imperfecto) og pluskvamperfektum (pluscuamperfecto: había + partisipp)',
+      'Konjunktiv i nåtid (presente de subjuntivo) ved ønsker, vurderinger, råd og formål (ojalá, es fundamental que, para que)',
+      'Imperfektum konjunktiv (imperfecto de subjuntivo) i hypotetiske si-setninger kombinert med kondisjonalis (si tuvieran ... podrían)',
+      'Futurum (futuro simple) og kondisjonalis for fremtidsvurderinger og drøfting',
+      'Bevisst registerkontroll mellom saklig/formell stil og personlig/uformell stil (tú / vosotros / usted)',
+      'Presise argumenterende bindeord (no obstante, lejos de, a lo largo de, en definitiva, por un lado / por otro lado)',
+    ],
+    faqs: [
+      {
+        q: 'Hva skiller eksamen i Spansk III (PSP5830) fra Spansk II (FSP6222)?',
+        a: 'På nivå III (B1–B2) er lesetekstene lengre og mer analytiske, tekstlengden i skriving øker til 220–320 ord med tydeligere krav til register og sjanger, og grammatikken utvides med pluskvamperfektum, futurum, hypotetiske si-setninger og konjunktiv (subjuntivo).',
+      },
+      {
+        q: 'Hvilke fem temaer kan jeg trene på for PSP5830?',
+        a: 'De fem eksamenssettene dekker sosiale medier og identitet, masseturisme og bærekraft, utdanning og arbeidsliv, demokrati og politikk, samt kunst og kultur som samfunnsstemme i Spania og Latin-Amerika.',
+      },
+      {
+        q: 'Kan jeg øve på verbtidene for Spansk III hver for seg?',
+        a: 'Ja. Du kan kombinere eksamenssettene med Hurtigtrener for utvidede tider (/?spor=tider) og vår åpne spanske verbbøyer (/verbboyer) som viser alle 13 tider inkludert pluskvamperfektum og begge konjunktivtider.',
+      },
+      {
+        q: 'Fungerer siden til privatisteksamen i PSP5830?',
+        a: 'Ja. Privatister kan øve fritt på alle fem settene, sammenligne mønstertekster i både formell og uformell sjanger, lytte til regionale opptak og trene på muntlige drøftingsspørsmål helt gratis.',
+      },
+    ],
+  },
+];
+
+function loadExamWorkshopData(eksamenDir) {
+  return readFile(path.join(eksamenDir, 'exam-data.js'), 'utf8').then((source) => {
+    const sandbox = {};
+    sandbox.window = sandbox;
+    sandbox.globalThis = sandbox;
+    vm.runInNewContext(source, sandbox);
+    return sandbox.EXAM_WORKSHOP_DATA;
+  });
+}
+
+function buildSubjectLandingHtml(spec, examData) {
+  const track = examData?.tracks?.[spec.trackId];
+  const sets = track?.sets || [];
+  const otherSubjects = VGS_SUBJECT_LANDINGS.filter((item) => item.slug !== spec.slug);
+
+  const setsHtml = sets
+    .map((set) => {
+      const details = [];
+      if (set.readingTask?.textTitle) details.push(`<li><strong>Del 1A lesetekst:</strong> <span lang="es">${esc(set.readingTask.textTitle)}</span> (${set.readingTask.questions.length} spørsmål)</li>`);
+      if (set.languageTask?.clozeTitle) details.push(`<li><strong>Del 1B luketekst:</strong> <span lang="es">${esc(set.languageTask.clozeTitle)}</span> (${set.languageTask.questions.length} luker i kontekst)</li>`);
+      if (set.shortWritingTask) details.push(`<li><strong>Del 2A kortsvar:</strong> ${set.shortWritingTask.targetMin}–${set.shortWritingTask.targetMax} ord (samhandlingsmelding)</li>`);
+      if (set.writingTask) {
+        const genreNote = Array.isArray(set.writingTask.genreChoices) && set.writingTask.genreChoices.length === 2
+          ? ' med formell/uformell sjangervelger'
+          : '';
+        details.push(`<li><strong>${set.shortWritingTask ? 'Del 2B langsvar' : 'Del 2 skriving'}:</strong> ${set.writingTask.targetMin}–${set.writingTask.targetMax} ord${genreNote}</li>`);
+      }
+      if (set.listeningTask) details.push(`<li><strong>Ekstra lytting:</strong> ${esc(set.listeningTask.variantLabel)} (forhåndsinnspilt lyd)</li>`);
+      if (set.gradeCompass?.questionEs) details.push(`<li><strong>Svarløft (3 nivåer):</strong> <span lang="es">«${esc(set.gradeCompass.questionEs)}»</span></li>`);
+      return `        <article class="seo-set-card">
+          <span class="badge">${esc(set.themeBadge)}</span>
+          <h3>${esc(set.title)}</h3>
+          <ul>
+            ${details.join('\n            ')}
+          </ul>
+        </article>`;
+    })
+    .join('\n');
+
+  const faqHtml = spec.faqs
+    .map(
+      (item) => `        <details class="seo-faq-item">
+          <summary>${esc(item.q)}</summary>
+          <p>${esc(item.a)}</p>
+        </details>`,
+    )
+    .join('\n');
+
+  const jsonLd = buildFaqJsonLd(
+    `/${spec.slug}`,
+    `${spec.code} (${spec.levelName})`,
+    {
+      '@type': 'LearningResource',
+      name: spec.title,
+      description: spec.description,
+      educationalLevel: spec.levelName,
+      learningResourceType: 'Exam preparation workshop',
+      teaches: spec.grammarChecklist,
+    },
+    spec.faqs,
+  );
+
+  return renderTrustPage({
+    title: spec.title,
+    description: spec.description,
+    canonicalPath: `/${spec.slug}`,
+    currentNav: spec.navKey,
+    extraHeadHtml: jsonLd,
+    bodyHtml: `    <header class="page-header">
+      <p class="eyebrow">Fagkode ${esc(spec.code)} (LK20)</p>
+      <h1>${esc(spec.levelName)}: Eksamenstrening for ${esc(spec.code)}</h1>
+      <p class="lead">${esc(spec.heroLead)}</p>
+      <div class="toolbar-row mb-0">
+        <a class="btn-primary" href="/?spor=${esc(spec.trackId)}">Start ${esc(spec.code)} i Eksamensverkstedet</a>
+        <a class="btn-secondary" href="/verbboyer">Åpne spansk verbbøyer (78 verb)</a>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="udirStructureTitle">
+      <h2 id="udirStructureTitle">Slik er eksamen i ${esc(spec.code)} bygget opp</h2>
+      <ul>
+        ${spec.udirSummary.map((line) => `<li>${line}</li>`).join('\n        ')}
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="setsOverviewTitle">
+      <h2 id="setsOverviewTitle">${sets.length} komplette øvingssett for ${esc(spec.code)}</h2>
+      <p class="lead">Alle oppgavesettene under er åpne gratis uten konto og lagrer kladder kun lokalt i nettleseren din.</p>
+      <div class="seo-grid">
+${setsHtml}
+      </div>
+      <div class="toolbar-row mt-md mb-0">
+        <a class="btn-primary" href="/?spor=${esc(spec.trackId)}">Åpne alle ${sets.length} sett for ${esc(spec.code)}</a>
+        <a class="btn-secondary" href="/?spor=tider">Øv på utvidede verbtider</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="grammarChecklistTitle">
+      <h2 id="grammarChecklistTitle">Kjernestoff og grammatikk du bør mestre til ${esc(spec.code)}</h2>
+      <ul>
+        ${spec.grammarChecklist.map((point) => `<li>${esc(point)}</li>`).join('\n        ')}
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Ofte stilte spørsmål om ${esc(spec.code)}</h2>
+      <div class="seo-faq-list">
+${faqHtml}
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="relatedLinksTitle">
+      <h2 id="relatedLinksTitle">Andre eksamensnivåer og ressurser</h2>
+      <div class="toolbar-row mb-0">
+        ${otherSubjects.map((o) => `<a class="btn-secondary" href="/${esc(o.slug)}">${esc(o.code)} (${esc(o.levelName)})</a>`).join('\n        ')}
+        <a class="btn-secondary" href="/?spor=10-trinn">10. trinn muntlig eksamen</a>
+        <a class="btn-secondary" href="/verbboyer">Spansk verbbøyer</a>
+      </div>
+    </section>`,
+  });
+}
+
+async function buildVerbboyerDataset(root) {
+  const raw = JSON.parse(await readFile(path.join(root, 'src', 'data', 'verbs.json'), 'utf8'));
+  const verbObjects = Object.values(raw.verbs || {});
+  const verbs = verbObjects.map((verb) => {
+    const tenses = {};
+    const searchTokens = new Set([
+      normalizeSearchToken(verb.infinitive),
+      normalizeSearchToken(verb.translation),
+      normalizeSearchToken(verb.participio),
+      normalizeSearchToken(verb.gerundio),
+    ]);
+
+    for (const tenseId of VERB_TENSE_ORDER) {
+      const forms = getVerbConjugationForms(verb, tenseId);
+      const pronouns = isImperativeTense(tenseId) ? IMPERATIVE_PRONOUNS : SUBJECT_PRONOUNS;
+      const rows = [];
+      for (let i = 0; i < pronouns.length; i += 1) {
+        const pronoun = pronouns[i];
+        const form = forms[i];
+        if (!pronoun || !form) continue;
+        let displayForm = form;
+        searchTokens.add(normalizeSearchToken(form));
+        if (tenseId === 'imperfectoSubjuntivo') {
+          const seVariant = deriveImperfectoSubjuntivoSeVariant(form);
+          if (seVariant && seVariant !== form) {
+            displayForm = `${form} / ${seVariant}`;
+            searchTokens.add(normalizeSearchToken(seVariant));
+          }
+        }
+        rows.push({ pronoun, form: displayForm });
+      }
+      tenses[tenseId] = rows;
+    }
+
+    return {
+      infinitive: verb.infinitive,
+      translation: verb.translation,
+      type: verb.type,
+      reflexive: Boolean(verb.reflexive),
+      participio: verb.participio,
+      gerundio: verb.gerundio,
+      tenses,
+      searchIndex: [...searchTokens].filter(Boolean).join(' '),
+    };
+  });
+
+  verbs.sort((a, b) => a.infinitive.localeCompare(b.infinitive, 'es'));
+
+  return {
+    totalVerbs: verbs.length,
+    tenseLabels: VERB_TENSE_LABELS,
+    verbs,
+  };
+}
+
+function buildVerbboyerHtml(dataset) {
+  const byInf = new Map(dataset.verbs.map((v) => [v.infinitive, v]));
+  const initialVerb = byInf.get('ser') || dataset.verbs[0];
+  const quickVerbs = QUICK_VERBS.map((inf) => byInf.get(inf)).filter(Boolean);
+  const topRefVerbs = TOP_REFERENCE_VERBS.map((inf) => byInf.get(inf)).filter(Boolean);
+
+  const initialCardsHtml = VERB_TENSE_ORDER.map((tenseId) => {
+    const rows = initialVerb.tenses[tenseId] || [];
+    const label = dataset.tenseLabels[tenseId] || tenseId;
+    const captionId = `verb-caption-${tenseId}`;
+    const bodyRows = rows
+      .map((r) => `              <tr><th scope="row" lang="es">${esc(r.pronoun)}</th><td lang="es">${esc(r.form)}</td></tr>`)
+      .join('\n');
+    return `        <article class="verb-tense-card">
+          <div class="verb-table-wrap" role="region" tabindex="0" aria-labelledby="${captionId}">
+            <table class="verb-table">
+              <caption id="${captionId}">${esc(label)}</caption>
+              <thead><tr><th scope="col">Person</th><th scope="col">Bøyning</th></tr></thead>
+              <tbody>
+${bodyRows}
+              </tbody>
+            </table>
+          </div>
+        </article>`;
+  }).join('\n');
+
+  const topTableRowsHtml = topRefVerbs
+    .map((v) => {
+      const pres = v.tenses.presente?.[0]?.form || '';
+      const pret = v.tenses.indefinido?.[0]?.form || '';
+      const imp = v.tenses.imperfecto?.[0]?.form || '';
+      const perf = v.tenses.perfecto?.[0]?.form || '';
+      return `            <tr>
+              <th scope="row" lang="es"><a href="/verbboyer?verb=${encodeURIComponent(v.infinitive)}">${esc(v.infinitive)}</a></th>
+              <td>${esc(v.translation)}</td>
+              <td lang="es">${esc(pres)}</td>
+              <td lang="es">${esc(pret)}</td>
+              <td lang="es">${esc(imp)}</td>
+              <td lang="es">${esc(perf)}</td>
+            </tr>`;
+    })
+    .join('\n');
+
+  const indexButtonsHtml = dataset.verbs
+    .map(
+      (v) => `        <button type="button" class="verb-index-btn" data-verb-pick="${esc(v.infinitive)}" aria-pressed="${v.infinitive === initialVerb.infinitive ? 'true' : 'false'}">
+          <strong lang="es">${esc(v.infinitive)}</strong>
+          <span>${esc(v.translation)}</span>
+          <small>${esc(v.type)}</small>
+        </button>`,
+    )
+    .join('\n');
+
+  const faqs = [
+    {
+      q: 'Hvilke tider trenger jeg på ungdomsskolen kontra VGS Spansk I, II og III?',
+      a: 'På ungdomsskolen (8.–10. trinn) holder det med presens, nær fremtid (ir a + infinitiv) og presens perfektum. På VGS I og II kommer gerundium, preteritum (indefinido), imperfektum og enkel kondisjonalis i tillegg. På VGS III (PSP5830) brukes også pluskvamperfektum, futurum, imperativ og konjunktiv (subjuntivo).',
+    },
+    {
+      q: 'Kan jeg søke på en allerede bøyd verbform som «fui», «hice» eller «tengo»?',
+      a: 'Ja. Søkefeltet finner både spansk infinitiv, norsk betydning og bøyde former fra alle 13 tider, uten at du trenger å skrive aksenttegn.',
+    },
+    {
+      q: 'Hvorfor vises to former i imperfektum konjunktiv (f.eks. fuera / fuese)?',
+      a: 'På spansk finnes både -ra- og -se-endelse i imperfecto de subjuntivo. Begge er helt korrekte i moderne spansk og godkjennes til eksamen.',
+    },
+    {
+      q: 'Hvordan kan jeg øve aktivt på verbbøying i tillegg til å slå opp?',
+      a: 'Gå direkte til Hurtigtrener for utvidede tider på Spanskeksamen.no (/?spor=tider) for VGS-tider, eller til ungdomsskoleappen på spansk123.no for 8.–10. trinn.',
+    },
+  ];
+
+  const description =
+    'Gratis norsk spansk verbbøyer uten reklame eller innlogging. Slå opp 78 viktige spanske verb i alle 13 tider (presens, preteritum, imperfektum, kondisjonalis, subjuntivo, imperativ) med norsk oversettelse.';
+
+  const jsonLd = buildFaqJsonLd(
+    '/verbboyer',
+    'Spansk verbbøyer',
+    {
+      '@type': 'WebApplication',
+      name: 'Spansk verbbøyer (78 verb i 13 tider)',
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web',
+      description,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' },
+    },
+    faqs,
+  );
+
+  return renderTrustPage({
+    title: 'Spansk verbbøyer: Bøy 78 spanske verb i alle 13 tider gratis',
+    description,
+    canonicalPath: '/verbboyer',
+    currentNav: 'verbboyer',
+    extraHeadHtml: jsonLd,
+    extraScriptsHtml: '  <script src="/verbboyer-data.js" defer></script>\n  <script src="/verbboyer.js" defer></script>',
+    bodyHtml: `    <header class="page-header">
+      <p class="eyebrow">Åpent oppslagsverk på norsk</p>
+      <h1>Spansk verbbøyer</h1>
+      <p class="lead">Slå opp <strong>${dataset.totalVerbs} sentrale spanske verb</strong> i alle 13 tider for ungdomsskolen, VGS Spansk I, II og III og privatister. Søk på spansk infinitiv, norsk betydning eller en bøyd form (for eksempel <span lang="es">fui</span>, <span lang="es">hice</span> eller <span lang="es">tengo</span>).</p>
+    </header>
+
+    <section class="card" aria-labelledby="verbControlsTitle">
+      <h2 id="verbControlsTitle" class="mt-0">Finn verb og velg nivå</h2>
+      <div class="verb-search-wrap">
+        <label class="field-label" for="verbSearchInput">Søk etter spansk verb, norsk betydning eller bøyd form
+          <input id="verbSearchInput" class="verb-search-input" type="search" autocomplete="off" placeholder="For eksempel ser, å gjøre, fui, tengo eller levantarse">
+        </label>
+        <p id="verbSearchStatus" class="status-note mb-0" role="status" aria-live="polite">Alle ${dataset.totalVerbs} spanske verb er tilgjengelige. Valgt verb: ${esc(initialVerb.infinitive)} (${esc(initialVerb.translation)}).</p>
+      </div>
+
+      <div id="verbLevelFilterRow" class="verb-filter-row" role="group" aria-label="Filtrer antall tider etter nivå">
+        <button type="button" class="verb-filter-btn" data-verb-level="alle" aria-pressed="true">Alle 13 tider (VGS III)</button>
+        <button type="button" class="verb-filter-btn" data-verb-level="vgs" aria-pressed="false">VGS I–II (7 kjernetider)</button>
+        <button type="button" class="verb-filter-btn" data-verb-level="ungdomsskole" aria-pressed="false">Ungdomsskole (3 kjernetider)</button>
+      </div>
+
+      <div id="verbQuickChips" class="verb-chip-row" role="group" aria-label="Vanlige spanske verb">
+        ${quickVerbs
+          .map(
+            (v) =>
+              `<button type="button" class="verb-chip-btn" data-verb-pick="${esc(v.infinitive)}" lang="es" aria-pressed="${v.infinitive === initialVerb.infinitive ? 'true' : 'false'}">${esc(v.infinitive)}</button>`,
+          )
+          .join('\n        ')}
+      </div>
+    </section>
+
+    <section class="card" id="verbDetailRoot" aria-live="polite">
+      <div class="verb-detail-head">
+        <span class="badge">${esc(initialVerb.type)}</span>
+        <h2 class="mt-xs mb-0" id="selectedVerbHeading"><span lang="es">${esc(initialVerb.infinitive)}</span> (${esc(initialVerb.translation)})</h2>
+        <p class="status-note mt-xs">Viser ${VERB_TENSE_ORDER.length} tider (Alle 13 tider (VGS III)). Partisipp: <strong lang="es">${esc(initialVerb.participio)}</strong>, gerundium: <strong lang="es">${esc(initialVerb.gerundio)}</strong>.</p>
+      </div>
+      <div class="verb-tense-grid">
+${initialCardsHtml}
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="topVerbsTitle">
+      <h2 id="topVerbsTitle">15 av de viktigste spanske verbene i én tabell</h2>
+      <p class="status-note">Klikk på et verb for å åpne alle 13 tider over. Tabellen kan skrolles med tastatur og tilpasser seg små skjermer.</p>
+      <div tabindex="0" role="region" aria-labelledby="topVerbsTableCaption" class="table-wrapper">
+        <table class="ref-verbs-table">
+          <caption id="topVerbsTableCaption">Hurtigoversikt over 15 høyfrekvente spanske verb (1. person entall yo)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Infinitiv</th>
+              <th scope="col">Norsk</th>
+              <th scope="col">Presens (yo)</th>
+              <th scope="col">Preteritum (yo)</th>
+              <th scope="col">Imperfektum (yo)</th>
+              <th scope="col">Perfektum (yo)</th>
+            </tr>
+          </thead>
+          <tbody>
+${topTableRowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="allVerbsIndexTitle">
+      <h2 id="allVerbsIndexTitle">Alle ${dataset.totalVerbs} spanske verb (A–Å)</h2>
+      <p class="status-note">Velg et verb fra listen under for å se hele bøyingstabellen.</p>
+      <div id="verbIndexGrid" class="verb-index-grid">
+${indexButtonsHtml}
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="verbFaqTitle">
+      <h2 id="verbFaqTitle">Ofte stilte spørsmål om spanske verb</h2>
+      <div class="seo-faq-list">
+        ${faqs
+          .map(
+            (item) => `<details class="seo-faq-item">
+          <summary>${esc(item.q)}</summary>
+          <p>${esc(item.a)}</p>
+        </details>`,
+          )
+          .join('\n        ')}
+      </div>
+      <div class="toolbar-row mt-md mb-0">
+        <a class="btn-primary" href="/?spor=tider">Øv på verbtider i Hurtigtreneren</a>
+        <a class="btn-secondary" href="/fsp6219">Spansk I (FSP6219)</a>
+        <a class="btn-secondary" href="/fsp6222">Spansk II (FSP6222)</a>
+        <a class="btn-secondary" href="/psp5830">Spansk III (PSP5830)</a>
+      </div>
+    </section>`,
+  });
 }
 
 function buildAboutHtml() {
@@ -247,9 +843,10 @@ const LLMS_TXT = `# Spanskeksamen.no (Eksamensverksted i spansk)
 
 - [Eksamensverkstedet (forside)](${EKSAMEN_CANONICAL_ORIGIN}/)
 - [10. trinn muntlig](${EKSAMEN_CANONICAL_ORIGIN}/?spor=10-trinn)
-- [VGS Spansk I](${EKSAMEN_CANONICAL_ORIGIN}/?spor=vgs-1)
-- [VGS Spansk II](${EKSAMEN_CANONICAL_ORIGIN}/?spor=vgs-2)
-- [VGS Spansk III](${EKSAMEN_CANONICAL_ORIGIN}/?spor=vgs-3)
+- [Spansk I eksamen (FSP6219)](${EKSAMEN_CANONICAL_ORIGIN}/fsp6219)
+- [Spansk II eksamen (FSP6222)](${EKSAMEN_CANONICAL_ORIGIN}/fsp6222)
+- [Spansk III eksamen (PSP5830)](${EKSAMEN_CANONICAL_ORIGIN}/psp5830)
+- [Spansk verbbøyer (78 verb, 13 tider)](${EKSAMEN_CANONICAL_ORIGIN}/verbboyer)
 - [Utvidede tider](${EKSAMEN_CANONICAL_ORIGIN}/?spor=tider)
 - [Om oss](${EKSAMEN_CANONICAL_ORIGIN}/about)
 - [Kontakt](${EKSAMEN_CANONICAL_ORIGIN}/contact)
@@ -267,6 +864,10 @@ const LLMS_TXT = `# Spanskeksamen.no (Eksamensverksted i spansk)
 function buildSitemapXml() {
   const urls = [
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${EKSAMEN_CANONICAL_ORIGIN}/fsp6219`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${EKSAMEN_CANONICAL_ORIGIN}/fsp6222`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${EKSAMEN_CANONICAL_ORIGIN}/psp5830`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${EKSAMEN_CANONICAL_ORIGIN}/verbboyer`, changefreq: 'weekly', priority: '0.9' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/about`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/contact`, changefreq: 'monthly', priority: '0.7' },
     { loc: `${EKSAMEN_CANONICAL_ORIGIN}/privacy`, changefreq: 'monthly', priority: '0.7' },
@@ -304,8 +905,10 @@ export async function buildEksamenSite({
     path.join(eksamenDir, 'eksamen.css'),
     path.join(eksamenDir, 'eksamen.js'),
     path.join(eksamenDir, 'exam-data.js'),
+    path.join(eksamenDir, 'verbboyer.js'),
     path.join(eksamenDir, 'pronunciation-recording.js'),
     path.join(eksamenDir, 'exam-audio-manifest.json'),
+    path.join(root, 'src', 'data', 'verbs.json'),
     audioDir,
     ogSource,
   ];
@@ -318,6 +921,7 @@ export async function buildEksamenSite({
     'eksamen.css',
     'eksamen.js',
     'exam-data.js',
+    'verbboyer.js',
     'pronunciation-recording.js',
     'exam-audio-manifest.json',
   ];
@@ -330,7 +934,11 @@ export async function buildEksamenSite({
     cp(ogSource, path.join(output, 'og-image.png')),
   ]);
 
-  const rawIndex = await readFile(path.join(eksamenDir, 'index.html'), 'utf8');
+  const [rawIndex, examData, verbDataset] = await Promise.all([
+    readFile(path.join(eksamenDir, 'index.html'), 'utf8'),
+    loadExamWorkshopData(eksamenDir),
+    buildVerbboyerDataset(root),
+  ]);
   const seoHeadBlock = `  <link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spanskeksamen.no">
@@ -356,6 +964,22 @@ ${buildHomeJsonLd()}
     .replace(
       '<a class="brand-wordmark" href="index.html" aria-current="page">Eksamensverksted i spansk</a>',
       '<a class="brand-wordmark" href="/" aria-current="page">Spanskeksamen.no</a>',
+    )
+    .replace(
+      `    <footer class="portal-footer no-print">
+      <a href="/about">Om oss</a> |
+      <a href="/contact">Kontakt</a> |
+      <a href="/privacy">Personvern</a>
+    </footer>`,
+      `    <footer class="portal-footer no-print">
+      <a href="/fsp6219">FSP6219 (Spansk I)</a> |
+      <a href="/fsp6222">FSP6222 (Spansk II)</a> |
+      <a href="/psp5830">PSP5830 (Spansk III)</a> |
+      <a href="/verbboyer">Spansk verbbøyer</a> |
+      <a href="/about">Om oss</a> |
+      <a href="/contact">Kontakt</a> |
+      <a href="/privacy">Personvern</a>
+    </footer>`,
     );
 
   if (!builtIndex.includes(`${EKSAMEN_CANONICAL_ORIGIN}/`) || !builtIndex.includes('application/ld+json')) {
@@ -366,13 +990,24 @@ ${buildHomeJsonLd()}
     mkdir(path.join(output, 'about'), { recursive: true }),
     mkdir(path.join(output, 'contact'), { recursive: true }),
     mkdir(path.join(output, 'privacy'), { recursive: true }),
+    mkdir(path.join(output, 'fsp6219'), { recursive: true }),
+    mkdir(path.join(output, 'fsp6222'), { recursive: true }),
+    mkdir(path.join(output, 'psp5830'), { recursive: true }),
+    mkdir(path.join(output, 'verbboyer'), { recursive: true }),
   ]);
+
+  const verbDataScript = `window.VERBBOYER_DATA = ${JSON.stringify(verbDataset)};\n`;
 
   await Promise.all([
     writeFile(path.join(output, 'index.html'), builtIndex, 'utf8'),
     writeFile(path.join(output, 'about', 'index.html'), buildAboutHtml(), 'utf8'),
     writeFile(path.join(output, 'contact', 'index.html'), buildContactHtml(), 'utf8'),
     writeFile(path.join(output, 'privacy', 'index.html'), buildPrivacyHtml(), 'utf8'),
+    ...VGS_SUBJECT_LANDINGS.map((spec) =>
+      writeFile(path.join(output, spec.slug, 'index.html'), buildSubjectLandingHtml(spec, examData), 'utf8'),
+    ),
+    writeFile(path.join(output, 'verbboyer', 'index.html'), buildVerbboyerHtml(verbDataset), 'utf8'),
+    writeFile(path.join(output, 'verbboyer-data.js'), verbDataScript, 'utf8'),
     writeFile(path.join(output, '404.html'), buildNotFoundHtml(), 'utf8'),
     writeFile(path.join(output, 'llms.txt'), LLMS_TXT, 'utf8'),
     writeFile(path.join(output, 'sitemap.xml'), buildSitemapXml(), 'utf8'),

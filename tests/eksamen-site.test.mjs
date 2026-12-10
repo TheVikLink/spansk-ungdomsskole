@@ -17,12 +17,18 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       'eksamen.css',
       'eksamen.js',
       'exam-data.js',
+      'verbboyer.js',
+      'verbboyer-data.js',
       'pronunciation-recording.js',
       'exam-audio-manifest.json',
       'og-image.png',
       'about/index.html',
       'contact/index.html',
       'privacy/index.html',
+      'fsp6219/index.html',
+      'fsp6222/index.html',
+      'psp5830/index.html',
+      'verbboyer/index.html',
       '404.html',
       'llms.txt',
       'sitemap.xml',
@@ -52,12 +58,71 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     assert.equal(app?.url, `${EKSAMEN_CANONICAL_ORIGIN}/`);
     assert.equal(app?.offers?.[0]?.price, '0');
 
-    // Verify all text/HTML trust & discovery files contain no middle dots and no Feide/ungdomsskole clutter
-    for (const rel of ['about/index.html', 'contact/index.html', 'privacy/index.html', '404.html', 'llms.txt', 'sitemap.xml', 'robots.txt']) {
+    // Verify all text/HTML trust, SEO landing & discovery files contain no middle dots, numeric grades, or Feide clutter
+    for (const rel of [
+      'about/index.html',
+      'contact/index.html',
+      'privacy/index.html',
+      'fsp6219/index.html',
+      'fsp6222/index.html',
+      'psp5830/index.html',
+      'verbboyer/index.html',
+      'verbboyer.js',
+      '404.html',
+      'llms.txt',
+      'sitemap.xml',
+      'robots.txt',
+    ]) {
       const content = await readFile(path.join(out, rel), 'utf8');
       assert.equal(content.includes('\u00b7'), false, `${rel} must not contain middle dot U+00B7`);
       assert.equal(content.includes('Skolepakke med Feide'), false, `${rel} must not mention Skolepakke med Feide`);
+      assert.equal(/karakterkompass/i.test(content), false, `${rel} must not contain Karakterkompass`);
+      assert.equal(/\bkarakter\s+[1-6]/i.test(content), false, `${rel} must not contain numeric grade labels`);
+      assert.equal(content.includes('speechSynthesis'), false, `${rel} must not contain speechSynthesis`);
     }
+
+    // Verify dedicated SEO landing pages (FSP6219, FSP6222, PSP5830, verbboyer) have canonical, JSON-LD, and strict level boundaries
+    for (const [slug, expectedCode, expectedSpor] of [
+      ['fsp6219', 'FSP6219', '/?spor=vgs-1'],
+      ['fsp6222', 'FSP6222', '/?spor=vgs-2'],
+      ['psp5830', 'PSP5830', '/?spor=vgs-3'],
+    ]) {
+      const html = await readFile(path.join(out, slug, 'index.html'), 'utf8');
+      assert.match(html, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/${slug}">`, 'u'));
+      assert.ok(html.includes(expectedCode), `expected ${expectedCode} in /${slug}`);
+      assert.ok(html.includes(expectedSpor), `expected deep link ${expectedSpor} in /${slug}`);
+      const pageLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
+      assert.ok(pageLdMatch, `expected JSON-LD in /${slug}`);
+      const pageLd = JSON.parse(pageLdMatch[1]);
+      assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'BreadcrumbList'));
+      assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'LearningResource'));
+      assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'FAQPage'));
+    }
+
+    // FSP6222 stays strictly on A2 (never lists subjuntivo / pluscuamperfecto drills)
+    const fsp6222Html = (await readFile(path.join(out, 'fsp6222', 'index.html'), 'utf8')).toLowerCase();
+    assert.equal(fsp6222Html.includes('subjuntivo'), false, '/fsp6222 must not mention subjuntivo');
+    assert.equal(fsp6222Html.includes('pluscuamperfecto'), false, '/fsp6222 must not mention pluscuamperfecto');
+    assert.equal(fsp6222Html.includes('pluskvamperfektum'), false, '/fsp6222 must not mention pluskvamperfektum');
+
+    // Verify open Spanish verb conjugator (/verbboyer) and its generated 78-verb x 13-tense dataset
+    const verbHtml = await readFile(path.join(out, 'verbboyer', 'index.html'), 'utf8');
+    assert.match(verbHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/verbboyer">`, 'u'));
+    assert.ok(verbHtml.includes('class="table-wrapper"'), 'expected responsive table-wrapper in /verbboyer');
+    assert.ok(verbHtml.includes('<script src="/verbboyer-data.js" defer></script>'));
+    assert.ok(verbHtml.includes('<script src="/verbboyer.js" defer></script>'));
+    const verbDataSource = await readFile(path.join(out, 'verbboyer-data.js'), 'utf8');
+    const verbSandbox = { window: {} };
+    vm.runInNewContext(verbDataSource, verbSandbox);
+    const verbData = verbSandbox.window.VERBBOYER_DATA;
+    assert.equal(verbData.totalVerbs, 78, 'expected all 78 verbs in verbboyer-data.js');
+    const serVerb = verbData.verbs.find((v) => v.infinitive === 'ser');
+    assert.ok(serVerb, 'expected ser in verbboyer-data.js');
+    assert.equal(Object.keys(serVerb.tenses).length, 13, 'expected all 13 tenses for ser');
+    assert.equal(serVerb.tenses.presente[0].form, 'soy');
+    assert.equal(serVerb.tenses.indefinido[0].form, 'fui');
+    assert.equal(serVerb.tenses.imperfectoSubjuntivo[0].form, 'fuera / fuese');
+    assert.ok(serVerb.searchIndex.includes('fui'), 'expected conjugated form fui in searchIndex');
 
     const privacyHtml = await readFile(path.join(out, 'privacy/index.html'), 'utf8');
     assert.match(privacyHtml, /https:\/\/www\.spanskeksamen\.no\//u);
@@ -66,6 +131,10 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     const sitemap = await readFile(path.join(out, 'sitemap.xml'), 'utf8');
     for (const expectedUrl of [
       `${EKSAMEN_CANONICAL_ORIGIN}/`,
+      `${EKSAMEN_CANONICAL_ORIGIN}/fsp6219`,
+      `${EKSAMEN_CANONICAL_ORIGIN}/fsp6222`,
+      `${EKSAMEN_CANONICAL_ORIGIN}/psp5830`,
+      `${EKSAMEN_CANONICAL_ORIGIN}/verbboyer`,
       `${EKSAMEN_CANONICAL_ORIGIN}/about`,
       `${EKSAMEN_CANONICAL_ORIGIN}/contact`,
       `${EKSAMEN_CANONICAL_ORIGIN}/privacy`,
@@ -105,6 +174,10 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     const csp = htmlHeaderBlock?.headers?.find((h) => h.key === 'Content-Security-Policy')?.value || '';
     assert.match(csp, /script-src 'self'/u);
     assert.match(csp, /media-src 'self' blob:/u);
+    for (const seoRoute of ['/fsp6219', '/fsp6222', '/psp5830', '/verbboyer']) {
+      const routeHeader = vercelConfig.headers.find((h) => h.source === seoRoute);
+      assert.ok(routeHeader, `expected CSP header block for ${seoRoute} in eksamen-site/vercel.json`);
+    }
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }

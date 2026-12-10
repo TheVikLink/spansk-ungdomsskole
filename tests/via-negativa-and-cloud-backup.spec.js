@@ -1,7 +1,11 @@
 import { test, expect } from '@playwright/test';
 import express from 'express';
 import { createServer } from 'node:http';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import { attachLocalStaticAssets } from '../server/local-static-assets.js';
+import { buildEksamenSite } from '../scripts/build-eksamen-site.mjs';
 
 async function startStaticServer() {
   const app = express();
@@ -11,7 +15,10 @@ async function startStaticServer() {
   const { port } = server.address();
   return {
     url: `http://127.0.0.1:${port}`,
-    close: () => new Promise((resolve) => server.close(resolve)),
+    close: () => new Promise((resolve) => {
+      server.closeAllConnections?.();
+      server.close(resolve);
+    }),
   };
 }
 
@@ -544,5 +551,89 @@ test('SM-2 vacation backlog protection paces large post-holiday queues gently wi
     expect(await page.evaluate(() => sessionCards.length)).toBe(30);
   } finally {
     await server.close();
+  }
+});
+
+test('open SEO landing pages (FSP6219, FSP6222, PSP5830) and interactive 78-verb conjugator work under strict CSP at 1280px and 390px', async ({ page }) => {
+  const tempDist = await mkdtemp(path.join(os.tmpdir(), 'spanskeksamen-seo-pw-'));
+  await buildEksamenSite({ outputDir: tempDist });
+
+  const strictCsp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
+  const app = express();
+  app.use((_req, res, next) => {
+    res.setHeader('Content-Security-Policy', strictCsp);
+    next();
+  });
+  app.use(express.static(tempDist, { extensions: ['html'] }));
+  const server = createServer(app);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const baseUrl = `http://127.0.0.1:${port}`;
+
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on('pageerror', (err) => pageErrors.push(err.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+
+  try {
+    for (const viewport of [
+      { width: 1280, height: 850 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+
+      for (const [slug, headingRe, setCount] of [
+        ['fsp6219', /FSP6219/, 3],
+        ['fsp6222', /FSP6222/, 3],
+        ['psp5830', /PSP5830/, 5],
+      ]) {
+        await page.goto(`${baseUrl}/${slug}`);
+        await expect(page.getByRole('heading', { level: 1 })).toContainText(headingRe);
+        await expect(page.locator('.seo-set-card')).toHaveCount(setCount);
+        await page.locator('.seo-faq-item > summary').first().click();
+        await expect(page.locator('.seo-faq-item > p').first()).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+      }
+
+      // Open interactive Spanish verb conjugator (/verbboyer)
+      await page.goto(`${baseUrl}/verbboyer`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Spansk verbbøyer');
+      await expect(page.locator('#selectedVerbHeading')).toContainText(/ser \(å være/);
+      await expect(page.locator('.verb-tense-card')).toHaveCount(13);
+      await expect(page.locator('.ref-verbs-table tbody tr')).toHaveCount(15);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+
+      // Search by conjugated irregular form "fui" -> matches ir and ser
+      await page.locator('#verbSearchInput').fill('fui');
+      await expect(page.locator('#verbIndexGrid .verb-index-btn')).toHaveCount(2);
+
+      // Search by "hice" -> auto-selects hacer (å gjøre)
+      await page.locator('#verbSearchInput').fill('hice');
+      await expect(page.locator('#selectedVerbHeading')).toContainText(/hacer \(å gjøre/);
+      await expect(page.locator('#verbDetailRoot')).toContainText('hice');
+
+      // Level filters trim visible tenses cleanly (Ungdomsskole = 3, VGS I-II = 7)
+      await page.locator('[data-verb-level="ungdomsskole"]').click();
+      await expect(page.locator('.verb-tense-card')).toHaveCount(3);
+      await page.locator('[data-verb-level="vgs"]').click();
+      await expect(page.locator('.verb-tense-card')).toHaveCount(7);
+
+      // Direct deep link ?verb=levantarse&niva=ungdomsskole renders reflexive forms cleanly
+      await page.goto(`${baseUrl}/verbboyer?verb=levantarse&niva=ungdomsskole`);
+      await expect(page.locator('#selectedVerbHeading')).toContainText('levantarse');
+      await expect(page.locator('.verb-tense-card')).toHaveCount(3);
+      await expect(page.locator('#verbDetailRoot')).toContainText('me levanto');
+      await expect(page.locator('#verbDetailRoot')).toContainText('me he levantado');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
+    }
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  } finally {
+    server.closeAllConnections?.();
+    await new Promise((resolve) => server.close(resolve));
+    await rm(tempDist, { recursive: true, force: true });
   }
 });

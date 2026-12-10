@@ -129,6 +129,13 @@ export function createPublicApp() {
     return res.redirect(301, `https://www.spanskeksamen.no/${suffix}`);
   });
 
+  for (const slug of ['fsp6219', 'fsp6222', 'psp5830', 'verbboyer']) {
+    app.get([`/${slug}`, `/${slug}/`, `/${slug}.html`], (_req, res) => {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.redirect(301, `https://www.spanskeksamen.no/${slug}`);
+    });
+  }
+
   app.get('/besoksstatistikk.html', (_req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     res.setHeader('X-Content-Type-Options', 'nosniff');
