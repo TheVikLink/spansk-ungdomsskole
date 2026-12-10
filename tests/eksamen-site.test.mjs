@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { access, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -14,13 +14,6 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
 
     const requiredRelativePaths = [
       'index.html',
-      'eksamen.css',
-      'eksamen.js',
-      'eksamen-analytics.js',
-      'exam-data.js',
-      'verbboyer.js',
-      'verbboyer-data.js',
-      'pronunciation-recording.js',
       'exam-audio-manifest.json',
       'og-image.png',
       'about/index.html',
@@ -38,6 +31,25 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     for (const rel of requiredRelativePaths) {
       await access(path.join(out, rel), constants.R_OK);
     }
+    const assetFiles = await readdir(path.join(out, 'assets'));
+    const findAsset = (prefix, ext) => {
+      const re = new RegExp(`^${prefix}\\.[0-9a-f]{8}\\.${ext}$`, 'u');
+      const match = assetFiles.find((name) => re.test(name));
+      assert.ok(match, `expected content-hashed asset matching ${re} in assets/, got ${assetFiles.join(', ')}`);
+      return match;
+    };
+    const cssAsset = findAsset('eksamen', 'css');
+    const eksamenJsAsset = findAsset('eksamen', 'js');
+    const analyticsJsAsset = findAsset('eksamen-analytics', 'js');
+    const recordingJsAsset = findAsset('pronunciation-recording', 'js');
+    const examBootJsAsset = findAsset('exam-boot', 'js');
+    const verbboyerJsAsset = findAsset('verbboyer', 'js');
+    const verbboyerDataJsAsset = findAsset('verbboyer-data', 'js');
+    const vgs1ChunkAsset = findAsset('track-vgs-1', 'json');
+    const vgs2ChunkAsset = findAsset('track-vgs-2', 'json');
+    const vgs3ChunkAsset = findAsset('track-vgs-3', 'json');
+    const tiderChunkAsset = findAsset('track-tider', 'json');
+
     const [stagedOg, sourceEksamenOg] = await Promise.all([
       readFile(path.join(out, 'og-image.png')),
       readFile(path.resolve('images/og-eksamen.png')),
@@ -48,7 +60,11 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     assert.match(indexHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/">`, 'u'));
     assert.match(indexHtml, /href="\/" aria-current="page">Spanskeksamen\.no<\/a>/u);
     assert.match(indexHtml, /href="https:\/\/www\.spansk123\.no\/laerer\/"/u);
-    assert.match(indexHtml, /<script defer src="\/eksamen-analytics\.js" referrerpolicy="no-referrer"><\/script>/u);
+    assert.ok(indexHtml.includes(`<link rel="stylesheet" href="/assets/${cssAsset}">`), 'expected hashed stylesheet in index.html');
+    assert.ok(indexHtml.includes(`<script src="/assets/${examBootJsAsset}" defer></script>`), 'expected hashed exam-boot script in index.html');
+    assert.ok(indexHtml.includes(`<script src="/assets/${recordingJsAsset}" defer></script>`), 'expected hashed recording script in index.html');
+    assert.ok(indexHtml.includes(`<script src="/assets/${eksamenJsAsset}" defer></script>`), 'expected hashed eksamen script in index.html');
+    assert.ok(indexHtml.includes(`<script defer src="/assets/${analyticsJsAsset}" referrerpolicy="no-referrer"></script>`), 'expected hashed analytics script in index.html');
     assert.equal(indexHtml.includes('Skolepakke med Feide'), false);
     assert.equal(indexHtml.includes('\u00b7'), false);
 
@@ -70,7 +86,7 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       'fsp6222/index.html',
       'psp5830/index.html',
       'verbboyer/index.html',
-      'verbboyer.js',
+      `assets/${verbboyerJsAsset}`,
       '404.html',
       'llms.txt',
       'sitemap.xml',
@@ -125,12 +141,12 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.ok(titleMatch && titleMatch[1].length <= 65, `expected <= 65 char title on ${rel}, got ${titleMatch?.[1]?.length}`);
       assert.ok(descMatch && descMatch[1].length >= 100 && descMatch[1].length <= 165, `expected 100..165 char description on ${rel}, got ${descMatch?.[1]?.length}`);
       assert.match(html, new RegExp(`<meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image\\.png">`, 'u'));
-      assert.match(html, /<script defer src="\/eksamen-analytics\.js" referrerpolicy="no-referrer"><\/script>/u, `expected analytics loader on ${rel}`);
+      assert.ok(html.includes(`<script defer src="/assets/${analyticsJsAsset}" referrerpolicy="no-referrer"></script>`), `expected hashed analytics loader on ${rel}`);
     }
     const notFoundHtml = await readFile(path.join(out, '404.html'), 'utf8');
     assert.match(notFoundHtml, /<meta name="robots" content="noindex,follow">/u);
     assert.equal(notFoundHtml.includes('<link rel="canonical"'), false, '404.html must not emit a self-canonical tag');
-    assert.equal(notFoundHtml.includes('/eksamen-analytics.js'), false, '404.html must not load analytics');
+    assert.equal(notFoundHtml.includes(analyticsJsAsset), false, '404.html must not load analytics');
 
     // FSP6222 stays strictly on A2 (never lists subjuntivo / pluscuamperfecto drills)
     const fsp6222Html = (await readFile(path.join(out, 'fsp6222', 'index.html'), 'utf8')).toLowerCase();
@@ -142,9 +158,9 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     const verbHtml = await readFile(path.join(out, 'verbboyer', 'index.html'), 'utf8');
     assert.match(verbHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/verbboyer">`, 'u'));
     assert.ok(verbHtml.includes('class="table-wrapper"'), 'expected responsive table-wrapper in /verbboyer');
-    assert.ok(verbHtml.includes('<script src="/verbboyer-data.js" defer></script>'));
-    assert.ok(verbHtml.includes('<script src="/verbboyer.js" defer></script>'));
-    const verbDataSource = await readFile(path.join(out, 'verbboyer-data.js'), 'utf8');
+    assert.ok(verbHtml.includes(`<script src="/assets/${verbboyerDataJsAsset}" defer></script>`));
+    assert.ok(verbHtml.includes(`<script src="/assets/${verbboyerJsAsset}" defer></script>`));
+    const verbDataSource = await readFile(path.join(out, 'assets', verbboyerDataJsAsset), 'utf8');
     const verbSandbox = { window: {} };
     vm.runInNewContext(verbDataSource, verbSandbox);
     const verbData = verbSandbox.window.VERBBOYER_DATA;
@@ -178,21 +194,46 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.ok(sitemap.includes(`<loc>${expectedUrl}</loc>`), `expected ${expectedUrl} in spanskeksamen.no sitemap.xml`);
     }
 
-    // Verify every single audioSrc in exam-data.js resolves from root / to an existing file in dist/
-    const examDataSource = await readFile(path.join(out, 'exam-data.js'), 'utf8');
+    // Verify split exam-boot + per-track JSON chunks stay lean and every audioSrc resolves to an existing file in dist/
+    const examBootSource = await readFile(path.join(out, 'assets', examBootJsAsset), 'utf8');
+    assert.ok(Buffer.byteLength(examBootSource, 'utf8') < 50 * 1024, `expected compact exam-boot (< 50 KB), got ${Buffer.byteLength(examBootSource, 'utf8')} B`);
     const sandbox = {};
     sandbox.window = sandbox;
     sandbox.globalThis = sandbox;
-    vm.runInNewContext(examDataSource, sandbox);
-    const examData = sandbox.EXAM_WORKSHOP_DATA;
-    assert.ok(examData?.tracks, 'expected EXAM_WORKSHOP_DATA.tracks');
+    vm.runInNewContext(examBootSource, sandbox);
+    const bootData = sandbox.EXAM_WORKSHOP_DATA;
+    const chunks = sandbox.EXAM_WORKSHOP_CHUNKS;
+    assert.ok(bootData?.tracks?.['10-trinn'], 'expected 10-trinn in EXAM_WORKSHOP_DATA boot payload');
+    assert.equal(bootData.tracks['vgs-1'], undefined, 'vgs-1 must be split out of initial boot payload');
+    assert.equal(bootData.tracks['vgs-2'], undefined, 'vgs-2 must be split out of initial boot payload');
+    assert.equal(bootData.tracks['vgs-3'], undefined, 'vgs-3 must be split out of initial boot payload');
+    assert.equal(chunks['vgs-1'], `/assets/${vgs1ChunkAsset}`);
+    assert.equal(chunks['vgs-2'], `/assets/${vgs2ChunkAsset}`);
+    assert.equal(chunks['vgs-3'], `/assets/${vgs3ChunkAsset}`);
+    assert.equal(chunks.tider, `/assets/${tiderChunkAsset}`);
+
+    const [vgs1Data, vgs2Data, vgs3Data, tiderData] = await Promise.all([
+      readFile(path.join(out, 'assets', vgs1ChunkAsset), 'utf8').then(JSON.parse),
+      readFile(path.join(out, 'assets', vgs2ChunkAsset), 'utf8').then(JSON.parse),
+      readFile(path.join(out, 'assets', vgs3ChunkAsset), 'utf8').then(JSON.parse),
+      readFile(path.join(out, 'assets', tiderChunkAsset), 'utf8').then(JSON.parse),
+    ]);
+    assert.equal(vgs1Data.sets.length, 6);
+    assert.equal(vgs2Data.sets.length, 6);
+    assert.equal(vgs3Data.sets.length, 5);
+    assert.ok(tiderData.categories.length >= 3);
+
     const audioPaths = [];
     const walk = (node) => {
       if (!node || typeof node !== 'object') return;
       if (typeof node.audioSrc === 'string') audioPaths.push(node.audioSrc);
       for (const value of Object.values(node)) walk(value);
     };
-    walk(examData);
+    walk(bootData);
+    walk(vgs1Data);
+    walk(vgs2Data);
+    walk(vgs3Data);
+    walk(tiderData);
     assert.ok(audioPaths.length >= 30, `expected >= 30 exam audio paths, got ${audioPaths.length}`);
     for (const relSrc of audioPaths) {
       const resolvedUrl = new URL(relSrc, `${EKSAMEN_CANONICAL_ORIGIN}/`);
@@ -200,7 +241,7 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       await access(fileOnDisk, constants.R_OK);
     }
 
-    // Verify eksamen-site/vercel.json is valid and sets strict CSP + cleanUrls
+    // Verify eksamen-site/vercel.json is valid and sets strict CSP + cleanUrls + immutable asset caching
     const vercelConfig = JSON.parse(await readFile(path.resolve('eksamen-site/vercel.json'), 'utf8'));
     assert.equal(vercelConfig.cleanUrls, true);
     assert.equal(vercelConfig.outputDirectory, 'dist');
@@ -216,8 +257,12 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       const routeCsp = routeHeader.headers.find((h) => h.key === 'Content-Security-Policy')?.value || '';
       assert.match(routeCsp, /connect-src 'self'/u, `expected connect-src 'self' on ${htmlRoute}`);
     }
-    const analyticsAssetHeader = vercelConfig.headers.find((h) => h.source === '/eksamen-analytics.js');
-    assert.ok(analyticsAssetHeader, 'expected Cache-Control header block for /eksamen-analytics.js');
+    const immutableAssetsHeader = vercelConfig.headers.find((h) => h.source === '/assets/:path*');
+    assert.ok(immutableAssetsHeader, 'expected immutable Cache-Control header block for /assets/:path*');
+    assert.match(
+      immutableAssetsHeader.headers.find((h) => h.key === 'Cache-Control')?.value || '',
+      /max-age=31536000,\s*immutable/u,
+    );
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }

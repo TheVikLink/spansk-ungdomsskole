@@ -2,6 +2,7 @@
   'use strict';
 
   const DATA = window.EXAM_WORKSHOP_DATA;
+  const CHUNKS = window.EXAM_WORKSHOP_CHUNKS || null;
   const STORAGE_KEY = 'spansk123_exam_drafts_v1';
   const root = document.getElementById('workshopRoot');
   const trackTabs = [...document.querySelectorAll('.track-tab[data-track]')];
@@ -132,17 +133,82 @@
 
   if (!DATA || !root) return;
 
+  const TRACK_LABELS = {
+    '10-trinn': '10. trinn (muntlig)',
+    'vgs-1': 'VGS Spansk I',
+    'vgs-2': 'VGS Spansk II',
+    'vgs-3': 'VGS Spansk III',
+    tider: 'Utvidede tider',
+  };
+  const trackLoadPromises = new Map();
+  const trackLoadErrors = new Map();
+
   let activeTrack = resolveInitialTrack();
-  let selectedTaskId = DATA.tracks['10-trinn'].tasks[0].id;
+  let selectedTaskId = DATA.tracks?.['10-trinn']?.tasks?.[0]?.id || '';
   let tenTrinnStep = 'oppgave';
   let selectedVgsSetByTrack = {
-    'vgs-1': DATA.tracks['vgs-1'].sets[0].id,
-    'vgs-2': DATA.tracks['vgs-2'].sets[0].id,
-    'vgs-3': DATA.tracks['vgs-3'].sets[0].id,
+    'vgs-1': DATA.tracks?.['vgs-1']?.sets?.[0]?.id || '',
+    'vgs-2': DATA.tracks?.['vgs-2']?.sets?.[0]?.id || '',
+    'vgs-3': DATA.tracks?.['vgs-3']?.sets?.[0]?.id || '',
   };
   const selectedWritingGenreBySet = {};
-  let selectedTenseCategoryId = DATA.tenseTrainer.categories[0].id;
+  let selectedTenseCategoryId = DATA.tenseTrainer?.categories?.[0]?.id || '';
   let activeTextarea = null;
+
+  function isTrackLoaded(trackId) {
+    if (trackId === 'tider') {
+      return Boolean(DATA.tenseTrainer && Array.isArray(DATA.tenseTrainer.categories));
+    }
+    return Boolean(DATA.tracks && DATA.tracks[trackId]);
+  }
+
+  function ensureTrackLoaded(trackId, { forceRetry = false } = {}) {
+    if (isTrackLoaded(trackId)) return Promise.resolve(true);
+    const chunkUrl = CHUNKS && CHUNKS[trackId];
+    if (!chunkUrl || typeof fetch !== 'function') return Promise.resolve(false);
+    if (forceRetry) trackLoadErrors.delete(trackId);
+    if (trackLoadPromises.has(trackId)) return trackLoadPromises.get(trackId);
+
+    const request = fetch(chunkUrl, { credentials: 'same-origin' })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((payload) => {
+        if (trackId === 'tider') {
+          DATA.tenseTrainer = payload;
+          if (!selectedTenseCategoryId) {
+            selectedTenseCategoryId = payload?.categories?.[0]?.id || '';
+          }
+        } else {
+          if (!DATA.tracks) DATA.tracks = {};
+          DATA.tracks[trackId] = payload;
+          if (trackId === '10-trinn') {
+            if (!selectedTaskId) selectedTaskId = payload?.tasks?.[0]?.id || '';
+          } else if (!selectedVgsSetByTrack[trackId]) {
+            selectedVgsSetByTrack[trackId] = payload?.sets?.[0]?.id || '';
+          }
+        }
+        trackLoadErrors.delete(trackId);
+        trackLoadPromises.delete(trackId);
+        if (activeTrack === trackId) render();
+        return true;
+      })
+      .catch(() => {
+        trackLoadPromises.delete(trackId);
+        trackLoadErrors.set(trackId, true);
+        if (activeTrack === trackId) render();
+        return false;
+      });
+
+    trackLoadPromises.set(trackId, request);
+    return request;
+  }
+
+  function prefetchTrack(trackId) {
+    if (!trackId || isTrackLoaded(trackId) || trackLoadPromises.has(trackId) || trackLoadErrors.has(trackId)) return;
+    ensureTrackLoaded(trackId);
+  }
 
   let timerState = {
     presetSeconds: 180,
@@ -2358,10 +2424,50 @@
     return container;
   }
 
+  function renderTrackLoadingState(trackId) {
+    const label = TRACK_LABELS[trackId] || 'eksamenssporet';
+    if (trackLoadErrors.has(trackId)) {
+      return el(
+        'section',
+        { className: 'card', role: 'alert' },
+        el('h2', { className: 'mt-0', textContent: `Kunne ikke laste ${label}` }),
+        el('p', {
+          className: 'lead',
+          textContent: 'Sjekk internettforbindelsen og prøv igjen. Kladdene dine i nettleseren er fortsatt trygt lagret.',
+        }),
+        el(
+          'div',
+          { className: 'toolbar-row mb-0' },
+          el('button', {
+            type: 'button',
+            className: 'btn-primary',
+            textContent: 'Prøv igjen',
+            onClick: () => {
+              ensureTrackLoaded(trackId, { forceRetry: true });
+              render();
+            },
+          }),
+        ),
+      );
+    }
+    return el(
+      'section',
+      { className: 'card', role: 'status', 'aria-live': 'polite' },
+      el('p', { className: 'mb-0', textContent: `Laster ${label}...` }),
+    );
+  }
+
   function render() {
     updateTrackTabs();
     activeTextarea = null;
     audioPlayback.listeners.clear();
+    if (!isTrackLoaded(activeTrack)) {
+      root.replaceChildren(renderTrackLoadingState(activeTrack));
+      if (!trackLoadErrors.has(activeTrack)) {
+        ensureTrackLoaded(activeTrack);
+      }
+      return;
+    }
     if (activeTrack === '10-trinn') {
       root.replaceChildren(renderTenTrinnTrack());
     } else if (activeTrack === 'vgs-1' || activeTrack === 'vgs-2' || activeTrack === 'vgs-3') {
@@ -2382,6 +2488,8 @@
 
   for (const tab of trackTabs) {
     tab.addEventListener('click', () => switchTrack(tab.dataset.track));
+    tab.addEventListener('pointerenter', () => prefetchTrack(tab.dataset.track));
+    tab.addEventListener('focus', () => prefetchTrack(tab.dataset.track));
   }
 
   render();

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import path from 'node:path';
@@ -120,9 +121,61 @@ function buildHomeJsonLd() {
   }, null, 2);
 }
 
-function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHtml, extraHeadHtml = '', extraScriptsHtml = '', robots = '' }) {
+function contentHash(content) {
+  return createHash('sha256').update(content).digest('hex').slice(0, 8);
+}
+
+function minifyCss(css) {
+  let out = '';
+  let quote = '';
+  let i = 0;
+  while (i < css.length) {
+    const ch = css[i];
+    if (quote) {
+      out += ch;
+      if (ch === '\\' && i + 1 < css.length) {
+        out += css[i + 1];
+        i += 2;
+        continue;
+      }
+      if (ch === quote) quote = '';
+      i += 1;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      out += ch;
+      i += 1;
+      continue;
+    }
+    if (ch === '/' && css[i + 1] === '*') {
+      const end = css.indexOf('*/', i + 2);
+      if (end === -1) break;
+      i = end + 2;
+      continue;
+    }
+    out += ch;
+    i += 1;
+  }
+
+  let openBraces = 0;
+  for (const ch of out) {
+    if (ch === '{') openBraces += 1;
+    else if (ch === '}') openBraces -= 1;
+    if (openBraces < 0) throw new Error('Unbalanced closing brace in eksamen.css');
+  }
+  if (openBraces !== 0) throw new Error(`Unbalanced braces in eksamen.css (${openBraces} unclosed)`);
+
+  return `${out
+    .replace(/\s+/gu, ' ')
+    .replace(/\s*([{};,])\s*/gu, '$1')
+    .replace(/;\}/gu, '}')
+    .trim()}\n`;
+}
+
+function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHtml, extraHeadHtml = '', extraScriptsHtml = '', robots = '', assets }) {
   const canonicalUrl = canonicalPath ? `${EKSAMEN_CANONICAL_ORIGIN}${canonicalPath}` : '';
-  const analyticsScriptHtml = canonicalPath ? '  <script defer src="/eksamen-analytics.js" referrerpolicy="no-referrer"></script>' : '';
+  const analyticsScriptHtml = canonicalPath ? `  <script defer src="${assets.analyticsJs}" referrerpolicy="no-referrer"></script>` : '';
   const allScriptsHtml = [extraScriptsHtml, analyticsScriptHtml].filter(Boolean).join('\n');
   const navLink = (href, label, key) => `<a href="${href}"${currentNav === key ? ' aria-current="page"' : ''}>${label}</a>`;
   const canonicalTag = canonicalUrl ? `\n  <link rel="canonical" href="${canonicalUrl}">` : '';
@@ -146,7 +199,7 @@ function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHt
   <meta name="twitter:card" content="summary_large_image">
   ${FAVICON_LINK}
   <title>${esc(title)} | Spanskeksamen.no</title>
-${extraHeadHtml ? `${extraHeadHtml}\n` : ''}  <link rel="stylesheet" href="/eksamen.css">
+${extraHeadHtml ? `${extraHeadHtml}\n` : ''}  <link rel="stylesheet" href="${assets.css}">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Hopp til hovedinnhold</a>
@@ -353,7 +406,7 @@ function loadExamWorkshopData(eksamenDir) {
   });
 }
 
-function buildSubjectLandingHtml(spec, examData) {
+function buildSubjectLandingHtml(spec, examData, assets) {
   const track = examData?.tracks?.[spec.trackId];
   const sets = track?.sets || [];
   const otherSubjects = VGS_SUBJECT_LANDINGS.filter((item) => item.slug !== spec.slug);
@@ -411,6 +464,7 @@ function buildSubjectLandingHtml(spec, examData) {
     canonicalPath: `/${spec.slug}`,
     currentNav: spec.navKey,
     extraHeadHtml: jsonLd,
+    assets,
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">Fagkode ${esc(spec.code)} (LK20)</p>
       <h1>${esc(spec.levelName)}: Eksamenstrening for ${esc(spec.code)}</h1>
@@ -520,7 +574,7 @@ async function buildVerbboyerDataset(root) {
   };
 }
 
-function buildVerbboyerHtml(dataset) {
+function buildVerbboyerHtml(dataset, assets) {
   const byInf = new Map(dataset.verbs.map((v) => [v.infinitive, v]));
   const initialVerb = byInf.get('ser') || dataset.verbs[0];
   const quickVerbs = QUICK_VERBS.map((inf) => byInf.get(inf)).filter(Boolean);
@@ -615,7 +669,8 @@ ${bodyRows}
     canonicalPath: '/verbboyer',
     currentNav: 'verbboyer',
     extraHeadHtml: jsonLd,
-    extraScriptsHtml: '  <script src="/verbboyer-data.js" defer></script>\n  <script src="/verbboyer.js" defer></script>',
+    extraScriptsHtml: `  <script src="${assets.verbboyerDataJs}" defer></script>\n  <script src="${assets.verbboyerJs}" defer></script>`,
+    assets,
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">Åpent oppslagsverk på norsk</p>
       <h1>Spansk verbbøyer</h1>
@@ -711,12 +766,13 @@ ${indexButtonsHtml}
   });
 }
 
-function buildAboutHtml() {
+function buildAboutHtml(assets) {
   return renderTrustPage({
     title: 'Om oss',
     description: 'Om Spanskeksamen.no og Oversikt AS (org.nr. 930 687 758): gratis, reklamefri eksamenstrening i spansk for 10. trinn, VGS I–III og privatister.',
     canonicalPath: '/about',
     currentNav: 'about',
+    assets,
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">Om tjenesten</p>
       <h1>Om Spanskeksamen.no og Oversikt AS</h1>
@@ -743,7 +799,7 @@ function buildAboutHtml() {
   });
 }
 
-function buildContactHtml() {
+function buildContactHtml(assets) {
   const subject = encodeURIComponent('Spørsmål eller tilbakemelding: Spanskeksamen.no');
   const body = encodeURIComponent('Hei Ole Henrik,\n\nJeg tar kontakt om Spanskeksamen.no.\n\nTrinn eller nivå (10. trinn, VGS I, II, III eller privatist):\nTilbakemelding eller spørsmål:');
   return renderTrustPage({
@@ -751,6 +807,7 @@ function buildContactHtml() {
     description: 'Kontakt Spanskeksamen.no (Oversikt AS) på ole@spansk123.no for tilbakemeldinger, forslag til eksamenssett eller spørsmål fra lærere og elever.',
     canonicalPath: '/contact',
     currentNav: 'contact',
+    assets,
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">Kontakt</p>
       <h1>Kontakt Spanskeksamen.no</h1>
@@ -771,12 +828,13 @@ function buildContactHtml() {
   });
 }
 
-function buildPrivacyHtml() {
+function buildPrivacyHtml(assets) {
   return renderTrustPage({
     title: 'Personvern',
     description: 'Personvern på Spanskeksamen.no (Oversikt AS): ingen innlogging, ingen cookies, null elevdata på server og kun aggregert, cookiefri besøksstatistikk.',
     canonicalPath: '/privacy',
     currentNav: 'privacy',
+    assets,
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">Personvern og dataminimering</p>
       <h1>Personvern på Spanskeksamen.no</h1>
@@ -809,13 +867,14 @@ function buildPrivacyHtml() {
   });
 }
 
-function buildNotFoundHtml() {
+function buildNotFoundHtml(assets) {
   return renderTrustPage({
     title: 'Fant ikke siden',
     description: 'Siden ble ikke funnet på Spanskeksamen.no.',
     canonicalPath: '',
     robots: 'noindex,follow',
     currentNav: '',
+    assets,
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">404</p>
       <h1>Fant ikke siden</h1>
@@ -926,19 +985,66 @@ export async function buildEksamenSite({
   await Promise.all(requiredFiles.map((file) => access(file, constants.R_OK)));
 
   await rm(output, { recursive: true, force: true });
-  await mkdir(output, { recursive: true });
+  await mkdir(path.join(output, 'assets'), { recursive: true });
 
-  const staticFiles = [
-    'eksamen.css',
-    'eksamen.js',
-    'eksamen-analytics.js',
-    'exam-data.js',
-    'verbboyer.js',
-    'pronunciation-recording.js',
-    'exam-audio-manifest.json',
-  ];
+  const [
+    rawIndex,
+    rawCss,
+    rawEksamenJs,
+    rawAnalyticsJs,
+    rawVerbboyerJs,
+    rawRecordingJs,
+    examData,
+    verbDataset,
+  ] = await Promise.all([
+    readFile(path.join(eksamenDir, 'index.html'), 'utf8'),
+    readFile(path.join(eksamenDir, 'eksamen.css'), 'utf8'),
+    readFile(path.join(eksamenDir, 'eksamen.js'), 'utf8'),
+    readFile(path.join(eksamenDir, 'eksamen-analytics.js'), 'utf8'),
+    readFile(path.join(eksamenDir, 'verbboyer.js'), 'utf8'),
+    readFile(path.join(eksamenDir, 'pronunciation-recording.js'), 'utf8'),
+    loadExamWorkshopData(eksamenDir),
+    buildVerbboyerDataset(root),
+  ]);
+
+  const assetWrites = [];
+  const stageAsset = (baseName, ext, content) => {
+    const fileName = `${baseName}.${contentHash(content)}.${ext}`;
+    assetWrites.push(writeFile(path.join(output, 'assets', fileName), content, 'utf8'));
+    return `/assets/${fileName}`;
+  };
+
+  // Split lazy VGS + tense tracks into separate minified JSON chunks so `/` only downloads 10. trinn (~35 KB raw).
+  const trackChunks = {
+    'vgs-1': stageAsset('track-vgs-1', 'json', JSON.stringify(examData.tracks['vgs-1'])),
+    'vgs-2': stageAsset('track-vgs-2', 'json', JSON.stringify(examData.tracks['vgs-2'])),
+    'vgs-3': stageAsset('track-vgs-3', 'json', JSON.stringify(examData.tracks['vgs-3'])),
+    tider: stageAsset('track-tider', 'json', JSON.stringify(examData.tenseTrainer)),
+  };
+
+  const bootPayload = {
+    version: examData.version,
+    accentChars: examData.accentChars,
+    tracks: { '10-trinn': examData.tracks['10-trinn'] },
+    tenseTrainer: null,
+  };
+  const examBootScript = `window.EXAM_WORKSHOP_DATA=${JSON.stringify(bootPayload)};window.EXAM_WORKSHOP_CHUNKS=${JSON.stringify(trackChunks)};\n`;
+  const verbDataScript = `window.VERBBOYER_DATA=${JSON.stringify(verbDataset)};\n`;
+
+  const assets = {
+    css: stageAsset('eksamen', 'css', minifyCss(rawCss)),
+    examBootJs: stageAsset('exam-boot', 'js', examBootScript),
+    eksamenJs: stageAsset('eksamen', 'js', rawEksamenJs),
+    analyticsJs: stageAsset('eksamen-analytics', 'js', rawAnalyticsJs),
+    recordingJs: stageAsset('pronunciation-recording', 'js', rawRecordingJs),
+    verbboyerJs: stageAsset('verbboyer', 'js', rawVerbboyerJs),
+    verbboyerDataJs: stageAsset('verbboyer-data', 'js', verbDataScript),
+    trackChunks,
+  };
+
   await Promise.all([
-    ...staticFiles.map((file) => cp(path.join(eksamenDir, file), path.join(output, file))),
+    ...assetWrites,
+    cp(path.join(eksamenDir, 'exam-audio-manifest.json'), path.join(output, 'exam-audio-manifest.json')),
     cp(audioDir, path.join(output, 'audio', 'eksamen'), {
       recursive: true,
       filter: (entry) => !path.basename(entry).startsWith('.'),
@@ -946,11 +1052,6 @@ export async function buildEksamenSite({
     cp(ogSource, path.join(output, 'og-image.png')),
   ]);
 
-  const [rawIndex, examData, verbDataset] = await Promise.all([
-    readFile(path.join(eksamenDir, 'index.html'), 'utf8'),
-    loadExamWorkshopData(eksamenDir),
-    buildVerbboyerDataset(root),
-  ]);
   const seoHeadBlock = `  <link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spanskeksamen.no">
@@ -973,7 +1074,7 @@ ${buildHomeJsonLd()}
     )
     .replace(
       '  <link rel="stylesheet" href="eksamen.css">',
-      `${seoHeadBlock}\n  <link rel="stylesheet" href="eksamen.css">`,
+      `${seoHeadBlock}\n  <link rel="stylesheet" href="${assets.css}">`,
     )
     .replace(
       '<a class="brand-wordmark" href="index.html" aria-current="page">Spanskeksamen.no</a>',
@@ -1000,12 +1101,26 @@ ${buildHomeJsonLd()}
     </footer>`,
     )
     .replace(
+      '  <script src="exam-data.js" defer></script>',
+      `  <script src="${assets.examBootJs}" defer></script>`,
+    )
+    .replace(
+      '  <script src="pronunciation-recording.js" defer></script>',
+      `  <script src="${assets.recordingJs}" defer></script>`,
+    )
+    .replace(
       '  <script src="eksamen.js" defer></script>',
-      '  <script src="eksamen.js" defer></script>\n  <script defer src="/eksamen-analytics.js" referrerpolicy="no-referrer"></script>',
+      `  <script src="${assets.eksamenJs}" defer></script>\n  <script defer src="${assets.analyticsJs}" referrerpolicy="no-referrer"></script>`,
     );
 
-  if (!builtIndex.includes(`${EKSAMEN_CANONICAL_ORIGIN}/`) || !builtIndex.includes('application/ld+json') || !builtIndex.includes('/eksamen-analytics.js')) {
-    throw new Error('Failed to inject canonical metadata or analytics loader into eksamen-site index.html');
+  if (
+    !builtIndex.includes(`${EKSAMEN_CANONICAL_ORIGIN}/`)
+    || !builtIndex.includes('application/ld+json')
+    || !builtIndex.includes(assets.analyticsJs)
+    || !builtIndex.includes(assets.examBootJs)
+    || !builtIndex.includes(assets.css)
+  ) {
+    throw new Error('Failed to inject canonical metadata or hashed assets into eksamen-site index.html');
   }
 
   await Promise.all([
@@ -1018,19 +1133,16 @@ ${buildHomeJsonLd()}
     mkdir(path.join(output, 'verbboyer'), { recursive: true }),
   ]);
 
-  const verbDataScript = `window.VERBBOYER_DATA = ${JSON.stringify(verbDataset)};\n`;
-
   await Promise.all([
     writeFile(path.join(output, 'index.html'), builtIndex, 'utf8'),
-    writeFile(path.join(output, 'about', 'index.html'), buildAboutHtml(), 'utf8'),
-    writeFile(path.join(output, 'contact', 'index.html'), buildContactHtml(), 'utf8'),
-    writeFile(path.join(output, 'privacy', 'index.html'), buildPrivacyHtml(), 'utf8'),
+    writeFile(path.join(output, 'about', 'index.html'), buildAboutHtml(assets), 'utf8'),
+    writeFile(path.join(output, 'contact', 'index.html'), buildContactHtml(assets), 'utf8'),
+    writeFile(path.join(output, 'privacy', 'index.html'), buildPrivacyHtml(assets), 'utf8'),
     ...VGS_SUBJECT_LANDINGS.map((spec) =>
-      writeFile(path.join(output, spec.slug, 'index.html'), buildSubjectLandingHtml(spec, examData), 'utf8'),
+      writeFile(path.join(output, spec.slug, 'index.html'), buildSubjectLandingHtml(spec, examData, assets), 'utf8'),
     ),
-    writeFile(path.join(output, 'verbboyer', 'index.html'), buildVerbboyerHtml(verbDataset), 'utf8'),
-    writeFile(path.join(output, 'verbboyer-data.js'), verbDataScript, 'utf8'),
-    writeFile(path.join(output, '404.html'), buildNotFoundHtml(), 'utf8'),
+    writeFile(path.join(output, 'verbboyer', 'index.html'), buildVerbboyerHtml(verbDataset, assets), 'utf8'),
+    writeFile(path.join(output, '404.html'), buildNotFoundHtml(assets), 'utf8'),
     writeFile(path.join(output, 'llms.txt'), LLMS_TXT, 'utf8'),
     writeFile(path.join(output, 'sitemap.xml'), buildSitemapXml(), 'utf8'),
     writeFile(path.join(output, 'robots.txt'), ROBOTS_TXT, 'utf8'),

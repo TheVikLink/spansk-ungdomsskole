@@ -540,11 +540,11 @@ test('SM-2 vacation backlog protection paces large post-holiday queues gently wi
   }
 });
 
-test('open SEO landing pages (FSP6219, FSP6222, PSP5830) and interactive 78-verb conjugator work under strict CSP at 1280px and 390px', async ({ page }) => {
+test('open SEO landing pages (FSP6219, FSP6222, PSP5830), lazy-loaded standalone workshop, and 78-verb conjugator work under strict CSP at 1280px and 390px', async ({ page }) => {
   const tempDist = await mkdtemp(path.join(os.tmpdir(), 'spanskeksamen-seo-pw-'));
   await buildEksamenSite({ outputDir: tempDist });
 
-  const strictCsp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
+  const strictCsp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
   const srv = await startLocalDevServer({
     rootDir: tempDist,
     enforcePaywall: false,
@@ -554,12 +554,53 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830) and interactive 78-verb
 
   const pageErrors = [];
   const consoleErrors = [];
+  const requestedPaths = [];
   page.on('pageerror', (err) => pageErrors.push(err.message));
   page.on('console', (msg) => {
     if (msg.type() === 'error') consoleErrors.push(msg.text());
   });
+  page.on('request', (req) => {
+    try {
+      requestedPaths.push(new URL(req.url()).pathname);
+    } catch {
+      // Ignore non-URL requests.
+    }
+  });
 
   try {
+    // Initial load of standalone / must render 10. trinn immediately without downloading VGS track chunks
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await page.goto(`${baseUrl}/`);
+    await expect(page.getByRole('heading', { name: 'Eksamensverksted i spansk' })).toBeVisible();
+    await expect(page.locator('#workshopRoot')).toContainText('10. trinn muntlig');
+    expect(requestedPaths.some((p) => p.includes('/assets/exam-boot.'))).toBe(true);
+    expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-'))).toBe(false);
+    expect(requestedPaths.some((p) => p.includes('/assets/track-tider.'))).toBe(false);
+
+    // Switching tabs dynamically loads each VGS track and Utvidede tider cleanly
+    await page.getByRole('button', { name: 'VGS Spansk I', exact: true }).click();
+    await expect(page.locator('.topic-card-btn')).toHaveCount(6);
+    expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-1.'))).toBe(true);
+
+    await page.getByRole('button', { name: 'VGS Spansk II', exact: true }).click();
+    await expect(page.locator('.topic-card-btn')).toHaveCount(6);
+    expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-2.'))).toBe(true);
+
+    await page.getByRole('button', { name: 'VGS Spansk III', exact: true }).click();
+    await expect(page.locator('.topic-card-btn')).toHaveCount(5);
+    expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-3.'))).toBe(true);
+
+    await page.getByRole('button', { name: 'Utvidede tider', exact: true }).click();
+    await expect(page.locator('#workshopRoot')).toContainText('Hurtigtrener');
+    expect(requestedPaths.some((p) => p.includes('/assets/track-tider.'))).toBe(true);
+
+    // Direct deep link /?spor=vgs-2 loads only track-vgs-2 (not vgs-1 or vgs-3)
+    requestedPaths.length = 0;
+    await page.goto(`${baseUrl}/?spor=vgs-2`);
+    await expect(page.locator('.topic-card-btn')).toHaveCount(6);
+    expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-2.'))).toBe(true);
+    expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-1.'))).toBe(false);
+    expect(requestedPaths.some((p) => p.includes('/assets/track-vgs-3.'))).toBe(false);
     for (const viewport of [
       { width: 1280, height: 850 },
       { width: 390, height: 844 },
