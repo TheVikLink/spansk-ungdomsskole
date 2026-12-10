@@ -6,7 +6,7 @@
   const STUDENT_LESSON_PATH_RE = /\/elev\.html$/u;
   const ALLOWED_EVENTS = new Set(['pdf_download', 'audio_play', 'license_activate']);
   const SLUG_RE = /^[a-z0-9-]+$/u;
-  const PDF_PATH_RE = /^\/undervisning\/([a-z0-9-]+)\/([a-z0-9-]+\.pdf)$/u;
+  const PDF_PATH_RE = /^\/undervisning\/([a-z0-9-]+)\/((?:arbeidsark|partnerkort(?:-[ab])?)\.html|[a-z0-9-]+\.pdf)$/u;
   const LESSON_PATH_RE = /^\/undervisning\/([a-z0-9-]+)\//u;
   const MP3_FILE_RE = /^([a-z0-9-]+\.mp3)$/u;
 

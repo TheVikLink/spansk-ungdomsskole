@@ -5,19 +5,18 @@ import { openNavItem } from './helpers/nav.js';
 
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
-test('uses a compact welcome hint at 390px', async ({ page }) => {
+test('uses a compact welcome hint at 390px without a name field', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(appUrl);
 
-  await expect(page.locator('label[for="studentNameInput"]')).toHaveText('Fornavn eller elevkode');
-  await expect(page.locator('#studentNameInput')).toHaveAttribute('placeholder', 'Fornavn eller elevkode (valgfritt)');
+  await expect(page.locator('#studentNameInput')).toHaveCount(0);
+  await expect(page.locator('#welcomeForm')).toContainText('lagres lokalt på enheten');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
 test('puts vocabulary progress on its own readable row at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
   await openNavItem(page, '#navVocab');
   await page.locator('.vocab-mode-card.new').click();
@@ -47,7 +46,6 @@ test('puts vocabulary progress on its own readable row at 390px', async ({ page 
 test('keeps vocabulary rating choices in the first mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
   await openNavItem(page, '#navVocab');
   await page.locator('.vocab-mode-card.new').click();
@@ -63,61 +61,44 @@ test('keeps vocabulary rating choices in the first mobile viewport', async ({ pa
 
 test('shows one daily-quiz action for a new pupil', async ({ page }) => {
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
 
   await expect(page.getByRole('button', { name: 'Start dagens quiz', exact: true })).toHaveCount(1);
 });
 
-test('places the available mixed quiz before vocabulary practice', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
-  await page.locator('.login-btn-primary').click();
-  await openNavItem(page, '#navVocab');
-
-  const layout = await page.evaluate(() => ({
-    launcherTop: document.getElementById('mixedQuizLauncher').getBoundingClientRect().top,
-    modesTop: document.querySelector('.vocab-mode-grid').getBoundingClientRect().top
-  }));
-  expect(layout.launcherTop).toBeLessThan(layout.modesTop);
-});
-
 for (const width of [390, 1440]) {
-  test(`keeps clean two-tab navigation and five practice shortcuts at ${width}px`, async ({ page }) => {
+  test(`keeps clean two-tab navigation and four practice shortcuts at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('Test');
     await page.locator('.login-btn-primary').click();
 
     await expect(page.locator('.nav-links > .nav-link')).toHaveCount(2);
     await expect(page.locator('#navHome')).toHaveText('Øv');
     await expect(page.locator('#navBrainmap')).toHaveText('Min fremgang');
-    await expect(page.locator('#navTeacher')).toHaveAttribute('href', 'laerer/index.html');
+    await expect(page.locator('#navTeacher')).toHaveCount(0);
+    await expect(page.locator('.app-footer a[href="laerer/index.html"]')).toHaveCount(1);
     await expect(page.locator('#navExploreMenu')).toHaveCount(0);
     await expect(page.locator('#practiceLevelPill')).toHaveCount(0);
     await expect(page.getByRole('navigation').getByRole('link', { name: 'Undervisningstimer' })).toHaveCount(0);
-    await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(5);
+    await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(4);
   });
 }
 
 test('explains recommended practice at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
 
   const feed = page.locator('#homeLearningFeed');
-  await expect(feed.locator('article').first()).toContainText('Ti korte spørsmål fra ordforråd, grammatikk og verb.');
-  await expect(feed.locator('article').filter({ hasText: 'Lytt etter detaljer' }).first()).toContainText(/Opptil \d+ XP/);
-  await expect(page.getByRole('navigation').getByRole('link', { name: 'For lærere' })).toBeVisible();
+  await expect(feed.locator('article').first()).toContainText('Hør ekte spansk uttale og øv på høyfrekvente hverdagsord');
+  await expect(feed.locator('article').filter({ hasText: 'Dagens quiz' }).first()).toContainText('Ti korte spørsmål fra ordforråd, grammatikk og verb.');
+  await expect(feed.locator('article').filter({ hasText: 'Dagens quiz' }).first()).toContainText(/Opptil \d+ XP/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
 test('marks one understandable vocabulary mode as recommended at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
   await openNavItem(page, '#navVocab');
 
@@ -129,7 +110,6 @@ test('marks one understandable vocabulary mode as recommended at 390px', async (
 
 test('keeps technical build information out of the student home page', async ({ page }) => {
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
 
   await expect(page.locator('#appVersionLabel')).toHaveCount(0);
@@ -139,7 +119,6 @@ test('keeps technical build information out of the student home page', async ({ 
 test('navigates cleanly from Øv shortcut to Grammatikk and back to Øv', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 844 });
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
 
   await openNavItem(page, '#navGrammar');
@@ -152,7 +131,6 @@ test('navigates cleanly from Øv shortcut to Grammatikk and back to Øv', async 
 
 test('tucks Gloser and Verb customization controls behind collapsed Tilpass økt disclosures', async ({ page }) => {
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
 
   await openNavItem(page, '#navVocab');

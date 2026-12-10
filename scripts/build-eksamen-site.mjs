@@ -14,7 +14,7 @@ import {
 
 export const EKSAMEN_CANONICAL_ORIGIN = 'https://www.spanskeksamen.no';
 const SITEMAP_LASTMOD = '2026-12-10';
-const FAVICON_LINK = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 192 192\'%3E%3Crect width=\'192\' height=\'192\' rx=\'36\' fill=\'%23dc2626\'/%3E%3Ctext x=\'96\' y=\'122\' text-anchor=\'middle\' font-size=\'96\'%3E%F0%9F%87%AA%F0%9F%87%B8%3C/text%3E%3C/svg%3E">';
+const FAVICON_LINK = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2240%22%20fill%3D%22%23173a32%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22164%22%20height%3D%22164%22%20rx%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%239b401f%22%20stroke-width%3D%226%22%2F%3E%3Ctext%20x%3D%2296%22%20y%3D%22124%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fffdf7%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2282%22%20letter-spacing%3D%22-2%22%3EEs%3C%2Ftext%3E%3C%2Fsvg%3E">';
 
 const repositoryRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -133,7 +133,7 @@ function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHt
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#dc2626">
+  <meta name="theme-color" content="#173a32">
   <meta name="description" content="${esc(description)}">${robotsTag}${canonicalTag}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spanskeksamen.no">
@@ -155,13 +155,10 @@ ${extraHeadHtml ? `${extraHeadHtml}\n` : ''}  <link rel="stylesheet" href="/eksa
       <a class="brand-wordmark" href="/">Spanskeksamen.no</a>
       <nav class="top-nav" aria-label="Hovednavigasjon">
         ${navLink('/', 'Eksamensverksted', 'home')}
+        ${navLink('/verbboyer', 'Verbbøyer', 'verbboyer')}
         ${navLink('/fsp6219', 'FSP6219', 'fsp6219')}
         ${navLink('/fsp6222', 'FSP6222', 'fsp6222')}
         ${navLink('/psp5830', 'PSP5830', 'psp5830')}
-        ${navLink('/verbboyer', 'Verbbøyer', 'verbboyer')}
-        ${navLink('/about', 'Om oss', 'about')}
-        ${navLink('/contact', 'Kontakt', 'contact')}
-        ${navLink('/privacy', 'Personvern', 'privacy')}
       </nav>
     </div>
 ${bodyHtml}
@@ -223,7 +220,7 @@ const VGS_SUBJECT_LANDINGS = [
     levelName: 'VGS Spansk nivå I (A1–A2)',
     title: 'Spansk I eksamen (FSP6219): Gratis oppgaver',
     description:
-      'Øv gratis til eksamen i Spansk I (FSP6219) uten innlogging. 3 komplette sett med leseforståelse, luketekster, skriveverksted (120–180 ord) og Svarløft.',
+      'Øv gratis til eksamen i Spansk I (FSP6219) uten innlogging. 6 komplette sett med leseforståelse, luketekster, skriveverksted (120–180 ord) og Svarløft.',
     heroLead:
       'Komplett og gratis eksamenstrening for Spansk nivå I på videregående og for privatister (fagkode FSP6219, LK20). Øv rett i nettleseren uten konto eller reklame.',
     udirSummary: [
@@ -246,7 +243,7 @@ const VGS_SUBJECT_LANDINGS = [
       },
       {
         q: 'Passer FSP6219-oppgavene også for privatister?',
-        a: 'Ja. Alle tre oppgavesettene dekker både skriftlig lesing, språk i kontekst, skriving (120–180 ord) og muntlige samtalespørsmål med Svarløft, og krever ingen skolekonto eller innlogging.',
+        a: 'Ja. Alle seks oppgavesettene dekker både skriftlig lesing, språk i kontekst, skriving (120–180 ord) og muntlige samtalespørsmål med Svarløft, og krever ingen skolekonto eller innlogging.',
       },
       {
         q: 'Hvilke verbtider bør jeg kunne godt til Spansk I?',
@@ -266,7 +263,7 @@ const VGS_SUBJECT_LANDINGS = [
     levelName: 'VGS Spansk nivå II (A2)',
     title: 'Spansk II eksamen (FSP6222): Gratis oppgaver',
     description:
-      'Øv gratis til eksamen i Spansk II (FSP6222) uten innlogging. 3 A2-sett med lesing, 10-lukers grammatikk, kortsvar (60–100 ord), langsvar og Svarløft.',
+      'Øv gratis til eksamen i Spansk II (FSP6222) uten innlogging. 6 A2-sett med lesing, 10-lukers grammatikk, kortsvar (60–100 ord), langsvar og Svarløft.',
     heroLead:
       'Skreddersydd eksamenstrening for Spansk nivå II på videregående og privatister (fagkode FSP6222, LK20). Tren på ekte A2-nivå med luketekster, kortsvar, langsvar og tre-nivås Svarløft.',
     udirSummary: [
@@ -729,8 +726,8 @@ function buildAboutHtml() {
       <h2 id="aboutTracksTitle">Hva du kan trene på</h2>
       <ul>
         <li><strong>10. trinn muntlig:</strong> 6 eksamensoppgaver med stikkordbygger, utskriftsklart stikkordark, 26 innspilte sensorspørsmål og Svarløft med eksempler på tre nivåer (presens, presens perfektum og enkel fremtid med <code>ir a</code>).</li>
-        <li><strong>VGS Spansk I (FSP6219):</strong> 3 oppgavesett med leseforståelse, lytteopptak og skriveverksted med norsk støtte.</li>
-        <li><strong>VGS Spansk II (FSP6222):</strong> 3 oppgavesett med leseforståelse, 10-lukers sammenhengende grammatikk i kontekst, kortsvarsmelding og langsvar med mønstertekster.</li>
+        <li><strong>VGS Spansk I (FSP6219):</strong> 6 oppgavesett med leseforståelse, sammenhengende luketekster, lytteopptak og skriveverksted med norsk støtte.</li>
+        <li><strong>VGS Spansk II (FSP6222):</strong> 6 oppgavesett med leseforståelse, 10-lukers sammenhengende grammatikk i kontekst, kortsvarsmelding og langsvar med mønstertekster.</li>
         <li><strong>VGS Spansk III (PSP5830):</strong> 5 oppgavesett på B1–B2-nivå med fleravsnitts lesetekster, luketekster, sjangervelger og skriveverksted.</li>
         <li><strong>Utvidede tider:</strong> Hurtigtrener for sentrale verbtider som preteritum mot imperfektum, pluskvamperfektum og konjunktiv.</li>
       </ul>
@@ -841,8 +838,8 @@ const LLMS_TXT = `# Spanskeksamen.no (Eksamensverksted i spansk)
 ## When to use Spanskeksamen.no
 
 - **10th grade oral Spanish exam (?spor=10-trinn):** 6 oral tasks, keyword builder with printable sheet, 26 pre-recorded examiner questions, and three-level answer progression (Svarløft) using present, present perfect, and near future (\`ir a\`).
-- **VGS Spanish I (?spor=vgs-1):** 3 exam sets (A1–A2) with reading, audio listening, and writing workshop.
-- **VGS Spanish II (?spor=vgs-2):** 3 exam sets (A2) with reading comprehension, 10-gap connected cloze grammar, short message, long writing, and model answers.
+- **VGS Spanish I (?spor=vgs-1):** 6 exam sets (A1–A2) with reading comprehension, 6-gap connected cloze grammar, audio listening, and writing workshop.
+- **VGS Spanish II (?spor=vgs-2):** 6 exam sets (A2) with reading comprehension, 10-gap connected cloze grammar, short message, long writing, and model answers.
 - **VGS Spanish III (?spor=vgs-3):** 5 exam sets (B1–B2) with multi-paragraph texts, connected cloze grammar, formal/informal genre selector, and long writing workshop.
 - **Extended verb tenses (?spor=tider):** Focused practice on preterite vs. imperfect, pluperfect, and present subjunctive.
 
@@ -979,8 +976,12 @@ ${buildHomeJsonLd()}
       `${seoHeadBlock}\n  <link rel="stylesheet" href="eksamen.css">`,
     )
     .replace(
-      '<a class="brand-wordmark" href="index.html" aria-current="page">Eksamensverksted i spansk</a>',
+      '<a class="brand-wordmark" href="index.html" aria-current="page">Spanskeksamen.no</a>',
       '<a class="brand-wordmark" href="/" aria-current="page">Spanskeksamen.no</a>',
+    )
+    .replace(
+      '<a href="index.html" aria-current="page">Eksamensverksted</a>',
+      '<a href="/" aria-current="page">Eksamensverksted</a>',
     )
     .replace(
       `    <footer class="portal-footer no-print">

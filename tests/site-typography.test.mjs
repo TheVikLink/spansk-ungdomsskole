@@ -7,7 +7,7 @@ function listTypographyFiles() {
   if (typeof fs.globSync === 'function') {
     return fs.globSync([
       '*.{html,js,webmanifest}', '{src,eksamen,laerer}/**/*.{js,html,css}',
-      'server/*.js', 'data/**/*.json',
+      'api/*.js', 'data/**/*.json',
       '{docs,undervisning}/**/*.{html,css,js,txt}', '{docs/kultur,docs/a1}/**/*.md',
       'scripts/build-*.{py,mjs}', 'images/**/*.svg'
     ]);
@@ -28,7 +28,7 @@ function listTypographyFiles() {
   walk('src', rel => /\.(?:js|html|css)$/.test(rel));
   walk('eksamen', rel => /\.(?:js|html|css)$/.test(rel));
   walk('laerer', rel => /\.(?:js|html|css)$/.test(rel));
-  walk('server', rel => /^server\/[^/]+\.js$/.test(rel));
+  walk('api', rel => /^api\/[^/]+\.js$/.test(rel));
   walk('data', rel => /\.json$/.test(rel));
   walk('docs', rel => /\.(?:html|css|js|txt)$/.test(rel));
   walk('undervisning', rel => /\.(?:html|css|js|txt)$/.test(rel));
@@ -43,7 +43,8 @@ test('site and printable lesson sources use punctuation other than U+00B7', () =
   const files = listTypographyFiles();
   assert.ok(
     files.includes('index.html')
-      && files.includes('server/agent-readiness.js')
+      && files.includes('api/license.js')
+      && files.includes('api/undervisning.js')
       && files.includes('eksamen/index.html')
       && files.includes('laerer/index.html'),
   );

@@ -7,7 +7,6 @@ const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
 async function openHome(page) {
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Demo');
   await page.locator('.login-btn-primary').click();
 }
 
@@ -18,7 +17,7 @@ function feedCard(page, title) {
 }
 
 async function findNewWordsCard(page) {
-  const card = feedCard(page, /^Lær \d+ nye ord$/);
+  const card = feedCard(page, /^Lær (?:dine første \d+ spanske|\d+ nye) ord$/);
   for (let batch = 0; batch < 4 && await card.count() === 0; batch++) {
     await page.getByRole('button', { name: 'Vis flere' }).click();
   }
@@ -26,7 +25,7 @@ async function findNewWordsCard(page) {
   return card;
 }
 
-test('mobile home shows daily XP for the current week and keeps Brainmap in the main menu', async ({ page }) => {
+test('mobile home shows weekly progress strip once practiced and links cleanly to Min fremgang', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.clock.setFixedTime(new Date(2026, 10, 24, 12));
   await openHome(page);
@@ -44,17 +43,14 @@ test('mobile home shows daily XP for the current week and keeps Brainmap in the 
   await page.reload();
 
   const week = page.locator('#homeWeekActivity');
-  await expect(week.getByRole('heading', { name: 'Din fremgang denne uka' })).toBeVisible();
-  await expect(week.locator('#homeFeedWeeklyXp')).toContainText('6 XP');
-  const days = week.locator('[data-home-day]');
-  await expect(days).toHaveCount(7);
-  await expect(days.locator('strong')).toHaveText(['4 XP', '2 XP', '0 XP', '0 XP', '0 XP', '0 XP', '0 XP']);
-  await expect(days.nth(1)).toHaveAttribute('aria-current', 'date');
+  await expect(week).toBeVisible();
+  await expect(week).toContainText('2 av 3 øvingsdager denne uka, 6 XP');
   await expect(week).not.toContainText('besvarte oppgaver');
   await expect(page.locator('#homePage')).not.toContainText('Grammatikkart');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.locator('#navBrainmap').click();
   await expect(page.locator('#brainmapPage')).toBeVisible();
+  await expect(page.locator('#minFremgangWeek')).toContainText('2 av 3 øvingsdager denne uka');
 });
 
 test('the feed starts new words while Gloser stays available for free choice', async ({ page }) => {
@@ -72,15 +68,13 @@ test('the feed starts new words while Gloser stays available for free choice', a
     return hello.id;
   });
   const card = await findNewWordsCard(page);
-  const heading = await card.getByRole('heading').textContent();
-  await card.getByRole('button', { name: 'Start økten' }).click();
+  await card.getByRole('button').click();
   await expect(page.locator('#vocabStudy')).toBeVisible();
   const practice = await page.evaluate(() => ({
     ids: [...new Set(sessionCards.map(item => item.card.id))],
     themes: [...new Set(sessionCards.map(item => item.card.category))],
     includesCustomWords: sessionCards.some(item => item.card.isCustom)
   }));
-  expect(heading).toBe(`Lær ${practice.ids.length} nye ord`);
   expect(practice.ids.length).toBeGreaterThan(0);
   expect(practice.ids).not.toContain(known);
   expect(practice.themes).toHaveLength(1);
@@ -118,12 +112,13 @@ test('a new-word card follows a recently successful theme', async ({ page }) => 
       }
     }
     saveLearningProgress(progress);
+    practiceHistory.push({ date: new Date().toISOString().slice(0, 10), words: 6, correct: 4, sessions: 1 });
     renderHomePage();
     return practiced;
   });
   const card = await findNewWordsCard(page);
   await expect(card).toContainText('Mat og drikke');
-  await card.getByRole('button', { name: 'Start økten' }).click();
+  await card.getByRole('button').click();
   await expect(page.locator('#vocabStudy')).toBeVisible();
   const picked = await page.evaluate(() => [...new Map(sessionCards.map(({ card }) =>
     [card.id, { id: card.id, category: normalizeCategorySlug(card.category) }]
@@ -135,8 +130,7 @@ test('a new-word card follows a recently successful theme', async ({ page }) => 
 test('the feed prioritizes beginner words and offers other themes after they have been practised', async ({ page }) => {
   await openHome(page);
   const starter = await findNewWordsCard(page);
-  await expect(starter).toContainText('Vanlige startord');
-  await starter.getByRole('button', { name: 'Start økten' }).click();
+  await starter.getByRole('button').click();
   await expect(page.locator('#vocabStudy')).toBeVisible();
   const first = await page.evaluate(() => [...new Set(sessionCards.map(({ card }) => card.es))]);
   expect(first).toContain('hola');
@@ -148,11 +142,12 @@ test('the feed prioritizes beginner words and offers other themes after they hav
       card.reviews = 1;
     }
     cards.find(card => card.canonicalId === 'vocab-0307').reviews = 1;
+    practiceHistory.push({ date: new Date().toISOString().slice(0, 10), words: 5, correct: 5, sessions: 1 });
     renderHomePage();
   });
   const next = await findNewWordsCard(page);
   await expect(next).toContainText('nye ord fra ordlista');
-  await next.getByRole('button', { name: 'Start økten' }).click();
+  await next.getByRole('button').click();
   await expect(page.locator('#vocabStudy')).toBeVisible();
   expect(await page.evaluate(() => sessionCards.every(({ card }) =>
     !['hilsener', 'verb', 'bindeord', 'fremtid'].includes(card.category) && card.canonicalId !== 'vocab-0307'
@@ -195,7 +190,6 @@ test('a fresh pupil has no review card and no teacher introduction on either ent
   await expect(page.locator('#welcomeScreen')).toBeVisible();
   await expect(page.getByText('For læreren: første 20 minutter', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Start felles artikkeløving', exact: true })).toHaveCount(0);
-  await page.locator('#studentNameInput').fill('Ny elev');
   await page.locator('.login-btn-primary').click();
   await expect(feedCard(page, /^Repeter \d+ ord$/)).toHaveCount(0);
   await expect(page.locator('#homeStartMixedQuizBtn')).toHaveText('Start dagens quiz');

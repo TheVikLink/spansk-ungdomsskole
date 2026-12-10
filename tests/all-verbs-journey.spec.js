@@ -44,7 +44,6 @@ for (const [button, tense] of [
   test('Eleven lærer alle verbformene i vanlig øving – ' + tense, async ({ page }) => {
     test.setTimeout(300_000);
     await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('Verbelev');
     await page.locator('.login-btn-primary').click();
     await openNavItem(page, '#navVerbs');
 

@@ -225,7 +225,7 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
   let vgs2ListeningCount = 0;
   let vgs3ListeningCount = 0;
 
-  const expectedSetCounts = { 'vgs-1': 3, 'vgs-2': 3, 'vgs-3': 5 };
+  const expectedSetCounts = { 'vgs-1': 6, 'vgs-2': 6, 'vgs-3': 5 };
 
   for (const vgsId of ['vgs-1', 'vgs-2', 'vgs-3']) {
     const sets = data.tracks[vgsId]?.sets;
@@ -339,10 +339,28 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
   assert.equal(vgs2ListeningCount, 0, 'expected 0 listening tasks in vgs-2');
   assert.equal(vgs3ListeningCount, 2, 'expected 2 listening tasks in vgs-3');
 
-  const vgs2Titles = new Set(data.tracks['vgs-2'].sets.map((s) => s.readingTask.textTitle));
-  for (const s of data.tracks['vgs-3'].sets) {
-    assert.equal(vgs2Titles.has(s.readingTask.textTitle), false, `vgs-3:${s.id} must not share readingTask title with vgs-2`);
+  const seenVgsSetIds = new Set();
+  const seenReadingTitles = new Set();
+  for (const vgsId of ['vgs-1', 'vgs-2', 'vgs-3']) {
+    for (const s of data.tracks[vgsId].sets) {
+      assert.equal(seenVgsSetIds.has(s.id), false, `duplicate VGS set id: ${s.id}`);
+      seenVgsSetIds.add(s.id);
+      assert.equal(seenReadingTitles.has(s.readingTask.textTitle), false, `duplicate VGS readingTask title in ${vgsId}:${s.id}: ${s.readingTask.textTitle}`);
+      seenReadingTitles.add(s.readingTask.textTitle);
+    }
   }
+
+  // VGS I includes expanded health/food, music/culture and family/traditions sets (6 sets total)
+  const vgs1Ids = data.tracks['vgs-1'].sets.map((s) => s.id);
+  assert.equal(vgs1Ids.includes('vgs1-mat-helse'), true, 'expected food & health set in vgs-1');
+  assert.equal(vgs1Ids.includes('vgs1-musikk-kultur'), true, 'expected music & culture set in vgs-1');
+  assert.equal(vgs1Ids.includes('vgs1-familie-tradisjoner'), true, 'expected family & traditions set in vgs-1');
+
+  // VGS II includes expanded health/food, exchange/language and volunteering/community sets (6 sets total)
+  const vgs2Ids = data.tracks['vgs-2'].sets.map((s) => s.id);
+  assert.equal(vgs2Ids.includes('vgs2-helse-matkultur'), true, 'expected food & health set in vgs-2');
+  assert.equal(vgs2Ids.includes('vgs2-utveksling-sprak'), true, 'expected exchange & language set in vgs-2');
+  assert.equal(vgs2Ids.includes('vgs2-kultur-frivillighet'), true, 'expected volunteering & community set in vgs-2');
 
   // VGS II covers condicional simple, objektspronomen, nøytralt lo, and fixed friendly message phrases without requiring subjuntivo grammar drills
   for (const s of data.tracks['vgs-2'].sets) {
@@ -359,6 +377,11 @@ test('exam-data.js defines complete tracks, audio metadata, listening tasks and 
   assert.equal(vgs2Serialized.includes('pudiera'), false, 'vgs-2 must not contain imperfecto de subjuntivo (pudiera)');
   assert.equal(vgs2Serialized.includes('pluscuamperfecto'), false, 'vgs-2 must not mention pluscuamperfecto');
   assert.equal(vgs2Serialized.includes('pluskvamperfektum'), false, 'vgs-2 must not mention pluskvamperfektum');
+  assert.equal(
+    /\bhabía\s+[a-záéíóúñ]+(?:ado|ido|hecho|visto|dicho|escrito|vuelto|abierto|puesto|roto)\b/u.test(vgs2Serialized),
+    false,
+    'vgs-2 must not use pluscuamperfecto (había + participio)',
+  );
 
   // VGS III includes new democracy/politics and art/culture sets
   const vgs3Ids = data.tracks['vgs-3'].sets.map((s) => s.id);
@@ -461,23 +484,23 @@ test('new exam, teacher, undervisning and sales files forbid middle dot U+00B7, 
   assert.ok(laererText.includes('Amigos') && laererText.includes('Spansk 8–10'), 'laerer/index.html should list current LK20 textbooks');
 });
 
-test('buildVercelPublic stages eksamen and laerer static directories including QR scripts', async () => {
+test('buildVercelPublic stages laerer static files and trust pages without duplicating eksamen/', async () => {
   const tempDir = await mkdtemp(path.join(os.tmpdir(), 'spansk123-public-'));
   const targetDir = path.join(path.resolve('.'), '.tmp-vercel-check-' + path.basename(tempDir));
   try {
     await buildVercelPublic({ outputDir: targetDir });
     for (const expectedFile of [
-      'eksamen/index.html',
-      'eksamen/eksamen.js',
-      'eksamen/eksamen.css',
-      'eksamen/exam-data.js',
       'laerer/index.html',
       'laerer/laerer.css',
       'laerer/qr-svg.js',
       'laerer/chapter-qr.js',
+      'about/index.html',
+      'contact/index.html',
+      'privacy/index.html',
     ]) {
       await access(path.join(targetDir, expectedFile), constants.R_OK);
     }
+    await assert.rejects(() => access(path.join(targetDir, 'eksamen/index.html'), constants.R_OK));
   } finally {
     await rm(targetDir, { recursive: true, force: true });
     await rm(tempDir, { recursive: true, force: true });

@@ -67,7 +67,6 @@ for (const width of [1440, 390]) {
   test(`article template: 14 real answers, theory return and next practice at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('Test');
     await page.locator('.login-btn-primary').click();
     await page.locator('.home-shortcut-card[data-shortcut="grammar"]').click();
     await page.locator('.grammar-topic-card[data-topic-id="articles"] .grammar-topic-theory-link').click();

@@ -218,7 +218,7 @@ function showLockedLessonBanner(lessonId) {
   }
 
   const copy = document.createElement('p');
-  copy.textContent = 'Med aktiv skolelisens eller prøvekode låser du opp komplett lærerside og elevside, lyttedialog med 1x, 0,75x og 0,5x hastighet, utskrivbart elevark (PDF) og A4-samtalekort med informasjonskløft.';
+  copy.textContent = 'Med aktiv skolelisens eller prøvekode låser du opp komplett lærerside og elevside, lyttedialog med 1x, 0,75x og 0,5x hastighet, utskrivbart elevark og A4-samtalekort med informasjonskløft.';
   lockedNotice.append(copy);
 
   const actions = document.createElement('div');
@@ -229,6 +229,8 @@ function showLockedLessonBanner(lessonId) {
   codeBtn.className = 'btn-primary';
   codeBtn.textContent = 'Skriv inn skolekode';
   codeBtn.addEventListener('click', () => {
+    const details = document.getElementById('licenseDisclosure');
+    if (details) details.open = true;
     const input = document.getElementById('licenseCodeInput');
     if (input) {
       input.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -304,10 +306,14 @@ function renderLicensePanel(state, initialMessage = '', isError = false) {
   }
 
   licensePanel.className = 'license-card';
-  const title = document.createElement('h2');
-  title.textContent = 'Har skolen skolekode eller prøvekode?';
+  const details = document.createElement('details');
+  details.id = 'licenseDisclosure';
+  details.className = 'license-disclosure';
+  if (initialMessage || pendingLockedLesson) details.open = true;
+  const summary = document.createElement('summary');
+  summary.textContent = 'Har skolen skolekode eller prøvekode?';
   const desc = document.createElement('p');
-  desc.textContent = 'Skriv inn skolekode eller demokode for å låse opp alle 46 timer, elevark, lytteøvelser og A/B-kort. Ingen elevkontoer eller persondata kreves.';
+  desc.textContent = 'Skriv inn skolekode for å låse opp alle 46 timer, lyttedialoger, elevark og A/B-kort. Ingen elevkontoer kreves.';
   const form = document.createElement('form');
   form.className = 'license-form';
   const label = document.createElement('label');
@@ -317,7 +323,7 @@ function renderLicensePanel(state, initialMessage = '', isError = false) {
   const input = document.createElement('input');
   input.id = 'licenseCodeInput';
   input.type = 'text';
-  input.placeholder = 'Skolekode eller demokode';
+  input.placeholder = 'Lim inn skolekode eller prøvekode (SP123....)';
   input.autocomplete = 'off';
   input.required = true;
   const submit = document.createElement('button');
@@ -367,7 +373,8 @@ function renderLicensePanel(state, initialMessage = '', isError = false) {
   });
 
   form.append(label, input, submit);
-  licensePanel.append(title, desc, form, status);
+  details.append(summary, desc, form, status);
+  licensePanel.append(details);
 }
 
 async function initLicensePortal() {

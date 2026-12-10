@@ -31,9 +31,9 @@ Oversikt AS har to skarpe, reklamefrie produkter med tydelig arbeidsdeling frem 
 
 ---
 
-## Spor C2: Goodwill-deling for Spanskeksamen.no (Facebook / Spansklærere i Norge)
+## Spor C2: Goodwill-deling for Spanskeksamen.no (PAUSET — ikke post mer i Spansklærere i Norge)
 
-*Mål: Gi bort genuint nyttige, reklamefrie verktøy uten salgspitch og uten å love at fremtidige utvidede eksamenspakker forblir gratis. Bygger kjennskap, bokmerker og Google-indeksering nå i desember.*
+*Status 10. desember 2026: Eier opplyser at det allerede er postet tre ganger i «Spansklærere i Norge» med lav/ingen respons og at gruppen ikke setter pris på promotering av egne nettsider. **Ikke opprett eller foreslå egne lenkeinnlegg i denne Facebook-gruppen** — svar eventuelt kun organisk i kommentarfeltet hvis noen konkret spør etter en verbbøyer eller eksamensøving. Fokuser ellers på organisk Google-søk (SEO direkte mot elever, foreldre og privatister), varm oppfølging av eksisterende VGS-tester og eventuelt små, målrettede Google Ads på eksamenssøk i mai–juni.*
 
 > **Gratis, reklamefri spansk verbbøyer (78 verb i 13 tider) og åpen vintertest av eksamensverksted for 10. trinn og VGS I–III**
 >
@@ -135,9 +135,9 @@ ole@spansk123.no
 
 ## Enkel rytme fra desember 2026 til juni 2027 (tilpasset noen timer i uka)
 
-1. **Desember 2026 (1–2 timer totalt — måling og ærlig spredning):**
-   - Aktiver **Vercel Web Analytics** på `spanskeksamen-www` og verifiser både `spanskeksamen.no` og `spansk123.no` i Google Search Console.
-   - Publiser det oppdaterte **Spor C2-innlegget** i *Spansklærere i Norge* (uten å love at alle sett forblir gratis).
+1. **Desember 2026 (1–2 timer totalt — måling og indeksering):**
+   - **Fullført 10. desember:** Vercel Web Analytics er aktivert på `spanskeksamen-www` (og `eksamen-analytics.js` + `connect-src 'self'` er deployet), og både `spanskeksamen.no` og `spansk123.no` er verifisert i Google Search Console med `/sitemap.xml` i status Success.
+   - **Ikke post flere lenkeinnlegg i *Spansklærere i Norge*** (gruppen er mettet på egenpromotering).
    - **Stopp kalde e-poster til offentlige ungdomsskoler** (behold e-postmal 1 og 3 kun til varme svar og innkommende forespørsler).
 2. **Januar 2027 (2–3 timer/uke — innholdsløft på VGS I og II):**
    - Følg opp den aktive VGS-testeren og utvid `FSP6219` (Spansk I) og `FSP6222` (Spansk II) fra 3 til 5–6 solide eksamenssett.

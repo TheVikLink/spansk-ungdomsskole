@@ -29,7 +29,7 @@ test.describe('vocabulary category cleanup', () => {
       showPage('vocab');
     });
 
-    await expect(page.getByRole('button', { name: /Lære nye ord Start en kort økt/ })).toBeVisible();
+    await expect(page.locator('[data-vocab-mode="new"]')).toContainText('Bare nye ord');
     await expect(page.locator('[data-chapter-focus]')).toHaveCount(0);
     await expect(page.locator('text=Kapittel 7')).toHaveCount(0);
     await expect(page.locator('text=Kapittel 8')).toHaveCount(0);
@@ -46,6 +46,6 @@ test.describe('vocabulary category cleanup', () => {
 
     await expect(page.locator('.vocab-mode-card')).toHaveCount(3);
     await expect(page.locator('#vocabCategoryDisclosure')).not.toHaveAttribute('open', '');
-    await expect(page.getByRole('button', { name: /Repetere ord Øv på alle/, exact: false })).toBeVisible();
+    await expect(page.locator('[data-vocab-mode="review"]')).toContainText('Repetere ord');
   });
 });

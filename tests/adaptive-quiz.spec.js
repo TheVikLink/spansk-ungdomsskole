@@ -426,7 +426,7 @@ test.describe('adaptive mixed quiz v1', () => {
     expect(result.otherSynonym.correct).toBe(false);
   });
 
-  test('starts the mixed quiz from the existing vocabulary page and advances manually', async ({ page }) => {
+  test('starts the mixed quiz from the Øv home page and advances manually', async ({ page }) => {
     await page.goto(appUrl);
 
     await page.evaluate(() => {
@@ -443,11 +443,11 @@ test.describe('adaptive mixed quiz v1', () => {
       }));
       studentName = 'Elev 14';
       showMainApp();
-      showPage('vocab');
+      showPage('home');
     });
 
-    await expect(page.getByRole('button', { name: 'Start quiz' })).toBeEnabled();
-    await page.getByRole('button', { name: 'Start quiz' }).click();
+    await expect(page.locator('#homeStartMixedQuizBtn')).toBeEnabled();
+    await page.locator('#homeStartMixedQuizBtn').click();
     await expect(page.locator('#mixedQuizStudy')).toBeVisible();
     await expect(page.locator('#mixedQuizStats')).toContainText('0 / 10');
 

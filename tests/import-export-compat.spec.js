@@ -527,9 +527,9 @@ test.describe('progress import/export compatibility', () => {
       lp.skillProgress['a2.prepositions.por_para'] = { strength: 4, attempts: 4, correct: 4, lapses: 0, dueAt: null, lastSeenAt: nowIso };
       saveLearningProgress(lp);
       saveTeacherFocus({
-        title: 'Kap 4: Fortid',
+        title: 'Kap 4: Ser og estar',
         level: 'vgs1',
-        grammarTopicId: 'pastContrast',
+        grammarTopicId: 'serEstar',
         setAt: nowIso,
         expiresAt: futureIso
       });
@@ -584,7 +584,7 @@ test.describe('progress import/export compatibility', () => {
     expect(roundtrip.restored.starterBand).toBe('A1');
     expect(roundtrip.restored.placementBaseline).toMatchObject({ band: 'A2', practiceLevel: 'ungdomsskole', assumedMasteredThroughRank: 1 });
     expect(roundtrip.restored.porParaStrength).toBe(4);
-    expect(roundtrip.restored.teacherFocus).toMatchObject({ title: 'Kap 4: Fortid', level: 'ungdomsskole', grammarTopicId: 'pastContrast' });
+    expect(roundtrip.restored.teacherFocus).toMatchObject({ title: 'Kap 4: Ser og estar', level: 'ungdomsskole', grammarTopicId: 'serEstar' });
     expect(roundtrip.restored.unoReviews).toBe(5);
   });
 });

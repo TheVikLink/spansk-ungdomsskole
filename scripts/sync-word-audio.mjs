@@ -1,15 +1,44 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { filterUngdomsskoleEntries } from './sync-vocabulary.mjs';
 
 const START_MARKER = '/* GENERATED APPROVED WORD AUDIO START */';
 const END_MARKER = '/* GENERATED APPROVED WORD AUDIO END */';
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
-export function validateWordAudio(approvedJson, { baseDir = '.' } = {}) {
+function normalizeWordKey(word) {
+  return String(word || '').trim().toLocaleLowerCase('es').replace(/\s+/g, ' ');
+}
+
+function loadActiveWordKeys(baseDir) {
+  const reviewFile = join(baseDir, 'data/vocabulary-canonical-review.json');
+  if (!existsSync(reviewFile)) return null;
+  const review = JSON.parse(readFileSync(reviewFile, 'utf8'));
+  const active = new Set();
+  for (const entry of filterUngdomsskoleEntries(review)) {
+    active.add(normalizeWordKey(entry.spansk));
+    for (const alt of entry.svar?.['no-es'] || []) active.add(normalizeWordKey(alt));
+  }
+  // Include culture package vocabulary so #kultur= deep links always keep word audio
+  const cultureFile = join(baseDir, 'data/culture-packages.json');
+  if (existsSync(cultureFile)) {
+    const culture = JSON.parse(readFileSync(cultureFile, 'utf8'));
+    for (const pkg of culture.packages || []) {
+      for (const word of pkg.vocabulary || []) {
+        if (word.es) active.add(normalizeWordKey(word.es));
+        if (word.spansk) active.add(normalizeWordKey(word.spansk));
+      }
+    }
+  }
+  return active;
+}
+
+export function validateWordAudio(approvedJson, { baseDir = '.', filterActive = true } = {}) {
   assert(approvedJson?.schemaVersion === 1, 'Ugyldig schemaVersion i approved-word-audio.json');
   assert(Array.isArray(approvedJson.entries), 'approved-word-audio.json mangler entries-liste');
 
+  const activeKeys = filterActive ? loadActiveWordKeys(baseDir) : null;
   const seenPaths = new Set();
   const overrides = {};
 
@@ -24,7 +53,10 @@ export function validateWordAudio(approvedJson, { baseDir = '.' } = {}) {
     const diskPath = baseDir === '.' ? entry.path : join(baseDir, entry.path);
     assert(existsSync(diskPath), `Registrert lydfil mangler på disk: ${diskPath}`);
 
-    if (entry.source !== 'refold-v1') {
+    const key = normalizeWordKey(entry.word);
+    // Include ALL active ungdomsskole words AND all 19 refold-v1 entries directly
+    // (since GENERATED PRONUNCIATION has been removed from index.html)
+    if (!activeKeys || activeKeys.has(key) || entry.source === 'refold-v1') {
       overrides[entry.word] = {
         word: entry.word,
         path: entry.path,
@@ -67,5 +99,5 @@ export function syncWordAudio({
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const check = process.argv.includes('--check');
   const { totalApproved, overrideCount } = syncWordAudio({ check });
-  console.log(`Enkeltord-lyd: ${totalApproved} godkjente opptak (${overrideCount} Luvvoice/tillegg) synkronisert.`);
+  console.log(`Enkeltord-lyd: ${overrideCount} aktive ungdomsskoleopptak synkronisert (${totalApproved} godkjente totalt i kanonisk katalog).`);
 }

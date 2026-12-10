@@ -1,17 +1,36 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { extractDiagnosisCatalog } from './lib/extract-inline-catalog.mjs';
-import { extractLearningCatalog } from './lib/extract-all-items.mjs';
 
 const reviewPath = 'data/vocabulary-canonical-review.json';
-const canonicalPath = 'data/vocabulary-canonical.json';
+const verbsPath = 'src/data/verbs.json';
 const htmlPath = 'index.html';
 const recognitionPath = 'data/vocabulary-recognition-theme.json';
-const json = value => JSON.stringify(value, null, 4).replaceAll('<', '\\u003c');
+
+export const VGS_VOCAB_CATEGORIES = new Set([
+  'teknologi-medier',
+  'helse-livsstil',
+  'utdanning-arbeid',
+  'hverdagsliv-bolig',
+  'reise-transport',
+  'følelser-relasjoner',
+  'klima-miljø',
+  'samfunn-politikk',
+  'kultur-identitet',
+  'argumentasjon',
+  'økonomi-forbruk',
+  'medier-kildekritikk',
+  'arbeidsliv-fremtid',
+  'kollokasjoner-verb',
+  'kollokasjoner-preposisjoner',
+  'samfunn-historie',
+  'drøfting-nyansering',
+]);
+
+const compactJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
 export function validateRecognitionLearning(theme, review) {
-  const fail = message => { throw new Error(`${recognitionPath}: ${message}`); };
-  const entries = new Map(review.entries.map(entry => [entry.id, entry]));
+  const fail = (message) => { throw new Error(`${recognitionPath}: ${message}`); };
+  const entries = new Map(review.entries.map((entry) => [entry.id, entry]));
   const starters = new Set(theme.starterIds);
   const ids = new Set();
   if (!Array.isArray(theme.sentences) || !theme.sentences.length) fail('Missing sentence activities');
@@ -23,13 +42,13 @@ export function validateRecognitionLearning(theme, review) {
     }
     if (!['tiles', 'typed'].includes(item.mode)) fail(`Invalid sentence mode ${item.id}`);
     if (!Array.isArray(item.wordIds) || item.wordIds.length < 2 || new Set(item.wordIds).size !== item.wordIds.length
-        || item.wordIds.some(id => !starters.has(id) || !entries.has(id))) fail(`Sentence must refer to starter words: ${item.id}`);
+        || item.wordIds.some((id) => !starters.has(id) || !entries.has(id))) fail(`Sentence must refer to starter words: ${item.id}`);
     const allowed = new Set(['es', 'no', 'un', 'una']);
     for (const id of item.wordIds) for (const word of entries.get(id).spansk.toLowerCase().split(/\s+/)) allowed.add(word);
     if (!Array.isArray(item.tokens) || item.tokens.length < 4
-        || item.tokens.some(word => typeof word !== 'string' || !allowed.has(word.toLowerCase()))) fail(`Unknown sentence token ${item.id}`);
-    const words = item.tokens.map(word => word.toLowerCase());
-    if (words.filter(word => word === 'es').length !== 1 || words.filter(word => word === 'no').length > 1
+        || item.tokens.some((word) => typeof word !== 'string' || !allowed.has(word.toLowerCase()))) fail(`Unknown sentence token ${item.id}`);
+    const words = item.tokens.map((word) => word.toLowerCase());
+    if (words.filter((word) => word === 'es').length !== 1 || words.filter((word) => word === 'no').length > 1
         || (words.includes('no') && words.indexOf('no') !== words.indexOf('es') - 1)) fail(`Invalid es/no es order ${item.id}`);
     const subject = entries.get(item.wordIds[0]).spansk.toLowerCase().split(/\s+/);
     if (!['el', 'la'].includes(subject[0]) || subject.some((word, i) => words[i] !== word)) fail(`Subject/article mismatch ${item.id}`);
@@ -38,12 +57,12 @@ export function validateRecognitionLearning(theme, review) {
       if (!words.join(' ').includes(stem)) fail(`Unused sentence word ${id}`);
     }
     for (let i = 0; i < words.length; i++) if (['un', 'una'].includes(words[i])) {
-      const noun = item.wordIds.map(id => entries.get(id)).find(entry => entry.spansk.toLowerCase().slice(3) === words[i + 1]);
+      const noun = item.wordIds.map((id) => entries.get(id)).find((entry) => entry.spansk.toLowerCase().slice(3) === words[i + 1]);
       if (!noun || words[i] !== (noun.spansk.startsWith('el ') ? 'un' : 'una')) fail(`Indefinite article mismatch ${item.id}`);
     }
   }
   if (!Array.isArray(theme.families) || !theme.families.length) fail('Missing word families');
-  const members = new Map(theme.members.map(member => [member.vocabularyId, member]));
+  const members = new Map(theme.members.map((member) => [member.vocabularyId, member]));
   const familyIds = new Set();
   for (const family of theme.families) {
     if (typeof family.id !== 'string' || !family.id || familyIds.has(family.id)) fail('Invalid or duplicate family ID');
@@ -67,14 +86,14 @@ export function validateRecognitionLearning(theme, review) {
 }
 
 export function validateRecognitionTheme(theme, review) {
-  const fail = message => { throw new Error(`${recognitionPath}: ${message}`); };
+  const fail = (message) => { throw new Error(`${recognitionPath}: ${message}`); };
   if (theme?.schemaVersion !== 1 || theme.id !== 'wordkeys-recognizable'
       || !Array.isArray(theme.members) || !theme.members.length
       || !Array.isArray(theme.starterIds) || theme.starterIds.length < 10) fail('Invalid theme or starter selection');
   for (const field of ['title', 'descriptionNb', 'sourceNote', 'reviewNote']) {
     if (typeof theme[field] !== 'string' || !theme[field].trim()) fail(`Missing ${field}`);
   }
-  const canonicalIds = new Set(review.entries.map(entry => entry.id));
+  const canonicalIds = new Set(review.entries.map((entry) => entry.id));
   const members = new Set();
   for (const member of theme.members) {
     if (!canonicalIds.has(member.vocabularyId) || members.has(member.vocabularyId)) fail(`Unknown or duplicate member ${member.vocabularyId}`);
@@ -95,9 +114,9 @@ export function validateRecognitionTheme(theme, review) {
 export function renderRecognitionTheme(html, theme, review) {
   validateRecognitionTheme(theme, review);
   const open = '<script type="application/json" id="recognition-theme-data">';
-  const block = `${open}\n${json(theme)}\n    </script>`;
+  const block = `${open}${compactJson(theme)}</script>`;
   const start = html.indexOf(open);
-  if (start < 0) return html.replace('<script type="application/json" id="grammar-lessons-data">', `${block}\n    <script type="application/json" id="grammar-lessons-data">`);
+  if (start < 0) return html;
   const end = html.indexOf('</script>', start);
   if (end < 0) throw new Error('Unclosed recognition-theme-data');
   return html.slice(0, start) + block + html.slice(end + '</script>'.length);
@@ -122,7 +141,7 @@ export function validateVocabularyReview(review) {
     pairs.add(pair);
     for (const direction of ['es-no', 'no-es']) {
       const answers = entry.svar?.[direction];
-      if (!Array.isArray(answers) || !answers.length || answers.some(value => typeof value !== 'string' || !value.trim() || value !== value.trim())) {
+      if (!Array.isArray(answers) || !answers.length || answers.some((value) => typeof value !== 'string' || !value.trim() || value !== value.trim())) {
         throw new Error(`${reviewPath}: invalid answers for ${entry.id} ${direction}`);
       }
     }
@@ -130,7 +149,29 @@ export function validateVocabularyReview(review) {
   return review;
 }
 
-// Generated JSON only: quoted brackets/braces must not end a declaration.
+export function filterUngdomsskoleEntries(review) {
+  return review.entries.filter((entry) => !VGS_VOCAB_CATEGORIES.has(entry.kategori));
+}
+
+export function slimVerbsForUngdomsskole(fullVerbs) {
+  const source = fullVerbs?.verbs || fullVerbs || {};
+  const slim = {};
+  for (const [key, verb] of Object.entries(source)) {
+    const entry = {
+      infinitive: verb.infinitive,
+      translation: verb.translation,
+      type: verb.type,
+      presente: verb.presente,
+      participio: verb.participio,
+    };
+    if (verb.gerundio) entry.gerundio = verb.gerundio;
+    if (verb.level) entry.level = verb.level;
+    if (verb.reflexive) entry.reflexive = true;
+    slim[key] = entry;
+  }
+  return slim;
+}
+
 function replaceLiteral(html, marker, value) {
   const start = html.indexOf(marker);
   if (start < 0) throw new Error(`Missing ${marker}`);
@@ -148,7 +189,7 @@ function replaceLiteral(html, marker, value) {
     else if (char === '[' || char === '{') depth++;
     else if (char === ']' || char === '}') {
       depth--;
-      if (depth === 0) return html.slice(0, start) + marker + json(value) + html.slice(i + 1);
+      if (depth === 0) return html.slice(0, start) + marker + compactJson(value) + html.slice(i + 1);
     }
   }
   throw new Error(`Unclosed ${marker}`);
@@ -156,88 +197,54 @@ function replaceLiteral(html, marker, value) {
 
 const replaceDeclaration = (html, name, value) => replaceLiteral(html, `const ${name} = `, value);
 
-function renderDiagnosisVocabulary(html, review) {
-  const legacyIds = { 'core.hola': 'vocab-0064', 'core.gracias': 'vocab-0065', 'core.madre': 'vocab-0179', 'core.cinco': 'vocab-0005' };
-  const entries = new Map(review.entries.map(entry => [entry.id, entry]));
-  const catalog = extractLearningCatalog(html);
-  const references = new Map();
-  for (const word of catalog.words) {
-    word.vocabularyId ??= legacyIds[word.id];
-    const entry = entries.get(word.vocabularyId);
-    if (!entry) throw new Error(`Level-test word ${word.id} refers to missing review entry ${word.vocabularyId}. Remove or replace that catalog reference before building.`);
-    references.set(word.id, entry);
-    if (!entry.svar['es-no'].includes(word.no)) word.no = entry.norsk;
-    if (!entry.svar['no-es'].includes(word.es)) word.es = entry.spansk;
-  }
-  const questions = extractDiagnosisCatalog(html).map(question => {
-    if (question.targetType !== 'word') return question;
-    const entry = references.get(question.targetId);
-    if (!entry) throw new Error(`Missing vocabulary reference for ${question.id}`);
-    const direction = question.direction === 'noToEs' ? 'no-es' : 'es-no';
-    const promptDirection = direction === 'no-es' ? 'es-no' : 'no-es';
-    const prompt = entry.svar[promptDirection].includes(question.prompt)
-      ? question.prompt : direction === 'no-es' ? entry.norsk : entry.spansk;
-    const acceptedAnswers = entry.svar[direction].map((value, index) => ({
-      answerId: index === 0 ? 'primary' : `canonical-${index}`,
-      value,
-      canonicalMeaningId: `canonical:${entry.id}`
-    }));
-    const changed = prompt !== question.prompt || JSON.stringify(acceptedAnswers) !== JSON.stringify(question.acceptedAnswers);
-    return { ...question, vocabularyId: entry.id, prompt, acceptedAnswers, contentVersion: question.contentVersion + (changed ? 1 : 0) };
-  });
-  const open = '<script type="application/json" id="diagnosis-catalog-data">';
-  const start = html.indexOf(open) + open.length;
-  const end = html.indexOf('</script>', start);
-  const result = html.slice(0, start) + '\n' + JSON.stringify(questions, null, 2).replaceAll('<', '\\u003c') + '\n' + html.slice(end);
-  const catalogStart = result.indexOf('const learningCatalog = ');
-  const catalogSource = result.slice(catalogStart);
-  const wordsMarker = catalogSource.match(/\n\s+(?:"words"|words):\s+/)?.[0];
-  if (!wordsMarker) throw new Error('Missing learningCatalog.words');
-  return result.slice(0, catalogStart) + replaceLiteral(catalogSource, wordsMarker, catalog.words);
-}
-
-export function renderVocabulary(html, review) {
+export function renderVocabulary(html, review, { verbs = null } = {}) {
   validateVocabularyReview(review);
+  const entries = filterUngdomsskoleEntries(review);
   const alternatives = Object.create(null);
-  for (const entry of review.entries) {
+  for (const entry of entries) {
     for (const direction of ['es-no', 'no-es']) {
       const key = `${entry.norsk}|${direction}`;
       alternatives[key] ??= [];
       alternatives[key].push(...entry.svar[direction].map((value, index) => ({
         answerId: index === 0 ? 'primary' : `canonical-${index}`,
         value,
-        canonicalMeaningId: `canonical:${entry.id}`
+        canonicalMeaningId: `canonical:${entry.id}`,
       })));
     }
   }
-  let result = replaceDeclaration(html, 'glossary', review.entries.map(entry => [entry.norsk, entry.spansk, entry.kategori]));
+  let result = replaceDeclaration(html, 'glossary', entries.map((entry) => [entry.norsk, entry.spansk, entry.kategori]));
   result = replaceDeclaration(result, 'vocabularyAnswerAlternatives', alternatives);
-  const nounForms = Object.fromEntries(review.entries
-    .filter(entry => /^(el|la)\s/iu.test(entry.spansk) && /^[^,()\s]+$/u.test(entry.norsk))
-    .map(entry => [entry.norsk, entry.svar['es-no'].filter(value => value !== entry.norsk)])
+  const nounForms = Object.fromEntries(entries
+    .filter((entry) => /^(el|la)\s/iu.test(entry.spansk) && /^[^,()\s]+$/u.test(entry.norsk))
+    .map((entry) => [entry.norsk, entry.svar['es-no'].filter((value) => value !== entry.norsk)])
     .filter(([, values]) => values.length));
   result = replaceDeclaration(result, 'norwegianNounDefiniteForms', nounForms);
-  if (!result.includes('const vocabularyCanonicalIds = ')) {
-    result = result.replace('const glossary = ', 'const vocabularyCanonicalIds = [];\n\n        const glossary = ');
+  result = replaceDeclaration(result, 'vocabularyCanonicalIds', entries.map((entry) => entry.id));
+  if (verbs) {
+    result = replaceDeclaration(result, 'verbDatabase', slimVerbsForUngdomsskole(verbs));
   }
-  result = replaceDeclaration(result, 'vocabularyCanonicalIds', review.entries.map(entry => entry.id));
-  return renderDiagnosisVocabulary(result, review);
+  return result;
 }
 
 export function syncVocabulary({ check = false, dryRun = false } = {}) {
   const review = validateVocabularyReview(JSON.parse(readFileSync(reviewPath, 'utf8')));
+  const verbsJson = JSON.parse(readFileSync(verbsPath, 'utf8'));
   const html = readFileSync(htmlPath, 'utf8');
-  // Prepare every output before writing either file.
   const theme = JSON.parse(readFileSync(recognitionPath, 'utf8'));
-  const output = renderRecognitionTheme(renderVocabulary(html, review), theme, review);
-  const canonical = `${JSON.stringify({ schemaVersion: 1, description: `Generated from ${reviewPath}. Do not edit; run npm run build:app.`, entries: review.entries }, null, 2)}\n`;
-  const readExisting = filename => {
-    try { return readFileSync(filename, 'utf8'); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
-  };
-  const stale = [[htmlPath, html, output], [canonicalPath, readExisting(canonicalPath), canonical]].filter(([, current, expected]) => current !== expected);
-  if (check && stale.length) throw new Error(`Vocabulary differs from ${reviewPath}: ${stale.map(([filename]) => filename).join(', ')}. Run npm run build:app.`);
-  if (!check && !dryRun) for (const [filename, , expected] of stale) writeFileSync(filename, expected);
-  console.log(`${check ? 'Verified' : dryRun ? 'Dry run:' : 'Synchronized'} ${review.entries.length} vocabulary entries from ${reviewPath}${dryRun ? `; ${stale.length} files need updating` : ''}.`);
+  const output = renderRecognitionTheme(
+    renderVocabulary(html, review, { verbs: verbsJson.verbs }),
+    theme,
+    review,
+  );
+  const stale = html !== output;
+  if (check && stale) {
+    throw new Error(`Vocabulary/verbs in ${htmlPath} differ from ${reviewPath} / ${verbsPath}. Run npm run build:app.`);
+  }
+  if (!check && !dryRun && stale) {
+    writeFileSync(htmlPath, output, 'utf8');
+  }
+  const activeCount = filterUngdomsskoleEntries(review).length;
+  console.log(`${check ? 'Verified' : dryRun ? 'Dry run:' : 'Synchronized'} ${activeCount} ungdomsskole vocabulary entries (${review.entries.length} canonical) + ${Object.keys(verbsJson.verbs || {}).length} 3-tense verbs.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -261,11 +261,6 @@ test('sw.js activate finishes claiming clients even when legacy audio migration 
 });
 
 test('audio players set crossOrigin before src on HTTP(S) to prevent Safari CORS mismatch', async () => {
-  const pronUi = await readFile('src/pronunciation-ui.js', 'utf8');
-  const pronCrossIdx = pronUi.indexOf("audio.crossOrigin = 'anonymous'");
-  const pronSrcIdx = pronUi.indexOf('audio.src = item.audio[role]');
-  assert.ok(pronCrossIdx > 0 && pronSrcIdx > pronCrossIdx, 'src/pronunciation-ui.js must set audio.crossOrigin before audio.src');
-
   const indexHtml = await readFile('index.html', 'utf8');
   const wordFnStart = indexHtml.indexOf('function playApprovedWordAudio(');
   const wordFnEnd = indexHtml.indexOf('function renderApprovedAudioRowHtml(', wordFnStart);

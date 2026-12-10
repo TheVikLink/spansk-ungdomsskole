@@ -84,11 +84,11 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.equal(content.includes('speechSynthesis'), false, `${rel} must not contain speechSynthesis`);
     }
 
-    // Verify dedicated SEO landing pages (FSP6219, FSP6222, PSP5830, verbboyer) have canonical, JSON-LD, crisp title/meta lengths, and strict level boundaries
-    for (const [slug, expectedCode, expectedSpor] of [
-      ['fsp6219', 'FSP6219', '/?spor=vgs-1'],
-      ['fsp6222', 'FSP6222', '/?spor=vgs-2'],
-      ['psp5830', 'PSP5830', '/?spor=vgs-3'],
+    // Verify dedicated SEO landing pages (FSP6219, FSP6222, PSP5830, verbboyer) have canonical, JSON-LD, crisp title/meta lengths, set counts, and strict level boundaries
+    for (const [slug, expectedCode, expectedSpor, expectedSets] of [
+      ['fsp6219', 'FSP6219', '/?spor=vgs-1', 6],
+      ['fsp6222', 'FSP6222', '/?spor=vgs-2', 6],
+      ['psp5830', 'PSP5830', '/?spor=vgs-3', 5],
     ]) {
       const html = await readFile(path.join(out, slug, 'index.html'), 'utf8');
       assert.match(html, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/${slug}">`, 'u'));
@@ -99,6 +99,9 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.match(html, new RegExp(`<meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image\\.png">`, 'u'));
       assert.ok(html.includes(expectedCode), `expected ${expectedCode} in /${slug}`);
       assert.ok(html.includes(expectedSpor), `expected deep link ${expectedSpor} in /${slug}`);
+      assert.ok(html.includes(`${expectedSets} komplette øvingssett for ${expectedCode}`), `expected ${expectedSets} sets heading in /${slug}`);
+      const setCardCount = (html.match(/class="seo-set-card"/g) || []).length;
+      assert.equal(setCardCount, expectedSets, `expected ${expectedSets} .seo-set-card elements in /${slug}, got ${setCardCount}`);
       const pageLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/u);
       assert.ok(pageLdMatch, `expected JSON-LD in /${slug}`);
       const pageLd = JSON.parse(pageLdMatch[1]);
@@ -106,6 +109,13 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'LearningResource'));
       assert.ok(pageLd['@graph'].some((n) => n['@type'] === 'FAQPage'));
     }
+
+    const aboutHtml = await readFile(path.join(out, 'about', 'index.html'), 'utf8');
+    assert.ok(aboutHtml.includes('FSP6219):</strong> 6 oppgavesett'), 'expected 6 oppgavesett for FSP6219 on /about');
+    assert.ok(aboutHtml.includes('FSP6222):</strong> 6 oppgavesett'), 'expected 6 oppgavesett for FSP6222 on /about');
+    const llmsTxt = await readFile(path.join(out, 'llms.txt'), 'utf8');
+    assert.ok(llmsTxt.includes('VGS Spanish I (?spor=vgs-1):** 6 exam sets'), 'expected 6 exam sets for VGS Spanish I in llms.txt');
+    assert.ok(llmsTxt.includes('VGS Spanish II (?spor=vgs-2):** 6 exam sets'), 'expected 6 exam sets for VGS Spanish II in llms.txt');
 
     // Verify title & meta description length hygiene on homepage, /verbboyer, and trust pages, plus noindex on 404.html
     for (const rel of ['index.html', 'verbboyer/index.html', 'about/index.html', 'contact/index.html', 'privacy/index.html']) {

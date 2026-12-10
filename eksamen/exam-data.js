@@ -1686,6 +1686,720 @@
               ],
             },
           },
+          {
+            id: 'vgs1-mat-helse',
+            title: 'Sett 4: Matkultur, helse og aktive vaner',
+            themeBadge: 'Mat, helse og fritid',
+            readingTask: {
+              title: 'Del 1A: Leseforståelse',
+              instruction: 'Les teksten om Pablo i Sevilla og svar på alle fem spørsmålene under.',
+              textTitle: 'Comer bien y moverse en Sevilla',
+              text: 'Me llamo Pablo, tengo dieciséis años y vivo en Sevilla con mi madre y mi abuelo. En nuestra casa la comida es un momento muy importante del día. Normalmente desayuno tostadas con aceite de oliva y tomate antes de ir al instituto, y a las dos y media comemos juntos en la cocina. Dos veces por semana voy con mi abuelo al mercado del barrio para comprar fruta fresca, verduras y pescado. Esta semana hemos cocinado una tortilla de patatas y una ensalada grande, porque queremos comer de forma más saludable. Además, los lunes, miércoles y viernes salgo a correr junto al río Guadalquivir o juego al fútbol con mis compañeros de clase. Ahora estoy buscando recetas fáciles y sanas en internet, porque el próximo jueves nuestro instituto va a celebrar un día de la salud y cada grupo va a preparar un desayuno especial.',
+              questions: [
+                {
+                  prompt: 'Hva spiser Pablo vanligvis til frokost før han går på skolen?',
+                  options: [
+                    'Ristet brød med olivenolje og tomat.',
+                    'Yoghurt med sjokolade og kjeks.',
+                    'Spansk potetomelett med ost.',
+                    'Varm suppe og appelsinjuice.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    'I teksten står det: «Normalmente desayuno tostadas con aceite de oliva y tomate antes de ir al instituto».',
+                },
+                {
+                  prompt: 'Hvem går Pablo på nabolagsmarkedet sammen med to ganger i uka?',
+                  options: [
+                    'Søsteren sin.',
+                    'Bestefaren sin.',
+                    'Fotballtreneren sin.',
+                    'Klassekameratene sine.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«Dos veces por semana voy con mi abuelo al mercado del barrio para comprar fruta fresca, verduras y pescado».',
+                },
+                {
+                  prompt: 'Hva har Pablo og bestefaren laget hjemme denne uka?',
+                  options: [
+                    'Paella med sjømat og brød.',
+                    'Spansk potetomelett og en stor salat.',
+                    'Kyllingtacos med sterk saus.',
+                    'Hjemmelaget pizza og is.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«Esta semana hemos cocinado una tortilla de patatas y una ensalada grande».',
+                },
+                {
+                  prompt: 'Hvordan holder Pablo seg aktiv på mandager, onsdager og fredager?',
+                  options: [
+                    'Han sykler til stranden med moren.',
+                    'Han svømmer i idrettshallen før skolen.',
+                    'Han løper langs elven Guadalquivir eller spiller fotball med klassekamerater.',
+                    'Han trener tennis på helsestudio.',
+                  ],
+                  correctIndex: 2,
+                  explanation:
+                    '«los lunes, miércoles y viernes salgo a correr junto al río Guadalquivir o juego al fútbol con mis compañeros de clase».',
+                },
+                {
+                  prompt: 'Hvorfor leter Pablo etter sunne og enkle oppskrifter akkurat nå?',
+                  options: [
+                    'Fordi han skal åpne en liten kafé i helgen.',
+                    'Fordi skolen skal ha en helsedag neste torsdag der hver gruppe lager en spesiell frokost.',
+                    'Fordi bestefaren har bursdag i morgen.',
+                    'Fordi han må skrive en rapport om norsk mat.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«el próximo jueves nuestro instituto va a celebrar un día de la salud y cada grupo va a preparar un desayuno especial».',
+                },
+              ],
+            },
+            languageTask: {
+              title: 'Del 1B: Språk i sammenhengende tekst (A1–A2)',
+              examNote:
+                'Om Udir-eksamen (FSP6219): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (skriftlig produksjon vurdert av sensor). Denne luketeksten trener språksikkerheten i sammenheng som hjelper deg i både lesing og skriving.',
+              instruction: 'Les teksten om en lørdag på markedet i Sevilla og velg ordet eller verbformen som passer best i hver luke.',
+              clozeTitle: 'Un sábado en el mercado del barrio',
+              clozeText:
+                'El mercado de mi barrio [[1]] (estar/ser) a cinco minutos de nuestra casa y tiene mucho ambiente los sábados. A mi abuelo y a mí nos [[2]] (gustar) mucho las naranjas dulces de Andalucía. Hoy nosotros [[3]] (haber) comprado tomates, huevos y fresas [[4]] preparar una comida sana en casa. Ahora mismo yo estoy [[5]] (cortar) las verduras en la cocina mientras escucho música. Mañana por la mañana mi clase [[6]] (ir) a organizar un partido de fútbol en el parque.',
+              questions: [
+                {
+                  prompt: '«El mercado de mi barrio ___ a cinco minutos de nuestra casa...» (beliggenhet)',
+                  options: ['está', 'es', 'son', 'hay'],
+                  correctIndex: 0,
+                  grammarTag: 'Ser og estar',
+                  explanation: 'Avstand og beliggenhet («ligger fem minutter unna») uttrykkes alltid med «estar» -> «está».',
+                },
+                {
+                  prompt: '«A mi abuelo y a mí nos ___ mucho las naranjas dulces...»',
+                  options: ['gustan', 'gusta', 'gustamos', 'gusto'],
+                  correctIndex: 0,
+                  grammarTag: 'Gustar',
+                  explanation: 'Subjektet «las naranjas dulces» står i flertall -> verbet må stå i flertall: «gustan».',
+                },
+                {
+                  prompt: '«Hoy nosotros ___ comprado tomates, huevos y fresas...»',
+                  options: ['hemos', 'han', 'ha', 'vamos'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens perfektum',
+                  explanation: 'Presens perfektum med «nosotros» bruker hjelpeverbet «hemos» + participio («hemos comprado»).',
+                },
+                {
+                  prompt: '«...tomates, huevos y fresas ___ preparar una comida sana en casa.» (for å)',
+                  options: ['para', 'por', 'con', 'desde'],
+                  correctIndex: 0,
+                  grammarTag: 'Preposisjon',
+                  explanation: 'Hensikt eller formål («for å lage sunn mat») uttrykkes med «para» + infinitiv.',
+                },
+                {
+                  prompt: '«Ahora mismo yo estoy ___ las verduras en la cocina...» (akkurat nå)',
+                  options: ['cortando', 'cortado', 'cortar', 'corto'],
+                  correctIndex: 0,
+                  grammarTag: 'Gerundium (estar + -ando/-iendo)',
+                  explanation: 'Pågående handling akkurat nå dannes med «estar» + gerundium (-ando for -ar-verb): «estoy cortando».',
+                },
+                {
+                  prompt: '«Mañana por la mañana mi clase ___ a organizar un partido de fútbol...»',
+                  options: ['va', 'van', 'voy', 'vamos'],
+                  correctIndex: 0,
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: '«Mi clase» er 3. person entall -> «va a organizar».',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2: Skriftlig produksjon (120–180 ord)',
+              prompt:
+                'Skriv en e-post eller en kort artikkel (120–180 ord) til Pablo i Sevilla om matvaner, trening og helse i hverdagen din i Norge. Fortell hva du vanligvis spiser og gjør for å holde deg aktiv, hva du har laget eller spist denne uka, og hva du skal prøve til helgen eller neste uke.',
+              targetMin: 120,
+              targetMax: 180,
+              outline: [
+                '1. Hilsen til Pablo og kort sammenligning med norsk måltidsrytme.',
+                '2. Hva du vanligvis spiser og gjør av aktivitet i uka (presens).',
+                '3. Et måltid du har laget eller spist denne uka (presens perfektum).',
+                '4. Hva du skal lage eller prøve til helgen (voy a + infinitiv) og spørsmål tilbake.',
+              ],
+              phraseBank: [
+                '¡Hola, Pablo! Me ha gustado mucho leer sobre...',
+                'En Noruega normalmente desayunamos...',
+                'Para estar activo, juego al... / salgo a correr...',
+                'Esta semana he cocinado... con mi familia.',
+                'Sin embargo, a veces es difícil...',
+                'Ahora estoy buscando una receta de...',
+                'El próximo sábado voy a preparar...',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg svarer Pablo om matvaner, trening, noe jeg har spist/laget denne uka og planer til helgen innenfor 120–180 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Teksten har god flyt, tydelige overganger og bruker bindeord som porque, además og sin embargo.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker varierte ord om mat, råvarer, måltider og fysisk aktivitet uten ensformige gjentakelser.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bøyer verb riktig i presens, presens perfektum, gerundium og enkel fremtid (ir a + infinitiv).',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel',
+                  text: 'Hola Pablo. En Noruega como pan y fruta en el colegio. Me gusta el fútbol y corro los lunes. Hoy como sopa en casa. El sábado voy a cocinar pizza. Adiós.',
+                  comment:
+                    'Forståelig, men altfor kort (31 ord), få mat- og helsedetaljer og mangler presens perfektum og bindeord.',
+                },
+                {
+                  grade: 'Utdypet eksempel',
+                  text: '¡Hola, Pablo! Me ha gustado mucho leer sobre tus costumbres en Sevilla. En Noruega mi rutina de comida es un poco diferente porque comemos el almuerzo frío en el instituto, casi siempre pan con queso, verduras y una manzana. Sin embargo, en casa intentamos cenar comida variada y saludable todos los días. Me encantan el salmón al horno, las sopas calientes y las ensaladas con aguacate. Además, para estar activo durante la semana, juego al balonmano los martes y los jueves con mi club y salgo a caminar por el bosque los domingos. Esta semana he cocinado pasta con salsa de tomate casera para toda mi familia y hemos comido sin mirar las pantallas. Ahora estoy leyendo recetas españolas fáciles en internet. El próximo sábado voy a comprar huevos y patatas para preparar mi primera tortilla española. ¿Qué plato tradicional me recomiendas probar primero? ¡Un saludo!',
+                  comment:
+                    'Treffer hele oppgaven (146 ord): naturlig svar til Pablo, tydelig kulturpoeng om matpakke og middag, og sikker variasjon mellom presens, perfektum, gerundium og enkel fremtid.',
+                },
+              ],
+            },
+            oralTask: {
+              prompt: 'Snakk om matkultur, måltidsrytme og hvordan ungdom kan holde seg aktive i en travel skoleuke.',
+              questions: [
+                {
+                  es: '¿Qué diferencias hay entre las comidas en España y en Noruega?',
+                  no: 'Hvilke forskjeller er det mellom måltidene i Spania og i Norge?',
+                  tipEs:
+                    'En España comen una comida caliente al mediodía y cenan tarde, mientras que en Noruega llevamos pan al colegio y cenamos sobre las cinco.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Qué haces tú durante la semana para tener energía y cuidar tu salud?',
+                  no: 'Hva gjør du i løpet av uka for å ha energi og ta vare på helsen din?',
+                  tipEs:
+                    'Intento dormir bien, beber mucha agua, comer fruta todos los días y entrenar dos o tres veces por semana.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Qué plato español o latinoamericano te gustaría aprender a cocinar?',
+                  no: 'Hvilken spansk eller latinamerikansk rett kunne du tenke deg å lære å lage?',
+                  tipEs:
+                    'Me gustaría aprender a cocinar una tortilla de patatas o unos tacos caseros con verduras frescas.',
+                  audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Cómo son tus hábitos de comida y deporte durante la semana?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Korte hovedsetninger i presens uten utdyping',
+                  spanish:
+                    'Desayuno pan y leche. En el colegio como fruta. Los martes juego al fútbol con mis amigos.',
+                  norwegianWhy:
+                    'Lett å forstå, men svært kort og uten bindeord, konkrete eksempler fra denne uka eller planer fremover.',
+                  highlights: ['Enkel presens', 'Mangler bindeord', 'Ingen tidsformsvariasjon'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelige hverdagsrutiner med begrunnelse og presens perfektum',
+                  spanish:
+                    'Normalmente desayuno avena con fruta y llevo pan con queso al instituto porque necesito energía para estudiar. Además, entreno balonmano dos veces por semana. Esta semana he cocinado una sopa de verduras con mi madre y ha quedado muy rica.',
+                  norwegianWhy:
+                    'Kombinerer presens og presens perfektum (he cocinado, ha quedado), gir konkrete detaljer og binder sammen med porque og además.',
+                  highlights: ['Presens + perfektum', 'Begrunnelse med porque', 'Konkret mat- og treningsordforråd'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Variert A1–A2-svar med fire uttrykksformer og refleksjon',
+                  spanish:
+                    'Intento cuidar mi salud con hábitos sencillos cada día. Por la mañana siempre desayuno tostadas o yogur con fruta, y en casa cenamos pescado, pasta o ensaladas variadas. Además, entreno balonmano los martes y los jueves porque el deporte me ayuda a desconectar de los deberes. Esta semana he preparado una tortilla de patatas con mi hermano y ahora estoy buscando recetas nuevas y sanas. Sin embargo, a veces duermo demasiado poco antes de los exámenes. Por eso, la próxima semana voy a acostarme más temprano y caminar más al aire libre.',
+                  norwegianWhy:
+                    'Viser høy A1–A2-sikkerhet med presens, presens perfektum, gerundium (estoy buscando) og enkel fremtid (voy a acostarme), pluss tydelig kontrast med sin embargo og por eso.',
+                  highlights: ['Fire tider/uttrykk på nivå I', 'Kontrast + konkret løsning', 'God flyt og variert ordforråd'],
+                },
+              ],
+            },
+          },
+          {
+            id: 'vgs1-musikk-kultur',
+            title: 'Sett 5: Musikk, film og spansktalende kultur',
+            themeBadge: 'Kultur, musikk og fritid',
+            readingTask: {
+              title: 'Del 1A: Leseforståelse',
+              instruction: 'Les teksten om Valentina i Buenos Aires og svar på alle fem spørsmålene under.',
+              textTitle: 'Música y cine en el barrio de Palermo',
+              text: 'Hola, soy Valentina y vivo en Palermo, un barrio muy cultural de Buenos Aires, en Argentina. En mi tiempo libre me encanta la música y toco la guitarra acústica en un centro cultural para jóvenes cerca de mi casa. Todas las semanas ensayo dos horas con tres amigos y cantamos canciones de rock argentino y de pop latino. Además, los domingos por la tarde solemos ver películas en español o series de distintos países de América Latina. Esta semana hemos ido a un concierto gratuito al aire libre en un parque del barrio y he descubierto un grupo nuevo de Colombia que me gusta muchísimo. Ahora estoy aprendiendo una canción en español para tocar con mi grupo. El próximo viernes vamos a participar en el festival escolar de música, y mi familia va a venir a escucharnos desde la primera fila.',
+              questions: [
+                {
+                  prompt: 'Hvor øver Valentina på gitar hver uke?',
+                  options: [
+                    'På et kultursenter for ungdom i nærheten av der hun bor.',
+                    'I et musikkstudio i sentrum av Madrid.',
+                    'Bare alene på rommet sitt hjemme.',
+                    'På et bibliotek i nabolaget.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«toco la guitarra acústica en un centro cultural para jóvenes cerca de mi casa».',
+                },
+                {
+                  prompt: 'Hva slags musikk synger Valentina og vennene hennes når de øver?',
+                  options: [
+                    'Klassisk opera og kor.',
+                    'Argentinsk rock og latinsk pop.',
+                    'Bare engelske sanger fra radioen.',
+                    'Tradisjonell norsk folkemusikk.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«cantamos canciones de rock argentino y de pop latino».',
+                },
+                {
+                  prompt: 'Hva pleier de å gjøre på søndag ettermiddag?',
+                  options: [
+                    'Dra på fotballkamp i Palermo.',
+                    'Skrive egne teaterstykker på skolen.',
+                    'Se spanskspråklige filmer eller serier fra ulike latinamerikanske land.',
+                    'Besøke et kunstmuseum sammen med familien.',
+                  ],
+                  correctIndex: 2,
+                  explanation:
+                    '«los domingos por la tarde solemos ver películas en español o series de distintos países de América Latina».',
+                },
+                {
+                  prompt: 'Hva opplevde Valentina på gratiskonserten i parken denne uka?',
+                  options: [
+                    'Hun vant en ny akustisk gitar.',
+                    'Hun oppdaget en ny musikkgruppe fra Colombia som hun liker veldig godt.',
+                    'Konserten ble avlyst på grunn av regn.',
+                    'Hun spilte alene på hovedscenen.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«he descubierto un grupo nuevo de Colombia que me gusta muchísimo».',
+                },
+                {
+                  prompt: 'Hva skal skje neste fredag?',
+                  options: [
+                    'Gruppen hennes skal delta på skolens musikkfestival, og familien skal komme for å høre på.',
+                    'Valentina skal reise til Colombia med familien.',
+                    'Kultursenteret skal stenge for sommeren.',
+                    'De skal ha en stor prøve i historie.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«El próximo viernes vamos a participar en el festival escolar de música, y mi familia va a venir a escucharnos desde la primera fila».',
+                },
+              ],
+            },
+            languageTask: {
+              title: 'Del 1B: Språk i sammenhengende tekst (A1–A2)',
+              examNote:
+                'Om Udir-eksamen (FSP6219): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (skriftlig produksjon vurdert av sensor). Denne luketeksten trener språksikkerheten i sammenheng som hjelper deg i både lesing og skriving.',
+              instruction: 'Les teksten om musikk og film i fritiden og velg ordet eller verbformen som passer best i hver luke.',
+              clozeTitle: 'Nuestra tarde de música y películas',
+              clozeText:
+                'En mi clase muchos estudiantes [[1]] (querer) escuchar música en español para entender mejor el idioma. Esta semana yo [[2]] (haber) visto una película argentina muy interesante con subtítulos en español. A mis amigos les [[3]] (gustar) mucho las canciones rápidas, [[4]] yo prefiero la música tranquila con guitarra acústica. Ahora tenemos [[5]] guitarra vieja en casa y practicamos casi todos los días. El sábado por la noche nosotros [[6]] (ir) a ver un concierto en el centro cultural.',
+              questions: [
+                {
+                  prompt: '«En mi clase muchos estudiantes ___ escuchar música en español...»',
+                  options: ['quieren', 'quiero', 'quiere', 'queremos'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens (stammeendring)',
+                  explanation: '«Muchos estudiantes» er 3. person flertall av stammeendringsverbet «querer» (e -> ie) -> «quieren».',
+                },
+                {
+                  prompt: '«Esta semana yo ___ visto una película argentina muy interesante...»',
+                  options: ['he', 'ha', 'hemos', 'voy'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens perfektum',
+                  explanation: 'Presens perfektum med «yo» bruker hjelpeverbet «he» + uregelrett participio «visto».',
+                },
+                {
+                  prompt: '«A mis amigos les ___ mucho las canciones rápidas...»',
+                  options: ['gustan', 'gusta', 'gustamos', 'gustas'],
+                  correctIndex: 0,
+                  grammarTag: 'Gustar',
+                  explanation: '«Las canciones rápidas» står i flertall -> verbet bøyes i flertall: «gustan».',
+                },
+                {
+                  prompt: '«...las canciones rápidas, ___ yo prefiero la música tranquila...» (motsetning)',
+                  options: ['pero', 'porque', 'por eso', 'además'],
+                  correctIndex: 0,
+                  grammarTag: 'Bindeord',
+                  explanation: 'Her settes to musikkpreferanser opp mot hverandre -> bindeordet «pero» (men).',
+                },
+                {
+                  prompt: '«Ahora tenemos ___ guitarra vieja en casa...» (ubestemt artikkel)',
+                  options: ['una', 'un', 'unos', 'el'],
+                  correctIndex: 0,
+                  grammarTag: 'Artikkel',
+                  explanation: '«Guitarra» er hunkjønn entall og nevnes for første gang -> «una».',
+                },
+                {
+                  prompt: '«El sábado por la noche nosotros ___ a ver un concierto...»',
+                  options: ['vamos', 'van', 'va', 'hemos'],
+                  correctIndex: 0,
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: 'Planlagt handling for «nosotros» i nær fremtid bruker «vamos a + infinitiv».',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2: Skriftlig produksjon (120–180 ord)',
+              prompt:
+                'Skriv et blogginnlegg eller en melding (120–180 ord) til Valentina i Buenos Aires om musikk, film eller serier i fritiden din. Fortell hva du liker å høre på eller se på i hverdagen, beskriv én film, konsert eller sang du har opplevd nylig, og fortell hva du skal se eller høre på snart.',
+              targetMin: 120,
+              targetMax: 180,
+              outline: [
+                '1. Hilsen til Valentina og kort innledning om musikk og film i fritiden din.',
+                '2. Hva du pleier å høre på eller se på, og hvorfor (presens + gustar).',
+                '3. Én konkret film, serie eller sang du har opplevd nylig (presens perfektum).',
+                '4. En plan for helgen eller ferien (voy a / vamos a + infinitiv) og spørsmål tilbake.',
+              ],
+              phraseBank: [
+                '¡Hola, Valentina! Qué genial tu vida musical en...',
+                'Normalmente escucho música cuando...',
+                'Me gustan... porque las canciones ayudan a...',
+                'Esta semana he visto una película de...',
+                'Sin embargo, todavía necesito...',
+                'El próximo fin de semana voy a...',
+                '¿Qué canciones recomiendas para practicar español?',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg svarer på alle delene (musikk/film i hverdagen, nylig opplevelse og konkret plan) innenfor 120–180 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Teksten har naturlig tone, tydelig rekkefølge og bruker bindeord som porque, además og sin embargo.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker varierte ord om musikk, sjangre, filmer og språklæring uten unødvendige gjentakelser.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker gustar i entall og flertall, presens, presens perfektum og enkel fremtid riktig.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel',
+                  text: 'Hola Valentina. Me gusta la música pop y veo series en casa. Escucho canciones en el autobús. El sábado voy al cine con mi amigo. Es divertido. Adiós.',
+                  comment:
+                    'Forståelig, men altfor kort (28 ord), lite kulturordforråd og mangler presens perfektum og begrunnelser.',
+                },
+                {
+                  grade: 'Utdypet eksempel',
+                  text: '¡Hola, Valentina! Qué genial tu vida musical en Buenos Aires. En mi tiempo libre la música y el cine también son muy importantes para mí. Normalmente escucho música cuando voy al instituto en autobús y también cuando ordeno mi habitación por la tarde. Me gustan el pop internacional y algunas bandas de rock en español, porque las canciones ayudan a recordar palabras nuevas y a mejorar la pronunciación. Además, los viernes por la noche veo películas o series con mi hermana en el sofá. Esta semana he visto una película muy divertida de España con subtítulos en español y he escuchado dos canciones nuevas de artistas argentinos. Sin embargo, todavía necesito escuchar despacio para entender todas las frases. El próximo fin de semana voy a ir a un concierto local con mis amigos y después vamos a cenar pizza en el centro. ¿Qué canciones argentinas escuchas cuando estudias? ¡Un abrazo desde Noruega!',
+                  comment:
+                    'God lengde og flyt (152 ord): personlig svar med tydelig kultur- og språklæringspoeng, sikker bruk av gustar i flertall, presens perfektum (he visto, he escuchado), bindeord og enkel fremtid.',
+                },
+              ],
+            },
+            oralTask: {
+              prompt: 'Snakk om hvordan musikk, serier og film kan brukes både til underholdning og til å lære spansk.',
+              questions: [
+                {
+                  es: '¿Qué tipo de música o películas te gustan más y cuándo las disfrutas?',
+                  no: 'Hva slags musikk eller filmer liker du best, og når nyter du dem?',
+                  tipEs:
+                    'Me gustan la música pop y las películas de aventura. Normalmente escucho música en el autobús y veo películas los viernes por la noche.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Cómo puede ayudarte una canción o una serie en español a aprender el idioma?',
+                  no: 'Hvordan kan en spansk sang eller serie hjelpe deg med å lære språket?',
+                  tipEs:
+                    'Porque escuchas la pronunciación real, aprendes expresiones cotidianas y recuerdas las palabras más fácil con música o subtítulos.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Has escuchado alguna canción o visto alguna serie del mundo hispanohablante?',
+                  no: 'Har du hørt en sang eller sett en serie fra den spansktalende verden?',
+                  tipEs:
+                    'Sí, esta semana he escuchado varias canciones en español y he visto un episodio de una serie española con subtítulos.',
+                  audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Qué papel tienen la música y las películas en tu tiempo libre?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkle setninger uten begrunnelse eller kulturkobling',
+                  spanish:
+                    'Me gusta mucho la música pop. Escucho música todos los días. También veo películas en casa los sábados.',
+                  norwegianWhy:
+                    'Forståelig i presens, men svarer bare overfladisk uten å begrunne hvorfor, gi et nylig eksempel eller knytte til spansk.',
+                  highlights: ['Enkel presens', 'Mangler begrunnelse', 'Ingen tidsformsvariasjon'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Begrunnede valg med både presens og presens perfektum',
+                  spanish:
+                    'La música es muy importante en mi día a día porque me da energía en el camino al instituto. Además, me gustan las series en español porque aprendo vocabulario nuevo. Esta semana he visto una película española con subtítulos y he entendido casi toda la historia.',
+                  norwegianWhy:
+                    'Bruker porque og además naturlig, har riktig gustar i flertall (me gustan las series) og legger til en konkret erfaring i presens perfektum.',
+                  highlights: ['Presens + perfektum', 'Riktig gustar (flertall)', 'Tydelig kobling til språklæring'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Selvstendig A1–A2-svar med kontrast, tre tider og kulturinteresse',
+                  spanish:
+                    'Para mí, la música y el cine son una parte esencial de mi tiempo libre. Normalmente escucho pop y rock cuando camino al instituto o estudio en casa, y los fines de semana veo películas con mis amigos. Esta semana he descubierto un grupo de Colombia y he visto una película argentina muy interesante con subtítulos en español. Sin embargo, a veces hablan bastante rápido y tengo que escuchar dos veces. Por eso, este mes voy a crear una lista de canciones en español para practicar todos los días y entender cada vez mejor.',
+                  norwegianWhy:
+                    'Viser bred A1–A2-kontroll med presens, presens perfektum (he descubierto, he visto), bindeord som sin embargo og por eso, og konkret fremtidsplan (voy a crear).',
+                  highlights: ['Tre tider i god balanse', 'Konkrete kulturreferanser', 'Problem + egen læringsplan'],
+                },
+              ],
+            },
+          },
+          {
+            id: 'vgs1-familie-tradisjoner',
+            title: 'Sett 6: Familie, høytider og lokale tradisjoner',
+            themeBadge: 'Familie, feiringer og tradisjoner',
+            readingTask: {
+              title: 'Del 1A: Leseforståelse',
+              instruction: 'Les brevet fra Mateo i Cusco i Peru og svar på alle fem spørsmålene under.',
+              textTitle: 'Una fiesta familiar en Cusco',
+              text: 'Hola desde Cusco, en las montañas de Perú: Este fin de semana es muy especial para mi familia porque celebramos el cumpleaños número setenta de mi abuela Rosa. Han venido mis tíos y mis primos desde Lima, y toda la casa está llena de música, flores y risas. En Cusco las fiestas familiares siempre duran muchas horas y la comida ocupa un lugar central. Esta mañana mi padre y mis tías han preparado empanadas caseras, sopa de quinoa y chicha morada, una bebida tradicional de maíz morado muy típica de Perú. Ahora mismo mis primos y yo estamos decorando el patio con luces y fotografías antiguas de la abuela. A ella le encanta ver fotos de toda la familia reunida. Mañana domingo vamos a dar un paseo tranquilo por el Valle Sagrado para disfrutar del paisaje andino, porque el lunes mis primos vuelven en avión a la capital.',
+              questions: [
+                {
+                  prompt: 'Hvorfor er denne helgen ekstra spesiell for familien til Mateo?',
+                  options: [
+                    'Fordi de feirer nasjonaldagen på hovedtorget.',
+                    'Fordi bestemoren Rosa fyller sytti år.',
+                    'Fordi Mateo flytter til Lima for å studere.',
+                    'Fordi de har åpnet en ny restaurant i Cusco.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«celebramos el cumpleaños número setenta de mi abuela Rosa».',
+                },
+                {
+                  prompt: 'Hvor har onklene, tantene og søskenbarna reist fra?',
+                  options: [
+                    'Fra Lima.',
+                    'Fra Valencia.',
+                    'Fra Buenos Aires.',
+                    'Fra Valparaíso.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«Han venido mis tíos y mis primos desde Lima».',
+                },
+                {
+                  prompt: 'Hva er «chicha morada», ifølge teksten?',
+                  options: [
+                    'En varm suppe med kylling og ris.',
+                    'En tradisjonell peruansk kake med frukt.',
+                    'En tradisjonell peruansk drikk laget av lilla mais.',
+                    'En lokal dans som familien danser om kvelden.',
+                  ],
+                  correctIndex: 2,
+                  explanation:
+                    '«chicha morada, una bebida tradicional de maíz morado muy típica de Perú».',
+                },
+                {
+                  prompt: 'Hva holder Mateo og søskenbarna på med akkurat nå?',
+                  options: [
+                    'De lager quinoasuppe på kjøkkenet.',
+                    'De henter bestemor på flyplassen.',
+                    'De kjøper blomster på markedet.',
+                    'De pynter gårdsplassen med lys og gamle bilder av bestemoren.',
+                  ],
+                  correctIndex: 3,
+                  explanation:
+                    '«Ahora mismo mis primos y yo estamos decorando el patio con luces y fotografías antiguas de la abuela».',
+                },
+                {
+                  prompt: 'Hva skal familien gjøre på søndag?',
+                  options: [
+                    'Ta en rolig tur i Den hellige dalen (el Valle Sagrado).',
+                    'Fly sammen tilbake til Lima.',
+                    'Se på film hele dagen inne i stuen.',
+                    'Invitere hele skolen til en ny fest.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«Mañana domingo vamos a dar un paseo tranquilo por el Valle Sagrado para disfrutar del paisaje andino».',
+                },
+              ],
+            },
+            languageTask: {
+              title: 'Del 1B: Språk i sammenhengende tekst (A1–A2)',
+              examNote:
+                'Om Udir-eksamen (FSP6219): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse og tekstforståelse i kontekst) og Del 2 (skriftlig produksjon vurdert av sensor). Denne luketeksten trener språksikkerheten i sammenheng som hjelper deg i både lesing og skriving.',
+              instruction: 'Les teksten om forberedelsene til familiefeiringen og velg ordet eller verbformen som passer best i hver luke.',
+              clozeTitle: 'Preparando una celebración en familia',
+              clozeText:
+                'Hoy [[1]] (haber/estar) mucha gente en la casa de mis abuelos porque celebramos una fiesta tradicional. [[2]] (nuestro) familia viene de varias ciudades y siempre trae platos típicos para compartir. Esta tarde mi hermana y yo estamos [[3]] (poner) la mesa grande en el jardín con flores frescas. Además, mi padre [[4]] (haber) cocinado un pastel de chocolate [[5]] todos los invitados. Mañana por la mañana nosotros [[6]] (ir) a caminar por las montañas cerca de Cusco.',
+              questions: [
+                {
+                  prompt: '«Hoy ___ mucha gente en la casa de mis abuelos...» (det er / finnes)',
+                  options: ['hay', 'están', 'son', 'tienen'],
+                  correctIndex: 0,
+                  grammarTag: 'Hay, ser og estar',
+                  explanation: '«Det er mye folk» uten bestemt artikkel uttrykkes med «hay»: «Hay mucha gente».',
+                },
+                {
+                  prompt: '«___ familia viene de varias ciudades...» (vår)',
+                  options: ['Nuestra', 'Nuestro', 'Nuestras', 'Nuestros'],
+                  correctIndex: 0,
+                  grammarTag: 'Eiendomsord',
+                  explanation: '«Familia» er hunkjønn entall -> eiendomsordet får hunkjønnsform: «Nuestra».',
+                },
+                {
+                  prompt: '«Esta tarde mi hermana y yo estamos ___ la mesa grande...» (akkurat nå)',
+                  options: ['poniendo', 'puesto', 'poner', 'ponemos'],
+                  correctIndex: 0,
+                  grammarTag: 'Gerundium (estar + -ando/-iendo)',
+                  explanation: 'Gerundium av -er-verbet «poner» er «poniendo» («estamos poniendo la mesa»).',
+                },
+                {
+                  prompt: '«Además, mi padre ___ cocinado un pastel de chocolate...»',
+                  options: ['ha', 'han', 'he', 'va'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens perfektum',
+                  explanation: '«Mi padre» er 3. person entall -> hjelpeverbet i presens perfektum blir «ha» («ha cocinado»).',
+                },
+                {
+                  prompt: '«...un pastel de chocolate ___ todos los invitados.» (til / for)',
+                  options: ['para', 'por', 'entre', 'desde'],
+                  correctIndex: 0,
+                  grammarTag: 'Preposisjon',
+                  explanation: 'Mottaker («til alle gjestene») uttrykkes alltid med «para».',
+                },
+                {
+                  prompt: '«Mañana por la mañana nosotros ___ a caminar por las montañas...»',
+                  options: ['vamos', 'van', 'voy', 'hemos'],
+                  correctIndex: 0,
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: 'Fremtidsplan for «nosotros» («vi skal gå») uttrykkes med «vamos a + infinitiv».',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2: Skriftlig produksjon (120–180 ord)',
+              prompt:
+                'Skriv en tekst eller e-post (120–180 ord) til Mateo i Cusco om en viktig feiring eller tradisjon i familien din eller i Norge (for eksempel 17. mai, jul eller en stor bursdag). Beskriv hvordan dere vanligvis feirer, fortell om en feiring du har vært med på i år, og skriv hva du skal gjøre neste høytid eller familiefeiring.',
+              targetMin: 120,
+              targetMax: 180,
+              outline: [
+                '1. Hilsen til Mateo og kort presentasjon av en viktig norsk eller familiær feiring.',
+                '2. Hvordan dere vanligvis feirer (klær, mat, aktiviteter i presens).',
+                '3. En konkret feiring du har vært med på i år (presens perfektum).',
+                '4. En plan for neste familiefeiring (voy a / vamos a + infinitiv) og spørsmål tilbake.',
+              ],
+              phraseBank: [
+                '¡Hola, Mateo! Qué bonita la fiesta de tu abuela en Cusco.',
+                'Mi fiesta favorita del año es...',
+                'Ese día siempre llevamos... y comemos...',
+                'En casa de mis abuelos hay...',
+                'Este año he participado en...',
+                'Además, hemos preparado... y hemos sacado fotos.',
+                'El próximo mes vamos a celebrar...',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg beskriver en norsk eller familiær tradisjon, en feiring i år og en plan for neste feiring innenfor 120–180 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Teksten har vennlig brevform, tydelig sammenheng og bindeord som además, porque og donde.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker varierte ord om familie, mat, klær og tradisjoner uten unødvendige gjentakelser.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker presens, presens perfektum, gerundium, hay og enkel fremtid (ir a + infinitiv) riktig.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel',
+                  text: 'Hola Mateo. En Noruega celebramos la Navidad en diciembre. Comemos comida buena con la familia y abrimos regalos. En mayo celebramos el día nacional. Es muy bonito. Adiós.',
+                  comment:
+                    'Forståelig, men altfor kort (28 ord), lite detaljert om tradisjoner og mangler presens perfektum og fremtidsplan.',
+                },
+                {
+                  grade: 'Utdypet eksempel',
+                  text: '¡Hola, Mateo! Qué bonita la fiesta de cumpleaños de tu abuela en Cusco. En Noruega también tenemos celebraciones muy importantes con la familia y los amigos. Mi fiesta favorita del año es el diecisiete de mayo, el Día Nacional de Noruega. Ese día llevamos ropa tradicional o elegante, caminamos en el desfile por la mañana y comemos muchos helados y salchichas con nuestros amigos. Además, en diciembre siempre celebramos la Navidad en casa de mis abuelos, donde hay velas, música tranquila y comida típica noruega. Este año he participado en el cumpleaños de mi prima mayor: hemos preparado una tarta de fresas, hemos sacado muchas fotos y hemos jugado a juegos de mesa toda la tarde. Ahora estoy buscando un regalo pequeño para el cumpleaños de mi padre. El próximo mes vamos a cenar todos juntos en un restaurante cerca del puerto para celebrarlo. ¿Cuál es tu fiesta favorita en Perú? ¡Un saludo!',
+                  comment:
+                    'Solid svar (153 ord): levende beskrivelse av norske tradisjoner som 17. mai og jul, sikker bruk av hay, presens perfektum, gerundium og enkel fremtid, med personlig spørsmål tilbake.',
+                },
+              ],
+            },
+            oralTask: {
+              prompt: 'Snakk om tradisjoner, familiefeiringer og hva som skaper fellesskap mellom generasjoner.',
+              questions: [
+                {
+                  es: '¿Cuál es tu fiesta o tradición favorita en Noruega y cómo la celebras?',
+                  no: 'Hva er din favorittfeiring eller tradisjon i Norge, og hvordan feirer du den?',
+                  tipEs:
+                    'Mi fiesta favorita es el diecisiete de mayo porque salimos con amigos, vemos el desfile, llevamos ropa bonita y comemos helados.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Por qué es importante pasar tiempo con los abuelos y el resto de la familia?',
+                  no: 'Hvorfor er det viktig å tilbringe tid med besteforeldre og resten av familien?',
+                  tipEs:
+                    'Porque aprendemos historias de su vida, compartimos tradiciones y disfrutamos de momentos tranquilos juntos.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Qué comida o bebida típica hay en una celebración familiar en tu casa?',
+                  no: 'Hvilken typisk mat eller drikke er det i en familiefeiring hjemme hos deg?',
+                  tipEs:
+                    'Normalmente hay tarta casera, fruta fresca, café para los adultos y una cena especial que preparamos entre todos.',
+                  audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Cómo celebras las fiestas importantes con tu familia o amigos?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkle setninger i presens uten konkrete detaljer',
+                  spanish:
+                    'Celebro las fiestas en casa con mi familia. Comemos buena comida y hablamos mucho. Me gusta la Navidad.',
+                  norwegianWhy:
+                    'Forståelig, men svært kort og generelt, uten konkrete tradisjoner, nylig feiring eller plan fremover.',
+                  highlights: ['Enkel presens', 'Få detaljer', 'Ingen bindeord eller fremtidsplan'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelig beskrivelse med norsk tradisjon og presens perfektum',
+                  spanish:
+                    'En mi familia las fiestas siempre son momentos alegres con mucha comida y música. Por ejemplo, el diecisiete de mayo caminamos en el desfile y comemos helados con amigos. Este año hemos celebrado el cumpleaños de mi abuelo en el jardín y hemos sacado muchas fotos juntos.',
+                  norwegianWhy:
+                    'Gir konkrete detaljer fra 17. mai og familiefeiring, bruker por ejemplo og kombinerer presens med presens perfektum (hemos celebrado, hemos sacado).',
+                  highlights: ['Konkret norsk tradisjon', 'Presens + perfektum', 'Naturlige detaljer'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Rikt A1–A2-svar med sammenligning, fire uttrykksformer og varme',
+                  spanish:
+                    'Para mí, las fiestas familiares son muy importantes porque nos reúnen a varias generaciones alrededor de la mesa. En Noruega, durante la Navidad siempre vamos a casa de mis abuelos, donde hay velas, canciones y comida tradicional. Además, este año he participado en el cumpleaños de mi prima y hemos preparado una tarta casera entre todos. Ahora estoy buscando un regalo especial para mi padre, porque el próximo mes vamos a celebrar su cumpleaños en un restaurante cerca del mar. Aunque las tradiciones cambian según el país, creo que estar juntos es lo más importante.',
+                  norwegianWhy:
+                    'Kombinerer presens, hay, presens perfektum, gerundium (estoy buscando) og enkel fremtid (vamos a celebrar), bundet sammen med porque, además og aunque.',
+                  highlights: ['Fire tider/uttrykk + hay', 'Sterke bindeord (aunque / además)', 'Reflektert avslutning'],
+                },
+              ],
+            },
+          },
         ],
       },
       'vgs-2': {
@@ -2659,6 +3373,1002 @@
                   norwegianWhy:
                     'Viser trygg A2-mestring: imperfektum (estaba, tenía, pasaba) mot preteritum (encontré, estuve, me ayudaron), objektspronomen, nøytralt lo, enkel kondisjonalis (probaría, me gustaría) og ir a + infinitiv.',
                   highlights: ['Imperfektum + preteritum', 'Objektspronomen + nøytralt lo', 'Råd i kondisjonalis + fremtidsplan'],
+                },
+              ],
+            },
+          },
+          {
+            id: 'vgs2-helse-matkultur',
+            title: 'Sett 4: Matkultur, helse og gode vaner',
+            themeBadge: 'Helse og livsstil (A2)',
+            readingTask: {
+              title: 'Del 1A: Leseforståelse (A2)',
+              instruction: 'Les teksten om Elena i Bilbao som endret mat- og søvnvanene sine, og svar på alle fem spørsmålene.',
+              textTitle: 'Cambiar de ritmo en Bilbao',
+              text: 'Cuando Elena empezaba primero de bachillerato en Bilbao, casi nunca desayunaba bien antes de salir de casa. Por la mañana siempre tenía prisa, bebía solo un café rápido y compraba bollería industrial en el recreo. Además, se acostaba muy tarde mirando vídeos y al día siguiente se sentía cansada en todas las clases. Sin embargo, el otoño pasado su tía la invitó a un curso sencillo de cocina casera en el mercado de la Ribera. Allí Elena aprendió a preparar platos rápidos con verduras de temporada, legumbres y pescado fresco. Desde aquella semana cambió su rutina: empezó a llevar fruta y un bocadillo casero al instituto y dejó de usar pantallas media hora antes de dormir. Lo mejor del cambio fue notar que tenía más energía para entrenar natación por la tarde y concentrarse mejor antes de los exámenes. Ahora Elena cocina dos noches por semana para su familia. El próximo mes va a compartir sus recetas fáciles en la revista escolar, y le gustaría organizar un taller de cocina para otros jóvenes del barrio.',
+              questions: [
+                {
+                  prompt: 'Hvordan var Elenas morgenvaner da hun startet på videregående?',
+                  options: [
+                    'Hun hadde det travelt, spiste nesten aldri skikkelig frokost og kjøpte bakervarer i friminuttet.',
+                    'Hun laget alltid varm suppe og fersk frukt før skolen.',
+                    'Hun trente svømming hver morgen før første time.',
+                    'Hun spiste alltid frokost sammen med tanten sin på markedet.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    'Imperfektum beskriver vanene før: «casi nunca desayunaba bien... siempre tenía prisa, bebía solo un café rápido y compraba bollería industrial en el recreo».',
+                },
+                {
+                  prompt: 'Hva fikk Elena til å endre vanene sine forrige høst?',
+                  options: [
+                    'Læreren hennes forbød kaffe på skolen.',
+                    'Tanten inviterte henne på et enkelt matlagingskurs på La Ribera-markedet.',
+                    'Hun begynte å jobbe på en restaurant i sentrum.',
+                    'Familien flyttet til en gård utenfor Bilbao.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«el otoño pasado su tía la invitó a un curso sencillo de cocina casera en el mercado de la Ribera».',
+                },
+                {
+                  prompt: 'Hvilken forandring gjorde Elena om kvelden etter kurset?',
+                  options: [
+                    'Hun sluttet å spise middag hjemme.',
+                    'Hun la fra seg skjermer en halvtime før hun skulle sove.',
+                    'Hun begynte å gjøre lekser sent om natta.',
+                    'Hun trente svømming rett før leggetid.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«dejó de usar pantallas media hora antes de dormir».',
+                },
+                {
+                  prompt: 'Hva syntes Elena var det beste med den nye rutinen?',
+                  options: [
+                    'At hun slapp å gå i kantinen i friminuttet.',
+                    'At hun fikk mer energi til svømmetrening og klarte å konsentrere seg bedre før prøver.',
+                    'At hun brukte mindre tid på å lese til eksamen.',
+                    'At hun vant en kokkekonkurranse i Bilbao.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«Lo mejor del cambio fue notar que tenía más energía para entrenar natación por la tarde y concentrarse mejor antes de los exámenes».',
+                },
+                {
+                  prompt: 'Hva skal Elena gjøre neste måned, og hva kunne hun tenke seg i tillegg?',
+                  options: [
+                    'Dele enkle oppskrifter i skoleavisen, og hun kunne tenke seg å lage et matverksted for ungdom i nabolaget.',
+                    'Reise på matkurs i Frankrike med klassen.',
+                    'Åpne en egen bokhandel ved markedet.',
+                    'Slutte med svømming for å lage mat hver dag.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«va a compartir sus recetas fáciles en la revista escolar, y le gustaría organizar un taller de cocina para otros jóvenes del barrio».',
+                },
+              ],
+            },
+            languageTask: {
+              title: 'Del 1B: Grammatikk i sammenhengende tekst',
+              examNote:
+                'Om Udir-eksamen (FSP6222): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse i kontekst, bl.a. flervalg og utfylling) og Del 2 (sensorvurdert skriving med kortsvar og langsvar). Denne sammenhengende luketeksten trener språklig presisjon på A2-nivå uten isolert pugg.',
+              instruction: 'Les den sammenhengende teksten om å lage mat hjemme og velg riktig ord eller verbform for hver luke.',
+              clozeTitle: 'Cocinar en casa cada semana',
+              clozeText:
+                'Cuando yo [[1]] (estar) en décimo curso, siempre comía comida rápida después de clase. El otoño pasado [[2]] (decidir) aprender a cocinar con mi madre [[3]] los domingos por la tarde. Al principio me parecía difícil, pero ella [[4]] ayudó paso a paso con recetas sencillas. [[5]] bueno es que ahora gasto menos dinero y como mucho más sano. Ahora yo [[6]] (preparar) [[7]] ensalada fresca casi todos los días [[8]] llevar al instituto. La próxima semana [[9]] a probar una receta nueva de sopa, y también me [[10]] (encantar) hacer un curso de cocina mediterránea.',
+              questions: [
+                {
+                  prompt: '«Cuando yo ___ en décimo curso, siempre comía comida rápida...» (bakgrunn i fortid)',
+                  options: ['estaba', 'estuve', 'estoy', 'estaría'],
+                  correctIndex: 0,
+                  grammarTag: 'Imperfektum',
+                  explanation: 'Bakgrunnstilstand i fortid («da jeg gikk i tiende») står i imperfektum: «estaba».',
+                },
+                {
+                  prompt: '«El otoño pasado ___ aprender a cocinar con mi madre...» (avsluttet avgjørelse)',
+                  options: ['decidí', 'decidía', 'decido', 'decidiría'],
+                  correctIndex: 0,
+                  grammarTag: 'Preteritum (indefinido)',
+                  explanation: '«El otoño pasado» angir et avsluttet tidspunkt i fortid -> preteritum «decidí».',
+                },
+                {
+                  prompt: '«...cocinar con mi madre ___ los domingos por la tarde.» (alle)',
+                  options: ['todos', 'todo', 'toda', 'todas'],
+                  correctIndex: 0,
+                  grammarTag: 'Determinativ',
+                  explanation: '«Los domingos» er hankjønn flertall, så determinativet blir «todos» («todos los domingos»).',
+                },
+                {
+                  prompt: '«...pero ella ___ ayudó paso a paso con recetas sencillas.» (meg)',
+                  options: ['me', 'mi', 'te', 'lo'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: '«Hun hjalp meg» bruker objektspronomenet «me» foran det bøyde verbet: «me ayudó».',
+                },
+                {
+                  prompt: '«___ bueno es que ahora gasto menos dinero...» (det gode er at)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: '«Det gode er at» uttrykkes alltid med nøytralt «lo» + hankjønn entall adjektiv: «Lo bueno es que».',
+                },
+                {
+                  prompt: '«Ahora yo ___ ... ensalada fresca casi todos los días...» (nåtid)',
+                  options: ['preparo', 'preparé', 'preparaba', 'prepararía'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens',
+                  explanation: '«Ahora» og nåværende vane for «yo» bruker presens 1. person entall: «preparo».',
+                },
+                {
+                  prompt: '«...preparo ___ ensalada fresca casi todos los días...» (ubestemt artikkel)',
+                  options: ['una', 'un', 'unos', 'el'],
+                  correctIndex: 0,
+                  grammarTag: 'Artikkel',
+                  explanation: '«Ensalada» er hunkjønn entall og nevnes ubestemt -> «una».',
+                },
+                {
+                  prompt: '«...ensalada fresca casi todos los días ___ llevar al instituto.» (for å)',
+                  options: ['para', 'por', 'con', 'desde'],
+                  correctIndex: 0,
+                  grammarTag: 'Preposisjon',
+                  explanation: 'Hensikt («for å ta med på skolen») uttrykkes med «para» + infinitiv.',
+                },
+                {
+                  prompt: '«La próxima semana ___ a probar una receta nueva de sopa...» (jeg skal)',
+                  options: ['voy', 'fui', 'iba', 'he'],
+                  correctIndex: 0,
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: 'Plan i nær fremtid for «yo» uttrykkes med «voy a + infinitiv».',
+                },
+                {
+                  prompt: '«...y también me ___ hacer un curso de cocina mediterránea.» (jeg ville elsket)',
+                  options: ['encantaría', 'encantó', 'encantaba', 'encanta'],
+                  correctIndex: 0,
+                  grammarTag: 'Kondisjonalis',
+                  explanation: 'Et fremtidsønske («jeg ville elsket å ta et kurs») uttrykkes med condicional simple: «me encantaría».',
+                },
+              ],
+            },
+            shortWritingTask: {
+              title: 'Del 2A: Kortsvarsoppgave – Melding om matvaner og energi før eksamen (60–100 ord)',
+              examNote:
+                'På skriftlig eksamen i Spansk II er svarmelding til en venn en typisk kortsvarsoppgave (samhandling) der du kombinerer faste meldingsfraser, objektspronomen, nøytralt lo og kondisjonalis.',
+              prompt:
+                'Din spanske venninne Sofía sendte deg en melding fordi hun føler seg sliten i travle prøveuker og spør om enkle tips til mat og energi. Skriv en vennlig svarmelding (60–100 ord): takk for meldingen og hils, fortell om én enkel endring som virket for deg, si hva som er det beste eller viktigste med gode vaner, og fortell hva du skal gjøre eller ville likt å gjøre denne uka.',
+              targetMin: 60,
+              targetMax: 100,
+              outline: [
+                '1. Åpning med fast meldingsfrase (¡Hola, Sofía! Gracias por escribirme. Espero que estés bien.).',
+                '2. Kort råd med objektspronomen (te escribo / te recomiendo probarlo) og egen erfaring i fortid.',
+                '3. Vurdering med nøytralt lo (lo mejor / lo más importante).',
+                '4. Plan eller ønske (voy a / me gustaría + infinitiv) og varm avslutning.',
+              ],
+              phraseBank: [
+                '¡Hola, Sofía! Gracias por escribirme.',
+                'Espero que estés bien.',
+                'Te escribo rápido porque yo también estaba cansada.',
+                'Te recomiendo preparar el desayuno la noche anterior.',
+                'Lo mejor es que tienes más energía toda la mañana.',
+                'Para mí, lo más importante es dormir ocho horas.',
+                'Esta semana voy a cocinar...',
+                'Me gustaría salir a correr contigo algún día.',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg svarer Sofía med konkrete tips om mat og energi og holder meg innenfor 60–100 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Meldingen har varm, personlig åpning og avslutning som passer naturlig mellom venner.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker faste meldingsfraser (Gracias por escribirme, Espero que estés bien), mat- og helseord og nøytralt lo.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker objektspronomen (te recomiendo probarlo), preteritum, imperfektum og enkel fremtid eller kondisjonalis riktig.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (kort utdrag)',
+                  text: 'Hola Sofía, gracias por tu mensaje. Para tener energía es bueno comer fruta y dormir mucho. Yo desayuno pan todos los días y entreno fútbol. Mucha suerte en los exámenes. Adiós.',
+                  comment: 'Forståelig svar, men for kort (31 ord) og mangler objektspronomen, nøytralt lo, fortid og kondisjonalis.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2 kortsvarslengde)',
+                  text: '¡Hola, Sofía! Gracias por escribirme. Espero que estés bien. Te escribo rápido porque hace unos meses yo también estaba muy cansada antes de los exámenes. El otoño pasado empecé a preparar el desayuno la noche anterior y a llevar fruta al instituto. Te recomiendo probarlo, porque lo mejor es que tienes más energía toda la mañana. Para mí, lo más importante es dormir al menos ocho horas. Esta semana voy a cocinar una sopa fácil de verduras y me gustaría salir a correr dos tardes contigo algún día. ¡Mucho ánimo! Un abrazo, Ingrid',
+                  grammarHighlights: [
+                    { category: 'Objektspronomen & meldingsfraser', examples: 'escribirme, te escribo, te recomiendo probarlo / Espero que estés bien' },
+                    { category: 'Nøytralt lo', examples: 'lo mejor, lo más importante' },
+                    { category: 'Imperfektum, preteritum, ir a & kondisjonalis', examples: 'estaba / empecé / voy a cocinar / me gustaría' },
+                  ],
+                  comment:
+                    'Full kortsvarslengde (93 ord): naturlig svarmelding med alle oppgavepunkter, objektspronomen, nøytralt lo, fortidskontrast, ir a + infinitiv og enkel kondisjonalis.',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2B: Langsvar (150–200 ord)',
+              prompt:
+                'Skriv et blogginnlegg eller en kort meningstekst (150–200 ord) om matvaner, søvn og en aktiv livsstil blant ungdom. Fortell hvordan vanene dine var før, beskriv én konkret forandring du gjorde nylig, vurder hva som er det beste og det mest krevende med sunne vaner (gjerne med nøytralt lo), og fortell hva du skal gjøre eller ville likt å se på skolen din.',
+              targetMin: 150,
+              targetMax: 200,
+              outline: [
+                '1. Innledning: Hvorfor mat, søvn og aktivitet er et aktuelt tema for elever.',
+                '2. Tilbakeblikk: Hva du pleide å spise/gjøre før (imperfektum) og én konkret endring (preteritum).',
+                '3. Vurdering: Fordeler og utfordringer med nøytralt lo (lo bueno / lo peor / lo más importante) og bindeord.',
+                '4. Fremtidsplan og forslag: Kombiner ir a + infinitiv og enkel kondisjonalis (voy a / sería genial).',
+              ],
+              phraseBank: [
+                'Hoy en día muchos estudiantes duermen poco y comen con prisa.',
+                'Cuando yo estaba en décimo curso, casi nunca...',
+                'Sin embargo, el otoño pasado decidí cambiar...',
+                'Al principio me costó..., pero enseguida...',
+                'Por un lado, lo bueno de cuidar la alimentación es que...',
+                'Por otro lado, lo peor es que a veces cuesta organizarse.',
+                'Este mes voy a probar nuevas recetas rápidas.',
+                'En mi opinión, sería genial ofrecer...',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg dekker tidligere vaner, én konkret endring, vurdering og fremtidsplan innenfor 150–200 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Teksten har tre ryddige avsnitt og binder sammen ideene med sin embargo, además, por un lado og por otro lado.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker varierte ord om kosthold, søvn, energi og trening, inkludert nøytralt lo.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker imperfektum mot preteritum, objektspronomen, ir a + infinitiv og enkel kondisjonalis på sikker A2-måte.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (utdrag)',
+                  text: 'Es muy importante comer sano y hacer deporte todos los días. Antes yo comía muchos dulces y dormía poco. Ahora como más fruta y camino al instituto. El deporte es bueno para estudiar mejor.',
+                  comment: 'Tydelig budskap, men for kort (34 ord) og mangler konkret historie i preteritum, nøytralt lo og fremtidsplan.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2-lengde)',
+                  text: 'Hoy en día muchos estudiantes duermen poco y comen con prisa durante las semanas de exámenes. Cuando yo estaba en décimo curso, casi nunca desayunaba bien y compraba galletas o refrescos en los recreos. Además, pasaba muchas tardes sentado frente a la pantalla y me sentía sin energía.\n\nSin embargo, el otoño pasado decidí cambiar mis hábitos. Empecé a cocinar cenas sencillas con mi padre los domingos y llevé fruta fresca y un bocadillo casero al instituto cada mañana. También salí a correr dos veces por semana con un amigo. Al principio me costó levantarme diez minutos antes, pero enseguida dormí mucho mejor y me concentré más en clase.\n\nPor un lado, lo bueno de cuidar la alimentación y el descanso es que te ayuda a pensar con claridad y a estar de mejor humor. Por otro lado, lo peor es que a veces cuesta organizarse cuando hay muchos deberes. Para mí, lo más importante es buscar rutinas realistas. Este mes voy a probar nuevas recetas rápidas, y en mi opinión sería genial ofrecer más fruta fresca en la cafetería escolar.',
+                  grammarHighlights: [
+                    { category: 'Imperfektum & Preteritum', examples: 'estaba, desayunaba, compraba, pasaba / decidí, empecé, llevé, salí, dormí, me concentré' },
+                    { category: 'Nøytralt lo & Objektspronomen', examples: 'lo bueno, lo peor, lo más importante / me costó, te ayuda' },
+                    { category: 'Ir a + inf. & Kondisjonalis', examples: 'voy a probar / sería genial' },
+                  ],
+                  comment:
+                    'Full Spansk II-lengde (181 ord): klar avsnittsstruktur, tydelig kontrast mellom imperfektum og preteritum, nøytralt lo, objektspronomen, ir a + infinitiv og enkel kondisjonalis.',
+                },
+              ],
+            },
+            oralTask: {
+              prompt: 'Snakk om kosthold, søvn og hvordan ungdom kan ta vare på helsen i travle skoleuker.',
+              questions: [
+                {
+                  es: '¿Cambiaste alguna costumbre de comida o sueño en los últimos años? ¿Cómo fue?',
+                  no: 'Har du endret noen mat- eller søvnvaner de siste årene? Hvordan gikk det?',
+                  tipEs:
+                    'Sí, antes me acostaba muy tarde y desayunaba poco, pero el año pasado empecé a dormir más y noté mucha diferencia en clase.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Qué es lo más difícil de mantener una vida saludable durante el bachillerato?',
+                  no: 'Hva er det vanskeligste med å holde på en sunn livsstil på videregående?',
+                  tipEs:
+                    'Lo más difícil es encontrar tiempo para cocinar y entrenar cuando tienes varios exámenes la misma semana.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Qué cambios pequeños te gustaría ver en tu instituto para mejorar la salud de los alumnos?',
+                  no: 'Hvilke små endringer ville du likt å se på skolen din for å bedre elevenes helse?',
+                  tipEs:
+                    'Me gustaría ver más opciones sanas y económicas en la cafetería, y sería genial tener pausas activas en el patio.',
+                  audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Cómo pueden los jóvenes llevar una vida más saludable durante el curso escolar?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Korte råd i presens uten erfaring eller nyansering',
+                  spanish:
+                    'Los jóvenes deben comer fruta y verduras. También es bueno dormir ocho horas y hacer deporte todas las semanas.',
+                  norwegianWhy:
+                    'Enkelt og forståelig hovedpoeng, men mangler egen erfaring i fortid, nøytralt lo og konkret plan eller forslag i kondisjonalis.',
+                  highlights: ['Kun presens', 'Ingen egen erfaring', 'Lite variasjon i bindeord'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelig kontrast mellom før og nå med nøytralt lo',
+                  spanish:
+                    'Antes yo casi nunca desayunaba bien y me sentía muy cansado en clase. Sin embargo, el otoño pasado empecé a llevar fruta al instituto y a cocinar cenas fáciles en casa. Lo bueno es que tienes más energía, aunque lo peor es que necesitas planificar un poco la semana.',
+                  norwegianWhy:
+                    'Skiller tydelig mellom imperfektum (desayunaba, me sentía) og preteritum (empecé), og bruker nøytralt lo (Lo bueno / lo peor) med kontrast.',
+                  highlights: ['Imperfektum + preteritum', 'Nøytralt lo i vurdering', 'Konkrete hverdagsdetaljer'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Modent A2-svar med fortidskontrast, objektspronomen, plan og kondisjonalis',
+                  spanish:
+                    'Cuando estaba en décimo curso, compraba comida rápida en los recreos y dormía demasiado poco. Sin embargo, el año pasado decidí cambiar de rutina: empecé a cocinar con mi familia los domingos y salí a correr dos veces por semana. Por un lado, lo mejor es que el deporte te ayuda a desconectar y a dormir mejor; por otro lado, lo más importante es no buscar la perfección. Si tienes semanas muy ocupadas, te recomiendo preparar el desayuno la noche anterior. Este mes voy a probar nuevas recetas saludables, y en mi opinión sería genial tener fruta gratuita en todos los institutos.',
+                  norwegianWhy:
+                    'Dekker hele A2-bredden i Spansk II: imperfektum mot preteritum, nøytralt lo, objektspronomen (te ayuda, te recomiendo), ir a + infinitiv og enkel kondisjonalis (sería genial).',
+                  highlights: ['Imperfektum vs. preteritum', 'Objektspronomen + nøytralt lo', 'Plan (voy a) + forslag (sería)'],
+                },
+              ],
+            },
+          },
+          {
+            id: 'vgs2-utveksling-sprak',
+            title: 'Sett 5: Utveksling, språk og kulturmøter',
+            themeBadge: 'Språk og kultur (A2)',
+            readingTask: {
+              title: 'Del 1A: Leseforståelse (A2)',
+              instruction: 'Les teksten om Henrik fra Trondheim som bodde én måned hos en vertsfamilie i Costa Rica, og svar på alle fem spørsmålene.',
+              textTitle: 'Un mes con una familia en Costa Rica',
+              text: 'Antes del verano pasado, Henrik estudiaba español en Trondheim y siempre le daba un poco de vergüenza hablar en voz alta en clase. Pensaba que cometía demasiados errores y prefería leer en silencio. Sin embargo, en julio viajó durante cuatro semanas a Alajuela, una ciudad tranquila cerca de San José, en Costa Rica, para vivir con una familia anfitriona. Los primeros días le resultaron intensos porque todos hablaban muy rápido en la mesa. Aun así, su familia costarricense lo recibió con muchísimo cariño y siempre le explicaba las palabras nuevas con paciencia. Cada mañana Henrik tomaba el autobús al colegio local, y por la tarde probaba frutas tropicales, jugaba al fútbol en la plaza y aprendía expresiones típicas como «pura vida». El último fin de semana visitaron un bosque nuboso y vieron tucanes y monos en libertad. Lo mejor de la experiencia fue perder el miedo a equivocarse. Ahora Henrik habla con mucha más seguridad, el próximo mes va a escribir una carta larga a su familia en Costa Rica y le gustaría volver algún día después del bachillerato.',
+              questions: [
+                {
+                  prompt: 'Hvordan følte Henrik det å snakke spansk i timen før sommeren i fjor?',
+                  options: [
+                    'Han var litt sjenert for å snakke høyt fordi han trodde han gjorde for mange feil.',
+                    'Han snakket alltid høyest i hele klassen.',
+                    'Han hadde bodd i Costa Rica tidligere og kunne alt fra før.',
+                    'Han likte best å holde foredrag uten å lese først.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«siempre le daba un poco de vergüenza hablar en voz alta en clase. Pensaba que cometía demasiados errores».',
+                },
+                {
+                  prompt: 'Hvor bodde Henrik i fire uker i juli?',
+                  options: [
+                    'På et stort hotell ved stranden i Spania.',
+                    'Hos en vertsfamilie i Alajuela, nær San José i Costa Rica.',
+                    'På en internatskole i Mexico by.',
+                    'Hos besteforeldrene sine i Trondheim.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«viajó durante cuatro semanas a Alajuela, una ciudad tranquila cerca de San José, en Costa Rica, para vivir con una familia anfitriona».',
+                },
+                {
+                  prompt: 'Hvorfor var de første dagene litt krevende for ham, og hvordan hjalp familien?',
+                  options: [
+                    'Alle snakket veldig fort ved middagsbordet, men familien forklarte tålmodig nye ord.',
+                    'Ingen i familien ville snakke spansk med ham.',
+                    'Han fant ikke fram til bussen om morgenen.',
+                    'Han likte ikke frukten de serverte.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«Los primeros días le resultaron intensos porque todos hablaban muy rápido... siempre le explicaba las palabras nuevas con paciencia».',
+                },
+                {
+                  prompt: 'Hva opplevde de den siste helgen av oppholdet?',
+                  options: [
+                    'De spilte en stor fotballturnering i San José.',
+                    'De besøkte en tåkeskog og så tukaner og aper i frihet.',
+                    'De reiste på språkkurs i Panama.',
+                    'De hadde avskjedsfest på skolen i Trondheim.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«El último fin de semana visitaron un bosque nuboso y vieron tucanes y monos en libertad».',
+                },
+                {
+                  prompt: 'Hva mener Henrik var det beste med hele oppholdet?',
+                  options: [
+                    'Å få fri fra skolen i en hel måned.',
+                    'Å miste frykten for å gjøre feil når han snakker spansk.',
+                    'Å kjøpe suvenirer til hele klassen.',
+                    'Å lære engelsk sammen med vertsfamilien.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«Lo mejor de la experiencia fue perder el miedo a equivocarse».',
+                },
+              ],
+            },
+            languageTask: {
+              title: 'Del 1B: Grammatikk i sammenhengende tekst',
+              examNote:
+                'Om Udir-eksamen (FSP6222): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse i kontekst, bl.a. flervalg og utfylling) og Del 2 (sensorvurdert skriving med kortsvar og langsvar). Denne sammenhengende luketeksten trener språklig presisjon på A2-nivå uten isolert pugg.',
+              instruction: 'Les teksten om den første uka hos en vertsfamilie i Costa Rica og velg riktig ord eller verbform for hver luke.',
+              clozeTitle: 'Mi primera semana en una familia anfitriona',
+              clozeText:
+                'Antes de viajar a Costa Rica, yo [[1]] (tener) un poco de miedo de hablar español todo el día. Sin embargo, el primer lunes [[2]] (conocer) a [[3]] familia anfitriona en el aeropuerto y todos fueron muy simpáticos. Ellos [[4]] invitaron a cenar gallo pinto [[5]] su terraza con vistas a las montañas. [[6]] más difícil al principio fue entender cuando hablaban rápido, pero hoy [[7]] (entender) casi todo sin problemas. El sábado que viene [[8]] a visitar [[9]] parque nacional famoso con mis nuevos amigos, y en el futuro me [[10]] (gustar) estudiar un semestre completo en América Latina.',
+              questions: [
+                {
+                  prompt: '«Antes de viajar a Costa Rica, yo ___ un poco de miedo...» (tilstand før reisen)',
+                  options: ['tenía', 'tuve', 'tengo', 'tendría'],
+                  correctIndex: 0,
+                  grammarTag: 'Imperfektum',
+                  explanation: 'En følelse eller bakgrunnstilstand før reisen startet står i imperfektum: «tenía».',
+                },
+                {
+                  prompt: '«Sin embargo, el primer lunes ___ a... en el aeropuerto...» (konkret møte)',
+                  options: ['conocí', 'conocía', 'conozco', 'conocería'],
+                  correctIndex: 0,
+                  grammarTag: 'Preteritum (indefinido)',
+                  explanation: 'Første gang man møtte noen på et bestemt tidspunkt («el primer lunes») -> preteritum «conocí».',
+                },
+                {
+                  prompt: '«...conocí a ___ familia anfitriona en el aeropuerto...» (min)',
+                  options: ['mi', 'mis', 'tu', 'su'],
+                  correctIndex: 0,
+                  grammarTag: 'Determinativ',
+                  explanation: '«Familia anfitriona» er entall og tilhører «yo» -> eiendomsordet «mi».',
+                },
+                {
+                  prompt: '«Ellos ___ invitaron a cenar gallo pinto...» (meg)',
+                  options: ['me', 'mi', 'te', 'le'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: '«De inviterte meg» bruker direkte objektspronomen «me» foran det bøyde verbet: «me invitaron».',
+                },
+                {
+                  prompt: '«...cenar gallo pinto ___ su terraza con vistas a las montañas.» (på)',
+                  options: ['en', 'por', 'para', 'desde'],
+                  correctIndex: 0,
+                  grammarTag: 'Preposisjon',
+                  explanation: 'Sted hvor handlingen foregår («på terrassen deres») uttrykkes med «en».',
+                },
+                {
+                  prompt: '«___ más difícil al principio fue entender cuando hablaban rápido...» (det vanskeligste)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: '«Det vanskeligste» uttrykkes med nøytralt «lo» + superlativ: «Lo más difícil».',
+                },
+                {
+                  prompt: '«...pero hoy ___ casi todo sin problemas.» (nåtid)',
+                  options: ['entiendo', 'entendí', 'entendía', 'entendería'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens',
+                  explanation: '«Hoy» markerer nåtid for «yo» av stammeendringsverbet «entender» (e -> ie): «entiendo».',
+                },
+                {
+                  prompt: '«El sábado que viene ___ a visitar... con mis nuevos amigos...» (jeg skal)',
+                  options: ['voy', 'fui', 'iba', 'he'],
+                  correctIndex: 0,
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: 'Plan i nær fremtid for «yo» uttrykkes med «voy a + infinitiv».',
+                },
+                {
+                  prompt: '«...visitar ___ parque nacional famoso con mis nuevos amigos...» (ubestemt artikkel)',
+                  options: ['un', 'una', 'el', 'unos'],
+                  correctIndex: 0,
+                  grammarTag: 'Artikkel',
+                  explanation: '«Parque» er hankjønn entall og introduseres for første gang -> «un».',
+                },
+                {
+                  prompt: '«...y en el futuro me ___ estudiar un semestre completo en América Latina.» (jeg ville likt)',
+                  options: ['gustaría', 'gustó', 'gustaba', 'gusta'],
+                  correctIndex: 0,
+                  grammarTag: 'Kondisjonalis',
+                  explanation: 'Et fremtidsønske («jeg ville likt») uttrykkes med condicional simple: «me gustaría».',
+                },
+              ],
+            },
+            shortWritingTask: {
+              title: 'Del 2A: Kortsvarsoppgave – Melding om utveksling og språkreise (60–100 ord)',
+              examNote:
+                'Kort samhandlingsoppgave (melding til en venn) der du deler råd og erfaring om språkreise eller utveksling på A2-nivå.',
+              prompt:
+                'Din spanske venn Carlos vurderer å dra på et tre ukers språkopphold i utlandet, men er litt nervøs for å bo hos en vertsfamilie. Skriv en oppmuntrende svarmelding (60–100 ord): takk for meldingen og hils, fortell kort om en egen språkerfaring eller gi ett konkret råd, bruk nøytralt lo om hva som er best eller mest utfordrende, og fortell hva du ville gjort i hans sted eller skal gjøre selv.',
+              targetMin: 60,
+              targetMax: 100,
+              outline: [
+                '1. Åpning med fast meldingsfrase (¡Hola, Carlos! Gracias por escribirme. Espero que estés bien.).',
+                '2. Kort erfaring i fortid + konkret råd med objektspronomen (te escribo / te recomiendo / me ayudaron).',
+                '3. Vurdering med nøytralt lo (lo mejor / lo más difícil).',
+                '4. Hva du ville gjort eller planlegger (en tu lugar, yo llevaría... / voy a...) og hilsen.',
+              ],
+              phraseBank: [
+                '¡Hola, Carlos! Gracias por escribirme.',
+                'Espero que estés bien.',
+                'Te escribo porque el verano pasado...',
+                'Te recomiendo aceptar la oportunidad sin dudarlo.',
+                'Lo mejor es que pierdes el miedo a hablar.',
+                'Lo más difícil es entender rápido los primeros días.',
+                'En tu lugar, yo llevaría un cuaderno para palabras nuevas.',
+                '¡Un abrazo fuerte!',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg oppmuntrer Carlos med konkret råd, vurdering og egen plan/anbefaling innenfor 60–100 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Meldingen har varm, personlig åpning og avslutning og føles autentisk mellom venner.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker faste meldingsfraser (Gracias por escribirme, Espero que estés bien), språkuttrykk og nøytralt lo.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker objektspronomen, preteritum, imperfektum, enkel kondisjonalis og ir a + infinitiv riktig.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (kort utdrag)',
+                  text: 'Hola Carlos. Hacer un intercambio es muy bueno para practicar idiomas. Puedes conocer nuevos amigos y ver lugares bonitos. Yo quiero viajar a España también. Hasta pronto.',
+                  comment: 'Hyggelig, men for kort (27 ord) og mangler meldingsåpning, objektspronomen, nøytralt lo, fortid og kondisjonalis.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2 kortsvarslengde)',
+                  text: '¡Hola, Carlos! Gracias por escribirme. Espero que estés bien. Te escribo porque el verano pasado pasé tres semanas en España con una familia anfitriona y la experiencia me encantó. Al principio estaba un poco nervioso, pero ellos me ayudaron muchísimo. Te recomiendo aceptar la oportunidad sin dudarlo. Lo mejor es que pierdes el miedo a hablar, aunque lo más difícil es entender rápido los primeros días. En tu lugar, yo llevaría un cuaderno para anotar palabras nuevas. Este año voy a volver a visitarlos. ¡Un abrazo fuerte! Lukas',
+                  grammarHighlights: [
+                    { category: 'Objektspronomen & meldingsfraser', examples: 'escribirme, te escribo, me encantó, me ayudaron, te recomiendo, visitarlos / Espero que estés bien' },
+                    { category: 'Nøytralt lo', examples: 'Lo mejor, lo más difícil' },
+                    { category: 'Preteritum, imperfektum, kondisjonalis & ir a', examples: 'pasé, encantó / estaba / llevaría / voy a volver' },
+                  ],
+                  comment:
+                    'Full kortsvarslengde (88 ord): personlig og konkret svarmelding med objektspronomen, nøytralt lo, fortidskontrast, enkel kondisjonalis og ir a + infinitiv.',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2B: Langsvar (150–200 ord)',
+              prompt:
+                'Skriv et blogginnlegg eller en meningstekst (150–200 ord) om å lære språk gjennom reise, utveksling eller kulturmøter. Fortell hvordan du pleide å øve på språk før, beskriv én konkret opplevelse der du brukte spansk eller besøkte et nytt sted, vurder fordeler og utfordringer (gjerne med nøytralt lo), og fortell hvor du skal eller ville likt å reise i fremtiden.',
+              targetMin: 150,
+              targetMax: 200,
+              outline: [
+                '1. Innledning: Forskjellen på å lære språk i klasserommet og å bruke det i virkeligheten.',
+                '2. Erfaring før og nå: Hvordan du øvde før (imperfektum) og én konkret opplevelse (preteritum).',
+                '3. Vurdering: Fordeler og utfordringer med nøytralt lo (lo mejor / lo peor / lo más importante) og bindeord.',
+                '4. Fremtidsplan og drøm: Kombiner ir a + infinitiv og enkel kondisjonalis (voy a / me gustaría).',
+              ],
+              phraseBank: [
+                'Aprender un idioma en clase es una buena base, pero...',
+                'Cuando yo era más joven, siempre me daba miedo...',
+                'Sin embargo, el verano pasado participé en...',
+                'Los primeros días me parecieron..., pero pronto...',
+                'Por un lado, lo mejor de un intercambio es que...',
+                'Por otro lado, lo peor es que echas de menos...',
+                'Para mí, lo más importante es atreverse a hablar.',
+                'El próximo año voy a ahorrar para... y me gustaría...',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg dekker språkvaner før, én konkret opplevelse, fordeler/utfordringer og fremtidsplan innenfor 150–200 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Teksten har god avsnittsdeling og binder sammen ideer med sin embargo, aun así, por un lado og por otro lado.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker variert ordforråd om språk, kultur, utveksling og opplevelser, inkludert nøytralt lo.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg kombinerer imperfektum, preteritum, objektspronomen, ir a + infinitiv og enkel kondisjonalis presist på A2-nivå.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (utdrag)',
+                  text: 'Aprender un idioma en otro país es muy interesante. Antes yo solo estudiaba español en los libros del colegio. El verano pasado viajé a España y hablé con la gente. Me gustó mucho y quiero volver.',
+                  comment: 'Forståelig start, men for kort (36 ord) og mangler konkrete kulturdetaljer, nøytralt lo og nyansert vurdering.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2-lengde)',
+                  text: 'Aprender un idioma en clase es una buena base, pero usarlo en un país donde todos hablan español transforma completamente la experiencia. Cuando yo era más joven, solo estudiaba listas de vocabulario y siempre me daba miedo cometer errores delante de mis compañeros. Por eso hablaba muy poco en las clases.\n\nSin embargo, el verano pasado participé en un curso de tres semanas en Salamanca y viví con una familia local. Los primeros días me parecieron agotadores porque escuchaba español desde la mañana hasta la noche. Aun así, la familia me trató con mucha paciencia y en la segunda semana ya entendía casi todas las conversaciones en la cena.\n\nPor un lado, lo mejor de un intercambio es que conoces las costumbres reales, pruebas la comida típica y ganas mucha seguridad al hablar. Por otro lado, lo peor es que al principio echas de menos tu casa y a tus amigos. Para mí, lo más importante es atreverse a hablar sin miedo a los errores. El próximo año voy a ahorrar para viajar a Costa Rica, y en el futuro me gustaría estudiar un semestre en el extranjero.',
+                  grammarHighlights: [
+                    { category: 'Imperfektum & Preteritum', examples: 'era, estudiaba, daba, hablaba, escuchaba, entendía / participé, viví, parecieron, trató' },
+                    { category: 'Nøytralt lo & Objektspronomen', examples: 'lo mejor, lo peor, lo más importante / me daba, me parecieron, me trató' },
+                    { category: 'Ir a + inf. & Kondisjonalis', examples: 'voy a ahorrar / me gustaría estudiar' },
+                  ],
+                  comment:
+                    'Full Spansk II-lengde (188 ord): moden og sammenhengende A2-tekst med presis veksling mellom imperfektum og preteritum, nøytralt lo, objektspronomen, ir a + infinitiv og enkel kondisjonalis.',
+                },
+              ],
+            },
+            oralTask: {
+              prompt: 'Snakk om fordeler og utfordringer ved utveksling, språkreiser og kulturmøter.',
+              questions: [
+                {
+                  es: '¿Por qué puede ser diferente aprender español en un país hispanohablante que solo en clase?',
+                  no: 'Hvorfor kan det være annerledes å lære spansk i et spansktalende land enn bare i klasserommet?',
+                  tipEs:
+                    'Porque escuchas el idioma todo el día en situaciones reales, conoces costumbres locales y pierdes el miedo a hablar.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿A qué país de España o América Latina te gustaría viajar de intercambio y por qué?',
+                  no: 'Til hvilket land i Spania eller Latin-Amerika ville du likt å reise på utveksling, og hvorfor?',
+                  tipEs:
+                    'Me gustaría ir a Costa Rica o a España porque lo mejor sería practicar español cada día y conocer una cultura y naturaleza diferentes.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Qué consejo darías a un amigo que tiene miedo de equivocarse cuando habla español?',
+                  no: 'Hvilket råd ville du gitt til en venn som er redd for å gjøre feil når hen snakker spansk?',
+                  tipEs:
+                    'Le recomendaría hablar sin miedo, porque cometer errores es normal y la gente local siempre valora el esfuerzo.',
+                  audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Por qué merece la pena vivir un tiempo en un país hispanohablante?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Kort svar i presens uten konkret erfaring eller nyansering',
+                  spanish:
+                    'Es bueno vivir en España porque practicas español todos los días y haces amigos nuevos. También la comida es muy rica.',
+                  norwegianWhy:
+                    'Greit hovedpoeng, men kort og uten fortidserfaring, motforestilling, nøytralt lo eller kondisjonalis.',
+                  highlights: ['Kun presens', 'Ingen konkret erfaring', 'Ingen motforestilling'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Fordeler og utfordringer med nøytralt lo og egen erfaring',
+                  spanish:
+                    'Por un lado, lo mejor de vivir en un país hispanohablante es que usas el idioma en situaciones reales y conoces la cultura desde dentro. Por otro lado, lo más difícil al principio es entender a la gente cuando habla rápido. El verano pasado hablé español durante un viaje y gané mucha confianza.',
+                  norwegianWhy:
+                    'Veier fordeler mot utfordringer med por un lado / por otro lado og nøytralt lo, og støtter svaret med preteritum (hablé, gané).',
+                  highlights: ['Tosidig vurdering', 'Nøytralt lo (lo mejor / lo más difícil)', 'Konkret erfaring i preteritum'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Helhetlig A2-svar med fortidskontrast, objektspronomen og fremtidsønske',
+                  spanish:
+                    'Cuando empecé a estudiar español, siempre me daba vergüenza hablar en voz alta porque pensaba demasiado en los errores. Sin embargo, el verano pasado pasé tres semanas en Salamanca con una familia anfitriona y ellos me ayudaron muchísimo. Por un lado, lo mejor de la experiencia fue perder el miedo y aprender expresiones cotidianas; por otro lado, lo peor fue echar de menos a mi familia la primera semana. Si un amigo duda, yo le recomendaría aceptar la oportunidad. El próximo año voy a ahorrar dinero, y me gustaría estudiar un semestre en Costa Rica.',
+                  norwegianWhy:
+                    'Kombinerer imperfektum (daba, pensaba) og preteritum (empecé, pasé, me ayudaron, fue), objektspronomen (me ayudaron, le recomendaría), nøytralt lo, enkel kondisjonalis (recomendaría, me gustaría) og ir a + infinitiv.',
+                  highlights: ['Imperfektum vs. preteritum', 'Objektspronomen + nøytralt lo', 'Kondisjonalis + ir a'],
+                },
+              ],
+            },
+          },
+          {
+            id: 'vgs2-kultur-frivillighet',
+            title: 'Sett 6: Frivillighet, nærmiljø og kulturtilbud',
+            themeBadge: 'Samfunn og lokalliv (A2)',
+            readingTask: {
+              title: 'Del 1A: Leseforståelse (A2)',
+              instruction: 'Les teksten om Camila og ungdomshuset i Montevideo i Uruguay, og svar på alle fem spørsmålene.',
+              textTitle: 'Un centro juvenil en Montevideo',
+              text: 'Hace dos años, en el barrio de Camila en Montevideo había muy pocas actividades gratuitas para los adolescentes después del instituto. Muchos jóvenes se quedaban en casa porque los clubes privados eran caros y el centro de la ciudad quedaba lejos. Sin embargo, el invierno pasado varios vecinos, profesores y estudiantes limpiaron una antigua casa municipal y abrieron un centro juvenil abierto para todos. Desde el primer mes, el lugar tuvo muchísimo éxito: organizaron talleres de guitarra, ayuda gratuita con los deberes y tardes de cine en español. Camila decidió participar como voluntaria dos tardes por semana para ayudar a los niños más pequeños con la lectura. Además, un sábado al mes el grupo recoge residuos en la playa de la Rambla. Lo más bonito para Camila es ver cómo personas de distintas edades colaboran juntas. El próximo mes van a abrir una pequeña biblioteca de intercambio, y a Camila le gustaría crear también un club de teatro para el barrio.',
+              questions: [
+                {
+                  prompt: 'Hvorfor ble mange ungdommer i nabolaget til Camila hjemme etter skolen for to år siden?',
+                  options: [
+                    'Fordi det var få gratis aktiviteter, private klubber var dyre og sentrum lå langt unna.',
+                    'Fordi skoledagen varte helt til sent på kvelden.',
+                    'Fordi det regnet hver eneste ettermiddag i Montevideo.',
+                    'Fordi foreldrene ikke tillot fritidsaktiviteter.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«había muy pocas actividades gratuitas... los clubes privados eran caros y el centro de la ciudad quedaba lejos».',
+                },
+                {
+                  prompt: 'Hvordan oppsto ungdomssenteret i nabolaget forrige vinter?',
+                  options: [
+                    'En stor bedrift bygget et nytt kjøpesenter ved stranden.',
+                    'Naboer, lærere og elever ryddet et gammelt kommunalt hus og åpnet det for alle.',
+                    'Camila arvet et gammelt hus fra besteforeldrene.',
+                    'En gruppe turister betalte for en privat musikkskole.',
+                  ],
+                  correctIndex: 1,
+                  explanation:
+                    '«varios vecinos, profesores y estudiantes limpiaron una antigua casa municipal y abrieron un centro juvenil abierto para todos».',
+                },
+                {
+                  prompt: 'Hva gjør Camila som frivillig to ettermiddager i uka?',
+                  options: [
+                    'Hun underviser voksne i engelsk.',
+                    'Hun selger kinobilletter i inngangen.',
+                    'Hun hjelper yngre barn med lesing.',
+                    'Hun trener et lokalt fotballag.',
+                  ],
+                  correctIndex: 2,
+                  explanation:
+                    '«Camila decidió participar como voluntaria dos tardes por semana para ayudar a los niños más pequeños con la lectura».',
+                },
+                {
+                  prompt: 'Hva gjør gruppen én lørdag i måneden?',
+                  options: [
+                    'De rydder søppel på stranden langs la Rambla.',
+                    'De reiser på dagstur til Argentina.',
+                    'De maler nye plakater for kinoen.',
+                    'De holder loppemarked i skolegården.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«un sábado al mes el grupo recoge residuos en la playa de la Rambla».',
+                },
+                {
+                  prompt: 'Hvilken ny plan har senteret neste måned, og hva drømmer Camila om å starte?',
+                  options: [
+                    'De skal åpne et lite byttebibliotek, og Camila kunne tenke seg å lage en teaterklubb for nabolaget.',
+                    'De skal stenge huset for å bygge en idrettshall.',
+                    'De skal begynne å ta betalt for leksehjelpen.',
+                    'Camila skal flytte til sentrum for å studere musikk.',
+                  ],
+                  correctIndex: 0,
+                  explanation:
+                    '«El próximo mes van a abrir una pequeña biblioteca de intercambio, y a Camila le gustaría crear también un club de teatro para el barrio».',
+                },
+              ],
+            },
+            languageTask: {
+              title: 'Del 1B: Grammatikk i sammenhengende tekst',
+              examNote:
+                'Om Udir-eksamen (FSP6222): Sentralgitt skriftlig eksamen er todelt med Del 1 (automatisk rettet leseforståelse i kontekst, bl.a. flervalg og utfylling) og Del 2 (sensorvurdert skriving med kortsvar og langsvar). Denne sammenhengende luketeksten trener språklig presisjon på A2-nivå uten isolert pugg.',
+              instruction: 'Les teksten om frivillig arbeid i nabolaget og velg riktig ord eller verbform for hver luke.',
+              clozeTitle: 'Ayudar en el barrio los sábados',
+              clozeText:
+                'Antes, en [[1]] barrio no [[2]] (haber) actividades gratuitas para los jóvenes y muchos se quedaban en casa por la tarde. Pero en septiembre yo [[3]] (participar) por primera vez [[4]] un proyecto del centro cultural. Aquel sábado la coordinadora [[5]] dio la bienvenida a mi amiga Paula y a mí y nos mostró [[6]] biblioteca local. [[7]] mejor del voluntariado es que ayudas a tu comunidad y conoces gente nueva. Ahora yo [[8]] (ayudar) los jueves con los deberes. El mes próximo nuestro grupo [[9]] a organizar una tarde de cine, y en mi opinión [[10]] (ser) genial crear también un club de música.',
+              questions: [
+                {
+                  prompt: '«Antes, en ___ barrio no... actividades gratuitas...» (vårt)',
+                  options: ['nuestro', 'nuestra', 'nuestros', 'nuestras'],
+                  correctIndex: 0,
+                  grammarTag: 'Determinativ',
+                  explanation: '«Barrio» er hankjønn entall, så «vårt» heter «nuestro».',
+                },
+                {
+                  prompt: '«...en nuestro barrio no ___ actividades gratuitas para los jóvenes...» (det fantes)',
+                  options: ['había', 'hay', 'hubo', 'habría'],
+                  correctIndex: 0,
+                  grammarTag: 'Imperfektum',
+                  explanation: 'Bakgrunnsbeskrivelse i fortid («det fantes ikke») bruker imperfektum av «haber»: «había».',
+                },
+                {
+                  prompt: '«Pero en septiembre yo ___ por primera vez...» (konkret hendelse)',
+                  options: ['participé', 'participaba', 'participo', 'participaría'],
+                  correctIndex: 0,
+                  grammarTag: 'Preteritum (indefinido)',
+                  explanation: 'En konkret engangshendelse på et bestemt tidspunkt («en septiembre, por primera vez») -> preteritum «participé».',
+                },
+                {
+                  prompt: '«...participé por primera vez ___ un proyecto del centro cultural.» (i)',
+                  options: ['en', 'por', 'para', 'desde'],
+                  correctIndex: 0,
+                  grammarTag: 'Preposisjon',
+                  explanation: 'Verbet «participar» kombineres med preposisjonen «en» («participar en un proyecto»).',
+                },
+                {
+                  prompt: '«Aquel sábado la coordinadora ___ dio la bienvenida a mi amiga Paula y a mí...» (oss)',
+                  options: ['nos', 'les', 'los', 'me'],
+                  correctIndex: 0,
+                  grammarTag: 'Objektspronomen',
+                  explanation: '«A mi amiga Paula y a mí» tilsvarer «oss» -> indirekte objektspronomen «nos» («nos dio la bienvenida»).',
+                },
+                {
+                  prompt: '«...y nos mostró ___ biblioteca local.» (bestemt artikkel)',
+                  options: ['la', 'el', 'las', 'un'],
+                  correctIndex: 0,
+                  grammarTag: 'Artikkel',
+                  explanation: '«Biblioteca» er hunkjønn entall -> bestemt artikkel «la».',
+                },
+                {
+                  prompt: '«___ mejor del voluntariado es que ayudas a tu comunidad...» (det beste)',
+                  options: ['Lo', 'El', 'La', 'Los'],
+                  correctIndex: 0,
+                  grammarTag: 'Nøytralt lo',
+                  explanation: '«Det beste ved noe» uttrykkes med nøytralt «lo»: «Lo mejor».',
+                },
+                {
+                  prompt: '«Ahora yo ___ los jueves con los deberes.» (nåtid)',
+                  options: ['ayudo', 'ayudé', 'ayudaba', 'ayudaría'],
+                  correctIndex: 0,
+                  grammarTag: 'Presens',
+                  explanation: '«Ahora» + fast vane på torsdager bruker presens 1. person entall: «ayudo».',
+                },
+                {
+                  prompt: '«El mes próximo nuestro grupo ___ a organizar una tarde de cine...»',
+                  options: ['va', 'van', 'voy', 'fue'],
+                  correctIndex: 0,
+                  grammarTag: 'Enkel fremtid (ir a + infinitiv)',
+                  explanation: '«Nuestro grupo» er 3. person entall -> «va a organizar».',
+                },
+                {
+                  prompt: '«...y en mi opinión ___ genial crear también un club de música.» (det ville vært)',
+                  options: ['sería', 'fue', 'era', 'es'],
+                  correctIndex: 0,
+                  grammarTag: 'Kondisjonalis',
+                  explanation: 'Forslag eller ønsket idé («det ville vært flott») uttrykkes med condicional simple: «sería».',
+                },
+              ],
+            },
+            shortWritingTask: {
+              title: 'Del 2A: Kortsvarsoppgave – Melding om frivillig dugnad i nærmiljøet (60–100 ord)',
+              examNote:
+                'Kort samhandlingsoppgave (svarmelding til en venn) der du takker ja til en dugnad eller frivillig aktivitet og bruker objektspronomen, nøytralt lo og kondisjonalis.',
+              prompt:
+                'Din spanske venninne Paula inviterte deg med på en frivillig ryddedag eller kulturkveld i nabolaget på lørdag og spurte om du vil bli med. Skriv en hyggelig svarmelding (60–100 ord): takk for meldingen og hils, nevn en kort erfaring med å hjelpe til tidligere, si hva som er det beste eller viktigste med frivillig arbeid, og fortell hva du skal ta med eller ville likt å bidra med.',
+              targetMin: 60,
+              targetMax: 100,
+              outline: [
+                '1. Åpning med fast meldingsfrase (¡Hola, Paula! Gracias por escribirme. Espero que estés bien.).',
+                '2. Respons på invitasjonen med egen erfaring i fortid og objektspronomen (te escribo / te recomiendo / me gustó).',
+                '3. Vurdering med nøytralt lo (lo mejor / lo más importante).',
+                '4. Konkret plan (voy a llevar...) og ønske i kondisjonalis (me encantaría...) + hilsen.',
+              ],
+              phraseBank: [
+                '¡Hola, Paula! Gracias por escribirme.',
+                'Espero que estés bien.',
+                'Te escribo porque tu idea me parece fantástica.',
+                'El mes pasado ayudé en... y me gustó muchísimo.',
+                'Te recomiendo invitar también a nuestra clase.',
+                'Lo mejor es hacer algo útil juntos.',
+                'El sábado voy a llevar agua y guantes.',
+                'Me encantaría colaborar en el próximo taller.',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg svarer Paula positivt med erfaring, begrunnelse og konkret bidrag på lørdag innenfor 60–100 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Meldingen har hyggelig åpning, naturlig flyt og personlig hilsen til slutt.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker faste meldingsfraser (Gracias por escribirme, Espero que estés bien), nærmiljøord og nøytralt lo.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker objektspronomen, preteritum, enkel fremtid (ir a) og enkel kondisjonalis riktig.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (kort utdrag)',
+                  text: 'Hola Paula, muchas gracias por la invitación. Ayudar en el barrio es una idea muy buena. El sábado tengo tiempo libre y puedo ir contigo. Nos vemos allí. Saludos.',
+                  comment: 'Hyggelig tone, men for kort (29 ord) og mangler fortidserfaring, objektspronomen, nøytralt lo og kondisjonalis.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2 kortsvarslengde)',
+                  text: '¡Hola, Paula! Gracias por escribirme. Espero que estés bien. Te escribo porque tu idea de organizar una jornada de voluntariado en el barrio me parece fantástica. El mes pasado ayudé en una limpieza de la playa y me gustó muchísimo. Te recomiendo invitar también a nuestra clase, porque lo mejor es hacer algo útil juntos y conocer gente nueva. Para mí, lo más importante es que todos participan sin pagar nada. El sábado voy a llevar agua y guantes, y me encantaría colaborar en el próximo taller cultural. ¡Un abrazo! Maja',
+                  grammarHighlights: [
+                    { category: 'Objektspronomen & meldingsfraser', examples: 'escribirme, te escribo, me parece, me gustó, te recomiendo / Espero que estés bien' },
+                    { category: 'Nøytralt lo', examples: 'lo mejor, lo más importante' },
+                    { category: 'Preteritum, ir a & kondisjonalis', examples: 'ayudé, gustó / voy a llevar / me encantaría' },
+                  ],
+                  comment:
+                    'Full kortsvarslengde (91 ord): engasjert vennetone med egen erfaring i fortid, objektspronomen, nøytralt lo, ir a + infinitiv og enkel kondisjonalis.',
+                },
+              ],
+            },
+            writingTask: {
+              title: 'Del 2B: Langsvar (150–200 ord)',
+              prompt:
+                'Drøft påstanden i en kort meningstekst eller et blogginnlegg (150–200 ord): «Los jóvenes necesitan más actividades gratuitas y espacios para ayudar en el barrio.» Fortell hvordan tilbudet for ungdom var der du bodde før, beskriv én konkret erfaring fra frivillig arbeid eller et lokalt arrangement, vurder fordeler og utfordringer (gjerne med nøytralt lo), og skriv hva du skal gjøre eller ville ønsket deg i nærmiljøet ditt.',
+              targetMin: 150,
+              targetMax: 200,
+              outline: [
+                '1. Innledning: Presenter påstanden og si kort hvorfor gratis møteplasser og frivillighet betyr noe.',
+                '2. Før og konkret erfaring: Beskriv lokalmiljøet før (imperfektum) og én opplevelse (preteritum).',
+                '3. Vurdering: Fordeler og utfordringer med nøytralt lo (lo bueno / lo peor / lo más importante) og bindeord.',
+                '4. Fremtidsplan og idé: Kombiner ir a + infinitiv og enkel kondisjonalis (voy a / me gustaría).',
+              ],
+              phraseBank: [
+                'En mi opinión, tener espacios gratuitos en el barrio es fundamental.',
+                'Cuando yo iba a noveno curso, en mi zona había pocas actividades...',
+                'Sin embargo, el otoño pasado el instituto abrió...',
+                'El primer sábado fui como voluntaria para ayudar a...',
+                'Por un lado, lo bueno del voluntariado es que...',
+                'Por otro lado, lo peor es que a veces cuesta encontrar tiempo.',
+                'Este mes voy a colaborar dos jueves en...',
+                'Me gustaría proponer también un club gratuito de...',
+              ],
+              checklist: [
+                {
+                  criterion: 'Innhold og oppgaveløsning',
+                  detail: 'Jeg drøfter påstanden med beskrivelse av før, én konkret erfaring, fordeler/utfordringer og fremtidsplan innenfor 150–200 ord.',
+                },
+                {
+                  criterion: 'Struktur og sammenheng',
+                  detail: 'Teksten har tre tydelige avsnitt med klare overganger som sin embargo, por un lado, por otro lado og aun así.',
+                },
+                {
+                  criterion: 'Ordforråd og variasjon',
+                  detail: 'Jeg bruker varierte ord om frivillighet, kulturtilbud, nabolag og fellesskap, inkludert nøytralt lo.',
+                },
+                {
+                  criterion: 'Språklig korrekthet',
+                  detail: 'Jeg bruker imperfektum mot preteritum, objektspronomen, ir a + infinitiv og enkel kondisjonalis korrekt på A2-nivå.',
+                },
+              ],
+              models: [
+                {
+                  grade: 'Grunnleggende eksempel (utdrag)',
+                  text: 'Los jóvenes necesitan más actividades gratis en su barrio. Antes no había un club juvenil cerca de mi casa y muchos chicos se aburrían. Ahora podemos jugar al fútbol y estudiar en la biblioteca. Es muy importante.',
+                  comment: 'Tydelig poeng, men for kort (37 ord) og mangler konkret erfaring i preteritum, nøytralt lo og fremtidsforslag.',
+                },
+                {
+                  grade: 'Utdypet eksempel (full A2-lengde)',
+                  text: 'En mi opinión, tener espacios gratuitos y proyectos de voluntariado en el barrio es fundamental para los jóvenes. Cuando yo iba a noveno curso, en mi zona había pocas actividades abiertas por la tarde y casi todos los clubes deportivos costaban bastante dinero. Por eso muchos compañeros se quedaban solos en casa mirando el móvil.\n\nSin embargo, el otoño pasado el instituto y el ayuntamiento abrieron una sala juvenil en la biblioteca local. El primer sábado fui como voluntaria para ayudar a organizar un torneo de ajedrez y una tarde de música. Al principio estaba un poco nerviosa porque no conocía a mucha gente, pero los organizadores me recibieron con una sonrisa y pasamos una tarde estupenda.\n\nPor un lado, lo bueno del voluntariado es que te da experiencia práctica, te acerca a tus vecinos y mejora el ambiente del barrio. Por otro lado, lo peor es que a veces cuesta encontrar tiempo entre los exámenes. Aun así, lo más importante es participar cuando puedes. Este mes voy a colaborar dos jueves en la biblioteca, y me gustaría proponer también un club gratuito de cine en español.',
+                  grammarHighlights: [
+                    { category: 'Imperfektum & Preteritum', examples: 'iba, había, costaban, se quedaban, estaba, conocía / abrieron, fui, me recibieron, pasamos' },
+                    { category: 'Nøytralt lo & Objektspronomen', examples: 'lo bueno, lo peor, lo más importante / me recibieron, te da, te acerca' },
+                    { category: 'Ir a + inf. & Kondisjonalis', examples: 'voy a colaborar / me gustaría proponer' },
+                  ],
+                  comment:
+                    'Full Spansk II-lengde (187 ord): tydelig og velstrukturert A2-drøfting med sikker veksling mellom imperfektum og preteritum, objektspronomen, nøytralt lo, ir a + infinitiv og enkel kondisjonalis.',
+                },
+              ],
+            },
+            oralTask: {
+              prompt: 'Snakk om frivillig arbeid, kulturtilbud og hvordan unge kan bidra i sitt eget nærmiljø.',
+              questions: [
+                {
+                  es: '¿Qué actividades gratuitas existen para los jóvenes en tu ciudad o barrio?',
+                  no: 'Hvilke gratis aktiviteter finnes for ungdom i byen eller nabolaget ditt?',
+                  tipEs:
+                    'En mi ciudad hay una biblioteca abierta por la tarde, campos de fútbol públicos y a veces conciertos gratuitos en el centro cultural.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Alguna vez ayudaste como voluntario en un evento, un club o en el colegio? ¿Qué hiciste?',
+                  no: 'Har du noen gang hjulpet til som frivillig på et arrangement, i en klubb eller på skolen? Hva gjorde du?',
+                  tipEs:
+                    'Sí, el año pasado ayudé a organizar un torneo escolar de fútbol y vendí café para el club. Fue mucho trabajo, pero lo pasamos genial.',
+                  audioSrc: null,
+                },
+                {
+                  es: '¿Qué proyecto o espacio gratuito te gustaría crear para los adolescentes de tu zona?',
+                  no: 'Hvilket prosjekt eller gratis tilbud ville du likt å lage for ungdom i ditt område?',
+                  tipEs:
+                    'Me gustaría crear un club de música y cine para compartir instrumentos, ver películas y ayudarnos con los deberes.',
+                  audioSrc: null,
+                },
+              ],
+            },
+            gradeCompass: {
+              questionEs: '¿Por qué es importante el voluntariado y tener actividades gratuitas para los jóvenes?',
+              levels: [
+                {
+                  grade: 'Grunnleggende',
+                  label: 'Enkelt poeng i presens uten erfaring eller drøfting',
+                  spanish:
+                    'Es importante porque los jóvenes necesitan hacer amigos y no quedarse solos en casa. Además, no todos tienen mucho dinero.',
+                  norwegianWhy:
+                    'Klart poeng, men kort og uten konkret fortidserfaring, tosidig vurdering med nøytralt lo eller eget forslag i kondisjonalis.',
+                  highlights: ['Kun presens', 'Mangler konkret eksempel', 'Ingen fremtidsplan eller kondisjonalis'],
+                },
+                {
+                  grade: 'Sammenhengende',
+                  label: 'Tydelig tosidig vurdering med nøytralt lo og egen erfaring',
+                  spanish:
+                    'Por un lado, lo bueno de las actividades gratuitas es que todos pueden participar sin importar cuánto dinero tienen. Por otro lado, a veces faltan voluntarios para organizarlas. El otoño pasado ayudé en un taller de la biblioteca y conocí a muchos vecinos simpáticos.',
+                  norwegianWhy:
+                    'Bruker por un lado / por otro lado og nøytralt lo (lo bueno), og støtter svaret med en konkret erfaring i preteritum (ayudé, conocí).',
+                  highlights: ['Nøytralt lo + tosidig syn', 'Preteritum som eksempel', 'Relevante nærmiljøord'],
+                },
+                {
+                  grade: 'Utdypet og selvstendig',
+                  label: 'Rikt A2-svar med imperfektum, preteritum, objektspronomen og kondisjonalis',
+                  spanish:
+                    'Cuando yo iba a noveno curso, había pocas actividades gratuitas en mi barrio y muchos jóvenes pasaban las tardes solos frente al móvil. Sin embargo, el año pasado el ayuntamiento abrió un centro juvenil y yo fui como voluntaria un sábado. Los organizadores me recibieron muy bien y ayudamos a preparar un torneo de música y juegos. Por un lado, lo mejor del voluntariado es que te da experiencia y mejora el barrio; por otro lado, lo peor es que cuesta encontrar tiempo antes de los exámenes. Este mes voy a colaborar dos tardes en la biblioteca, y me gustaría proponer también un club gratuito de cine en español.',
+                  norwegianWhy:
+                    'Kombinerer imperfektum (iba, había, pasaban) og preteritum (abrió, fui, me recibieron, ayudamos), nøytralt lo, objektspronomen (me recibieron, te da), ir a + infinitiv og enkel kondisjonalis (me gustaría).',
+                  highlights: ['Imperfektum vs. preteritum', 'Objektspronomen + nøytralt lo', 'Plan (voy a) + ønske (me gustaría)'],
                 },
               ],
             },

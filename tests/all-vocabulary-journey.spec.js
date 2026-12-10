@@ -64,7 +64,6 @@ test('a returning learner masters every standard word in both directions over th
       await page.clock.setFixedTime(new Date(day + 'T12:00:00Z'));
       await page.goto(appUrl);
       if (round === 0) {
-        await page.locator('#studentNameInput').fill('Gloseøveren');
         await page.locator('.login-btn-primary').click();
       }
       await openNavItem(page, '#navVocab');

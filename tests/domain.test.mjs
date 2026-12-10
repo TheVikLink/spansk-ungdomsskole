@@ -17,7 +17,6 @@ import {
   calculateNextReview,
   getIntervalText,
 } from '../src/domain/sm2.js';
-import { verifyCatalogsSync } from '../scripts/sync-catalogs.mjs';
 import { runDoctor } from '../scripts/doctor.mjs';
 
 test('answer-grading normalizes text, detects accent variants, and preserves ñ distinctness', () => {
@@ -92,9 +91,7 @@ test('audio-paths builds encoded URLs for listening and dictation stories', () =
   assert.equal(getDictationAudioUrls(story).length, 2);
 });
 
-test('extracted src/data catalogs match index.html and doctor reports healthy checks', () => {
-  const sync = verifyCatalogsSync();
-  assert.equal(sync.inSync, true, `Catalogs out of sync: ${sync.diffs.join(', ')}`);
+test('doctor reports healthy offline build and canonical data checks', () => {
   const report = runDoctor();
   assert.equal(report.healthy, true);
 });

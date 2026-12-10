@@ -6,7 +6,6 @@ const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
 async function startReview(page) {
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Demo');
   await page.locator('.login-btn-primary').click();
   await page.evaluate(() => {
     cards.slice(0, 3).forEach(card => {

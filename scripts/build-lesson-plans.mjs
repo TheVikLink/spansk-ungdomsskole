@@ -32,7 +32,7 @@ function slug(name) {
 
 const PUBLIC_ORIGIN = 'https://www.spansk123.no';
 const OG_IMAGE_URL = `${PUBLIC_ORIGIN}/og-image.png`;
-const FAVICON_LINK = '<meta name="theme-color" content="#dc2626"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 192 192\'%3E%3Crect width=\'192\' height=\'192\' rx=\'36\' fill=\'%23dc2626\'/%3E%3Ctext x=\'96\' y=\'122\' text-anchor=\'middle\' font-size=\'96\'%3E%F0%9F%87%AA%F0%9F%87%B8%3C/text%3E%3C/svg%3E">';
+const FAVICON_LINK = '<meta name="theme-color" content="#173a32"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2240%22%20fill%3D%22%23173a32%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22164%22%20height%3D%22164%22%20rx%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%239b401f%22%20stroke-width%3D%226%22%2F%3E%3Ctext%20x%3D%2296%22%20y%3D%22122%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fffdf7%22%20font-family%3D%22system-ui%2C-apple-system%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2276%22%20letter-spacing%3D%22-3%22%3E123%3C%2Ftext%3E%3C%2Fsvg%3E">';
 
 function document(title, css, body, bodyClass = '', seo = {}) {
   const bodyAttr = bodyClass ? ` class="${escape(bodyClass)}"` : '';
@@ -69,7 +69,7 @@ const list = items => '<ol>' + items.map(item => `<li>${escape(item)}</li>`).joi
 const writeLines = '<div class="write-line" aria-hidden="true"></div><div class="write-line" aria-hidden="true"></div>';
 const nav = '<nav><a href="../index.html">Alle undervisningstimer</a></nav>';
 const audioSpeedControls = '<div class="audio-speed" role="group" aria-label="Avspillingskontroll" data-audio-speed><span class="audio-speed-label">Hastighet:</span><button type="button" class="speed-btn" data-rate="1" aria-pressed="true">1x (normal)</button><button type="button" class="speed-btn" data-rate="0.75" aria-pressed="false">0,75x</button><button type="button" class="speed-btn" data-rate="0.5" aria-pressed="false">0,5x</button><button type="button" class="speed-btn" data-audio-back="-5">↺ -5 sek</button><button type="button" class="speed-btn" data-audio-restart>⏮ Fra start</button></div>';
-const printNav = '<nav class="no-print print-nav" aria-label="Navigasjon og utskrift"><a href="index.html">Tilbake til lærersiden</a><a href="../index.html">Alle undervisningstimer</a><button type="button" class="btn-secondary print-action-btn" onclick="window.print()">Skriv ut</button></nav>';
+const printNav = '<nav class="no-print print-nav" aria-label="Navigasjon og utskrift"><a href="index.html">Tilbake til lærersiden</a><a href="../index.html">Alle undervisningstimer</a><button type="button" class="btn-primary print-action-btn" onclick="window.print()">Skriv ut / Lagre som PDF</button></nav>';
 
 function nonEmptyText(value) {
   return typeof value === 'string' && value.trim().length > 0;
@@ -396,26 +396,27 @@ ${studentListening}
   save(id + '/elev.html', document(`${lesson.title} (Elevside)`, '../time.css', studentBody, 'role-student', { robots: 'noindex,follow' }));
 
   const schoolActivityId = lesson.category ? `vocabulary.${id}.v1` : 'vocabulary.all.v1';
-  const teacherNav = '<nav><a href="../index.html">Alle undervisningstimer</a><a href="elev.html?laerer=1">Åpne elevsiden</a></nav>';
+  const teacherTopbar = '<div class="brand-topbar no-print"><a class="brand-wordmark" href="../../index.html">Spansk på 1-2-3</a><nav class="top-nav" aria-label="Hovednavigasjon"><a href="../../index.html">Øvingsapp</a><a href="../../laerer/index.html">For lærere</a><a href="../index.html" aria-current="page">Undervisningstimer</a></nav></div>';
   const stepJumpNav = '<nav class="lesson-steps-nav no-print" aria-label="Hopp til del i timen"><a href="#steg-1">1. Gloser (10 min)</a><a href="#steg-2">2. Skriv (8 min)</a><a href="#steg-3">3. Lytt (7 min)</a><a href="#steg-4">4. Snakk i par (15 min)</a><a href="#steg-5">5. Hent fram (5 min)</a></nav>';
-  const teacherBody = `${teacherNav}
-<header class="role-header role-header-teacher"><div class="role-strip"><span class="role-badge role-badge-teacher">Lærerside</span><span class="role-meta">Spansk A1, 45 minutter</span></div><h1>${title}</h1><p class="lesson-goal">${goal}</p><p class="role-hint">Inneholder fasit, lyttemanus og utskrifter. Bruk Tavlemodus eller del elevlenken når klassen ser på skjermen.</p></header>
+  const teacherBody = `${teacherTopbar}
+<header class="role-header role-header-teacher"><div class="role-strip"><span class="role-badge role-badge-teacher">Lærerside</span><span class="role-meta">${escape(GRADE_LABELS[grade])}, ${escape(level)}, 45 minutter</span></div><h1>${title}</h1><p class="lesson-goal">${goal}</p><p class="role-hint">Inneholder fasit og lyttemanus. Bruk Tavlemodus eller del elevlenken når klassen ser på skjermen.</p></header>
 ${stepJumpNav}
-<section class="teacher-toolbar" aria-labelledby="teacherToolsTitle">
-<h2 id="teacherToolsTitle">Del og skriv ut til klassen</h2>
-<p>Del elevsiden digitalt uten fasit og uten partnerkort, vis klassen fra tavla, eller skriv ut elevark og samtalekort på papir.</p>
-<div class="package-actions">
-<button type="button" class="btn-primary" data-copy-student-link data-lesson-id="${id}" data-free="${free ? 'true' : 'false'}">Kopier elevlenke (uten fasit)</button>
+<section class="teacher-toolbar no-print" aria-labelledby="teacherToolsTitle">
+<h2 id="teacherToolsTitle">Klar til klasserommet</h2>
+<div class="package-actions toolbar-primary-row">
+<button type="button" class="btn-primary" data-open-board>Tavlemodus</button>
+<button type="button" class="btn-secondary" data-copy-student-link data-lesson-id="${id}" data-free="${free ? 'true' : 'false'}">Kopier elevlenke (uten fasit)</button>
 <button type="button" class="btn-secondary" data-open-qr data-lesson-id="${id}" data-free="${free ? 'true' : 'false'}">Vis QR-kode</button>
-<button type="button" class="btn-secondary" data-open-board>Tavlemodus</button>
-<a class="btn-secondary" href="elev.html?laerer=1">Forhåndsvis elevside</a>
+<details class="toolbar-print-menu">
+<summary class="btn-secondary">Skriv ut / elevside ▾</summary>
+<div class="toolbar-print-dropdown">
+<a href="arbeidsark.html">Skriv ut elevark (A4 / PDF)</a>
+<a href="partnerkort.html">Skriv ut partnerkort A + B (A4 / PDF)</a>
+<a href="partnerkort-a.html">Samtalekort A (utskrift)</a>
+<a href="partnerkort-b.html">Samtalekort B (utskrift)</a>
+<a href="elev.html?laerer=1">Forhåndsvis elevside</a>
 </div>
-<div class="toolbar-print-row">
-<span class="toolbar-row-label">Utskrift og PDF:</span>
-<a class="btn-secondary" href="arbeidsark.pdf">Skriv ut elevark (PDF)</a>
-<a class="btn-secondary" href="partnerkort.pdf">Skriv ut partnerkortene (A4)</a>
-<a class="btn-secondary" href="partnerkort-a.pdf">Samtalekort A (PDF)</a>
-<a class="btn-secondary" href="partnerkort-b.pdf">Samtalekort B (PDF)</a>
+</details>
 </div>
 <p class="toolbar-status" role="status" data-student-link-status></p>
 </section>
@@ -425,12 +426,12 @@ ${teacherVocabChips}
 <section id="steg-2" data-step-minutes="8"><h2>2. Skriv på spansk (8 min)</h2><p>Elevene skriver svarene i skriveboksene på elevsiden eller på utskrevet elevark før de sammenligner med eksemplene.</p>
 ${list(lesson.writing.map(([prompt]) => prompt))}
 <details><summary>Eksempelsvar</summary><div lang="es">${examplesList}</div><p>Andre forståelige formuleringer er også mulige.</p></details></section>
-<section id="steg-3" data-step-minutes="7"><h2>3. Lytteøvelse (7 min)</h2><p>Spill av lytteøvelsen høyt for klassen to ganger. Elevene svarer i skriveboksene på elevsiden eller på utskrevet <a href="arbeidsark.pdf">elevark (PDF)</a> (<a href="arbeidsark.html">vis i nettleseren</a>).</p>
+<section id="steg-3" data-step-minutes="7"><h2>3. Lytteøvelse (7 min)</h2><p>Spill av lytteøvelsen høyt for klassen to ganger. Elevene svarer i skriveboksene på elevsiden eller på utskrevet <a href="arbeidsark.html">elevark (skriv ut / lagre som PDF)</a>.</p>
 ${list(lesson.questions.map(([question]) => question))}
 <audio controls preload="metadata" aria-label="Lytt til samtalen" src="${audio}" onerror="this.hidden=true;this.nextElementSibling.textContent='Opptaket kan ikke spilles av. Les lyttemanuset høyt to ganger.'"></audio>
 <p role="status">Klar for avspilling i klasserommet.</p>
 ${audioSpeedControls}</section>
-<section id="steg-4" data-step-minutes="15" data-board-phrases="${escape(JSON.stringify(lesson.infoGap.phrases))}"><h2>4. Snakk i par (15 min)</h2><p><a href="partnerkort.pdf">Skriv ut partnerkortene (A4)</a> for papirbruk (ett ark per par, klipp mellom A og B), eller del digitale enkeltkort i Classroom: <a href="partnerkort-a.pdf">Samtalekort A (PDF)</a> og <a href="partnerkort-b.pdf">Samtalekort B (PDF)</a> (<a href="partnerkort.html">vis begge i nettleseren</a>).</p></section>
+<section id="steg-4" data-step-minutes="15" data-board-phrases="${escape(JSON.stringify(lesson.infoGap.phrases))}"><h2>4. Snakk i par (15 min)</h2><p><a href="partnerkort.html">Skriv ut partnerkortene (A4)</a> for papirbruk (ett ark per par, klipp mellom A og B), eller åpne enkeltkortene: <a href="partnerkort-a.html">Samtalekort A</a> og <a href="partnerkort-b.html">Samtalekort B</a>.</p></section>
 <section id="steg-5" data-step-minutes="5"><h2>5. Hent fram ordene igjen (5 min)</h2><p>Legg bort kortene. Elevene sier én ny setning med to av ordene og lar partneren stille et spørsmål. Etter timen kan elevene lagre fremgangen i sin egen Google Drive eller OneDrive med ett klikk, helt uten konto.</p></section>
 <details><summary>For læreren: manus, fasit og forberedelse</summary><p>Skriv ut partnerkortene før timen (og elevarket hvis klassen jobber på papir). Elevsiden inneholder ikke denne seksjonen, ikke lyttemanuset og ikke partnerkortene.</p>
 <details class="transcript-details"><summary>Vis lyttemanus her</summary><pre class="transcript-box" lang="es">${escape(script)}</pre><p><a href="lyttemanus.txt" target="_blank" rel="noopener">Åpne lyttemanus som ren tekstfil (ny fane)</a></p></details>
@@ -555,46 +556,35 @@ const catalogSeo = {
   },
 };
 save('index.html', document('46 undervisningstimer i spansk | Spansk på 1-2-3', 'time.css', `<div class="brand-topbar"><a class="brand-wordmark" href="../index.html">Spansk på 1-2-3</a><nav class="top-nav" aria-label="Hovednavigasjon"><a href="../index.html">Øvingsapp</a><a href="../laerer/index.html">For lærere</a><a href="index.html" aria-current="page">Undervisningstimer</a></nav></div>
-<header class="portal-header"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg for ungdomsskolen (8., 9. og 10. trinn, A0–A1) med gloseøkt, skriving, lytteøvelse, utskrivbart elevark og A4-samtalekort med informasjonskløft.</p></header>
-<section class="package-hero" aria-labelledby="packageTitle">
-<h2 id="packageTitle">46 ferdige undervisningstimer – låses opp med skolekode uten elevkontoer</h2>
-<ul class="package-highlights">
-<li>46 komplette 45-minutters timer (lærer- og elevside for 8.–10. trinn)</li>
-<li>46 lyttedialoger med 1x, 0,75x og 0,5x hastighet</li>
-<li>46 utskrivbare elevark og A4-samtalekort (PDF) med Tavlemodus</li>
-<li>Null elevdata på våre servere – ingen Feide-oppsett eller kontoer trengs</li>
-</ul>
-<p class="package-price"><strong>Fire prøvetimer er åpne for alle.</strong> Hele samlingen på 46 undervisningstimer koster <strong>4 995 kr første år</strong> (deretter 4 995 kr per år for små skoler inntil 50 spanskelever eller 7 900 kr per år for større skoler, uten mva.). De 42 låste timene låses opp umiddelbart med skolens skolekode i feltet nedenfor.</p>
+<header class="portal-header portal-header-compact"><h1>Undervisningstimer i spansk</h1><p>46 ferdige 45-minutters opplegg for 8.–10. trinn med Tavlemodus, lyttedialog i tre hastigheter, utskrivbart elevark og A4-samtalekort.</p></header>
+<section class="package-hero package-hero-compact" aria-labelledby="packageTitle">
+<div class="package-hero-copy">
+<h2 id="packageTitle">4 gratis prøvetimer + 42 timer med skolekode (4 995 kr første år, uten mva.)</h2>
+<p>Ingen elevkontoer og null lagring av elevdata på våre servere. EHF-faktura direkte til skolen.</p>
+</div>
 <div class="package-actions">
-<a class="btn-primary" href="wordkeys-recognizable/index.html">Prøv gratis time nå</a>
-<a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Be om prøvekode eller demo</a>
+<a class="btn-primary" href="wordkeys-recognizable/index.html">Prøv gratis time</a>
+<a class="btn-secondary" href="mailto:ole@spansk123.no?subject=${orderSubject}&amp;body=${orderBody}">Be om prøvekode</a>
 </div>
 </section>
 <div id="lockedNotice" class="notice-banner" role="status" hidden></div>
 <section id="licensePanel" class="license-card" aria-label="Aktiver skolekode"></section>
-<section class="catalog-controls" aria-label="Søk og filtrer undervisningstimer">
+<section class="catalog-controls catalog-controls-compact" aria-label="Søk og filtrer undervisningstimer">
+<div class="catalog-search-bar">
 <label for="lessonSearchInput" class="sr-only">Søk i alle 46 undervisningstimer</label>
 <input type="search" id="lessonSearchInput" placeholder="Søk etter tema, f.eks. familie eller jul">
+<span id="catalogCount" class="catalog-count" aria-live="polite"></span>
+</div>
 <div class="filter-row" role="group" aria-label="Filtrer timer">
 <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Alle (${themes.length + culture.length})</button>
-<button type="button" class="filter-btn" data-filter="free" aria-pressed="false">Gratis prøvetimer (${freeLessons.length})</button>
-<button type="button" class="filter-btn" data-filter="theme" aria-pressed="false">Glosetemaer (${themes.length})</button>
-<button type="button" class="filter-btn" data-filter="culture" aria-pressed="false">Kultur og hverdagsliv (${culture.length})</button>
-</div>
-<div class="filter-row filter-row-spaced" role="group" aria-label="Filtrer etter klassetrinn">
+<button type="button" class="filter-btn" data-filter="free" aria-pressed="false">Gratis (${freeLessons.length})</button>
+<button type="button" class="filter-btn" data-filter="culture" aria-pressed="false">Kultur (${culture.length})</button>
+<span class="filter-sep" aria-hidden="true"></span>
 <button type="button" class="filter-btn" data-grade-filter="all" aria-pressed="true">Alle trinn</button>
 <button type="button" class="filter-btn" data-grade-filter="8" aria-pressed="false">8. trinn</button>
 <button type="button" class="filter-btn" data-grade-filter="9" aria-pressed="false">9. trinn</button>
 <button type="button" class="filter-btn" data-grade-filter="10-vgs1" aria-pressed="false">10. trinn</button>
 </div>
-<div class="filter-row filter-row-spaced" role="group" aria-label="Filtrer etter læreboktema">
-<button type="button" class="filter-btn" data-topic-filter="all" aria-pressed="true">Alle temaer</button>
-<button type="button" class="filter-btn" data-topic-filter="hverdag" aria-pressed="false">Hverdag og rutiner</button>
-<button type="button" class="filter-btn" data-topic-filter="familie" aria-pressed="false">Familie og venner</button>
-<button type="button" class="filter-btn" data-topic-filter="mat-fritid" aria-pressed="false">Mat og fritid</button>
-<button type="button" class="filter-btn" data-topic-filter="reise-kultur" aria-pressed="false">Reise og kultur</button>
-</div>
-<p id="catalogCount" class="catalog-count" aria-live="polite"></p>
 <div id="catalogEmpty" class="catalog-empty" role="status" hidden><p>Ingen undervisningstimer matchet søket.</p><button type="button" class="btn-secondary" id="catalogResetBtn">Nullstill søk og filter</button></div>
 </section>
 ${sections.join('\n')}

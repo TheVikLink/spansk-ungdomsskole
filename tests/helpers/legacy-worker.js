@@ -1,7 +1,7 @@
 // The v4 lifecycle used before the report fixes, retained as an upgrade fixture.
 export const legacyWorker = `
 const CACHE_NAME = 'spansk123-v4';
-const APP_SHELL = ['./', './index.html', './dist/tailwind.css', './manifest.webmanifest'];
+const APP_SHELL = ['./', './index.html', './dist/app.css', './manifest.webmanifest'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {

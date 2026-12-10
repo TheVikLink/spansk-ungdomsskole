@@ -6,12 +6,11 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import vm from 'node:vm';
 import { extractGlossary, extractVocabularyAnswerAlternatives } from '../scripts/lib/extract-all-items.mjs';
-import { renderVocabulary } from '../scripts/sync-vocabulary.mjs';
-import { extractDiagnosisCatalog } from '../scripts/lib/extract-inline-catalog.mjs';
+import { filterUngdomsskoleEntries, renderVocabulary } from '../scripts/sync-vocabulary.mjs';
 
 const html = readFileSync('index.html', 'utf8');
 const review = JSON.parse(readFileSync('data/vocabulary-canonical-review.json', 'utf8'));
-const applyScript = path.resolve('scripts/apply-approved-alternatives.mjs');
+const ungdomsskoleEntries = filterUngdomsskoleEntries(review);
 
 function appFunction(source, name) {
   const start = source.indexOf(`        function ${name}(`);
@@ -22,9 +21,10 @@ function appFunction(source, name) {
 }
 
 function answerRuntime(source, sourceReview = review) {
+  const activeEntries = filterUngdomsskoleEntries(sourceReview);
   const context = vm.createContext({
     glossary: extractGlossary(source),
-    vocabularyCanonicalIds: sourceReview.entries.map(entry => entry.id),
+    vocabularyCanonicalIds: activeEntries.map(entry => entry.id),
     vocabularyAnswerAlternatives: extractVocabularyAnswerAlternatives(source),
     norwegianNounDefiniteForms: {}
   });
@@ -32,7 +32,7 @@ function answerRuntime(source, sourceReview = review) {
     vm.runInContext(appFunction(source, name), context);
   }
   vm.runInContext(source.match(/const getDiagnosisAnswerValue = [^\n]+/)[0], context);
-  context.diagnosisQuestionCatalog = extractDiagnosisCatalog(source);
+  context.diagnosisQuestionCatalog = [];
   context.grammarTopics = {};
   for (const name of ['normalizeAnswerText', 'normalizeAccentVariant', 'evaluateDiagnosisAnswer', 'isTypedVocabAnswerCorrect', 'getMixedQuizCandidateCell', 'buildGrammarSkillCandidates', 'buildMixedQuizCandidates']) {
     vm.runInContext(appFunction(source, name), context);
@@ -59,10 +59,11 @@ function fixture(run) {
   const directory = mkdtempSync(path.join(tmpdir(), 'spansk-vocabulary-authority-'));
   try {
     mkdirSync(path.join(directory, 'data'));
+    mkdirSync(path.join(directory, 'src/data'), { recursive: true });
     writeFileSync(path.join(directory, 'data/vocabulary-recognition-theme.json'), readFileSync('data/vocabulary-recognition-theme.json'));
+    writeFileSync(path.join(directory, 'src/data/verbs.json'), readFileSync('src/data/verbs.json'));
     writeFileSync(path.join(directory, 'index.html'), html);
     writeFileSync(path.join(directory, 'data/vocabulary-canonical-review.json'), JSON.stringify(review));
-    writeFileSync(path.join(directory, 'data/vocabulary-canonical.json'), JSON.stringify(review));
     return run(directory);
   } finally {
     rmSync(directory, { recursive: true, force: true });
@@ -75,25 +76,10 @@ function command(directory, script, ...args) {
   return { status: result.status, output: result.stdout + result.stderr };
 }
 
-test('the existing apply command reads review edits and removals instead of the stale canonical copy', () => fixture(directory => {
-  const edited = structuredClone(review);
-  const removed = edited.entries.shift();
-  const expression = edited.entries.find(entry => entry.norsk === 'jeg skal snakke om');
-  expression.svar['no-es'] = ['voy a hablar de'];
-  expression.spansk = 'voy a hablar de';
-  writeFileSync(path.join(directory, 'data/vocabulary-canonical-review.json'), JSON.stringify(edited));
-  const result = command(directory, applyScript, '--apply', '--replace');
-  assert.equal(result.status, 0, result.output);
-  const built = readFileSync(path.join(directory, 'index.html'), 'utf8');
-  assert.equal(extractGlossary(built).some(([no, es]) => no === removed.norsk && es === removed.spansk), false);
-  assert.deepEqual(extractVocabularyAnswerAlternatives(built)['jeg skal snakke om|no-es'].map(answer => answer.value), ['voy a hablar de']);
-  assert.deepEqual(JSON.parse(readFileSync(path.join(directory, 'data/vocabulary-canonical.json'))).entries, edited.entries);
-}));
-
-test('every standard card uses exactly its reviewed answers in both directions', () => {
+test('every ungdomsskole standard card uses exactly its reviewed answers in both directions', () => {
   const source = renderVocabulary(html, review);
   const runtime = answerRuntime(source);
-  for (const entry of review.entries) {
+  for (const entry of ungdomsskoleEntries) {
     const card = { no: entry.norsk, es: entry.spansk, category: entry.kategori };
     for (const direction of ['es-no', 'no-es']) {
       const actual = runtime.getVocabularyAcceptedAnswers(card, direction, direction === 'no-es' ? card.es : card.no);
@@ -102,20 +88,11 @@ test('every standard card uses exactly its reviewed answers in both directions',
   }
 });
 
-test('the level test and mixed-quiz catalog use reviewed answers for their vocabulary questions', () => {
-  const edited = structuredClone(review);
-  const mother = edited.entries.find(entry => entry.spansk === 'la madre');
-  mother.svar['es-no'] = ['mor'];
-  const source = renderVocabulary(html, edited);
-  const question = extractDiagnosisCatalog(source).find(question => question.targetId === 'core.madre');
-  assert.deepEqual(question.acceptedAnswers.map(answer => answer.value), ['mor']);
-});
-
 test('vocabulary answer labels and feedback always show an accepted reviewed answer', () => {
   const source = renderVocabulary(html, review);
   const runtime = answerRuntime(source);
   vm.runInContext(appFunction(source, 'getExpectedAnswerText'), runtime);
-  for (const entry of review.entries) {
+  for (const entry of ungdomsskoleEntries) {
     const card = { no: entry.norsk, es: entry.spansk, category: entry.kategori };
     for (const direction of ['es-no', 'no-es']) {
       const displayed = runtime.getExpectedAnswerText({ card, direction });
@@ -284,7 +261,7 @@ test('real quiz candidates retain every reviewed answer, including both ways to 
   const runtime = storageRuntime(renderVocabulary(html, review));
   runtime.loadData();
   const candidates = runtime.buildMixedQuizCandidates({ cards: runtime.cards, skillsCatalog: { skills: [], words: [] }, learningProgress: {}, diagnosis: { answers: [] } });
-  assert.equal(candidates.length, review.entries.length * 2);
+  assert.equal(candidates.length, ungdomsskoleEntries.length * 2);
   for (const card of runtime.cards) {
     const entry = review.entries.find(entry => entry.id === card.canonicalId);
     for (const [direction, label] of [['noToEs', 'no-es'], ['esToNo', 'es-no']]) {
@@ -304,6 +281,9 @@ test('real quiz candidates retain every reviewed answer, including both ways to 
 
 test('check mode detects stale derived files without overwriting them, and synchronization is idempotent', () => fixture(directory => {
   const script = path.resolve('scripts/sync-vocabulary.mjs');
+  const edited = structuredClone(review);
+  edited.entries.find(entry => entry.id === 'vocab-0064').svar['es-no'] = ['hei', 'hallo!'];
+  writeFileSync(path.join(directory, 'data/vocabulary-canonical-review.json'), JSON.stringify(edited));
   const initial = readFileSync(path.join(directory, 'index.html'), 'utf8');
   assert.equal(command(directory, script, '--check').status, 1);
   assert.equal(readFileSync(path.join(directory, 'index.html'), 'utf8'), initial);
@@ -314,19 +294,18 @@ test('check mode detects stale derived files without overwriting them, and synch
   assert.equal(command(directory, script, '--check').status, 0);
 }));
 
-test('invalid review data cannot partially overwrite either output', () => fixture(directory => {
+test('invalid review data cannot partially overwrite index.html', () => fixture(directory => {
   const script = path.resolve('scripts/sync-vocabulary.mjs');
-  const before = ['index.html', 'data/vocabulary-canonical.json'].map(filename => readFileSync(path.join(directory, filename), 'utf8'));
+  const before = readFileSync(path.join(directory, 'index.html'), 'utf8');
   for (const mutation of [
     data => { data.entries[1].id = data.entries[0].id; },
     data => { data.entries[0].svar['no-es'] = []; },
     data => { data.entries = []; },
-    data => { data.entries = data.entries.filter(entry => entry.id !== 'vocab-0064'); }
   ]) {
     const edited = structuredClone(review);
     mutation(edited);
     writeFileSync(path.join(directory, 'data/vocabulary-canonical-review.json'), JSON.stringify(edited));
     assert.equal(command(directory, script).status, 1);
-    assert.deepEqual(['index.html', 'data/vocabulary-canonical.json'].map(filename => readFileSync(path.join(directory, filename), 'utf8')), before);
+    assert.equal(readFileSync(path.join(directory, 'index.html'), 'utf8'), before);
   }
 }));

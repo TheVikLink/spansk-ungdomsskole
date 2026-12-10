@@ -96,6 +96,5 @@ test('opt-in build adds early network policy and changes only the output cache i
     await buildVercelPublic({ rootDir: root });
     assert.equal(await readFile(path.join(output, 'index.html'), 'utf8'), html);
     await assert.rejects(readFile(path.join(output, 'visitor-analytics.js')), { code: 'ENOENT' });
-    await assert.rejects(readFile(path.join(output, 'besoksstatistikk.html')), { code: 'ENOENT' });
   } finally { await rm(root, { recursive: true, force: true }); }
 });

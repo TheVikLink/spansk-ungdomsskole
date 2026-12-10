@@ -1,25 +1,13 @@
 import { test, expect } from '@playwright/test';
-import express from 'express';
-import { createServer } from 'node:http';
 import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { attachLocalStaticAssets } from '../server/local-static-assets.js';
+import { startLocalDevServer } from '../scripts/local-dev-server.mjs';
 import { buildEksamenSite } from '../scripts/build-eksamen-site.mjs';
 
 async function startStaticServer() {
-  const app = express();
-  attachLocalStaticAssets(app);
-  const server = createServer(app);
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address();
-  return {
-    url: `http://127.0.0.1:${port}`,
-    close: () => new Promise((resolve) => {
-      server.closeAllConnections?.();
-      server.close(resolve);
-    }),
-  };
+  const srv = await startLocalDevServer({ enforcePaywall: false });
+  return { url: srv.origin, close: srv.close };
 }
 
 for (const viewport of [
@@ -36,8 +24,8 @@ for (const viewport of [
       await page.goto(`${server.url}/eksamen/`);
 
       await expect(page.getByRole('heading', { name: 'Eksamensverksted i spansk' })).toBeVisible();
-      await expect(page.locator('.brand-wordmark')).toHaveText('Eksamensverksted i spansk');
-      await expect(page.locator('.top-nav')).toHaveCount(0);
+      await expect(page.locator('.brand-wordmark')).toHaveText('Spanskeksamen.no');
+      await expect(page.locator('.top-nav a')).toHaveCount(5);
       await expect(page.locator('a[href*="/school"]')).toHaveCount(0);
       await expect(page.locator('a[href*="undervisning"]')).toHaveCount(0);
       await expect(page.locator('#for-spansklaereren a[href="https://www.spansk123.no/laerer/"]')).toHaveCount(1);
@@ -74,20 +62,20 @@ for (const viewport of [
       await expect(page.locator('#welcomeScreen a[href*="/school"]')).toHaveCount(0);
       await expect(page.locator('#welcomeScreen a[href*="eksamen"]')).toHaveCount(0);
 
+      await expect(page.locator('#studentNameInput')).toHaveCount(0);
       await page.locator('[data-welcome-track="a1"]').click();
-      await page.fill('#studentNameInput', 'Sofia');
       await page.getByRole('button', { name: 'Start øving' }).click();
 
-      // Top navigation: clean Øv + Min fremgang + For lærere + Innstillinger, no dropdown or VGS pill
+      // Top navigation: clean Øv + Min fremgang + Innstillinger, no dropdown, VGS pill or teacher link clutter
       await expect(page.locator('#navExploreMenu')).toHaveCount(0);
       await expect(page.locator('#practiceLevelPill')).toHaveCount(0);
       await expect(page.locator('#navHome')).toHaveAttribute('aria-current', 'page');
       await expect(page.locator('#navBrainmap')).toHaveText('Min fremgang');
       await expect(page.locator('.app-footer a[href*="/school"]')).toHaveCount(0);
 
-      // Home shortcuts: exactly 5 practice areas including Preposisjonsjakt
-      await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(5);
-      for (const key of ['vocab', 'verbs', 'grammar', 'listening', 'prepo']) {
+      // Home shortcuts: balanced 4 practice areas (2x2 on mobile); Preposisjonsjakt lives inside Grammatikk
+      await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(4);
+      for (const key of ['vocab', 'verbs', 'grammar', 'listening']) {
         await expect(page.locator(`.home-shortcut-card[data-shortcut="${key}"]`)).toBeVisible();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
@@ -104,14 +92,15 @@ for (const viewport of [
       // Listening: A0-A1 stories visible, Diktat hidden
       await page.locator('.home-shortcut-card[data-shortcut="listening"]').click();
       await expect(page.locator('#listeningOverview')).toBeVisible();
-      await expect(page.locator('#dictationOverview')).toBeHidden();
+      await expect(page.locator('#dictationOverview')).toHaveCount(0);
       await page.locator('#listeningOverview').getByRole('button', { name: /Tilbake til Øv/ }).click();
 
-      // Preposisjonsjakt: launches straight into Prepo Invaders setup without 4-game menu
-      await page.locator('.home-shortcut-card[data-shortcut="prepo"]').click();
+      // Preposisjonsjakt: accessed directly from Grammatikk without hidden 4-game menu
+      await page.locator('.home-shortcut-card[data-shortcut="grammar"]').click();
+      await page.locator('#grammarPage [data-shortcut="prepo"]').click();
       await expect(page.locator('#prepoInvadersSetup')).toBeVisible();
-      await expect(page.locator('#gamesMenu')).toBeHidden();
-      await page.locator('#prepoInvadersSetup').getByRole('button', { name: /Tilbake til Øv/ }).click();
+      await expect(page.locator('#gamesMenu')).toHaveCount(0);
+      await page.locator('#prepoInvadersSetup').getByRole('button', { name: /Tilbake til Grammatikk/ }).click();
 
       // Min fremgang: unified Drive/OneDrive + weekly summary + 4 area cards
       await page.locator('#navBrainmap').click();
@@ -202,8 +191,8 @@ test('1-click Google Drive / OneDrive save, reuse, abort, fallback, and Chromebo
     });
 
     await page.goto(`${server.url}/`);
-    await page.fill('#studentNameInput', 'Emil');
     await page.getByRole('button', { name: 'Start øving' }).click();
+    await page.evaluate(() => { studentName = 'Emil'; localStorage.setItem('spansk123_studentName', 'Emil'); });
 
     // Open Min fremgang and test 1st save (opens picker) + 2nd save (1-click overwrite, NO picker!)
     await page.locator('#navBrainmap').click();
@@ -309,13 +298,12 @@ test('1-click Google Drive / OneDrive save, reuse, abort, fallback, and Chromebo
     // Session completion shows 1-click Drive/OneDrive prompt without stealing focus
     await page.locator('#navHome').click();
     await page.locator('.home-shortcut-card[data-shortcut="vocab"]').click();
-    await page.locator('#startMixedQuizBtn').click();
-    page.once('dialog', (dialog) => dialog.accept());
-    await page.locator('#mixedQuizStudy .study-header button').click();
-    await expect(page.locator('#mixedQuizQuestion [data-cloud-backup-prompt]')).toBeVisible();
-    await expect(page.locator('#mixedQuizQuestion [data-cloud-backup-save]')).not.toBeFocused();
-    await page.locator('#mixedQuizQuestion [data-cloud-backup-save]').click();
-    await expect(page.locator('#mixedQuizQuestion [data-cloud-backup-status]')).toContainText('Lagret i min-chromebook-backup.json');
+    await page.locator('[data-vocab-mode="mixed"]').click();
+    await page.locator('#vocabStudy').getByRole('button', { name: '✕ Avslutt' }).click();
+    await expect(page.locator('#flashcardArea [data-cloud-backup-prompt]')).toBeVisible();
+    await expect(page.locator('#flashcardArea [data-cloud-backup-save]')).not.toBeFocused();
+    await page.locator('#flashcardArea [data-cloud-backup-save]').click();
+    await expect(page.locator('#flashcardArea [data-cloud-backup-status]')).toContainText('Lagret i min-chromebook-backup.json');
   } finally {
     await server.close();
   }
@@ -329,7 +317,6 @@ test('browsers without File System Access API fall back cleanly to JSON download
       Object.defineProperty(window, 'showOpenFilePicker', { value: undefined, configurable: true });
     });
     await page.goto(`${server.url}/`);
-    await page.fill('#studentNameInput', 'Lukas');
     await page.getByRole('button', { name: 'Start øving' }).click();
     await page.locator('#navBrainmap').click();
     const downloadPromise = page.waitForEvent('download');
@@ -388,7 +375,6 @@ test('iPadOS Safari with keyboard triggers Web Share file backup, shows 7-day IT
     });
 
     await page.goto(`${server.url}/`);
-    await page.fill('#studentNameInput', 'Maja iPad');
     await page.getByRole('button', { name: 'Start øving' }).click();
     await page.locator('#navBrainmap').click();
 
@@ -477,7 +463,7 @@ test('teacher page and lesson catalog focus cleanly on ungdomsskole with statele
   const server = await startStaticServer();
   try {
     await page.goto(`${server.url}/laerer/`);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('ungdomsskolen');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Spanskøving elevene faktisk husker');
     await expect(page.locator('a[href*="/school"]')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText('Skolepakke med Feide');
     await expect(page.locator('#chapterQrVerbTense option')).toHaveCount(4); // Ingen + 3 core tenses
@@ -496,7 +482,6 @@ test('SM-2 vacation backlog protection paces large post-holiday queues gently wi
   try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${server.url}/`);
-    await page.fill('#studentNameInput', 'Ferie-Elev');
     await page.getByRole('button', { name: 'Start øving' }).click();
 
     const snapshotBefore = await page.evaluate(() => {
@@ -547,7 +532,7 @@ test('SM-2 vacation backlog protection paces large post-holiday queues gently wi
     await expect(page.locator('#vocabSettings')).toBeVisible();
     await page.locator('#vocabCustomizeDisclosure > summary').click();
     await page.locator('#reviewCardsLimit').fill('30');
-    await expect(page.locator('#reviewModeMeta')).toContainText('30 av 80 klare');
+    await expect(page.locator('#reviewModeMeta')).toContainText('30 ord klare');
     await page.locator('[data-vocab-mode="review"]').click();
     expect(await page.evaluate(() => sessionCards.length)).toBe(30);
   } finally {
@@ -560,16 +545,12 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830) and interactive 78-verb
   await buildEksamenSite({ outputDir: tempDist });
 
   const strictCsp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
-  const app = express();
-  app.use((_req, res, next) => {
-    res.setHeader('Content-Security-Policy', strictCsp);
-    next();
+  const srv = await startLocalDevServer({
+    rootDir: tempDist,
+    enforcePaywall: false,
+    extraHeaders: { 'Content-Security-Policy': strictCsp },
   });
-  app.use(express.static(tempDist, { extensions: ['html'] }));
-  const server = createServer(app);
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address();
-  const baseUrl = `http://127.0.0.1:${port}`;
+  const baseUrl = srv.origin;
 
   const pageErrors = [];
   const consoleErrors = [];
@@ -586,8 +567,8 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830) and interactive 78-verb
       await page.setViewportSize(viewport);
 
       for (const [slug, headingRe, setCount] of [
-        ['fsp6219', /FSP6219/, 3],
-        ['fsp6222', /FSP6222/, 3],
+        ['fsp6219', /FSP6219/, 6],
+        ['fsp6222', /FSP6222/, 6],
         ['psp5830', /PSP5830/, 5],
       ]) {
         await page.goto(`${baseUrl}/${slug}`);
@@ -601,7 +582,7 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830) and interactive 78-verb
       // Open interactive Spanish verb conjugator (/verbboyer)
       await page.goto(`${baseUrl}/verbboyer`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Spansk verbbøyer');
-      await expect(page.locator('#selectedVerbHeading')).toContainText(/ser \(å være/);
+      await expect(page.locator('#selectedVerbHeading')).toContainText(/ser — å være/);
       await expect(page.locator('.verb-tense-card')).toHaveCount(13);
       await expect(page.locator('.ref-verbs-table tbody tr')).toHaveCount(15);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
@@ -610,9 +591,9 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830) and interactive 78-verb
       await page.locator('#verbSearchInput').fill('fui');
       await expect(page.locator('#verbIndexGrid .verb-index-btn')).toHaveCount(2);
 
-      // Search by "hice" -> auto-selects hacer (å gjøre)
+      // Search by "hice" -> auto-selects hacer — å gjøre
       await page.locator('#verbSearchInput').fill('hice');
-      await expect(page.locator('#selectedVerbHeading')).toContainText(/hacer \(å gjøre/);
+      await expect(page.locator('#selectedVerbHeading')).toContainText(/hacer — å gjøre/);
       await expect(page.locator('#verbDetailRoot')).toContainText('hice');
 
       // Level filters trim visible tenses cleanly (Ungdomsskole = 3, VGS I-II = 7)
@@ -633,8 +614,7 @@ test('open SEO landing pages (FSP6219, FSP6222, PSP5830) and interactive 78-verb
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
   } finally {
-    server.closeAllConnections?.();
-    await new Promise((resolve) => server.close(resolve));
+    await srv.close();
     await rm(tempDist, { recursive: true, force: true });
   }
 });

@@ -1,10 +1,9 @@
 import { test, expect } from '@playwright/test';
-import express from 'express';
-import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { attachLocalStaticAssets } from '../server/local-static-assets.js';
+import { startLocalDevServer } from '../scripts/local-dev-server.mjs';
+import { createSchoolLicenseCode } from '../src/domain/school-license.js';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const TEST_SECRET = 'playwright-busy-teacher-secret-32-chars';
@@ -12,27 +11,13 @@ const TEST_SECRET = 'playwright-busy-teacher-secret-32-chars';
 test.use({ serviceWorkers: 'block' });
 
 async function startBusyTeacherServer() {
-  const prevPaywall = process.env.UNDERVISNING_PAYWALL;
-  const prevSecret = process.env.LICENSE_SIGNING_SECRET;
-  process.env.UNDERVISNING_PAYWALL = 'true';
-  process.env.LICENSE_SIGNING_SECRET = TEST_SECRET;
-
-  const app = express();
-  attachLocalStaticAssets(app);
-  const server = createServer(app);
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const address = server.address();
-  return {
-    url: `http://127.0.0.1:${address.port}`,
-    close: () => new Promise((resolve, reject) => {
-      if (prevPaywall === undefined) delete process.env.UNDERVISNING_PAYWALL;
-      else process.env.UNDERVISNING_PAYWALL = prevPaywall;
-      if (prevSecret === undefined) delete process.env.LICENSE_SIGNING_SECRET;
-      else process.env.LICENSE_SIGNING_SECRET = prevSecret;
-      server.closeAllConnections?.();
-      server.close((err) => (err ? reject(err) : resolve()));
-    }),
-  };
+  const srv = await startLocalDevServer({
+    rootDir: projectRoot,
+    getSecret: () => TEST_SECRET,
+    cookieSecure: false,
+    enforcePaywall: true,
+  });
+  return { url: srv.origin, close: srv.close };
 }
 
 function countPdfPages(buffer) {
@@ -44,7 +29,7 @@ for (const viewport of [
   { width: 1280, height: 800 },
   { width: 390, height: 844 },
 ]) {
-  test(`Travle spansklærers 10-minutters flyt fra /laerer/ til /undervisning/, Tavlemodus, SPANSK2026, elev.html og 1-siders PDF-er ved ${viewport.width}px`, async ({ browser, page }) => {
+  test(`Travle spansklærers 10-minutters flyt fra /laerer/ til /undervisning/, Tavlemodus, prøvekode, elev.html og utskriftsark ved ${viewport.width}px`, async ({ browser, page }) => {
     const server = await startBusyTeacherServer();
     const pageErrors = [];
     const consoleErrors = [];
@@ -58,7 +43,7 @@ for (const viewport of [
 
       // 1. Start på /laerer/ -> 1-klikks elevforhåndsvisning (/?demo=laerer) -> /undervisning/
       await page.goto(`${server.url}/laerer/`);
-      await expect(page.getByRole('heading', { name: /Enkel spanskøving og 46 ferdige timer/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Spanskøving elevene faktisk husker/ })).toBeVisible();
       await page.getByRole('link', { name: 'Test elevappen (1 klikk)' }).click();
       await expect(page).toHaveURL(/\/\?demo=laerer|\/index\.html\?demo=laerer/);
       await expect(page.locator('#mainApp')).toBeVisible();
@@ -148,13 +133,18 @@ for (const viewport of [
       await board.getByRole('button', { name: 'Avslutt tavlemodus' }).click();
       await expect(board).toBeHidden();
 
-      // 3. Forsøk låst time -> /undervisning/?las=familie -> aktiver demokoden SPANSK2026 -> gå rett til timen
+      // 3. Forsøk låst time -> /undervisning/?las=familie -> aktiver signert 14-dagers prøvekode -> gå rett til timen
+      const trialCode = createSchoolLicenseCode({
+        school: 'Solbakken ungdomsskole (prøvetilgang)',
+        expiresAt: '2027-08-31',
+        licenseId: 'demo-solbakken',
+      }, TEST_SECRET);
       await page.goto(`${server.url}/undervisning/familie/index.html`);
       await expect(page).toHaveURL(/\/undervisning\/\?las=familie$/);
       await expect(page.locator('#lockedNotice')).toBeVisible();
-      await page.locator('#licenseCodeInput').fill('SPANSK2026');
+      await page.locator('#licenseCodeInput').fill(trialCode);
       await page.getByRole('button', { name: 'Lås opp alle 46 timer' }).click();
-      await expect(page.locator('#licensePanel')).toContainText('Aktiv skolelisens: Prøvetilgang (Spansk på 1-2-3)');
+      await expect(page.locator('#licensePanel')).toContainText('Aktiv skolelisens: Solbakken ungdomsskole (prøvetilgang)');
       const directOpenLink = page.locator('#licensePanel').getByRole('link', { name: /Åpne «Familie – Hvem kommer på besøk\?» nå/ });
       await expect(directOpenLink).toBeVisible();
       await directOpenLink.click();
@@ -173,6 +163,7 @@ for (const viewport of [
       expect(await page.locator('audio').evaluate((el) => el.playbackRate)).toBe(1);
 
       // Lærerforhåndsvisning av elevside har tydelig banner + Elevside-merke
+      await page.locator('.toolbar-print-menu > summary').click();
       await page.getByRole('link', { name: 'Forhåndsvis elevside' }).click();
       await expect(page).toHaveURL(/\/undervisning\/familie\/elev\.html$/);
       await expect(page.locator('.teacher-preview-banner')).toContainText('Lærerforhåndsvisning');
@@ -236,13 +227,12 @@ for (const viewport of [
         await studentContext.close();
       }
 
-      // 6. Last ned og verifiser 1-siders elevark-PDF og A/B-partnerkort-PDF-er
-      for (const pdfName of ['arbeidsark.pdf', 'partnerkort.pdf', 'partnerkort-a.pdf', 'partnerkort-b.pdf']) {
-        const res = await page.request.get(`${server.url}/undervisning/familie/${pdfName}`);
-        expect(res.status(), pdfName).toBe(200);
-        const body = await res.body();
-        expect(body.subarray(0, 5).toString(), pdfName).toBe('%PDF-');
-        expect(countPdfPages(body), `${pdfName} page count`).toBe(1);
+      // 6. Verifiser utskrivbare A4-ark (HTML med @media print) for elevark og A/B-partnerkort
+      for (const sheetName of ['arbeidsark.html', 'partnerkort.html', 'partnerkort-a.html', 'partnerkort-b.html']) {
+        const res = await page.request.get(`${server.url}/undervisning/familie/${sheetName}`);
+        expect(res.status(), sheetName).toBe(200);
+        const body = await res.text();
+        expect(body, sheetName).toContain('<!doctype html>');
       }
 
       const teacherOverflow = await page.evaluate(
@@ -289,13 +279,6 @@ test('Utskriftsforhåndsvisning av elevark og A/B-partnerkort passer rent på é
       }));
       expect(wsLayout.docOverflowX, `${lessonId}/arbeidsark.html overflowX`).toBeLessThanOrEqual(1);
       expect(wsLayout.worksheetHeight, `${lessonId}/arbeidsark.html height`).toBeLessThanOrEqual(960);
-
-      // Verifiser at de genererte PDF-filene på disk er nøyaktig 1 side
-      for (const pdfName of ['arbeidsark.pdf', 'partnerkort.pdf', 'partnerkort-a.pdf', 'partnerkort-b.pdf']) {
-        const buf = await readFile(path.join(projectRoot, 'undervisning', lessonId, pdfName));
-        expect(buf.subarray(0, 5).toString()).toBe('%PDF-');
-        expect(countPdfPages(buf), `${lessonId}/${pdfName}`).toBe(1);
-      }
     }
   } finally {
     await page.close();

@@ -11,7 +11,7 @@ const catalogEnd = html.indexOf('        let dictationState = ', catalogStart);
 assert.ok(catalogStart >= 0 && catalogEnd > catalogStart, 'Audio catalogs must be present');
 vm.runInContext(html.slice(catalogStart, catalogEnd), runtime);
 
-for (const name of ['dictationAudioUrl', 'listeningAudioUrl', 'getDictationAudioUrls']) {
+for (const name of ['listeningAudioUrl']) {
   const start = html.indexOf(`        function ${name}(`);
   assert.notEqual(start, -1, `Missing app function: ${name}`);
   const tail = html.slice(start + 1);
@@ -19,14 +19,11 @@ for (const name of ['dictationAudioUrl', 'listeningAudioUrl', 'getDictationAudio
   vm.runInContext(end < 0 ? tail : tail.slice(0, end), runtime);
 }
 
-test('every listening, dictation, approved word, and active exam audio URL matches an exact tracked filename on case-sensitive systems', () => {
-  // macOS file lookup can hide both case and Unicode differences. Compare with
-  // Git's exact paths, which are the filenames checked out by Linux CI/Pages.
+test('every listening, approved word, and active exam audio URL matches an exact tracked filename on case-sensitive systems', () => {
   const tracked = new Set(execFileSync('git', ['ls-files', '-z', '--', 'audio/'], { encoding: 'utf8' }).split('\0').filter(Boolean));
   const approvedWordAudio = JSON.parse(readFileSync('data/approved-word-audio.json', 'utf8'));
   const urls = vm.runInContext(`[
-    ...LISTENING_STORIES.filter(story => story.fullAudio).map(story => listeningAudioUrl(story)),
-    ...DICTATION_STORIES.filter(story => story.audioDir).flatMap(story => getDictationAudioUrls(story))
+    ...LISTENING_STORIES.filter(story => story.fullAudio).map(story => listeningAudioUrl(story))
   ]`, runtime);
   assert.ok(urls.length > 0, 'No audio URLs found');
   const missing = [];

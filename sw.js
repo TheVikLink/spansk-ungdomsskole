@@ -1,8 +1,8 @@
 // Generated build identifier; run npm run build:app after changing app assets.
-const APP_BUILD = '2f5adfdde63dae21';
+const APP_BUILD = '2ae282de51fb741b';
 const CACHE_NAME = `spansk123-shell-${APP_BUILD}`;
 const AUDIO_CACHE = 'spansk123-audio-v1';
-const APP_SHELL = ['./index.html', './dist/tailwind.css', './manifest.webmanifest'];
+const APP_SHELL = ['./index.html', './dist/app.css', './manifest.webmanifest'];
 const absolute = relative => new URL(relative, self.registration.scope).href;
 
 function isQuotaExceededError(error) {
@@ -146,7 +146,7 @@ async function networkFirstShell(request, isHtmlShell) {
           await safeCachePut(cache, request, response.clone());
         }
       } else {
-        const putCss = await safeCachePut(cache, absolute('./dist/tailwind.css'), response.clone());
+        const putCss = await safeCachePut(cache, absolute('./dist/app.css'), response.clone());
         if (putCss.quotaExceeded) await pruneOldShellCaches(CACHE_NAME);
       }
     }
@@ -155,7 +155,7 @@ async function networkFirstShell(request, isHtmlShell) {
     if (cache) {
       const cached = isHtmlShell
         ? (await cache.match(request, { ignoreSearch: true }) || await cache.match(absolute('./index.html')))
-        : (await cache.match(absolute('./dist/tailwind.css'), { ignoreSearch: true }) || await cache.match(request, { ignoreSearch: true }));
+        : (await cache.match(absolute('./dist/app.css'), { ignoreSearch: true }) || await cache.match(request, { ignoreSearch: true }));
       if (cached && !(request.mode === 'navigate' && cached.redirected)) return cached;
     }
     return new Response('Filen er ikke tilgjengelig uten nett.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -177,7 +177,7 @@ self.addEventListener('fetch', event => {
   const scopeUrl = new URL(self.registration.scope);
   const relPath = pathname.startsWith(scopeUrl.pathname) ? pathname.slice(scopeUrl.pathname.length) : pathname;
   const isHtmlShell = request.mode === 'navigate' || relPath === '' || relPath === 'index.html';
-  const isCssShell = relPath === 'dist/tailwind.css';
+  const isCssShell = relPath === 'dist/app.css';
   if (isHtmlShell || isCssShell) {
     event.respondWith(networkFirstShell(request, isHtmlShell));
     return;

@@ -13,9 +13,6 @@
 # Internal plans, governance, and registration documents
 AGENTS.md
 README.md
-PILOT*.md
-progress.md
-CNAME
 docs/
 thoughts/
 
@@ -29,13 +26,7 @@ output/
 .playwright-mcp/
 .worktrees/
 tmp/
-scripts/audit-sources/ordvev-index.json
-q
 *.pdf
-!undervisning/*/partnerkort.pdf
-!undervisning/*/partnerkort-a.pdf
-!undervisning/*/partnerkort-b.pdf
-!undervisning/*/arbeidsark.pdf
 *.mp4
 *.mov
 *.dmg

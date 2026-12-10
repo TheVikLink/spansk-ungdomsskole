@@ -15,9 +15,8 @@ test('lærer åpner timekatalogen og eleven bruker riktig glosesett, skriving, l
   const server = await startStaticAppServer();
   try {
     await page.goto(server.url + 'index.html');
-    await page.locator('#studentNameInput').fill('Tematest');
     await page.locator('.login-btn-primary').click();
-    const teacherLink = page.getByRole('navigation').getByRole('link', { name: 'For lærere', exact: true });
+    const teacherLink = page.locator('.app-footer').getByRole('link', { name: 'For lærere', exact: true });
     await expect(teacherLink).toBeVisible();
     await teacherLink.click();
     const lessonNavigation = page.getByRole('navigation').getByRole('link', { name: 'Undervisningstimer', exact: true });
@@ -47,28 +46,29 @@ test('lærer åpner timekatalogen og eleven bruker riktig glosesett, skriving, l
     expect(queue).toEqual(lesson.ids.flatMap(id => [id + '/es-no', id + '/no-es']).sort());
     await vocab.close();
 
-    const worksheetLink = page.getByRole('link', { name: /Skriv ut elevark/ }).first();
-    const worksheetPdf = await page.request.get(await worksheetLink.evaluate(link => link.href));
-    expect(worksheetPdf.status()).toBe(200);
-    expect((await worksheetPdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    await page.locator('.toolbar-print-menu > summary').click();
+    const worksheetLink = page.locator('.toolbar-print-menu a[href="arbeidsark.html"]');
+    const worksheetHtml = await page.request.get(await worksheetLink.evaluate(link => link.href));
+    expect(worksheetHtml.status()).toBe(200);
+    expect(await worksheetHtml.text()).toContain('class="worksheet"');
 
-    const printLink = page.getByRole('link', { name: /Skriv ut partnerkortene/ }).first();
-    const pdf = await page.request.get(await printLink.evaluate(link => link.href));
-    expect(pdf.status()).toBe(200);
-    expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    const printLink = page.locator('.toolbar-print-menu a[href="partnerkort.html"]');
+    const partnerHtml = await page.request.get(await printLink.evaluate(link => link.href));
+    expect(partnerHtml.status()).toBe(200);
+    expect(await partnerHtml.text()).toContain('info-gap-card');
 
-    const cardALink = page.getByRole('link', { name: 'Samtalekort A (PDF)' }).first();
-    const cardAPdf = await page.request.get(await cardALink.evaluate(link => link.href));
-    expect(cardAPdf.status()).toBe(200);
-    expect((await cardAPdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    const cardALink = page.locator('.toolbar-print-menu a[href="partnerkort-a.html"]');
+    const cardAHtml = await page.request.get(await cardALink.evaluate(link => link.href));
+    expect(cardAHtml.status()).toBe(200);
+    expect(await cardAHtml.text()).toContain('info-gap-card');
 
-    const cardBLink = page.getByRole('link', { name: 'Samtalekort B (PDF)' }).first();
-    const cardBPdf = await page.request.get(await cardBLink.evaluate(link => link.href));
-    expect(cardBPdf.status()).toBe(200);
-    expect((await cardBPdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    const cardBLink = page.locator('.toolbar-print-menu a[href="partnerkort-b.html"]');
+    const cardBHtml = await page.request.get(await cardBLink.evaluate(link => link.href));
+    expect(cardBHtml.status()).toBe(200);
+    expect(await cardBHtml.text()).toContain('info-gap-card');
 
-    // Preview student page via toolbar shows teacher back-navigation
-    await page.getByRole('link', { name: 'Forhåndsvis elevside' }).click();
+    // Preview student page via toolbar menu shows teacher back-navigation
+    await page.locator('.toolbar-print-menu').getByRole('link', { name: 'Forhåndsvis elevside' }).click();
     await expect(page).toHaveURL(/\/undervisning\/tall\/elev\.html$/);
     const backLink = page.getByRole('link', { name: '← Tilbake til lærersiden' });
     await expect(backLink).toBeVisible();
@@ -82,7 +82,7 @@ test('lærer åpner timekatalogen og eleven bruker riktig glosesett, skriving, l
     await expect(teacherDetails).not.toContainText('Skolepakke med Feide');
 
     // Student page separates answers, transcript, and A/B cards, and provides web inputs + accents
-    await page.getByRole('link', { name: 'Åpne elevsiden' }).click();
+    await page.goto(server.url + 'undervisning/tall/elev.html');
     await expect(page).toHaveURL(/\/undervisning\/tall\/elev\.html$/);
     await expect(page.getByText('For læreren: manus, fasit og forberedelse')).toHaveCount(0);
     await expect(page.locator('a[href*="partnerkort"], a[href*="lyttemanus"]')).toHaveCount(0);
@@ -163,7 +163,6 @@ test('temagloser bruker samme repetisjonsplan ved ekstraøving og neste besøk',
     await page.setViewportSize({width: 390, height: 844});
     await page.clock.setFixedTime(new Date('2026-01-12T12:00:00Z'));
     await page.goto(server.url + 'index.html#time/' + lesson.ids.join(','));
-    await page.locator('#studentNameInput').fill('Temarepetisjon');
     await page.locator('.login-btn-primary').click();
     const area = page.locator('#flashcardArea');
     for (let i = 0; i < lesson.ids.length * 2; i++) {

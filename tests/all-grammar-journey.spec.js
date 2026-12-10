@@ -44,7 +44,6 @@ async function finishSession(page, bank) {
 test('elev fullfører alle grammatikkleksjoner og mestrer hvert tema over flere økter', async ({ page }) => {
   test.setTimeout(300_000);
   await page.goto(appUrl);
-  await page.getByLabel('Fornavn eller elevkode').fill('Grammatikkreisen');
   await page.locator('#welcomeForm').getByRole('button', { name: /Start/ }).click();
   const openGrammar = async () => {
     const grammarShortcut = page.locator('.home-shortcut-card[data-shortcut="grammar"]');

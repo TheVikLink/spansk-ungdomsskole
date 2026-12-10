@@ -60,7 +60,7 @@ Målet er å teste appen slik ekte elever og lærere faktisk bruker den, med rot
 
 ### 4. Travel spansklærer fem minutter før timen
 
-- **Mål:** Gå fra `/laerer/` til elevforhåndsvisningen (`/?demo=laerer`), videre til `/undervisning/`, prøve en gratis time i Tavlemodus, låse opp med demokode `SPANSK2026`, åpne `elev.html` og sjekke utskriftsvennlig PDF samt Kapittel-QR.
+- **Mål:** Gå fra `/laerer/` til elevforhåndsvisningen (`/?demo=laerer`), videre til `/undervisning/`, prøve en gratis time i Tavlemodus, låse opp med signert 14-dagers prøvekode (`SP123.*`), åpne `elev.html` og sjekke utskriftsvennlige HTML-ark samt Kapittel-QR.
 - **Sabotasje:**
   - Søk med ukjent tekst i timekatalogen og bruk nullstill-knappen.
   - Veksle frem og tilbake i Tavlemodus med både klikk og piltaster (`ArrowRight`/`ArrowLeft`) og lukk med `Escape`.

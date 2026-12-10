@@ -8,7 +8,6 @@ const review = JSON.parse(readFileSync('data/vocabulary-canonical-review.json', 
 
 async function openCard(page, no, mode = 'flip', direction = 'es-no') {
   await page.goto(appUrl);
-  await page.locator('#studentNameInput').fill('Demo');
   await page.locator('.login-btn-primary').click();
   await page.evaluate(({ no, mode, direction }) => {
     const card = cards.find(card => card.no === no);

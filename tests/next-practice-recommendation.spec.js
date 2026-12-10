@@ -46,7 +46,7 @@ test.describe('next practice recommendation', () => {
     });
 
     const feed = page.locator('#homeLearningFeed');
-    await expect(feed.locator('article').first()).toContainText('Dagens quiz');
+    await expect(feed.locator('article').filter({ hasText: 'Dagens quiz' }).first()).toBeVisible();
     const review = feed.locator('article').filter({ has: page.getByRole('heading', { name: 'Repeter 1 ord' }) });
     await expect(review.getByRole('button', { name: 'Start økten' })).toBeEnabled();
     await review.getByRole('button', { name: 'Start økten' }).click();

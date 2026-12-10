@@ -9,21 +9,21 @@ for (const width of [390, 1440]) {
     test(`feed starts practice, extends in place and keeps manual choice at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 850 });
         await page.goto(appUrl);
-        await page.locator('#studentNameInput').fill('Prøveelev');
         await page.locator('.login-btn-primary').click();
         const feed = page.locator('#homeLearningFeed');
-        await expect(feed.locator('article').first()).toContainText('Dagens quiz');
+        await expect(feed.locator('article').first()).toContainText('Lær dine første');
+        await expect(feed.locator('article').nth(1)).toContainText('Dagens quiz');
         const initial = await feed.locator('article h3').allTextContents();
         await page.getByRole('button', { name: 'Vis flere' }).click();
         const expanded = await feed.locator('article h3').allTextContents();
         expect(expanded.length).toBeGreaterThan(initial.length);
         expect(expanded.slice(0, initial.length)).toEqual(initial);
         await expect(feed.getByText(/^Opptil \d+ XP$/)).toHaveCount(expanded.length);
-        await expect(feed.locator('article').first()).toContainText('Opptil 10 XP');
+        await expect(feed.locator('article').nth(1)).toContainText('Opptil 10 XP');
         await expect(feed.locator('article').nth(initial.length).getByRole('button')).toBeFocused();
-        await expect(page.locator('#homePrimaryContent > section')).toHaveCount(3);
+        await expect(page.locator('#homePrimaryContent > section')).toHaveCount(2);
         await expect(page.locator('#homePage')).not.toContainText(/Velg tema selv|Grammatikkart|Ingen registrert øving/);
-        await expect(page.getByRole('navigation').getByRole('link', { name: 'For lærere' })).toHaveAttribute('href', 'laerer/index.html');
+        await expect(page.locator('.app-footer').getByRole('link', { name: 'For lærere' })).toHaveAttribute('href', 'laerer/index.html');
         await expect(page.getByRole('navigation').getByRole('link', { name: 'Undervisningstimer' })).toHaveCount(0);
         await expect(page.locator('#homePage').getByRole('link', { name: 'Undervisningstimer' })).toHaveCount(0);
         await openNavItem(page, '#navGrammar');
@@ -39,7 +39,6 @@ for (const width of [390, 1440]) {
 
 test('a missing listening recording offers another recommendation', async ({ page }) => {
     await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('Prøveelev');
     await page.locator('.login-btn-primary').click();
     const story = page.locator('#homeLearningFeed article').filter({ hasText: /^Lytt til/ }).first();
     for (let batch = 0; batch < 4 && await story.count() === 0; batch++) {
@@ -54,7 +53,6 @@ test('a missing listening recording offers another recommendation', async ({ pag
 
 test('the writing card starts written sentence practice independently of the verb level', async ({ page }) => {
     await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('Prøveelev');
     await page.locator('.login-btn-primary').click();
     const card = page.locator('#homeLearningFeed article').filter({ hasText: 'Skriv uttrykk i korte setninger' }).first();
     for (let batch = 0; batch < 4 && await card.count() === 0; batch++) {
@@ -70,12 +68,9 @@ test('the writing card starts written sentence practice independently of the ver
 test('weekly goal and XP count finished feed sessions, including after backup and reload', async ({ page }) => {
     await page.clock.setFixedTime(new Date(2026, 10, 24, 12));
     await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('Prøveelev');
     await page.locator('.login-btn-primary').click();
-    const weekly = page.locator('#homeQuizWeeklyGoal');
-    const xp = page.locator('#homeFeedWeeklyXp');
-    await expect(weekly).toHaveText('Ukemål: 0 av 4 øvingsdager');
-    await expect(xp).toHaveText('0 XP denne uka');
+    const progressStrip = page.locator('#homeWeekActivity');
+    await expect(progressStrip).toHaveCount(0);
 
     await page.locator('#homeStartMixedQuizBtn').click();
     await page.evaluate(() => {
@@ -87,9 +82,7 @@ test('weekly goal and XP count finished feed sessions, including after backup an
     });
     await expect(page.locator('[data-feed-xp]')).toHaveText('+10 XP (inkludert 2 XP for alt riktig)');
     await page.getByRole('button', { name: 'Avslutt', exact: true }).click();
-    await expect(weekly).toHaveText('Ukemål: 1 av 4 øvingsdager');
-    await expect(xp).toHaveText('10 XP denne uka');
-    await expect(page.locator('[data-home-day="2026-11-24"] strong')).toHaveText('10 XP');
+    await expect(progressStrip).toContainText('1 av 3 øvingsdager denne uka, 10 XP');
 
     await page.locator('#homeStartMixedQuizBtn').click();
     await page.evaluate(() => finishMixedQuiz());
@@ -98,22 +91,21 @@ test('weekly goal and XP count finished feed sessions, including after backup an
     expect(backup.practiceHistory.map(entry => entry.xp).filter(xp => xp !== undefined)).toEqual([10]);
 
     await page.reload();
-    await expect(xp).toHaveText('10 XP denne uka');
+    await expect(progressStrip).toContainText('10 XP');
     expect(await page.evaluate(() => [getPracticeXp(0, 6, 5), getPracticeXp(3, 6, 5), getPracticeXp(6, 6, 5)])).toEqual([0, 2, 5]);
     await page.evaluate(data => {
         localStorage.removeItem('spansk123_practiceHistory');
         importProgressData(data);
         showPage('home');
     }, backup);
-    await expect(xp).toHaveText('10 XP denne uka');
+    await expect(progressStrip).toContainText('10 XP');
     await page.clock.setFixedTime(new Date(2026, 10, 30, 12));
     await page.reload();
-    await expect(xp).toHaveText('0 XP denne uka');
+    await expect(progressStrip).toHaveCount(0);
 });
 
 test('a listening card earns XP once and the ordinary listening view carries no award', async ({ page }) => {
     await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('Prøveelev');
     await page.locator('.login-btn-primary').click();
     const story = page.locator('#homeLearningFeed article').filter({ hasText: /^Lytt til/ }).first();
     for (let batch = 0; batch < 4 && await story.count() === 0; batch++) {
@@ -139,7 +131,6 @@ test('a listening card earns XP once and the ordinary listening view carries no 
 
 test('a short grammar card awards the smaller maximum shown before practice', async ({ page }) => {
     await page.goto(appUrl);
-    await page.locator('#studentNameInput').fill('Prøveelev');
     await page.locator('.login-btn-primary').click();
     const grammar = page.locator('#homeLearningFeed article').filter({ hasText: '5 oppgaver.' }).first();
     for (let batch = 0; batch < 4 && await grammar.count() === 0; batch++) {

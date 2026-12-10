@@ -42,7 +42,7 @@ test.describe('daily quiz start page', () => {
       showMainApp();
     });
 
-    await expect(page.locator('#diagnosisPanel')).toBeHidden();
+    await expect(page.locator('#diagnosisPanel')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Dagens quiz' })).toBeVisible();
     await expect(page.locator('#homeStartMixedQuizBtn')).toHaveText('Start dagens quiz');
     await expect(page.locator('#homeStartMixedQuizBtn')).toBeEnabled();

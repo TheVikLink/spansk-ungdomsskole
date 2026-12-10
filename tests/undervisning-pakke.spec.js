@@ -1,31 +1,19 @@
 import { test, expect } from '@playwright/test';
-import express from 'express';
-import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { createUndervisningRouter } from '../server/undervisning-access.js';
+import { startLocalDevServer } from '../scripts/local-dev-server.mjs';
 import { createSchoolLicenseCode } from '../src/domain/school-license.js';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const TEST_SECRET = 'playwright-test-license-secret-32-chars';
 
 async function startUndervisningServer() {
-  const app = express();
-  app.use(createUndervisningRouter({
-    projectRoot,
+  const srv = await startLocalDevServer({
+    rootDir: projectRoot,
     getSecret: () => TEST_SECRET,
     cookieSecure: false,
     enforcePaywall: true,
-  }));
-  const server = createServer(app);
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const address = server.address();
-  return {
-    url: `http://127.0.0.1:${address.port}`,
-    close: () => new Promise((resolve, reject) => {
-      server.closeAllConnections?.();
-      server.close((err) => (err ? reject(err) : resolve()));
-    }),
-  };
+  });
+  return { url: srv.origin, close: srv.close };
 }
 
 for (const viewport of [
@@ -39,7 +27,8 @@ for (const viewport of [
       await page.goto(`${server.url}/undervisning/`);
 
       await expect(page.getByRole('heading', { name: 'Undervisningstimer i spansk' })).toBeVisible();
-      await expect(page.locator('main')).toContainText('skolekode uten elevkontoer');
+      await expect(page.locator('main')).toContainText('4 gratis prøvetimer + 42 timer med skolekode');
+      await expect(page.locator('main')).toContainText('Ingen elevkontoer');
       await expect(page.locator('main')).not.toContainText('Skolepakke med Feide');
       await expect(page.locator('main')).not.toContainText('Undervisningspakken');
       await expect(page.locator('main')).not.toContainText('3 490');
@@ -52,7 +41,7 @@ for (const viewport of [
       expect(overflow).toBe(false);
 
       // Filter to 4 free sample lessons
-      await page.getByRole('button', { name: 'Gratis prøvetimer (4)' }).click();
+      await page.getByRole('button', { name: 'Gratis (4)' }).click();
       await expect(page.locator('.catalog li[data-lesson-id]:visible')).toHaveCount(4);
 
       // Search filters cleanly
@@ -88,9 +77,9 @@ for (const viewport of [
       await page.goto(`${server.url}/undervisning/familie/index.html`);
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Hvem kommer på besøk?');
 
-      const pdfResponse = await page.request.get(`${server.url}/undervisning/familie/partnerkort.pdf`);
-      expect(pdfResponse.status()).toBe(200);
-      expect((await pdfResponse.body()).subarray(0, 5).toString()).toBe('%PDF-');
+      const sheetResponse = await page.request.get(`${server.url}/undervisning/familie/partnerkort.html`);
+      expect(sheetResponse.status()).toBe(200);
+      expect(await sheetResponse.text()).toContain('info-gap-card');
     } finally {
       await server.close();
     }
@@ -107,14 +96,13 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
   });
 
   try {
-    await page.route('**/undervisning/tall/*.pdf', async (route) => {
+    await page.route('**/undervisning/tall/partnerkort-a.html', async (route) => {
       await route.fulfill({
         status: 200,
         headers: {
-          'Content-Type': 'application/pdf',
-          'Content-Disposition': 'attachment; filename="partnerkort-a.pdf"',
+          'Content-Type': 'text/html; charset=utf-8',
         },
-        body: '%PDF-1.4\n',
+        body: '<!doctype html><html><body>OK</body></html>',
       });
     });
 
@@ -147,7 +135,7 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
       });
       const cleanLicensePayloadEvent = beforeSend({
         type: 'event',
-        url: `${window.location.origin}/undervisning/?kode=SPANSK2026`,
+        url: `${window.location.origin}/undervisning/?kode=SP123.trial-secret`,
         payload: {
           name: 'license_activate',
           data: { type: 'demo', extra: 'drop-me' },
@@ -195,11 +183,11 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
       payload: { name: 'audio_play', data: { lesson: 'tall', file: 'dialog.mp3' } },
     });
 
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      page.locator('a[href="partnerkort-a.pdf"]').first().click(),
-    ]);
-    await download.cancel().catch(() => {});
+    await page.locator('.toolbar-print-menu > summary').click();
+    await page.locator('.toolbar-print-menu a[href="partnerkort-a.html"]').evaluate((link) => {
+      link.addEventListener('click', (event) => event.preventDefault(), { once: true });
+    });
+    await page.locator('.toolbar-print-menu a[href="partnerkort-a.html"]').click();
 
     const pdfEvents = await page.evaluate(() =>
       (window.vaq || [])
@@ -207,7 +195,7 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
         .map(([, payload]) => payload)
     );
     expect(pdfEvents).toEqual([
-      { name: 'pdf_download', data: { lesson: 'tall', file: 'partnerkort-a.pdf' } },
+      { name: 'pdf_download', data: { lesson: 'tall', file: 'partnerkort-a.html' } },
     ]);
 
     const audioBasename = await page.evaluate(() => {
@@ -241,8 +229,14 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
       vaType: 'undefined',
     });
 
+    const trialCode = createSchoolLicenseCode({
+      school: 'Prøveskole (14 dager)',
+      expiresAt: '2027-08-31',
+      licenseId: 'demo-trial-14d',
+    }, TEST_SECRET);
     await page.goto(`${server.url}/undervisning/`);
-    await page.locator('#licenseCodeInput').fill('SPANSK2026');
+    await page.locator('#licenseDisclosure > summary').click();
+    await page.locator('#licenseCodeInput').fill(trialCode);
     await page.getByRole('button', { name: 'Lås opp alle 46 timer' }).click();
     await expect(page.locator('#licensePanel')).toContainText('Aktiv skolelisens:');
 
@@ -262,6 +256,7 @@ test('Undervisningspakken analytics tracks anonymous pdf_download, audio_play, l
       school: 'Bergen ungdomsskole',
       expiresAt: '2027-08-31',
     }, TEST_SECRET);
+    await page.locator('#licenseDisclosure > summary').click();
     await page.locator('#licenseCodeInput').fill(schoolCode);
     await page.getByRole('button', { name: 'Lås opp alle 46 timer' }).click();
     await expect(page.locator('#licensePanel')).toContainText('Aktiv skolelisens: Bergen ungdomsskole');
@@ -316,9 +311,9 @@ test('Undervisningspakken Wave 4: locked Smakebit, hero collapse, local SVG QR, 
     await expect(page.locator('#licensePanel')).toContainText('Aktiv skolelisens: Vesterheim ungdomsskole');
     await expect(page.locator('.package-hero')).toBeHidden();
 
-    // Filter summary mentions included free trials inside theme/culture filters
-    await page.locator('[data-filter="theme"]').click();
-    await expect(page.locator('#catalogCount')).toContainText('inkludert 3 gratis prøvetimer');
+    // Filter summary mentions included free trials inside culture filter
+    await page.locator('[data-filter="culture"]').click();
+    await expect(page.locator('#catalogCount')).toContainText('inkludert 1 gratis prøvetime');
 
     // Deactivating brings hero back
     await page.getByRole('button', { name: 'Fjern skolekode fra denne enheten' }).click();
@@ -336,6 +331,7 @@ test('Undervisningspakken Wave 4: locked Smakebit, hero collapse, local SVG QR, 
 
     // Also test QR on a licensed lesson with long signed student token
     await page.goto(`${server.url}/undervisning/`);
+    await page.locator('#licenseDisclosure > summary').click();
     await page.locator('#licenseCodeInput').fill(validCode);
     await page.getByRole('button', { name: 'Lås opp alle 46 timer' }).click();
     await expect(page.locator('#licensePanel')).toContainText('Aktiv skolelisens:');
@@ -384,6 +380,7 @@ test('Undervisningspakken Wave 4: locked Smakebit, hero collapse, local SVG QR, 
     expect(await page.locator('audio').evaluate((el) => el.currentTime)).toBe(0);
 
     // Teacher preview banner warns against copying address bar
+    await page.locator('.toolbar-print-menu > summary').click();
     await page.getByRole('link', { name: 'Forhåndsvis elevside' }).click();
     await expect(page.locator('.teacher-preview-banner')).toContainText('Ikke kopier adressefeltet');
 

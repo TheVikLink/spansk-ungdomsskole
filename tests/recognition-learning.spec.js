@@ -7,7 +7,6 @@ test.beforeAll(async () => { server = await startStaticAppServer(); });
 test.afterAll(async () => server.close());
 async function openTheme(page, url = server.url) {
   await page.goto(url);
-  await page.locator('#studentNameInput').fill('Test');
   await page.locator('.login-btn-primary').click();
   await openNavItem(page, '#navVocab');
   await page.locator('#recognitionOpenBtn').click();

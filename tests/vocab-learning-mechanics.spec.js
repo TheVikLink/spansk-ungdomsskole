@@ -3,8 +3,10 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { filterUngdomsskoleEntries } from '../scripts/sync-vocabulary.mjs';
+
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
-const reviewedVocabulary = JSON.parse(readFileSync('data/vocabulary-canonical-review.json', 'utf8')).entries;
+const reviewedVocabulary = filterUngdomsskoleEntries(JSON.parse(readFileSync('data/vocabulary-canonical-review.json', 'utf8')));
 
 test.describe('vocabulary learning mechanics', () => {
   test('adds first-letter hints for cards that share the same prompt side', async ({ page }) => {

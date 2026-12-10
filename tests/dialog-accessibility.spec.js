@@ -39,9 +39,9 @@ test('v2p: settings, feedback and import dialogs have a keyboard contract', asyn
 
 test('xm3: central identity and import fields expose accessible names', async ({ page }) => {
   await page.goto(appUrl);
-  await expect(page.getByLabel('Fornavn eller elevkode', { exact: false })).toHaveCount(1);
+  await expect(page.getByLabel('Fornavn eller elevkode', { exact: false })).toHaveCount(0);
   await page.evaluate(() => showSettings());
-  await expect(page.getByLabel('Fornavn eller elevkode', { exact: false })).toHaveCount(2);
+  await expect(page.getByLabel('Fornavn eller elevkode', { exact: false })).toHaveCount(1);
   await page.evaluate(() => { closeSettings(); showChapterTextImport(); });
   const importModal = page.locator('.settings-modal');
   await expect(importModal.getByLabel('Kategori', { exact: false })).toHaveCount(1);

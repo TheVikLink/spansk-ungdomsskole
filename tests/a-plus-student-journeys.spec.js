@@ -32,7 +32,6 @@ test.describe('A+ student journeys (Journeys 1–4)', () => {
       };
     });
     await page.goto(server.url);
-    await page.locator('#studentNameInput').fill('Mobil 8. trinn');
     await page.locator('.login-btn-primary').click();
 
     // Quiz ferdig keeps .nav-bar visible and clears body.in-practice-session
@@ -133,11 +132,10 @@ test.describe('A+ student journeys (Journeys 1–4)', () => {
   test('Journey 3 (9.–10. trinn): clean home shortcuts, Shift+letter & ü toolbar, choice focus, and A0–A1 listening completion', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto(server.url);
-    await page.locator('#studentNameInput').fill('Tiende Elev');
     await page.locator('.welcome-track-card[data-welcome-track="a1"]').click();
     await page.locator('.login-btn-primary').click();
 
-    await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(5);
+    await expect(page.locator('#homePracticeShortcuts .home-shortcut-card')).toHaveCount(4);
     await expect(page.locator('#navExam')).toHaveCount(0);
 
     // Multiple-choice Dagens quiz focuses first [data-mixed-answer] + Shift+letter long-press + roving ü toolbar
@@ -256,7 +254,8 @@ test.describe('A+ student journeys (Journeys 1–4)', () => {
     await page.keyboard.press('Enter');
     await expect(introField).toHaveValue('Ñü');
 
-    // Open optional 15s self-recording in Sensorsamtale -> record -> stop releases tracks -> record again & switch question releases tracks
+    // Switch to Step 2 (Sensorsamtale) and test optional 15s self-recording -> record -> stop releases tracks -> record again & switch question releases tracks
+    await page.getByRole('button', { name: '2. Øv med sensor' }).click();
     const details = page.locator('.examiner-self-record');
     await details.locator('summary').click();
     await expect(details).toHaveAttribute('open', '');

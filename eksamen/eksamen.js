@@ -134,6 +134,7 @@
 
   let activeTrack = resolveInitialTrack();
   let selectedTaskId = DATA.tracks['10-trinn'].tasks[0].id;
+  let tenTrinnStep = 'oppgave';
   let selectedVgsSetByTrack = {
     'vgs-1': DATA.tracks['vgs-1'].sets[0].id,
     'vgs-2': DATA.tracks['vgs-2'].sets[0].id,
@@ -1083,14 +1084,48 @@
 
     const container = el('div');
 
-    container.append(
-      renderSectionJumpNav([
-        { id: 'section-oppgave', label: 'Oppgave' },
-        { id: 'section-stikkord', label: 'Stikkordark' },
-        { id: 'section-samtalestrategier', label: 'Samtalestrategier' },
-        { id: 'section-sensor', label: 'Sensor' },
-        { id: 'section-kompass', label: 'Svarløft' },
-      ]),
+    const stepDefs = [
+      { id: 'oppgave', label: '1. Oppgave og stikkord' },
+      { id: 'sensor', label: '2. Øv med sensor' },
+      { id: 'strategier', label: '3. Strategier og Svarløft' },
+    ];
+    const stepBar = el(
+      'nav',
+      { className: 'exam-step-tabs no-print', 'aria-label': 'Steg i muntlig eksamensforberedelse' },
+      stepDefs.map((step) =>
+        el('button', {
+          type: 'button',
+          className: 'exam-step-tab',
+          dataset: { examStep: step.id },
+          'aria-pressed': tenTrinnStep === step.id ? 'true' : 'false',
+          textContent: step.label,
+          onClick: () => {
+            tenTrinnStep = step.id;
+            render();
+          },
+        }),
+      ),
+    );
+
+    const stepPaneOppgave = el('div', {
+      className: 'exam-step-pane',
+      dataset: { stepPane: 'oppgave' },
+      hidden: tenTrinnStep !== 'oppgave' ? '' : null,
+    });
+    const stepPaneSensor = el('div', {
+      className: 'exam-step-pane',
+      dataset: { stepPane: 'sensor' },
+      hidden: tenTrinnStep !== 'sensor' ? '' : null,
+    });
+    const stepPaneStrategier = el('div', {
+      className: 'exam-step-pane',
+      dataset: { stepPane: 'strategier' },
+      hidden: tenTrinnStep !== 'strategier' ? '' : null,
+    });
+
+    container.append(stepBar);
+
+    stepPaneOppgave.append(
       el(
         'section',
         { className: 'rule-banner no-print' },
@@ -1149,7 +1184,7 @@
     const taskCard = el(
       'section',
       { className: 'card', id: 'section-oppgave' },
-      el('p', { className: 'print-only eyebrow mb-0', textContent: 'Spansk på 1-2-3 — Eksamensark 10. trinn muntlig (LK20)' }),
+      el('p', { className: 'print-only eyebrow mb-0', textContent: 'Spanskeksamen.no — Eksamensark 10. trinn muntlig (LK20)' }),
       el('span', { className: 'badge badge-ok', textContent: task.themeBadge }),
       el('h2', { className: 'mt-xs', textContent: task.title }),
       el('p', { lang: 'es', className: 'status-note', textContent: task.spanishTitle }),
@@ -1164,7 +1199,7 @@
         el('ul', null, task.prepGuide.map((g) => el('li', { textContent: g }))),
       ),
     );
-    container.append(taskCard);
+    stepPaneOppgave.append(taskCard);
 
     const outlineCard = el('section', { className: 'card-white', id: 'section-stikkord' });
     outlineCard.append(
@@ -1342,9 +1377,47 @@
     );
 
     const rightCol = el('div', null, phraseCard, timerAndChecklist);
-    container.append(el('div', { className: 'split-grid' }, outlineCard, rightCol));
+    stepPaneOppgave.append(
+      el('div', { className: 'split-grid' }, outlineCard, rightCol),
+      el('div', { className: 'step-next-row no-print' },
+        el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: 'Neste steg: Øv med sensor →',
+          onClick: () => {
+            tenTrinnStep = 'sensor';
+            render();
+            window.scrollTo?.({ top: 0, behavior: 'smooth' });
+          },
+        }),
+      ),
+    );
+    stepPaneSensor.append(
+      renderExaminerTrainer(task.examinerQuestions, 'Sensorsamtale: Øv på uforberedte oppfølgingsspørsmål', 'section-sensor'),
+      el('div', { className: 'step-next-row no-print' },
+        el('button', {
+          type: 'button',
+          className: 'btn-secondary',
+          textContent: '← Tilbake til oppgave og stikkord',
+          onClick: () => {
+            tenTrinnStep = 'oppgave';
+            render();
+          },
+        }),
+        el('button', {
+          type: 'button',
+          className: 'btn-primary',
+          textContent: 'Neste steg: Strategier og Svarløft →',
+          onClick: () => {
+            tenTrinnStep = 'strategier';
+            render();
+            window.scrollTo?.({ top: 0, behavior: 'smooth' });
+          },
+        }),
+      ),
+    );
     if (track.conversationStrategies) {
-      container.append(
+      stepPaneStrategier.append(
         renderConversationStrategiesSection(track.conversationStrategies, (phraseText) => {
           const isFocusedOutline = activeTextarea && textareaRefs.includes(activeTextarea) && document.body.contains(activeTextarea);
           const targetIdx = isFocusedOutline ? textareaRefs.indexOf(activeTextarea) : textareaRefs.length - 1;
@@ -1354,8 +1427,22 @@
         }),
       );
     }
-    container.append(renderExaminerTrainer(task.examinerQuestions, 'Sensorsamtale: Øv på uforberedte oppfølgingsspørsmål', 'section-sensor'));
-    container.append(renderGradeCompass(task.gradeCompass));
+    stepPaneStrategier.append(
+      renderGradeCompass(task.gradeCompass),
+      el('div', { className: 'step-next-row no-print' },
+        el('button', {
+          type: 'button',
+          className: 'btn-secondary',
+          textContent: '← Tilbake til sensorøving',
+          onClick: () => {
+            tenTrinnStep = 'sensor';
+            render();
+          },
+        }),
+      ),
+    );
+
+    container.append(stepPaneOppgave, stepPaneSensor, stepPaneStrategier);
 
     return container;
   }
@@ -1857,7 +1944,7 @@
     const writingCard = el('section', { className: 'card', id: sectionId });
     appendChildren(
       writingCard,
-      el('p', { className: 'print-only eyebrow mb-0', textContent: `Spansk på 1-2-3 — ${track.label}: ${activeSet.title}` }),
+      el('p', { className: 'print-only eyebrow mb-0', textContent: `Spanskeksamen.no — ${track.label}: ${activeSet.title}` }),
       partBadge ? el('span', { className: 'badge writing-part-badge no-print', textContent: partBadge }) : null,
       el('h3', { textContent: effective.title }),
       writingData.examNote ? el('p', { className: 'exam-context-note no-print', textContent: writingData.examNote }) : null,

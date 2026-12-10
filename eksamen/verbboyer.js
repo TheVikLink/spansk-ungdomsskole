@@ -120,7 +120,7 @@
           'h2',
           { className: 'mt-xs mb-0', id: 'selectedVerbHeading' },
           el('span', { lang: 'es', textContent: selectedVerb.infinitive }),
-          document.createTextNode(` (${selectedVerb.translation})`),
+          document.createTextNode(` — ${selectedVerb.translation}`),
         ),
         el(
           'p',
@@ -200,9 +200,11 @@
     if (!verbListEl) return;
     const matched = DATA.verbs.filter((v) => matchesVerb(v, searchQuery));
     if (resultCountEl) {
-      resultCountEl.textContent = searchQuery.trim()
+      const hasQuery = Boolean(searchQuery.trim());
+      resultCountEl.hidden = !hasQuery;
+      resultCountEl.textContent = hasQuery
         ? `Viser ${matched.length} av ${DATA.verbs.length} verb for «${searchQuery.trim()}».`
-        : `Alle ${DATA.verbs.length} spanske verb er tilgjengelige. Valgt verb: ${selectedVerb.infinitive} (${selectedVerb.translation}).`;
+        : '';
     }
 
     if (matched.length === 0) {

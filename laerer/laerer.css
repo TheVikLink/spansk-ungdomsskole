@@ -655,3 +655,47 @@ h3 {
   font-size: 0.92rem;
   color: var(--ink-muted);
 }
+
+/* Live preview placeholder fills the right 42% of .qr-builder-grid until QR is generated */
+#chapterQrOutput:not([hidden]) ~ #chapterQrPlaceholder {
+  display: none;
+}
+
+.qr-placeholder-card {
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.qr-how-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--ink-muted);
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+}
+
+.qr-mini-preview {
+  margin-top: auto;
+  padding: 0.9rem 1rem;
+  border-radius: 0.7rem;
+  background: #edf4f1;
+  border: 1px solid #c8d3cc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.qr-mini-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9b401f;
+}

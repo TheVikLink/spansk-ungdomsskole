@@ -37,7 +37,7 @@ test.describe('PWA and UI smoke checks', () => {
 
     await context.setOffline(true);
     await page.reload();
-    await expect(page.locator('#homeWeekActivity')).toBeVisible();
+    await expect(page.locator('#homePage')).toBeVisible();
     await expect(page.locator('#homeLearningFeed')).toBeVisible();
     await page.locator('#homeStartMixedQuizBtn').click();
     await expect(page.locator('#mixedQuizStudy')).toBeVisible();

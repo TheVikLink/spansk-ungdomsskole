@@ -1,28 +1,10 @@
 import { test, expect } from '@playwright/test';
-import express from 'express';
-import { createServer } from 'node:http';
-import { attachLocalStaticAssets } from '../server/local-static-assets.js';
+import { startLocalDevServer } from '../scripts/local-dev-server.mjs';
 import { openNavItem } from './helpers/nav.js';
 
-const STATIC_MODULE_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
-
 async function startTestServer() {
-  const app = express();
-  app.use(['/eksamen', '/laerer'], (_req, res, next) => {
-    res.setHeader('Content-Security-Policy', STATIC_MODULE_CSP);
-    next();
-  });
-  attachLocalStaticAssets(app);
-  const server = createServer(app);
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const addr = server.address();
-  return {
-    url: `http://127.0.0.1:${addr.port}`,
-    close: () => new Promise((resolve, reject) => {
-      server.closeAllConnections?.();
-      server.close((err) => (err ? reject(err) : resolve()));
-    }),
-  };
+  const srv = await startLocalDevServer({ enforcePaywall: false });
+  return { url: srv.origin, close: srv.close };
 }
 
 for (const viewport of [
@@ -85,7 +67,12 @@ for (const viewport of [
 
       await page.getByRole('button', { name: /Trekk tilfeldig eksamensoppgave/ }).click();
 
-      // Conversation strategies (10. trinn LK20): phrase insertion into outline + interactive scenario drill
+      // Step 1 timer alongside outline
+      await page.getByRole('button', { name: 'Start timer' }).click();
+      await page.getByRole('button', { name: 'Pause' }).click();
+
+      // Switch to Step 3: Conversation strategies & Grade compass
+      await page.getByRole('button', { name: '3. Strategier og Svarløft' }).click();
       await expect(page.locator('#section-samtalestrategier')).toBeVisible();
       await expect(page.locator('#section-samtalestrategier .strategy-card')).toHaveCount(4);
       await expect(page.locator('#section-samtalestrategier [data-strategy-scenario]')).toHaveCount(6);
@@ -99,10 +86,10 @@ for (const viewport of [
       await expect(page.locator('#section-samtalestrategier [data-strategy-scenario="1"] .quiz-feedback')).toContainText('[Be om gjentakelse]');
       await page.getByRole('button', { name: 'Nullstill situasjonsøving' }).click();
       await expect(page.locator('#section-samtalestrategier [data-strategy-scenario="1"] .quiz-feedback')).toBeHidden();
+      await expect(page.locator('.compass-card')).toHaveCount(3);
 
-      // Timer & examiner trainer & grade compass (verify local DOM update preserves focus)
-      await page.getByRole('button', { name: 'Start timer' }).click();
-      await page.getByRole('button', { name: 'Pause' }).click();
+      // Switch to Step 2: Examiner trainer (verify local DOM update preserves focus)
+      await page.getByRole('button', { name: '2. Øv med sensor' }).click();
       await page.getByRole('button', { name: 'Vis norsk hjelp' }).click();
       await expect(page.locator('.examiner-box')).toContainText('Norsk betydning:');
       await page.getByRole('button', { name: 'Vis tipssvar på spansk' }).click();
@@ -111,10 +98,9 @@ for (const viewport of [
       await nextSensorBtn.click();
       await expect(page.locator('.examiner-box')).toContainText('Sensorspørsmål 2 av');
 
-      await expect(page.locator('.compass-card')).toHaveCount(3);
-
       // 2. VGS Spansk I & II
       await page.getByRole('button', { name: 'VGS Spansk I', exact: true }).click();
+      await expect(page.locator('.topic-selector-grid .topic-card-btn')).toHaveCount(6);
       await expect(page.locator('#section-sprak .exam-context-note')).toContainText('FSP6219');
       await expect(page.locator('#section-sprak .cloze-passage')).toBeVisible();
       await expect(page.locator('#section-sprak')).not.toContainText('[Ser og estar]');
@@ -146,10 +132,19 @@ for (const viewport of [
       await vgsWriting.fill('Hola Lucía me llamo Nora y vivo en Bergen');
       await expect(page.locator('#vgsWordCounterBar')).toContainText('Antall ord: 9');
       await expect(page.locator('#vgsWritingPrintMirror')).toContainText('Hola Lucía me llamo Nora');
+      await page.getByRole('button', { name: /Sett 4: Matkultur/ }).click();
+      await expect(page.locator('#section-lesing')).toContainText('Comer bien y moverse en Sevilla');
+      await expect(page.locator('#section-lesing .quiz-question')).toHaveCount(5);
+      await expect(page.locator('#section-sprak button[data-cloze-blank]')).toHaveCount(6);
+      await page.getByRole('button', { name: /Sett 6: Familie/ }).click();
+      await expect(page.locator('#section-lesing')).toContainText('Una fiesta familiar en Cusco');
+      await expect(page.locator('#section-kompass .compass-card')).toHaveCount(3);
+      expect(await page.locator('#workshopRoot').innerText()).not.toMatch(/\b(?:null|undefined)\b/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
       await page.getByRole('button', { name: 'VGS Spansk II', exact: true }).click();
       await expect(page.getByRole('heading', { name: /VGS Spansk II: Skriftlig og muntlig eksamen/ })).toBeVisible();
+      await expect(page.locator('.topic-selector-grid .topic-card-btn')).toHaveCount(6);
       expect(await page.locator('#workshopRoot').innerText()).not.toMatch(/\b(?:null|undefined)\b/);
       await expect(page.locator('#section-lytting')).toHaveCount(0);
       await expect(page.locator('#section-sprak .exam-context-note')).toContainText('FSP6222');
@@ -182,6 +177,16 @@ for (const viewport of [
       const overMaxWords = Array.from({ length: 205 }, (_, i) => `palabra${i}`).join(' ');
       await vgs2Writing.fill(overMaxWords);
       await expect(page.locator('#vgsWordCounterBar')).toHaveClass(/over-range/);
+
+      await page.getByRole('button', { name: /Sett 5: Utveksling/ }).click();
+      await expect(page.locator('#section-lesing')).toContainText('Un mes con una familia en Costa Rica');
+      await expect(page.locator('#section-lesing .quiz-question')).toHaveCount(5);
+      await expect(page.locator('#section-sprak button[data-cloze-blank]')).toHaveCount(10);
+      await expect(page.locator('#section-kortskriving')).toBeVisible();
+      await page.getByRole('button', { name: /Sett 6: Frivillighet/ }).click();
+      await expect(page.locator('#section-lesing')).toContainText('Un centro juvenil en Montevideo');
+      await expect(page.locator('#section-kompass .compass-card')).toHaveCount(3);
+      expect(await page.locator('#workshopRoot').innerText()).not.toMatch(/\b(?:null|undefined)\b/);
 
       await page.getByRole('button', { name: 'VGS Spansk III', exact: true }).click();
       await expect(page.getByRole('heading', { name: /VGS Spansk III: Eksamenstrener/ })).toBeVisible();
@@ -232,7 +237,7 @@ for (const viewport of [
 
       // 4. Lærersiden (/laerer/)
       await page.goto(`${server.url}/laerer/`);
-      await expect(page.getByRole('heading', { name: /Enkel spanskøving og 46 ferdige timer/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Spanskøving elevene faktisk husker/ })).toBeVisible();
       await expect(page.locator('#packagesTitle')).toContainText('To enkle valg');
       await expect(page.locator('main')).toContainText('Skolelisens: 46 undervisningstimer');
       await expect(page.locator('main')).not.toContainText('Skolepakke med Feide');

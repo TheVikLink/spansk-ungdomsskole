@@ -114,9 +114,9 @@ test('silence parser and segment splitter work with real ffmpeg burst audio and 
     const updated = JSON.parse(readFileSync(approvedPath, 'utf8'));
     assert.equal(updated.entries.length, 4);
     assert.equal(updated.entries[0].source, 'refold-v1');
-    const overrides = validateWordAudio(updated, { baseDir: dir });
+    const overrides = validateWordAudio(updated, { baseDir: dir, filterActive: false });
     assert.equal(overrides['la música'].path, 'audio/ord/la-musica.mp3');
-    assert.equal(overrides.casa, undefined);
+    assert.equal(overrides.casa.path, 'audio/uttale/refold-v1/mock.mp3');
 
     syncWordAudio({ check: true, approvedPath, htmlPath, baseDir: dir });
     const syncedHtml = readFileSync(htmlPath, 'utf8');

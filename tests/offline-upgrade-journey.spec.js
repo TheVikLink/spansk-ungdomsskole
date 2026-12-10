@@ -24,7 +24,7 @@ test.beforeAll(async () => {
           .toString()
           .replace(/name="app-build" content="[^"]*"/, `name="app-build" content="${htmlVersion}"`);
       }
-      if (filename === 'dist/tailwind.css' && stripCssVersion) {
+      if (filename === 'dist/app.css' && stripCssVersion) {
         return bytes.toString().replace(/--app-css-version:[^;]+;/g, '');
       }
       return bytes;
@@ -104,10 +104,10 @@ for (const viewport of [
         }
       }));
 
-      const url = getDictationAudioUrls(DICTATION_STORIES[0])[1];
+      const url = new URL(listeningAudioUrl(LISTENING_STORIES[0]), location.href).href;
       const legacyCache = await caches.open('spansk123-v4');
       await legacyCache.put(url, await fetch(url));
-      await legacyCache.put('./dist/tailwind.css', new Response('body { color: rgb(1, 2, 3); }', {
+      await legacyCache.put('./dist/app.css', new Response('body { color: rgb(1, 2, 3); }', {
         headers: { 'Content-Type': 'text/css' }
       }));
       await caches.open('unrelated-example');
@@ -133,7 +133,7 @@ for (const viewport of [
     const onLoad = () => { loadEvents += 1; };
     page.on('load', onLoad);
 
-    await context.route('**/dist/tailwind.css*', async route => {
+    await context.route('**/dist/app.css*', async route => {
       cssRequestsAfterDeploy += 1;
       if (cssRequestsAfterDeploy === 1) {
         const response = await route.fetch();
@@ -164,7 +164,7 @@ for (const viewport of [
       swBuild: navigator.serviceWorker.controller?.scriptURL
     })).catch(() => null), { timeout: 15000 }).toMatchObject({
       build: 'test-deploy-2',
-      cssVersion: '2026-12-09-vianegativa',
+      cssVersion: '2026-12-10-warm-craft',
       guard: null
     });
     await page.waitForTimeout(250);
@@ -337,7 +337,7 @@ for (const viewport of [
 
     expect(finalState.studentName).toBe('Eksisterende Elev');
     expect(finalState.build).toBe('test-deploy-2');
-    expect(finalState.cssVersion).toBe('2026-12-09-vianegativa');
+    expect(finalState.cssVersion).toBe('2026-12-10-warm-craft');
     expect(finalState.healGuard).toBeNull();
     expect(finalState.overflow).toBe(false);
     expect(finalState.historyLength).toBeGreaterThanOrEqual(5);
@@ -359,7 +359,7 @@ test('missing stylesheet (503) heals once when recovered and never reload-loops 
   let loadEvents = 0;
   page.on('load', () => { loadEvents += 1; });
 
-  await context.route('**/dist/tailwind.css*', async route => {
+  await context.route('**/dist/app.css*', async route => {
     cssCalls += 1;
     if (cssCalls === 1) {
       await route.fulfill({ status: 503, contentType: 'text/plain', body: 'CSS unavailable' });
@@ -371,12 +371,12 @@ test('missing stylesheet (503) heals once when recovered and never reload-loops 
   await page.goto(server.url);
   await expect.poll(() => loadEvents).toBeGreaterThanOrEqual(2);
   await expect.poll(() => page.evaluate(() => ({
-    hasSheet: Boolean(document.querySelector('link[rel="stylesheet"][href*="tailwind.css"]')?.sheet),
+    hasSheet: Boolean(document.querySelector('link[rel="stylesheet"][href*="app.css"]')?.sheet),
     cssVersion: getComputedStyle(document.documentElement).getPropertyValue('--app-css-version').trim().replace(/^["']|["']$/g, ''),
     guard: sessionStorage.getItem('spansk123_cssHealAttempt')
   }))).toEqual({
     hasSheet: true,
-    cssVersion: '2026-12-09-vianegativa',
+    cssVersion: '2026-12-10-warm-craft',
     guard: null
   });
 
@@ -384,7 +384,7 @@ test('missing stylesheet (503) heals once when recovered and never reload-loops 
 
   // Persistent 503 CSS failure must stop after one reload attempt and keep the session guard.
   loadEvents = 0;
-  await context.route('**/dist/tailwind.css*', route =>
+  await context.route('**/dist/app.css*', route =>
     route.fulfill({ status: 503, contentType: 'text/plain', body: 'CSS still unavailable' })
   );
   await page.goto(server.url);

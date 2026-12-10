@@ -1,10 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { verifyCatalogsSync } from './sync-catalogs.mjs';
 
 function checkOfflineBuild() {
-  const filenames = ['index.html', 'dist/tailwind.css', 'manifest.webmanifest', 'sw.js'];
+  const filenames = ['index.html', 'dist/app.css', 'manifest.webmanifest', 'sw.js'];
   for (const name of filenames) {
     if (!existsSync(name)) return { ok: false, reason: `Missing ${name}` };
   }
@@ -23,16 +22,6 @@ function checkOfflineBuild() {
   };
 }
 
-function getBeadsInProgress() {
-  try {
-    const out = execFileSync('bd', ['--no-daemon', 'list', '--status=in_progress', '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    const items = JSON.parse(out);
-    return items.map((item) => ({ id: item.id, priority: item.priority, title: item.title }));
-  } catch {
-    return [];
-  }
-}
-
 function getGitSummary() {
   try {
     const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -47,15 +36,12 @@ function getGitSummary() {
 
 export function runDoctor() {
   const offline = checkOfflineBuild();
-  const catalogs = verifyCatalogsSync();
   const git = getGitSummary();
-  const inProgress = getBeadsInProgress();
   const review = JSON.parse(readFileSync('data/vocabulary-canonical-review.json', 'utf8'));
+  const verbs = JSON.parse(readFileSync('src/data/verbs.json', 'utf8'));
 
   const checks = {
     offlineBuildSync: offline.ok,
-    catalogsSync: catalogs.inSync,
-    beadsWipWithinLimit: inProgress.length <= 3,
     statusDocPresent: existsSync('docs/STATUS.md'),
     architectureDocPresent: existsSync('ARCHITECTURE.md'),
   };
@@ -68,11 +54,9 @@ export function runDoctor() {
     checks,
     counts: {
       vocabularyEntries: review.entries.length,
-      ...catalogs.counts,
+      verbs: Object.keys(verbs.verbs || {}).length,
     },
     git,
-    beadsInProgress: inProgress,
-    ...(catalogs.diffs.length ? { catalogDiffs: catalogs.diffs } : {}),
   };
 }
 
@@ -85,9 +69,8 @@ if (import.meta.url === new URL(`file://${process.argv[1]}`).href) {
     for (const [name, ok] of Object.entries(report.checks)) {
       console.log(`  [${ok ? 'OK' : 'FAIL'}] ${name}`);
     }
-    console.log(`  Catalogs: ${report.counts.vocabularyEntries} vocab, ${report.counts.verbs} verbs, ${report.counts.learningSkills} skills, ${report.counts.listeningStories} listening, ${report.counts.dictationStories} dictation`);
+    console.log(`  Catalogs: ${report.counts.vocabularyEntries} canonical vocab, ${report.counts.verbs} verbs`);
     console.log(`  Git (${report.git.branch}): ${report.git.modified} modified, ${report.git.untracked} untracked`);
-    console.log(`  Beads in_progress (${report.beadsInProgress.length}): ${report.beadsInProgress.map((i) => i.id).join(', ') || 'none'}`);
   }
   process.exit(report.healthy ? 0 : 1);
 }

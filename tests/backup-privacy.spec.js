@@ -5,19 +5,18 @@ import { pathToFileURL } from 'node:url';
 const appUrl = pathToFileURL(path.resolve('index.html')).toString();
 
 test.describe('privacy wording and local backup reminder', () => {
-  test('asks for a data-minimizing student identifier on the welcome screen', async ({ page }) => {
+  test('starts without forcing a student name and keeps local-only privacy wording on the welcome screen', async ({ page }) => {
     await page.goto(appUrl);
 
-    await expect(page.locator('label[for="studentNameInput"]')).toHaveText('Fornavn eller elevkode');
-    await expect(page.locator('#studentNameInput')).toHaveAttribute('placeholder', 'Fornavn eller elevkode (valgfritt)');
+    await expect(page.locator('#studentNameInput')).toHaveCount(0);
     await expect(page.locator('#welcomeForm')).toContainText('lagres lokalt på enheten');
     await expect(page.locator('#welcomeForm')).toContainText('sendes aldri til oss');
-    await expect(page.locator('#welcomeForm')).toContainText('Hent fremgang fra Google Drive eller OneDrive');
+    await expect(page.locator('#welcomeCloudOpenBtn')).toContainText('Hent fremgang fra Drive eller OneDrive');
 
     // One-tap start works without forcing the student to invent a code first
     await page.locator('.login-btn-primary').click();
     await expect(page.locator('#mainApp')).toBeVisible();
-    await expect(page.locator('#userName')).toHaveText('Elev');
+    await expect(page.locator('#userName')).toBeHidden();
   });
 
   test('shows backup status and updates when a recent export is recorded', async ({ page }) => {
@@ -25,6 +24,9 @@ test.describe('privacy wording and local backup reminder', () => {
 
     await page.evaluate(() => {
       localStorage.clear();
+      localStorage.setItem('spansk123_practiceHistory', JSON.stringify([
+        { date: new Date().toISOString().slice(0, 10), words: 6, correct: 5, sessions: 1 }
+      ]));
       studentName = 'Elevkode 7';
       showMainApp();
       showPage('homework');

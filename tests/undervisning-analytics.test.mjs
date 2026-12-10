@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 
 const analyticsSource = await readFile(new URL('../undervisning/analytics.js', import.meta.url), 'utf8');
 
-function createHarness({ url = 'https://www.spansk123.no/undervisning/?kode=SPANSK2026#top', navigator = {}, storedAttribution = null } = {}) {
+function createHarness({ url = 'https://www.spansk123.no/undervisning/?kode=SP123.demo#top', navigator = {}, storedAttribution = null } = {}) {
   const appendedScripts = [];
   const fakeWindow = {
     location: new URL(url),
@@ -60,7 +60,7 @@ test('sanitizes pageview URLs by stripping query params and fragments', () => {
 
   const clean = JSON.parse(JSON.stringify(beforeSend({
     type: 'pageview',
-    url: 'https://www.spansk123.no/undervisning/?kode=SPANSK2026&elev=abc#trinnet',
+    url: 'https://www.spansk123.no/undervisning/?kode=SP123.demo&elev=abc#trinnet',
   })));
   assert.deepEqual(clean, {
     type: 'pageview',
@@ -74,7 +74,7 @@ test('preserves Vercel Web Analytics payload shape for license_activate, pdf_dow
 
   const cleanDemoLicense = clone(beforeSend({
     type: 'event',
-    url: 'https://www.spansk123.no/undervisning/?kode=SPANSK2026',
+    url: 'https://www.spansk123.no/undervisning/?kode=SP123.demo',
     payload: {
       name: 'license_activate',
       data: { type: 'demo', extra: 'drop-me', secretToken: 'SP123.abc' },
