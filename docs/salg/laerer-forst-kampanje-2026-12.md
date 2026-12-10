@@ -12,7 +12,7 @@ Etter tilbakemeldingene i november og desember forenklet vi produktet kraftig og
    - **Gratis øvingsapp uten innlogging (`/` og `/?demo=laerer`):** Enkel, rendyrket ungdomsskoleapp med **smart repetisjon (SM-2)** på 591 A0–A1-gloser med godkjent spansk lyd, tre kjernetider i verb (presens, nær fremtid med `ir a` og presens perfektum), A0–A1-grammatikk, naturlige lyttehistorier og **Preposisjonsjakt**. Elevene lagrer og henter fremgangen i sin egen **Google Drive eller OneDrive med ett klikk**, slik at tvangswiping på skole-Chromebook aldri sletter elevarbeidet — helt uten sentral elevdatabase.
    - **Gratis Kapittel-QR (`/laerer/#kapittel-qr`):** Læreren limer inn ukas gloser fra *Amigos, Gente, Spansk 8–10, ¿Sabes?, Ganas, Pasiones* eller *NDLA* og får en QR-kode til tavla på 20 sekunder, uten serverlagring.
    - **Betalt Skolelisens: 46 ferdige undervisningstimer (`/undervisning/`):** 46 komplette 45-minutters opplegg for 8.–10. trinn med Tavlemodus, tre lydhastigheter, utskrivbare elevark (PDF) og A4-samtalekort. 4 prøvetimer er gratis; de øvrige 42 låses opp på to minutter med **tilstandsløs skolekode** uten elevkontoer og uten lagring av elevdata på våre servere. Pris: **4 995 kr første år** (deretter **4 995 kr per år** for små skoler inntil 50 spanskelever eller **7 900 kr per år** for større skoler; kommuneavtale **19 900 kr per år** for inntil 5 skoler og **3 900 kr** per ekstra skole; priser uten mva. så lenge Oversikt AS er under 50 000 kr-grensen). EHF-faktura direkte til skolen.
-2. **Frittstående Eksamensverkstedet (`/eksamen/`, klargjort for eget domene):**
+2. **Frittstående Eksamensverkstedet (`https://www.spanskeksamen.no/`):**
    - Egen, reklamefri eksamenstrener uten elevinnlogging for **10. trinn muntlig** (6 oppgaver, 26 innspilte sensorspørsmål, stikkordbygger og Svarløft) og **VGS Spansk I, II og III** (`FSP6219`, `FSP6222`, `PSP5830` med lesing, luketekster, skriveverksted og hurtigtrener for utvidede tider).
 
 **Hovedregel for all ny kontakt:** Send direkte til navngitte **spansklærere** (ikke kald prisliste til rektor først). Hold første e-post under 90 ord, gi bort én konkret, gratis lenke og avslutt med ett enkelt spørsmål. Når læreren liker verktøyet, har du markedets laveste innkjøpsterskel til avdelingsleder/rektor: **skolen kan åpne alle 46 timene samme dag med enkel skolekode og EHF-faktura, med null elevkontoer og null lagring av elevdata på våre servere** *(skoleeier godkjenner fortsatt digitale verktøy lokalt etter Udirs råd; teknisk oversikt og URL-liste ligger klar på `https://www.spansk123.no/privacy`)*.
@@ -69,7 +69,7 @@ Hei [fornavn],
 
 Jeg er spansklærer og har lagt ut et åpent, reklamefritt **Eksamensverksted for VGS Spansk I, II og III** rett i nettleseren uten konto:
 
-[https://www.spansk123.no/eksamen/?spor=vgs-2](https://www.spansk123.no/eksamen/?spor=vgs-2)
+[https://www.spanskeksamen.no/?spor=vgs-2](https://www.spanskeksamen.no/?spor=vgs-2)
 
 Her øver elevene på leseforståelse, grammatikk i kontekst med forklaring på bokmål, skriveverksted med mønstertekster og hurtigtrener for utvidede tider som preteritum mot imperfektum og konjunktiv.
 
@@ -92,7 +92,7 @@ ole@spansk123.no
 > - **Ett klikk til Google Drive / OneDrive:** Eleven lagrer fremgangen rett i egen skymappe uten konto, og henter den tilbake med ett klikk hvis Chromebooken blir nullstilt.
 > - **Gratis Kapittel-QR til egen lærebok og 4 gratis 45-minutters prøvetimer** (med lyd og utskrivbare A/B-samtalekort): [spansk123.no/laerer/](https://www.spansk123.no/laerer/)
 >
-> For 10. trinn muntlig og VGS Spansk I–III ligger også det frittstående **Eksamensverkstedet** åpent uten innlogging på [spansk123.no/eksamen/](https://www.spansk123.no/eksamen/).
+> For 10. trinn muntlig og VGS Spansk I–III ligger også det frittstående **Eksamensverkstedet** åpent uten innlogging på [spanskeksamen.no](https://www.spanskeksamen.no/).
 >
 > Veldig takknemlig hvis noen kolleger vil teste med én klasse og si hva som funker eller mangler!
 

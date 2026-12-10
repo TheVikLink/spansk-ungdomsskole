@@ -164,7 +164,7 @@ const NOT_FOUND_HTML = `<!doctype html>
       <a href="/">Til øvingsappen</a>
       <a href="/laerer/">For lærere</a>
       <a href="/undervisning/">Undervisningstimer</a>
-      <a href="/eksamen/">Eksamensverkstedet</a>
+      <a href="https://www.spanskeksamen.no/">Spanskeksamen.no</a>
     </nav>
     <header>
       <h1>Fant ikke siden (404)</h1>
@@ -174,9 +174,9 @@ const NOT_FOUND_HTML = `<!doctype html>
       <p>Gå videre til en av hovedsidene:</p>
       <div class="package-actions">
         <a class="btn-primary" href="/">Åpne øvingsappen</a>
-        <a class="btn-secondary" href="/eksamen/">Eksamensverkstedet</a>
         <a class="btn-secondary" href="/laerer/">For lærere</a>
         <a class="btn-secondary" href="/undervisning/">Se undervisningstimer</a>
+        <a class="btn-secondary" href="https://www.spanskeksamen.no/">Spanskeksamen.no</a>
         <a class="btn-secondary" href="/school">Skolepakke med Feide</a>
       </div>
     </section>
@@ -306,6 +306,14 @@ export function createLazyFunctionApp(loadRuntime) {
   app.use('/audio', express.static(path.join(projectRoot, 'audio'), { fallthrough: true, immutable: true, maxAge: '1d' }));
   app.use('/audio', (_req, res) => res.status(404).end());
 
+  const ALLOWED_EXAM_TRACKS = new Set(['10-trinn', 'vgs-1', 'vgs-2', 'vgs-3', 'tider']);
+  app.get(['/eksamen', '/eksamen/', '/eksamen/index.html'], (req, res) => {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    const rawTrack = typeof req.query?.spor === 'string' ? req.query.spor.trim() : '';
+    const suffix = ALLOWED_EXAM_TRACKS.has(rawTrack) ? `?spor=${encodeURIComponent(rawTrack)}` : '';
+    return res.redirect(301, `https://www.spanskeksamen.no/${suffix}`);
+  });
+
   const mountPublicStaticSection = (mountPath, folderName) => {
     app.use(mountPath, (_req, res, next) => {
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
@@ -316,7 +324,6 @@ export function createLazyFunctionApp(loadRuntime) {
     }, express.static(path.join(projectRoot, folderName), { fallthrough: true }));
     app.use(mountPath, (_req, res) => res.status(404).end());
   };
-  mountPublicStaticSection('/eksamen', 'eksamen');
   mountPublicStaticSection('/laerer', 'laerer');
 
   app.use(createUndervisningRouter({

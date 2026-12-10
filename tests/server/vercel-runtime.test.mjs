@@ -327,13 +327,25 @@ test('Vercel Express adapter serves Norwegian Feide school info page on GET /sch
     assert.match(lessonInfoHtml, /4 995 kr/u);
     assert.equal(lessonInfoHtml.includes('eks. mva.'), false, 'school info HTML must not contain eks. mva.');
 
-    // Public exam workshop and teacher landing pages load without initializing the school runtime
-    for (const staticPage of ['/eksamen/', '/laerer/']) {
-      const staticRes = await fetch(`${origin}${staticPage}`);
-      assert.equal(staticRes.status, 200, `expected 200 on ${staticPage}`);
-      assert.equal(staticRes.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
-      assert.match(staticRes.headers.get('content-security-policy') || '', /script-src 'self'/u);
-      await staticRes.text();
+    // Public teacher landing page loads without initializing the school runtime
+    const teacherRes = await fetch(`${origin}/laerer/`);
+    assert.equal(teacherRes.status, 200, 'expected 200 on /laerer/');
+    assert.equal(teacherRes.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+    assert.match(teacherRes.headers.get('content-security-policy') || '', /script-src 'self'/u);
+    await teacherRes.text();
+
+    // Legacy /eksamen/ paths permanently redirect to the dedicated https://www.spanskeksamen.no/ domain
+    for (const [legacyExamPath, expectedTarget] of [
+      ['/eksamen', 'https://www.spanskeksamen.no/'],
+      ['/eksamen/', 'https://www.spanskeksamen.no/'],
+      ['/eksamen/index.html', 'https://www.spanskeksamen.no/'],
+      ['/eksamen/?spor=vgs-2', 'https://www.spanskeksamen.no/?spor=vgs-2'],
+      ['/eksamen/?spor=10-trinn', 'https://www.spanskeksamen.no/?spor=10-trinn'],
+      ['/eksamen/?spor=%3Cscript%3Ealert(1)%3C%2Fscript%3E', 'https://www.spanskeksamen.no/'],
+    ]) {
+      const examRedirect = await fetch(`${origin}${legacyExamPath}`, { redirect: 'manual' });
+      assert.equal(examRedirect.status, 301, `expected 301 for ${legacyExamPath}`);
+      assert.equal(examRedirect.headers.get('location'), expectedTarget);
     }
 
     // Friendly redirects for common short paths
@@ -459,7 +471,6 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       'https://www.spansk123.no/',
       'https://www.spansk123.no/laerer/',
       'https://www.spansk123.no/undervisning/',
-      'https://www.spansk123.no/eksamen/',
       'https://www.spansk123.no/about',
       'https://www.spansk123.no/contact',
       'https://www.spansk123.no/privacy',
@@ -468,6 +479,7 @@ test('Vercel Express adapter supports Markdown content negotiation, agent-friend
       assert.ok(sitemapBody.includes(`<loc>${expectedUrl}</loc>`), `expected ${expectedUrl} in sitemap.xml`);
     }
     assert.equal(sitemapBody.includes('<loc>https://www.spansk123.no/school</loc>'), false, 'sitemap.xml must not advertise frozen /school route');
+    assert.equal(sitemapBody.includes('<loc>https://www.spansk123.no/eksamen/</loc>'), false, 'sitemap.xml must not list /eksamen/ after move to spanskeksamen.no');
 
     const robotsRes = await fetch(`${origin}/robots.txt`);
     assert.equal(robotsRes.status, 200);
