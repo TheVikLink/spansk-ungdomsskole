@@ -122,6 +122,8 @@ function buildHomeJsonLd() {
 
 function renderTrustPage({ title, description, canonicalPath, currentNav, bodyHtml, extraHeadHtml = '', extraScriptsHtml = '', robots = '' }) {
   const canonicalUrl = canonicalPath ? `${EKSAMEN_CANONICAL_ORIGIN}${canonicalPath}` : '';
+  const analyticsScriptHtml = canonicalPath ? '  <script defer src="/eksamen-analytics.js" referrerpolicy="no-referrer"></script>' : '';
+  const allScriptsHtml = [extraScriptsHtml, analyticsScriptHtml].filter(Boolean).join('\n');
   const navLink = (href, label, key) => `<a href="${href}"${currentNav === key ? ' aria-current="page"' : ''}>${label}</a>`;
   const canonicalTag = canonicalUrl ? `\n  <link rel="canonical" href="${canonicalUrl}">` : '';
   const robotsTag = robots ? `\n  <meta name="robots" content="${esc(robots)}">` : '';
@@ -168,7 +170,7 @@ ${bodyHtml}
       <p><a href="/">Eksamensverksted</a> | <a href="/fsp6219">FSP6219 (Spansk I)</a> | <a href="/fsp6222">FSP6222 (Spansk II)</a> | <a href="/psp5830">PSP5830 (Spansk III)</a> | <a href="/verbboyer">Spansk verbbøyer</a> | <a href="/about">Om oss</a> | <a href="/contact">Kontakt</a> | <a href="/privacy">Personvern</a></p>
     </footer>
   </main>
-${extraScriptsHtml ? `${extraScriptsHtml}\n` : ''}</body>
+${allScriptsHtml ? `${allScriptsHtml}\n` : ''}</body>
 </html>
 `;
 }
@@ -775,13 +777,13 @@ function buildContactHtml() {
 function buildPrivacyHtml() {
   return renderTrustPage({
     title: 'Personvern',
-    description: 'Personvern på Spanskeksamen.no (Oversikt AS): ingen innlogging, ingen cookies, ingen besøksanalyse og null lagring av elevdata på våre servere.',
+    description: 'Personvern på Spanskeksamen.no (Oversikt AS): ingen innlogging, ingen cookies, null elevdata på server og kun aggregert, cookiefri besøksstatistikk.',
     canonicalPath: '/privacy',
     currentNav: 'privacy',
     bodyHtml: `    <header class="page-header">
       <p class="eyebrow">Personvern og dataminimering</p>
       <h1>Personvern på Spanskeksamen.no</h1>
-      <p class="lead">Spanskeksamen.no er 100 % lokalt i nettleseren: <strong>ingen konto, ingen besøksanalyse, ingen cookies og null lagring av elevdata på våre servere</strong>.</p>
+      <p class="lead">Spanskeksamen.no lagrer alle oppgavesvar lokalt i nettleseren: <strong>ingen elevkontoer, ingen statistikk-cookies og null lagring av elevdata på våre servere</strong>.</p>
     </header>
     <section class="card" aria-labelledby="privacyStorageTitle">
       <h2 id="privacyStorageTitle">Hva som lagres på egen enhet</h2>
@@ -789,14 +791,21 @@ function buildPrivacyHtml() {
         <li><strong>Lokal kladdelagring:</strong> Stikkord, skriveutkast og eksamensøving lagres kun i nettleserens egen <code>localStorage</code> (<code>spansk123_exam_drafts_v1</code>) på elevens egen enhet og sendes aldri til noen server.</li>
         <li><strong>Valgfri muntlig egeninnspilling:</strong> Hvis eleven tester muntlig svar med mikrofon, spilles opptaket kun av midlertidig i nettleserens minne (maks 15 sekunder / 1 MB). Lydopptak lastes aldri opp, lagres ikke permanent og sendes ikke til talegjenkjenning eller KI-vurdering.</li>
         <li><strong>Kun forhåndsinnspilt spansk lyd:</strong> Alle 30 sensorspørsmål og lytteopptak ligger som statiske lydfiler på dette domenet. Tjenesten bruker aldri nettleser- eller skybasert talesyntese.</li>
-        <li><strong>Null besøksanalyse og null sporing:</strong> Spanskeksamen.no laster ingen sporingsverktøy, ingen reklame og ingen tredjepartsanalyse.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="privacyAnalyticsTitle">
+      <h2 id="privacyAnalyticsTitle">Aggregert, cookiefri besøksstatistikk</h2>
+      <ul>
+        <li><strong>Kun anonyme sidevisninger på offentlige ruter:</strong> Vi bruker personvernsikret Vercel Web Analytics (<code>/_vercel/insights/script.js</code>) uten cookies for å se samlede besøkstall på de åpne sidene (forside, <code>/verbboyer</code>, <code>/fsp6219</code>, <code>/fsp6222</code>, <code>/psp5830</code>, <code>/about</code>, <code>/contact</code> og <code>/privacy</code>).</li>
+        <li><strong>Streng dataminimering:</strong> Alle queryparametere (for eksempel <code>?spor=</code> eller <code>?verb=</code>) og fragmenter fjernes før innsending. Ingen elevsvar, kladder, lydopptak, egendefinerte hendelser eller sporing på tvers av nettsteder sendes.</li>
+        <li><strong>Nettverksinformasjon og reservasjon:</strong> Vercel mottar teknisk nettverksinformasjon (IP-adresse og nettlesertype) transient ved HTTP-kallet og lagrer statistikken aggregert uten IP-adresser med døgnrotert anonym nøkkel (opptil 24 timer). Hvis nettleseren sender Global Privacy Control eller Do Not Track, eller er uten nett, lastes ikke statistikken i det hele tatt.</li>
       </ul>
     </section>
     <section class="card" aria-labelledby="privacySchoolTitle">
       <h2 id="privacySchoolTitle">For skoleeier, IKT og personvernombud (PVO)</h2>
       <ul>
-        <li><strong>URL for nettfilter og kioskmodus:</strong> Kun <code>https://www.spanskeksamen.no/</code> kreves (dekker alle sider, oppgaver og lydopptak). Ingen eksterne annonse-, font- eller CDN-domener kreves.</li>
-        <li><strong>Null elevdata på våre servere:</strong> Fordi Oversikt AS verken oppretter brukerkontoer eller mottar elevdata på server ved bruk av Spanskeksamen.no, behandler vi ikke personopplysninger om elever. Skoleeier vurderer og godkjenner fortsatt digitale verktøy lokalt i tråd med Udirs råd.</li>
+        <li><strong>URL for nettfilter og kioskmodus:</strong> Kun <code>https://www.spanskeksamen.no/</code> kreves (dekker alle sider, oppgaver, lydopptak og eventuelle førsteparts statistikk-kall under <code>/_vercel/insights/</code>). Ingen eksterne annonse-, font- eller CDN-domener kreves.</li>
+        <li><strong>Null elevdata på våre servere:</strong> Fordi Oversikt AS verken oppretter brukerkontoer eller mottar elevdata på server ved bruk av Spanskeksamen.no, lagrer vi ikke personopplysninger om elever. Skoleeier vurderer og godkjenner fortsatt digitale verktøy lokalt i tråd med Udirs råd.</li>
         <li><strong>Personvernkontakt:</strong> Oversikt AS (org.nr. 930 687 758), Ole Henrik Vik, <a href="mailto:ole@spansk123.no">ole@spansk123.no</a>.</li>
       </ul>
     </section>`,
@@ -839,7 +848,7 @@ const LLMS_TXT = `# Spanskeksamen.no (Eksamensverksted i spansk)
 
 ## Privacy and technical model
 
-- 100% static browser app with zero login, zero cookies, zero analytics, and zero server storage of student answers.
+- Static browser app with zero login, zero analytics cookies, and zero server storage of student answers. Uses privacy-hardened, cookieless Vercel Web Analytics for aggregate pageview counts on public routes only (strips all query parameters, respects Global Privacy Control and Do Not Track).
 - Drafts stay strictly in local browser storage (\`localStorage\`). Optional self-recording plays back transiently in browser memory only (max 15s / 1 MB) and is never uploaded or scored.
 - Uses pre-recorded Spanish audio only; never synthetic browser or cloud TTS.
 
@@ -908,6 +917,7 @@ export async function buildEksamenSite({
     path.join(eksamenDir, 'index.html'),
     path.join(eksamenDir, 'eksamen.css'),
     path.join(eksamenDir, 'eksamen.js'),
+    path.join(eksamenDir, 'eksamen-analytics.js'),
     path.join(eksamenDir, 'exam-data.js'),
     path.join(eksamenDir, 'verbboyer.js'),
     path.join(eksamenDir, 'pronunciation-recording.js'),
@@ -924,6 +934,7 @@ export async function buildEksamenSite({
   const staticFiles = [
     'eksamen.css',
     'eksamen.js',
+    'eksamen-analytics.js',
     'exam-data.js',
     'verbboyer.js',
     'pronunciation-recording.js',
@@ -986,10 +997,14 @@ ${buildHomeJsonLd()}
       <a href="/contact">Kontakt</a> |
       <a href="/privacy">Personvern</a>
     </footer>`,
+    )
+    .replace(
+      '  <script src="eksamen.js" defer></script>',
+      '  <script src="eksamen.js" defer></script>\n  <script defer src="/eksamen-analytics.js" referrerpolicy="no-referrer"></script>',
     );
 
-  if (!builtIndex.includes(`${EKSAMEN_CANONICAL_ORIGIN}/`) || !builtIndex.includes('application/ld+json')) {
-    throw new Error('Failed to inject canonical metadata into eksamen-site index.html');
+  if (!builtIndex.includes(`${EKSAMEN_CANONICAL_ORIGIN}/`) || !builtIndex.includes('application/ld+json') || !builtIndex.includes('/eksamen-analytics.js')) {
+    throw new Error('Failed to inject canonical metadata or analytics loader into eksamen-site index.html');
   }
 
   await Promise.all([

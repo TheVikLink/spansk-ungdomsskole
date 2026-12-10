@@ -16,6 +16,7 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       'index.html',
       'eksamen.css',
       'eksamen.js',
+      'eksamen-analytics.js',
       'exam-data.js',
       'verbboyer.js',
       'verbboyer-data.js',
@@ -47,6 +48,7 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     assert.match(indexHtml, new RegExp(`<link rel="canonical" href="${EKSAMEN_CANONICAL_ORIGIN}/">`, 'u'));
     assert.match(indexHtml, /href="\/" aria-current="page">Spanskeksamen\.no<\/a>/u);
     assert.match(indexHtml, /href="https:\/\/www\.spansk123\.no\/laerer\/"/u);
+    assert.match(indexHtml, /<script defer src="\/eksamen-analytics\.js" referrerpolicy="no-referrer"><\/script>/u);
     assert.equal(indexHtml.includes('Skolepakke med Feide'), false);
     assert.equal(indexHtml.includes('\u00b7'), false);
 
@@ -113,10 +115,12 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
       assert.ok(titleMatch && titleMatch[1].length <= 65, `expected <= 65 char title on ${rel}, got ${titleMatch?.[1]?.length}`);
       assert.ok(descMatch && descMatch[1].length >= 100 && descMatch[1].length <= 165, `expected 100..165 char description on ${rel}, got ${descMatch?.[1]?.length}`);
       assert.match(html, new RegExp(`<meta property="og:image" content="${EKSAMEN_CANONICAL_ORIGIN}/og-image\\.png">`, 'u'));
+      assert.match(html, /<script defer src="\/eksamen-analytics\.js" referrerpolicy="no-referrer"><\/script>/u, `expected analytics loader on ${rel}`);
     }
     const notFoundHtml = await readFile(path.join(out, '404.html'), 'utf8');
     assert.match(notFoundHtml, /<meta name="robots" content="noindex,follow">/u);
     assert.equal(notFoundHtml.includes('<link rel="canonical"'), false, '404.html must not emit a self-canonical tag');
+    assert.equal(notFoundHtml.includes('/eksamen-analytics.js'), false, '404.html must not load analytics');
 
     // FSP6222 stays strictly on A2 (never lists subjuntivo / pluscuamperfecto drills)
     const fsp6222Html = (await readFile(path.join(out, 'fsp6222', 'index.html'), 'utf8')).toLowerCase();
@@ -146,6 +150,8 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     const privacyHtml = await readFile(path.join(out, 'privacy/index.html'), 'utf8');
     assert.match(privacyHtml, /https:\/\/www\.spanskeksamen\.no\//u);
     assert.match(privacyHtml, /Udirs råd/u);
+    assert.match(privacyHtml, /Vercel Web Analytics/u);
+    assert.match(privacyHtml, /Global Privacy Control/u);
 
     const sitemap = await readFile(path.join(out, 'sitemap.xml'), 'utf8');
     for (const expectedUrl of [
@@ -193,10 +199,15 @@ test('buildEksamenSite stages a complete standalone spanskeksamen.no static bund
     const csp = htmlHeaderBlock?.headers?.find((h) => h.key === 'Content-Security-Policy')?.value || '';
     assert.match(csp, /script-src 'self'/u);
     assert.match(csp, /media-src 'self' blob:/u);
-    for (const seoRoute of ['/fsp6219', '/fsp6222', '/psp5830', '/verbboyer']) {
-      const routeHeader = vercelConfig.headers.find((h) => h.source === seoRoute);
-      assert.ok(routeHeader, `expected CSP header block for ${seoRoute} in eksamen-site/vercel.json`);
+    assert.match(csp, /connect-src 'self'/u);
+    for (const htmlRoute of ['/', '/index.html', '/about', '/contact', '/privacy', '/fsp6219', '/fsp6222', '/psp5830', '/verbboyer']) {
+      const routeHeader = vercelConfig.headers.find((h) => h.source === htmlRoute);
+      assert.ok(routeHeader, `expected CSP header block for ${htmlRoute} in eksamen-site/vercel.json`);
+      const routeCsp = routeHeader.headers.find((h) => h.key === 'Content-Security-Policy')?.value || '';
+      assert.match(routeCsp, /connect-src 'self'/u, `expected connect-src 'self' on ${htmlRoute}`);
     }
+    const analyticsAssetHeader = vercelConfig.headers.find((h) => h.source === '/eksamen-analytics.js');
+    assert.ok(analyticsAssetHeader, 'expected Cache-Control header block for /eksamen-analytics.js');
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }

@@ -1,26 +1,31 @@
-# Lærer-først kampanje og posisjonering (desember 2026)
+# Lærer-først kampanje og posisjonering (desember 2026 til juni 2027)
 
-Dato: 3. desember 2026 (oppdatert 10. desember 2026 med to-produkt-posisjonering, lærerbro og åpne SEO-verktøy)
+Dato: 3. desember 2026 (oppdatert 10. desember 2026 med låst B2C-modell på Spanskeksamen.no og autopilot på Spansk på 1-2-3)
 Leverandør: Oversikt AS (org.nr. 930 687 758)
 Avsender: Ole Henrik Vik (`ole@spansk123.no`)
 
-## Posisjonering av de to produktene
+## Låst kommersiell retning (10. desember 2026)
 
-Oversikt AS har nå to skarpe, reklamefrie produkter med hver sin tydelige rolle i markedsføring og salg:
+Oversikt AS har to skarpe, reklamefrie produkter med tydelig arbeidsdeling frem til 20. juni 2027:
 
-1. **Spansk på 1-2-3 (`https://www.spansk123.no/`) — Ungdomsskoleproduktet (8.–10. trinn):**
-   - **Kjerneproduktet som leder all kommunikasjon:** Enkel, gratis øvingsapp uten innlogging bygget rundt **smart repetisjon (SM-2)** for gloser med spansk lyd, tre kjernetider i verb (presens, nær fremtid med `ir a` og presens perfektum), kjernegrammatikk, naturlige lyttehistorier og **Preposisjonsjakt**.
-   - **Løser to reelle klasseromsproblemer uten elevdatabase:**
-     - **1-klikks Google Drive / OneDrive-lagring:** Elevene lagrer og henter fremgangen i sin egen skymappe med ett klikk, slik at tvangswiping av skole-Chromebooks ikke nullstiller elevarbeidet.
-     - **Kapittel-QR til egen lærebok (`/laerer/#kapittel-qr`):** Læreren limer inn ukas gloser fra *Amigos, Gente, Spansk 8–10, ¿Sabes?, Ganas, Pasiones* eller *NDLA* og får en QR-kode til tavla på 20 sekunder, helt uten serverlagring.
-   - **Valgfritt skoletillegg (undervisningstimer på `/undervisning/`):** Når lærere som allerede bruker appen ønsker ferdige klasseromsopplegg med lyd, elevark og A4-samtalekort, finnes 4 gratis prøvetimer (bl.a. juletimen `Jul i Spania og Chile`) og en enkel skolelisens med tilstandsløs skolekode og EHF-faktura (`4 995 kr` første år, deretter `4 995 kr` / `7 900 kr` per år, uten mva. så lenge Oversikt AS er under 50 000 kr-grensen). *Viktig redaksjonell linje: Ikke overdriv eller led kald oppsøking med «46 ferdige undervisningstimer»; la den enkle øvingsappen, smart repetisjon, Kapittel-QR og null konto-friksjon gjøre hovedjobben.*
+1. **Spanskeksamen.no (`https://www.spanskeksamen.no/`) — Hovedmotor for selvbetjente inntekter (90 % av fokus):**
+   - **Alltid gratis (SEO og lærerdeling):**
+     - **Åpen spansk verbbøyer ([/verbboyer](https://www.spanskeksamen.no/verbboyer)):** 78 sentrale verb i alle 13 tider med norsk oversettelse, nivåfilter og søk på bøyde former (`fui`, `hice`, `tengo`).
+     - **Åpne VGS-fagkodesider:** [FSP6219](https://www.spanskeksamen.no/fsp6219) (Spansk I), [FSP6222](https://www.spanskeksamen.no/fsp6222) (Spansk II) og [PSP5830](https://www.spanskeksamen.no/psp5830) (Spansk III).
+     - **Oppgavesett 1 gratis på hvert spor** (10. trinn muntlig, VGS I, VGS II og VGS III).
+   - **Åpen vintertest (desember og januar) før betalt Eksamenspass (senest 1. mars 2027):**
+     - I desember og januar er alle oppgavesettene åpne for testing mens `FSP6219` og `FSP6222` utvides fra 3 til 5–6 komplette sett.
+     - **Viktig redaksjonell regel:** Ikke skriv «Alt er 100 % gratis» om hele `spanskeksamen.no`. Kommuniser ærlig at verbbøyeren og åpne prøveoppgaver er gratis, og at hele eksamensverkstedet står åpent for gratis testing i vinter mens vi bygger flere VGS-sett før vårens eksamenssesong.
+   - **Prismodell fra senest 1. mars 2027 (engangsbetaling via Stripe Checkout, ingen brukerkontoer):**
+     - **10. trinn muntlig Eksamenspass:** `249 kr` (alle 6 oppgavesett, 26+ sensorspørsmål, stikkordbygger, samtalestrategier og Svarløft).
+     - **VGS Spansk I, II og III samlet Eksamenspass:** `449 kr` (alle sett 2+ på alle tre VGS-nivåer).
+     - **Skolelisens `spanskeksamen.no`:** `4 995 kr/år` (EHF og skolekode; passivt valg på siden, pitches kun varmt mot private VGS-er og privatistaktører, ikke offentlige fylkeskommuner).
+   - **Diskré lærerbro (Alternativ B1):** «For spansklæreren»-seksjonen på forsiden og `/about` har én smakfull lenke videre til `https://www.spansk123.no/laerer/` for lærere som også underviser på 8.–10. trinn.
 
-2. **Spanskeksamen.no (`https://www.spanskeksamen.no/`) — Nasjonal søke- og tillitsmotor (10. trinn muntlig, VGS I–III og privatister):**
-   - **100 % gratis, reklamefri og uten innlogging:** Bygger nasjonal rekkevidde og goodwill blant både ungdomsskolelærere, VGS-lærere og elever gjennom høyt etterspurte oppslags- og øvingsverktøy:
-     - **10. trinn muntlig (`/?spor=10-trinn`):** 6 muntlige oppgaver, stikkordbygger, 26 innspilte sensorspørsmål, samtalestrategier (LK20) og 3-nivås Svarløft.
-     - **Åpne VGS-fagkodesider:** [FSP6219](https://www.spanskeksamen.no/fsp6219) (Spansk I), [FSP6222](https://www.spanskeksamen.no/fsp6222) (Spansk II) og [PSP5830](https://www.spanskeksamen.no/psp5830) (Spansk III) med leseforståelse, sammenhengende luketekster, skriveverksted og Svarløft.
-     - **Åpen spansk verbbøyer ([/verbboyer](https://www.spanskeksamen.no/verbboyer)):** 78 sentrale verb i alle 13 tider med norsk oversettelse, nivåfilter (ungdomsskole / VGS I–II / alle 13 tider) og søk på bøyde former (`fui`, `hice`, `tengo`).
-   - **Diskré lærerbro (Alternativ B1):** «For spansklæreren»-seksjonen på forsiden og `/about` har én smakfull lenke videre til `https://www.spansk123.no/laerer/` for lærere som også underviser på 8.–10. trinn. Ingen betalingsmur på `spanskeksamen.no` før søketrafikk og etterspørsel eventuelt beviser behovet til våren.
+2. **Spansk på 1-2-3 (`https://www.spansk123.no/`) — Ungdomsskoleprodukt på autopilot (~0 timer/uke frem til april 2027):**
+   - **Ingen ny betalingsmur på elevappen og stopp i kalde e-poster til offentlige ungdomsskoler:** Øvingsappen (smart repetisjon SM-2 med 591 A0–A1-gloser, 3 kjernetider i verb, kjernegrammatikk, lyttehistorier, Preposisjonsjakt og 1-klikks Google Drive / OneDrive-lagring) og Kapittel-QR på `/laerer/` holdes åpne og på autopilot.
+   - **Passiv skolelisens på `/undervisning/`:** 4 gratis prøvetimer + 42 låste 45-minutters timer (`4 995 kr` første år, deretter `4 995 kr` inntil 50 spanskelever / `7 900 kr` for større skoler, uten mva. under 50 000 kr-grensen, EHF-faktura). Hvis en ungdomsskole kjøper skolelisens til våren, kan 10. trinn muntlig på `spanskeksamen.no` inkluderes i samme pakke.
+   - **Ny vurdering først i april/mai 2027:** Kun hvis organisk bruk viser tydelig læreretterspørsel i vinter, vurderes en lavterskel lærerpakke (`1 990 kr/år`) eller samlet ungdomsskolepakke (`4 995 kr/år`) i skolens budsjettvindu.
 
 **Hovedregel for personvernformulering:** Vær alltid ærlig og presis: *null elevkontoer og null lagring av elevdata på våre servere*, samtidig som skoleeier fortsatt gjør sin ordinære lokale vurdering av digitale verktøy etter Udirs råd. Teknisk oversikt og URL-liste for IKT/PVO ligger på `https://www.spansk123.no/privacy` og `https://www.spanskeksamen.no/privacy`.
 
@@ -28,20 +33,20 @@ Oversikt AS har nå to skarpe, reklamefrie produkter med hver sin tydelige rolle
 
 ## Spor C2: Goodwill-deling for Spanskeksamen.no (Facebook / Spansklærere i Norge)
 
-*Mål: Gi bort genuint nyttige, reklamefrie verktøy uten noen salgspitch. Bygger kjennskap, bokmerker og tillit i hele Spansk-Norge.*
+*Mål: Gi bort genuint nyttige, reklamefrie verktøy uten salgspitch og uten å love at fremtidige utvidede eksamenspakker forblir gratis. Bygger kjennskap, bokmerker og Google-indeksering nå i desember.*
 
-> **Gratis, reklamefri spansk verbbøyer (78 verb i 13 tider) og åpent eksamensverksted for 10. trinn og VGS I–III**
+> **Gratis, reklamefri spansk verbbøyer (78 verb i 13 tider) og åpen vintertest av eksamensverksted for 10. trinn og VGS I–III**
 >
-> Hei kolleger! Jeg er spansklærer og har lagt ut noen helt åpne, reklamefrie verktøy som elevene kan bruke rett i nettleseren uten konto eller innlogging:
+> Hei kolleger! Jeg er spansklærer og har laget noen reklamefrie verktøy som elevene kan bruke rett i nettleseren uten konto eller innlogging:
 >
-> - **Spansk verbbøyer på norsk:** [spanskeksamen.no/verbboyer](https://www.spanskeksamen.no/verbboyer) — 78 sentrale verb i alle 13 tider, med filter for ungdomsskolen (3 kjernetider), VGS I–II eller alle 13 tider. Elevene kan også søke direkte på bøyde former som *fui*, *hice* eller *tengo*.
+> - **Gratis spansk verbbøyer på norsk:** [spanskeksamen.no/verbboyer](https://www.spanskeksamen.no/verbboyer) — 78 sentrale verb i alle 13 tider, med filter for ungdomsskolen (3 kjernetider), VGS I–II eller alle 13 tider. Elevene kan også søke direkte på bøyde former som *fui*, *hice* eller *tengo*.
 > - **Eksamensverksted for 10. trinn muntlig** (stikkordbygger, 26 innspilte sensorspørsmål, samtalestrategier og Svarløft): [spanskeksamen.no](https://www.spanskeksamen.no/)
 > - **Egne sider for VGS-eksamen og privatister** med lesetekster, sammenhengende luketekster, skriveverksted med ordteller og Svarløft uten tallkarakterer:
 >   - Spansk I: [spanskeksamen.no/fsp6219](https://www.spanskeksamen.no/fsp6219)
 >   - Spansk II: [spanskeksamen.no/fsp6222](https://www.spanskeksamen.no/fsp6222)
 >   - Spansk III: [spanskeksamen.no/psp5830](https://www.spanskeksamen.no/psp5830)
 >
-> Alt er 100 % gratis, helt uten elevkontoer, uten reklame og uten at elevtekster sendes til noen server. Si gjerne ifra hvis du savner noen verb eller oppgavetyper, så legger jeg det inn!
+> Verbbøyeren og åpne prøveoppgaver er gratis uten reklame og uten elevkontoer, og nå i vinter står hele eksamensverkstedet åpent for testing mens jeg utvider oppgavebanken på VGS I og II før vårens eksamenssesong. Ingen elevtekster sendes til noen server. Si gjerne ifra hvis du savner noen verb eller oppgavetyper, så legger jeg det inn!
 
 ---
 
@@ -83,20 +88,20 @@ ole@spansk123.no
 
 ---
 
-## E-postmal 2: Direkte til spansklærer på VGS (Spanskeksamen.no)
+## E-postmal 2: Direkte til spansklærer på privat VGS eller privatistaktør (Spanskeksamen.no)
 
-**Emne:** Gratis spansk verbbøyer og eksamensverksted for FSP6219, FSP6222 og PSP5830
+**Emne:** Gratis spansk verbbøyer og åpen vintertest av eksamensverksted for FSP6219, FSP6222 og PSP5830
 
 Hei [fornavn],
 
-Jeg er spansklærer og har lagt ut et åpent, reklamefritt eksamensverksted for VGS uten innlogging eller lagring av elevdata:
+Jeg er spansklærer og har laget et reklamefritt eksamensverksted for VGS uten innlogging eller lagring av elevdata på server:
 
 - Spansk I: [https://www.spanskeksamen.no/fsp6219](https://www.spanskeksamen.no/fsp6219)
 - Spansk II: [https://www.spanskeksamen.no/fsp6222](https://www.spanskeksamen.no/fsp6222)
 - Spansk III: [https://www.spanskeksamen.no/psp5830](https://www.spanskeksamen.no/psp5830)
-- Spansk verbbøyer (78 verb i 13 tider): [https://www.spanskeksamen.no/verbboyer](https://www.spanskeksamen.no/verbboyer)
+- Gratis spansk verbbøyer (78 verb i 13 tider): [https://www.spanskeksamen.no/verbboyer](https://www.spanskeksamen.no/verbboyer)
 
-Her øver elevene på leseforståelse, sammenhengende luketekster, skriveverksted med ordteller og 3-nivås Svarløft.
+Her øver elevene på leseforståelse, sammenhengende luketekster, skriveverksted med ordteller og 3-nivås Svarløft. Verbbøyeren og åpne prøveoppgaver er gratis, og akkurat nå i vinter står hele eksamensverkstedet åpent for testing mens jeg utvider oppgavebanken på VGS I og II før vårens eksamenssesong (og skolelisens til 4 995 kr/år er tilgjengelig for skoler som vil gi alle elever full tilgang).
 
 Kunne du tatt én rask titt og sagt om nivået treffer elevene deres — eller om det er oppgavetyper eller verb du savner?
 
@@ -128,14 +133,18 @@ ole@spansk123.no
 
 ---
 
-## Enkel rytme i desember og januar
+## Enkel rytme fra desember 2026 til juni 2027 (tilpasset noen timer i uka)
 
-1. **Uke 1 (nå i desember):**
-   - Publiser **Spor C2-innlegget** (`spanskeksamen.no/verbboyer` + `FSP6219`/`FSP6222`/`PSP5830`) i *Spansklærere i Norge* (ren verdi, null salgspitch).
-   - Send **E-postmal 1** til 10–15 ungdomsskolelærere med god førjulstiming (øvingsapp + Kapittel-QR + åpen juletime).
-2. **Uke 2–3 (oppstart januar):**
-   - Publiser **ungdomsskole-innlegget** for `spansk123.no` når lærerne planlegger vårsemesteret.
-   - Følg opp alle svar personlig; bruk **E-postmal 3** først når en lærer selv viser interesse for de låste undervisningstimene.
-3. **Evaluering etter januar (før nye funksjoner bygges):**
-   - Sjekk Google Search Console for begge domener: hvilke søkeord og sider trekker faktisk trafikk på `spanskeksamen.no` og `spansk123.no`?
-   - Sjekk svarrate fra lærerne: hva bruker de mest (smart repetisjon, Kapittel-QR, verbbøyer, eksamenssett eller undervisningstimer)? La dette styre eventuelle nye betalte produkter til våren.
+1. **Desember 2026 (1–2 timer totalt — måling og ærlig spredning):**
+   - Aktiver **Vercel Web Analytics** på `spanskeksamen-www` og verifiser både `spanskeksamen.no` og `spansk123.no` i Google Search Console.
+   - Publiser det oppdaterte **Spor C2-innlegget** i *Spansklærere i Norge* (uten å love at alle sett forblir gratis).
+   - **Stopp kalde e-poster til offentlige ungdomsskoler** (behold e-postmal 1 og 3 kun til varme svar og innkommende forespørsler).
+2. **Januar 2027 (2–3 timer/uke — innholdsløft på VGS I og II):**
+   - Følg opp den aktive VGS-testeren og utvid `FSP6219` (Spansk I) og `FSP6222` (Spansk II) fra 3 til 5–6 solide eksamenssett.
+   - Ved eventuelle utsendelser i januar: kontakt kun 10–15 **private VGS-er og privatistaktører** om `spanskeksamen.no`, ikke offentlige fylkeskommuner.
+3. **Februar 2027 (6–10 timer totalt — Stripe Checkout og Eksamenspass før rushet):**
+   - Fullfør kort skriftlig personvern-, mindreårig- og angrerettsvurdering samt oppdatering av `/privacy` (jf. `AGENTS.md`).
+   - Bygg lett serverless-port for sett 2+ i `eksamen-site/api/` med Stripe Checkout (umiddelbar opplåsing via signert `HttpOnly`-cookie og aktiveringstak på gjenopprettingslenke) og gå live **senest 1. mars 2027**.
+4. **April–juni 2027 (høste sesongen og ta fast beslutning 20. juni 2027):**
+   - Vurder `spansk123.no` på nytt først i april/mai kun dersom organisk bruk viser tydelig etterspørsel fra ungdomsskolelærere.
+   - Evaluer omsetningen på `spanskeksamen.no` **20. juni 2027**: under `15 000 kr` = la kassa stå passivt uten nye storfunksjoner; `15 000–50 000 kr` = bevist betalingsvilje, skaler SEO og innhold; over `50 000 kr` = mva-registrering for Oversikt AS og full satsing.
