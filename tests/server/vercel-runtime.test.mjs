@@ -10,7 +10,7 @@ test('Vercel config uses zero-Express static output + Node functions with native
   const config = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url), 'utf8'));
   assert.equal(config.framework, undefined, 'Express framework must be removed');
   assert.equal(config.outputDirectory, 'public');
-  assert.equal(config.cleanUrls, true);
+  assert.equal(config.cleanUrls, false, 'cleanUrls must stay off so /laerer/index.html and /undervisning/<id>/index.html relative assets never break');
   assert.deepEqual(config.regions, ['arn1']);
   assert.equal(config.functions?.['api/undervisning.js']?.includeFiles, 'undervisning/**');
 

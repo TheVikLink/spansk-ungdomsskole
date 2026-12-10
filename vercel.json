@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build:vercel",
   "outputDirectory": "public",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "regions": ["arn1"],
   "functions": {
     "api/undervisning.js": {
@@ -40,11 +40,15 @@
     { "source": "/personvern.html", "destination": "/privacy", "permanent": true },
     { "source": "/besoksstatistikk", "destination": "/besoksstatistikk.html", "permanent": true },
     { "source": "/besoksstatistikk/", "destination": "/besoksstatistikk.html", "permanent": true },
+    { "source": "/laerer", "destination": "/laerer/", "permanent": true },
     { "source": "/undervisning", "destination": "/undervisning/", "permanent": true },
     { "source": "/docs/kultur/:packId/index.html", "destination": "/undervisning/:packId/elev.html", "permanent": false },
     { "source": "/docs/kultur/:packId/laerer.html", "destination": "/undervisning/:packId/index.html", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/api/license/:action", "destination": "/api/license?action=:action" },
     { "source": "/undervisning/:lessonId", "destination": "/api/undervisning?lessonId=:lessonId" },
     { "source": "/undervisning/:lessonId/", "destination": "/api/undervisning?lessonId=:lessonId" },
