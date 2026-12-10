@@ -1,17 +1,52 @@
 // Generated build identifier; run npm run build:app after changing app assets.
-const APP_BUILD = '6063f77d3594b73c';
+const APP_BUILD = '33038feeb43d02d9';
 const CACHE_NAME = `spansk123-shell-${APP_BUILD}`;
 const AUDIO_CACHE = 'spansk123-audio-v1';
 const APP_SHELL = ['./index.html', './dist/tailwind.css', './manifest.webmanifest'];
 const absolute = relative => new URL(relative, self.registration.scope).href;
 
+function isQuotaExceededError(error) {
+  if (!error) return false;
+  return error.name === 'QuotaExceededError'
+    || error.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+    || error.code === 22
+    || error.code === 1014;
+}
+
+async function pruneOldShellCaches(keepCacheName = CACHE_NAME) {
+  try {
+    for (const key of await caches.keys()) {
+      if (key === keepCacheName || key === AUDIO_CACHE) continue;
+      if (key.startsWith('spansk123-shell-')) {
+        await caches.delete(key);
+      }
+    }
+  } catch {}
+}
+
+async function safeCachePut(cache, key, response) {
+  try {
+    await cache.put(key, response);
+    return { ok: true, quotaExceeded: false };
+  } catch (error) {
+    return { ok: false, quotaExceeded: isQuotaExceededError(error), error };
+  }
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL.map(url => new Request(absolute(url), { cache: 'reload' })));
+    const shellRequests = () => APP_SHELL.map(url => new Request(absolute(url), { cache: 'reload' }));
+    try {
+      await cache.addAll(shellRequests());
+    } catch (error) {
+      if (!isQuotaExceededError(error)) throw error;
+      await pruneOldShellCaches(CACHE_NAME);
+      await cache.addAll(shellRequests());
+    }
     const indexRes = await cache.match(absolute('./index.html'));
     if (indexRes && !indexRes.redirected) {
-      await cache.put(absolute('./'), indexRes.clone());
+      await safeCachePut(cache, absolute('./'), indexRes.clone());
     }
     // The inline app stays in memory. Clients choose when to reload it.
     await self.skipWaiting();
@@ -20,24 +55,29 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    const audioCache = await caches.open(AUDIO_CACHE);
-    for (const request of await audioCache.keys()) {
-      if (request.url.startsWith(absolute('audio/uttale/refold-v1/')) && /_letter\.mp3$/.test(new URL(request.url).pathname)) await audioCache.delete(request);
-    }
-    for (const key of await caches.keys()) {
-      if (key === CACHE_NAME || key === AUDIO_CACHE) continue;
-      if (!key.startsWith('spansk123-shell-') && !/^spansk123-v\d+$/.test(key)) continue;
-      // Keep full audio already cached by older app versions.
-      if (/^spansk123-v\d+$/.test(key)) {
-        const old = await caches.open(key);
-        for (const request of await old.keys()) {
-          if (!request.url.startsWith(absolute('audio/diktat/')) && !request.url.startsWith(absolute('audio/lyttehistorier/'))) continue;
-          const response = await old.match(request);
-          if (response?.status === 200 && response.headers.get('content-type')?.startsWith('audio/')) await audioCache.put(request.url, response);
-        }
+    try {
+      const audioCache = await caches.open(AUDIO_CACHE);
+      for (const request of await audioCache.keys()) {
+        if (request.url.startsWith(absolute('audio/uttale/refold-v1/')) && /_letter\.mp3$/.test(new URL(request.url).pathname)) await audioCache.delete(request);
       }
-      await caches.delete(key);
-    }
+      for (const key of await caches.keys()) {
+        if (key === CACHE_NAME || key === AUDIO_CACHE) continue;
+        if (!key.startsWith('spansk123-shell-') && !/^spansk123-v\d+$/.test(key)) continue;
+        // Keep full audio already cached by older app versions.
+        if (/^spansk123-v\d+$/.test(key)) {
+          const old = await caches.open(key);
+          for (const request of await old.keys()) {
+            if (!request.url.startsWith(absolute('audio/diktat/')) && !request.url.startsWith(absolute('audio/lyttehistorier/'))) continue;
+            const response = await old.match(request);
+            if (response?.status === 200 && response.headers.get('content-type')?.startsWith('audio/')) {
+              const saved = await safeCachePut(audioCache, request.url, response);
+              if (saved.quotaExceeded) break;
+            }
+          }
+        }
+        await caches.delete(key);
+      }
+    } catch {}
     await self.clients.claim();
     for (const client of await self.clients.matchAll()) client.postMessage({ type: 'APP_BUILD', build: APP_BUILD });
   })());
@@ -48,8 +88,11 @@ self.addEventListener('message', event => {
 });
 
 async function audioResponse(request) {
-  const cache = await caches.open(AUDIO_CACHE);
-  const cached = await cache.match(request.url);
+  let cached = null;
+  try {
+    const cache = await caches.open(AUDIO_CACHE);
+    cached = await cache.match(request.url);
+  } catch {}
   if (!cached) {
     try { return await fetch(request); }
     catch { return new Response('Lydfilen er ikke lastet ned.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }
@@ -59,24 +102,33 @@ async function audioResponse(request) {
   const match = /^bytes=(\d*)-(\d*)$/.exec(range);
   // Multi-range requests may legally receive the entire resource.
   if (!match || (!match[1] && !match[2])) return cached;
-  const bytes = await cached.arrayBuffer();
-  const start = match[1] ? Number(match[1]) : Math.max(0, bytes.byteLength - Number(match[2]));
-  const end = match[1] && match[2] ? Math.min(Number(match[2]), bytes.byteLength - 1) : bytes.byteLength - 1;
-  if (start > end || start >= bytes.byteLength) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${bytes.byteLength}` } });
+  const blob = await cached.blob();
+  const size = blob.size;
+  if (size <= 0) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */0' } });
+  }
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= size) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  }
+  const contentType = cached.headers.get('content-type') || 'audio/mpeg';
+  const slice = blob.slice(start, end + 1, contentType);
   const headers = new Headers(cached.headers);
-  headers.set('Content-Range', `bytes ${start}-${end}/${bytes.byteLength}`);
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
   headers.set('Content-Length', String(end - start + 1));
   headers.set('Accept-Ranges', 'bytes');
-  return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+  return new Response(slice, { status: 206, headers });
 }
 
 async function networkFirstShell(request, isHtmlShell) {
-  const cache = await caches.open(CACHE_NAME);
+  let cache = null;
+  try { cache = await caches.open(CACHE_NAME); } catch {}
   try {
     const response = await fetch(request, { cache: 'no-cache' });
     const contentType = (response.headers.get('content-type') || '').toLowerCase();
     const expectedType = isHtmlShell ? 'text/html' : 'text/css';
-    if (response.ok && !response.redirected && contentType.includes(expectedType)) {
+    if (cache && response.ok && !response.redirected && contentType.includes(expectedType)) {
       if (isHtmlShell) {
         const url = new URL(request.url);
         const scopeUrl = new URL(self.registration.scope);
@@ -84,21 +136,28 @@ async function networkFirstShell(request, isHtmlShell) {
           ? url.pathname.slice(scopeUrl.pathname.length)
           : url.pathname;
         if (relPath === '' || relPath === 'index.html') {
-          await cache.put(absolute('./'), response.clone());
-          await cache.put(absolute('./index.html'), response.clone());
+          const putRoot = await safeCachePut(cache, absolute('./'), response.clone());
+          if (putRoot.quotaExceeded) {
+            await pruneOldShellCaches(CACHE_NAME);
+          } else {
+            await safeCachePut(cache, absolute('./index.html'), response.clone());
+          }
         } else {
-          await cache.put(request, response.clone());
+          await safeCachePut(cache, request, response.clone());
         }
       } else {
-        await cache.put(absolute('./dist/tailwind.css'), response.clone());
+        const putCss = await safeCachePut(cache, absolute('./dist/tailwind.css'), response.clone());
+        if (putCss.quotaExceeded) await pruneOldShellCaches(CACHE_NAME);
       }
     }
     return response;
   } catch {
-    const cached = isHtmlShell
-      ? (await cache.match(request, { ignoreSearch: true }) || await cache.match(absolute('./index.html')))
-      : (await cache.match(absolute('./dist/tailwind.css'), { ignoreSearch: true }) || await cache.match(request, { ignoreSearch: true }));
-    if (cached && !(request.mode === 'navigate' && cached.redirected)) return cached;
+    if (cache) {
+      const cached = isHtmlShell
+        ? (await cache.match(request, { ignoreSearch: true }) || await cache.match(absolute('./index.html')))
+        : (await cache.match(absolute('./dist/tailwind.css'), { ignoreSearch: true }) || await cache.match(request, { ignoreSearch: true }));
+      if (cached && !(request.mode === 'navigate' && cached.redirected)) return cached;
+    }
     return new Response('Filen er ikke tilgjengelig uten nett.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }
 }
@@ -124,12 +183,15 @@ self.addEventListener('fetch', event => {
     return;
   }
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request, { ignoreSearch: true });
-    if (cached && !(request.mode === 'navigate' && cached.redirected)) return cached;
+    let cache = null;
+    try { cache = await caches.open(CACHE_NAME); } catch {}
+    if (cache) {
+      const cached = await cache.match(request, { ignoreSearch: true });
+      if (cached && !(request.mode === 'navigate' && cached.redirected)) return cached;
+    }
     try { return await fetch(request); }
     catch {
-      if (request.mode === 'navigate') return await cache.match(absolute('./index.html'));
+      if (cache && request.mode === 'navigate') return await cache.match(absolute('./index.html'));
       return new Response('Filen er ikke tilgjengelig uten nett.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
   })());

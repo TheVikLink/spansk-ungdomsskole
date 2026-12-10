@@ -21,7 +21,7 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23dc2626'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-size='96'%3E🇪🇸%3C/text%3E%3C/svg%3E">
     <link rel="manifest" href="./manifest.webmanifest">
-    <meta name="app-build" content="6063f77d3594b73c">
+    <meta name="app-build" content="33038feeb43d02d9">
     <link href="./dist/tailwind.css" rel="stylesheet">
     <script src="laerer/qr-svg.js"></script>
     <script type="application/ld+json">
@@ -4123,7 +4123,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 throw err;
             }
         } catch (error) {
-            text(`${count} opptak kontrollert denne gangen. ${error.name === 'AbortError' ? 'Nedlastingen ble avbrutt.' : 'Nedlastingen ble ikke fullført. Sjekk nett og ledig lagringsplass.'} Prøv igjen for å fortsette med filene som mangler.`);
+            const isQuota = Boolean(error && (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED' || error.code === 22 || error.code === 1014));
+            const reason = error?.name === 'AbortError'
+                ? 'Nedlastingen ble avbrutt.'
+                : isQuota
+                    ? 'Ikke nok ledig lagringsplass på enheten for resten av lydfilene. Du kan fortsatt øve når du er på nett.'
+                    : 'Nedlastingen ble ikke fullført. Sjekk nett og ledig lagringsplass.';
+            text(`${count} opptak kontrollert denne gangen. ${reason} Prøv igjen for å fortsette med filene som mangler.`);
         } finally { if (controller === request) controller = null; buttons(false); }
     }
     function cancel() { viewToken++; controller?.abort(); }
@@ -4225,7 +4231,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             : `[data-pron-play="${role}"]`;
         const activeBtn = root().querySelector(activeSelector);
         activeBtn?.classList.add('is-loading');
-        audio.src = item.audio[role]; audio.crossOrigin = 'anonymous';
+        if (/^https?:$/.test(location.protocol)) audio.crossOrigin = 'anonymous';
+        else audio.removeAttribute('crossorigin');
+        audio.src = item.audio[role];
         if (session) {
             const control = root().querySelector(`[data-pron-play="${role}"]`);
             control?.closest('.pron-practice, .pron-rule')?.append(document.getElementById('pronunciationAudioStatus'));
@@ -4926,11 +4934,34 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 }
             ]
         }];
+        let storageQuotaToastShown = false;
+        function isQuotaExceededError(error) {
+            if (!error) return false;
+            return error.name === 'QuotaExceededError'
+                || error.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+                || error.code === 22
+                || error.code === 1014;
+        }
+        function safeLocalStorageSetItem(key, value, { silent = false } = {}) {
+            try {
+                localStorage.setItem(key, value);
+                return { ok: true, quotaExceeded: false };
+            } catch (error) {
+                const quotaExceeded = isQuotaExceededError(error);
+                if (!silent && quotaExceeded && !storageQuotaToastShown) {
+                    storageQuotaToastShown = true;
+                    const msg = 'Lagringsplassen i nettleseren er full. Lagre fremgangen din i Google Drive, OneDrive eller som fil før du rydder plass.';
+                    if (typeof showToast === 'function') showToast(msg, 'error');
+                    if (typeof refreshCloudBackupUi === 'function') refreshCloudBackupUi(msg, 'error');
+                }
+                return { ok: false, quotaExceeded, error };
+            }
+        }
         let dictationState = null;
         let listeningState = null;
         function dictationDate(date = new Date()) { const d = new Date(date); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
         function loadDictationData() { try { const data=JSON.parse(localStorage.getItem(DICTATION_KEY)||'{"version":1,"completed":[]}'); return data?.version===1&&Array.isArray(data.completed)?data:{version:1,completed:[]}; } catch { return {version:1,completed:[]}; } }
-        function saveDictationCompletion(storyId) { const data=loadDictationData(); const story=DICTATION_STORIES.find(s=>s.id===storyId); if(!story)return false; if(!data.completed.some(x=>x.storyId===storyId && x.completedOn===dictationDate())) data.completed.push({storyId,completedOn:dictationDate()}); localStorage.setItem(DICTATION_KEY,JSON.stringify(data)); return true; }
+        function saveDictationCompletion(storyId) { const data=loadDictationData(); const story=DICTATION_STORIES.find(s=>s.id===storyId); if(!story)return false; if(!data.completed.some(x=>x.storyId===storyId && x.completedOn===dictationDate())) data.completed.push({storyId,completedOn:dictationDate()}); const raw=JSON.stringify(data); if (typeof safeLocalStorageSetItem==='function') return safeLocalStorageSetItem(DICTATION_KEY,raw).ok; localStorage.setItem(DICTATION_KEY,raw); return true; }
         function normalizeDictationAnswer(value) { return String(value||'').normalize('NFC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('es').replace(/^[¿¡,.!?:;«»"']+|[,.!?:;«»"']+$/gu,''); }
         function compareDictationAnswer(answer, expected) {
             const a = normalizeDictationAnswer(answer), e = normalizeDictationAnswer(expected);
@@ -5078,8 +5109,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     await updateListeningDownloadStatus();
                     if (!state.audioReady) retryListeningStoryAudio();
                 }
-            } catch {
-                if (listeningState === state && status.isConnected) status.textContent = 'Nedlastingen ble ikke ferdig. Koble til nett og prøv igjen. Historien er ikke klar til bruk uten nett.';
+            } catch (error) {
+                if (listeningState === state && status.isConnected) {
+                    status.textContent = isQuotaExceededError(error)
+                        ? 'Det er ikke nok ledig lagringsplass på enheten til å lagre lyden uten nett. Du kan fortsatt lytte når du er på nett.'
+                        : 'Nedlastingen ble ikke ferdig. Koble til nett og prøv igjen. Historien er ikke klar til bruk uten nett.';
+                }
             } finally {
                 if (button.isConnected) button.disabled = false;
             }
@@ -5371,8 +5406,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                     await updateDictationDownloadStatus();
                     retryDictationAudio();
                 }
-            } catch {
-                if (dictationState?.story === story) status.textContent = 'Nedlastingen ble ikke ferdig. Koble til nett og prøv igjen. Historien er ikke klar til bruk uten nett.';
+            } catch (error) {
+                if (dictationState?.story === story) {
+                    status.textContent = isQuotaExceededError(error)
+                        ? 'Det er ikke nok ledig lagringsplass på enheten til å lagre lyden uten nett. Du kan fortsatt lytte når du er på nett.'
+                        : 'Nedlastingen ble ikke ferdig. Koble til nett og prøv igjen. Historien er ikke klar til bruk uten nett.';
+                }
             } finally { if (button.isConnected) button.disabled = false; }
         }
 
@@ -33239,6 +33278,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 setStatus('');
             };
             audio.onerror = onFailure;
+            if (/^https?:$/.test(location.protocol)) audio.crossOrigin = 'anonymous';
+            else audio.removeAttribute('crossorigin');
             audio.src = audioPath;
             setStatus('Laster lyd …');
             try {
@@ -33972,7 +34013,11 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         function saveLearningProgress(progress) {
             if (learningProgressWriteBlocked) return false;
             const normalized = normalizeLearningProgress(progress);
-            localStorage.setItem(LEARNING_PROGRESS_KEY, JSON.stringify(normalized));
+            const raw = JSON.stringify(normalized);
+            if (typeof safeLocalStorageSetItem === 'function') {
+                return safeLocalStorageSetItem(LEARNING_PROGRESS_KEY, raw).ok;
+            }
+            localStorage.setItem(LEARNING_PROGRESS_KEY, raw);
             return true;
         }
 
@@ -35837,7 +35882,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         }
 
         function savePracticeHistory() {
-            localStorage.setItem('spansk123_practiceHistory', JSON.stringify(practiceHistory));
+            const raw = JSON.stringify(practiceHistory);
+            if (typeof safeLocalStorageSetItem === 'function') {
+                return safeLocalStorageSetItem('spansk123_practiceHistory', raw).ok;
+            }
+            localStorage.setItem('spansk123_practiceHistory', raw);
+            return true;
         }
 
         function loadActiveAssignment() {
@@ -35850,7 +35900,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 return;
             }
 
-            localStorage.setItem(ACTIVE_ASSIGNMENT_KEY, JSON.stringify(activeAssignment));
+            const raw = JSON.stringify(activeAssignment);
+            if (typeof safeLocalStorageSetItem === 'function') {
+                safeLocalStorageSetItem(ACTIVE_ASSIGNMENT_KEY, raw);
+            } else {
+                localStorage.setItem(ACTIVE_ASSIGNMENT_KEY, raw);
+            }
         }
 
         function normalizeAssignmentPackage(data) {
@@ -36937,6 +36992,13 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             try {
                 return importProgressData(JSON.parse(text));
             } catch (error) {
+                if (isQuotaExceededError(error)) {
+                    return {
+                        imported: false,
+                        format: 'quota_exceeded',
+                        message: 'Lagringsplassen i nettleseren er full. Rydd plass eller tøm nettleserdata for andre sider før du importerer.'
+                    };
+                }
                 return {
                     imported: false,
                     format: 'parse_error',
@@ -36951,6 +37013,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         const CLOUD_BACKUP_STORE = 'handles';
         const CLOUD_BACKUP_KEY = 'primary';
         const CLOUD_BACKUP_META_KEY = 'spansk123_cloudBackupMeta_v1';
+        const CLOUD_BACKUP_PICKER_ID = 'spansk123-backup';
         const CLOUD_BACKUP_DEFAULT_FILENAME = 'spansk123-fremgang.json';
         let activeCloudBackupHandle = null;
 
@@ -36960,6 +37023,65 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function supportsCloudFileOpen() {
             return typeof window !== 'undefined' && typeof window.showOpenFilePicker === 'function';
+        }
+
+        function getCloudBackupEnvironment(nav = typeof navigator !== 'undefined' ? navigator : null, win = typeof window !== 'undefined' ? window : null) {
+            const ua = String(nav?.userAgent || '');
+            const platform = String(nav?.platform || '');
+            const maxTouchPoints = Number(nav?.maxTouchPoints || 0);
+            const isIPad = /iPad/i.test(ua) || (platform === 'MacIntel' && maxTouchPoints > 1) || (/Macintosh/i.test(ua) && maxTouchPoints > 1);
+            const isIPhoneOrIPod = /iPhone|iPod/i.test(ua);
+            const isIosOrIpadOs = isIPad || isIPhoneOrIPod;
+            const isMacSafari = !isIosOrIpadOs && /Safari\//i.test(ua) && !/(Chrome|Chromium|Edg|OPR|Firefox|FxiOS|CriOS)/i.test(ua);
+            const isChromeOs = /\bCrOS\b/i.test(ua);
+            const isStandalone = Boolean(
+                (typeof win?.matchMedia === 'function' && win.matchMedia('(display-mode: standalone)').matches)
+                || nav?.standalone === true
+            );
+            const hasTouchPointer = Boolean(
+                isIosOrIpadOs
+                || (typeof win?.matchMedia === 'function' && (
+                    win.matchMedia('(pointer: coarse)').matches
+                    || win.matchMedia('(any-pointer: coarse)').matches
+                ))
+            );
+            const fsSave = Boolean(win && typeof win.showSaveFilePicker === 'function');
+            const fsOpen = Boolean(win && typeof win.showOpenFilePicker === 'function');
+            const canWebShareFile = Boolean(
+                !fsSave
+                && hasTouchPointer
+                && nav
+                && typeof nav.share === 'function'
+                && typeof File === 'function'
+                && (typeof nav.canShare !== 'function' || (() => {
+                    try {
+                        return nav.canShare({ files: [new File(['{}'], CLOUD_BACKUP_DEFAULT_FILENAME, { type: 'application/json' })] });
+                    } catch {
+                        return false;
+                    }
+                })())
+            );
+            const itpRisk = (isIosOrIpadOs || isMacSafari) && !isStandalone;
+            return {
+                isIPad,
+                isIosOrIpadOs,
+                isMacSafari,
+                isChromeOs,
+                isStandalone,
+                hasTouchPointer,
+                fsSave,
+                fsOpen,
+                canWebShareFile,
+                itpRisk
+            };
+        }
+
+        function getCloudBackupItpNotice(env = getCloudBackupEnvironment()) {
+            if (!env?.itpRisk) return '';
+            if (env.isIosOrIpadOs) {
+                return 'Merk på iPad og iPhone: Safari kan slette lokal fremgang automatisk etter 7 dager uten besøk. Lagre en kopi i Filer, OneDrive eller Google Drive før helg og ferier, eller legg siden til på Hjem-skjerm.';
+            }
+            return 'Merk i Safari: Nettleseren kan slette lokal fremgang automatisk etter 7 dager uten besøk. Lagre gjerne fremgangsfilen jevnlig i Google Drive, OneDrive eller på maskinen.';
         }
 
         function readCloudBackupMeta() {
@@ -37122,31 +37244,59 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function buildCloudBackupUiState() {
             const meta = readCloudBackupMeta();
-            const fsSupported = supportsCloudFileSave();
+            const env = getCloudBackupEnvironment();
+            const fsSupported = env.fsSave;
+            const webShareSupported = env.canWebShareFile;
+            const itpNotice = getCloudBackupItpNotice(env);
             const fileName = meta?.fileName || null;
             const timeLabel = meta?.savedAt ? formatCloudBackupTimestamp(meta.savedAt) : '';
             const lastExport = localStorage.getItem(LAST_EXPORT_KEY);
-            return { meta, fsSupported, fileName, timeLabel, lastExport };
+            return { meta, env, fsSupported, webShareSupported, itpNotice, fileName, timeLabel, lastExport };
+        }
+
+        function getCloudBackupSaveLabel({ fsSupported, webShareSupported, fileName }) {
+            if (fsSupported) {
+                return fileName
+                    ? `Lagre i ${fileName} (1 klikk)`
+                    : 'Lagre i Google Drive eller OneDrive (1 klikk)';
+            }
+            if (webShareSupported) {
+                return fileName
+                    ? 'Del ny kopi til Filer / Drive'
+                    : 'Del til Filer, OneDrive eller Google Drive';
+            }
+            return 'Lagre fremgangsfil';
+        }
+
+        function getCloudBackupHelperText({ fsSupported, webShareSupported, fileName, timeLabel }) {
+            if (fsSupported && fileName) {
+                return `Koblet til filen din${timeLabel ? ` (sist lagret ${timeLabel})` : ''}. Ett klikk oppdaterer samme fil.`;
+            }
+            if (fsSupported) {
+                return 'Velg Google Drive eller OneDrive første gang, så oppdaterer ett klikk samme fil etter neste økt hvis Chromebooken nullstilles.';
+            }
+            if (webShareSupported) {
+                return timeLabel
+                    ? `Sist delt ${timeLabel}. Trykk for å lagre en oppdatert kopi via Filer, OneDrive eller Google Drive.`
+                    : 'Trykk for å åpne delingsmenyen på iPad eller mobil og velg «Arkiver i Filer», OneDrive eller Google Drive.';
+            }
+            return 'Lagre en kopi i Filer, Google Drive eller OneDrive slik at fremgangen tåler nullstilling av enheten.';
         }
 
         function renderCloudBackupSessionPrompt() {
-            const { fsSupported, fileName, timeLabel } = buildCloudBackupUiState();
-            const buttonLabel = fileName
-                ? `Lagre i ${fileName} (1 klikk)`
-                : fsSupported
-                    ? 'Lagre i Google Drive eller OneDrive (1 klikk)'
-                    : 'Lagre fremgangsfil';
-            const helperText = fileName
-                ? `Koblet til filen din${timeLabel ? ` (sist lagret ${timeLabel})` : ''}. Ett klikk oppdaterer samme fil.`
-                : fsSupported
-                    ? 'Velg Google Drive eller OneDrive første gang, så oppdaterer ett klikk samme fil etter neste økt hvis Chromebooken nullstilles.'
-                    : 'Lagre en kopi i Filer, Google Drive eller OneDrive slik at fremgangen tåler nullstilling av enheten.';
+            const uiState = buildCloudBackupUiState();
+            const buttonLabel = getCloudBackupSaveLabel(uiState);
+            const helperText = getCloudBackupHelperText(uiState);
+            const itpHtml = uiState.itpNotice
+                ? `<p class="cloud-backup-itp-notice" data-cloud-backup-itp-warning>${escapeHtml(uiState.itpNotice)}</p>`
+                : '';
             return `
                 <section class="cloud-backup-prompt" data-cloud-backup-prompt aria-label="Lagre fremgang i Google Drive eller OneDrive">
                     <div class="cloud-backup-prompt-copy">
                         <strong class="cloud-backup-prompt-title">Ta vare på fremgangen din</strong>
                         <p class="cloud-backup-prompt-text" data-cloud-backup-hint>${escapeHtml(helperText)}</p>
                     </div>
+                    ${itpHtml}
                     <div class="cloud-backup-prompt-actions">
                         <button type="button" class="btn btn-secondary btn-sm" data-cloud-backup-save onclick="saveProgressToCloudDrive()">
                             <span aria-hidden="true">☁️</span> <span data-cloud-backup-save-label>${escapeHtml(buttonLabel)}</span>
@@ -37158,25 +37308,31 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         }
 
         function renderCloudBackupCard() {
-            const { fsSupported, fileName, timeLabel } = buildCloudBackupUiState();
+            const uiState = buildCloudBackupUiState();
+            const { fsSupported, webShareSupported, itpNotice, fileName, timeLabel } = uiState;
             const backupStatus = getBackupStatus();
             const statusText = fileName
-                ? `Koblet til ${fileName}${timeLabel ? ` (sist lagret ${timeLabel})` : ''}.`
+                ? (fsSupported
+                    ? `Koblet til ${fileName}${timeLabel ? ` (sist lagret ${timeLabel})` : ''}.`
+                    : `Sist lagret kopi: ${fileName}${timeLabel ? ` (${timeLabel})` : ''}.`)
                 : backupStatus.text;
-            const saveLabel = fileName
-                ? `Lagre i ${fileName} (1 klikk)`
-                : fsSupported
-                    ? 'Lagre i Google Drive eller OneDrive (1 klikk)'
-                    : 'Lagre fremgangsfil';
+            const saveLabel = getCloudBackupSaveLabel(uiState);
             const rechooseBtn = fsSupported && fileName
                 ? `<button type="button" class="btn btn-outline btn-sm" data-cloud-backup-rechoose onclick="saveProgressToCloudDrive({ forcePicker: true })">Velg annen fil</button>`
                 : '';
+            const itpHtml = itpNotice
+                ? `<p class="cloud-backup-itp-notice" data-cloud-backup-itp-warning>${escapeHtml(itpNotice)}</p>`
+                : '';
+            const cardDesc = webShareSupported
+                ? 'Fremgangen din lagres lokalt på denne enheten og sendes aldri til våre servere. Del én fremgangsfil til Filer, OneDrive eller Google Drive, så kan du hente den inn igjen når som helst.'
+                : 'Fremgangen din lagres lokalt på denne enheten og sendes aldri til våre servere. Lagre én fil i din egen Google Drive eller OneDrive, så kommer du rett tilbake på 5 sekunder hvis Chromebooken nullstilles.';
             return `
                 <section class="cloud-backup-card" data-cloud-backup-card aria-labelledby="cloudBackupCardTitle">
                     <div class="cloud-backup-card-header">
                         <h3 id="cloudBackupCardTitle">Lagring i Google Drive eller OneDrive</h3>
-                        <p class="cloud-backup-card-desc">Fremgangen din lagres lokalt på denne enheten og sendes aldri til våre servere. Lagre én fil i din egen Google Drive eller OneDrive, så kommer du rett tilbake på 5 sekunder hvis Chromebooken nullstilles.</p>
+                        <p class="cloud-backup-card-desc">${escapeHtml(cardDesc)}</p>
                     </div>
+                    ${itpHtml}
                     <p class="cloud-backup-status ${fileName || backupStatus.tone === 'success' ? 'is-success' : 'is-warning'}" role="status" aria-live="polite" data-cloud-backup-status>${escapeHtml(statusText)}</p>
                     <div class="button-group cloud-backup-card-actions">
                         <button type="button" class="btn btn-primary btn-sm" data-cloud-backup-save onclick="saveProgressToCloudDrive()">
@@ -37192,21 +37348,15 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         }
 
         function refreshCloudBackupUi(statusMessage = '', tone = 'neutral') {
-            const { fsSupported, fileName, timeLabel } = buildCloudBackupUiState();
-            const saveLabel = fileName
-                ? `Lagre i ${fileName} (1 klikk)`
-                : fsSupported
-                    ? 'Lagre i Google Drive eller OneDrive (1 klikk)'
-                    : 'Lagre fremgangsfil';
+            const uiState = buildCloudBackupUiState();
+            const { fsSupported, fileName } = uiState;
+            const saveLabel = getCloudBackupSaveLabel(uiState);
+            const helperText = getCloudBackupHelperText(uiState);
             document.querySelectorAll('[data-cloud-backup-save-label]').forEach(el => {
                 el.textContent = saveLabel;
             });
             document.querySelectorAll('[data-cloud-backup-hint]').forEach(el => {
-                el.textContent = fileName
-                    ? `Koblet til filen din${timeLabel ? ` (sist lagret ${timeLabel})` : ''}. Ett klikk oppdaterer samme fil.`
-                    : fsSupported
-                        ? 'Velg Google Drive eller OneDrive første gang, så oppdaterer ett klikk samme fil etter neste økt hvis Chromebooken nullstilles.'
-                        : 'Lagre en kopi i Filer, Google Drive eller OneDrive slik at fremgangen tåler nullstilling av enheten.';
+                el.textContent = helperText;
             });
             document.querySelectorAll('[data-cloud-backup-card]').forEach(card => {
                 const actions = card.querySelector('.cloud-backup-card-actions');
@@ -37306,6 +37456,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 if (!reusedHandle) {
                     try {
                         handle = await window.showSaveFilePicker({
+                            id: CLOUD_BACKUP_PICKER_ID,
                             suggestedName: readCloudBackupMeta()?.fileName || CLOUD_BACKUP_DEFAULT_FILENAME,
                             types: [{
                                 description: 'Spansk på 1-2-3 fremgang (JSON)',
@@ -37339,9 +37490,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
                 return { saved: true, method: reusedHandle ? 'fs-handle' : 'fs-picker', fileName: savedFileName };
             }
 
+            const env = getCloudBackupEnvironment();
             const filename = buildProgressExportFilename(studentName);
-            const isCoarsePointer = typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
-            if (isCoarsePointer && typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function') {
+            if (env.canWebShareFile) {
                 try {
                     const shareFile = new File([jsonText], filename, { type: 'application/json' });
                     if (!navigator.canShare || navigator.canShare({ files: [shareFile] })) {
@@ -37367,7 +37518,9 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             downloadProgressJsonBlob(jsonText, filename);
             writeCloudBackupMeta({ fileName: filename, savedAt: nowIso });
             markProgressExported();
-            const downloadMsg = `Fremgangsfil lastet ned (${formatCloudBackupTimestamp(nowIso)}). Lagre den i Google Drive eller OneDrive.`;
+            const downloadMsg = env.isIosOrIpadOs
+                ? `Fremgangsfil lastet ned (${formatCloudBackupTimestamp(nowIso)}). Åpne den i Filer-appen eller flytt den til Google Drive eller OneDrive.`
+                : `Fremgangsfil lastet ned (${formatCloudBackupTimestamp(nowIso)}). Lagre den i Google Drive eller OneDrive.`;
             refreshCloudBackupUi(downloadMsg, 'success');
             showToast('Fremgang lastet ned!', 'success');
             return { saved: true, method: 'download', fileName: filename };
@@ -37382,6 +37535,7 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
             let handle;
             try {
                 const picked = await window.showOpenFilePicker({
+                    id: CLOUD_BACKUP_PICKER_ID,
                     multiple: false,
                     types: [{
                         description: 'Spansk på 1-2-3 fremgang (JSON)',
@@ -37428,6 +37582,8 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
         globalThis.CloudBackup = {
             supportsSave: supportsCloudFileSave,
             supportsOpen: supportsCloudFileOpen,
+            getEnvironment: getCloudBackupEnvironment,
+            getItpNotice: getCloudBackupItpNotice,
             getMeta: readCloudBackupMeta,
             save: saveProgressToCloudDrive,
             open: openProgressFromCloudDrive,
@@ -52836,7 +52992,12 @@ const pronunciationManifest = {"schemaVersion":1,"sourceArchiveSha256":"d67fa8c7
 
         function saveData() {
             // Utgåtte standardkort beholdes i samme lokale format og følger sikkerhetskopien.
-            localStorage.setItem('spansk123Data_v4', JSON.stringify([...cards, ...archivedVocabularyCards]));
+            const raw = JSON.stringify([...cards, ...archivedVocabularyCards]);
+            if (typeof safeLocalStorageSetItem === 'function') {
+                return safeLocalStorageSetItem('spansk123Data_v4', raw).ok;
+            }
+            localStorage.setItem('spansk123Data_v4', raw);
+            return true;
         }
 
         function getVocabularyShortcutAction(event, answerVisible, responseMode = 'flip') {
@@ -65240,10 +65401,15 @@ Vil du øve på ${pronoun} likevel?`
         }
 
         function saveGrammarProgress() {
-            localStorage.setItem('spansk123Grammar_v1', JSON.stringify({
+            const raw = JSON.stringify({
                 progress: grammarProgress,
                 hasSeenTheory: hasSeenTheory
-            }));
+            });
+            if (typeof safeLocalStorageSetItem === 'function') {
+                return safeLocalStorageSetItem('spansk123Grammar_v1', raw).ok;
+            }
+            localStorage.setItem('spansk123Grammar_v1', raw);
+            return true;
         }
 
         function renderGrammarTopics() {

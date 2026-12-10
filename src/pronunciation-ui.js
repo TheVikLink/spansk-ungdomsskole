@@ -92,7 +92,9 @@
             : `[data-pron-play="${role}"]`;
         const activeBtn = root().querySelector(activeSelector);
         activeBtn?.classList.add('is-loading');
-        audio.src = item.audio[role]; audio.crossOrigin = 'anonymous';
+        if (/^https?:$/.test(location.protocol)) audio.crossOrigin = 'anonymous';
+        else audio.removeAttribute('crossorigin');
+        audio.src = item.audio[role];
         if (session) {
             const control = root().querySelector(`[data-pron-play="${role}"]`);
             control?.closest('.pron-practice, .pron-rule')?.append(document.getElementById('pronunciationAudioStatus'));

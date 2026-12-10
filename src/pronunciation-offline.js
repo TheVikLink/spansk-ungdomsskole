@@ -76,7 +76,13 @@
                 throw err;
             }
         } catch (error) {
-            text(`${count} opptak kontrollert denne gangen. ${error.name === 'AbortError' ? 'Nedlastingen ble avbrutt.' : 'Nedlastingen ble ikke fullført. Sjekk nett og ledig lagringsplass.'} Prøv igjen for å fortsette med filene som mangler.`);
+            const isQuota = Boolean(error && (error.name === 'QuotaExceededError' || error.name === 'NS_ERROR_DOM_QUOTA_REACHED' || error.code === 22 || error.code === 1014));
+            const reason = error?.name === 'AbortError'
+                ? 'Nedlastingen ble avbrutt.'
+                : isQuota
+                    ? 'Ikke nok ledig lagringsplass på enheten for resten av lydfilene. Du kan fortsatt øve når du er på nett.'
+                    : 'Nedlastingen ble ikke fullført. Sjekk nett og ledig lagringsplass.';
+            text(`${count} opptak kontrollert denne gangen. ${reason} Prøv igjen for å fortsette med filene som mangler.`);
         } finally { if (controller === request) controller = null; buttons(false); }
     }
     function cancel() { viewToken++; controller?.abort(); }

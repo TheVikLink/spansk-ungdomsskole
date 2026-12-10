@@ -41,7 +41,7 @@ For operativ prosjektstatus, se [`docs/STATUS.md`](docs/STATUS.md). For ufravike
 
 ## 3. Lokal Lagringskontrakt (`localStorage`) og Besøksstatistikk
 
-- **Lokal modus (`www.spansk123.no/` og `www.spanskeksamen.no/`):** Null lagring av elevdata på våre servere og ingen elevkontoer. Eleven kan lagre og hente sin egen JSON-sikkerhetskopi i egen Google Drive eller OneDrive med 1 klikk via nettleserens lokale filvelger (File System Access API + lagret `FileSystemFileHandle` i lokal IndexedDB `spansk123_cloud_backup_v1`, med trygg fallback til vanlig JSON-nedlasting / `navigator.share`). Nøkler i `localStorage`:
+- **Lokal modus (`www.spansk123.no/` og `www.spanskeksamen.no/`):** Null lagring av elevdata på våre servere og ingen elevkontoer. Eleven kan lagre og hente sin egen JSON-sikkerhetskopi i egen Google Drive eller OneDrive med 1 klikk via Chromebook File System Access API (`id: 'spansk123-backup'` + lagret `FileSystemFileHandle` i lokal IndexedDB `spansk123_cloud_backup_v1`), iPadOS Web Share-filstøtte (også med tilkoblet tastatur), 7-dagers Safari/iPadOS ITP-varsel når appen ikke er installert på Hjem-skjerm, og trygg fallback til JSON-nedlasting. Kjerne-lagring i `localStorage`, offline lydnedlasting og `sw.js` (`blob.slice()` for lyd-Range + trygg cache-opprydding) tåler `QuotaExceededError` uten krasj. Nøkler i `localStorage`:
   - `spanskSRData` / `spansk123_export_v1` (kortfremgang og eksportert JSON-sikkerhetskopi)
   - `spansk123_cloudBackupMeta_v1` (kun lokalt filnavn og tidspunkt for siste Drive/OneDrive-lagring; tømmes ved `clearAllLocalAppData()`)
   - `spansk123_practiceHistory` (30 dagers rullerende økthistorikk med `sessionId`, `assignmentId`, `xp`)

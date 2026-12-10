@@ -126,6 +126,8 @@ test('1-click Google Drive / OneDrive save, reuse, abort, fallback, and Chromebo
     await page.addInitScript(() => {
       window.__fsState = {
         savePickerCalls: 0,
+        lastSavePickerOpts: null,
+        lastOpenPickerOpts: null,
         writes: [],
         permissionState: 'granted',
         requestPermissionCalls: 0,
@@ -171,6 +173,7 @@ test('1-click Google Drive / OneDrive save, reuse, abort, fallback, and Chromebo
 
       window.showSaveFilePicker = async (opts) => {
         window.__fsState.savePickerCalls += 1;
+        window.__fsState.lastSavePickerOpts = opts;
         if (window.__fsState.saveMode === 'abort') {
           const err = new Error('User cancelled');
           err.name = 'AbortError';
@@ -184,7 +187,10 @@ test('1-click Google Drive / OneDrive save, reuse, abort, fallback, and Chromebo
         return makeHandle(opts?.suggestedName || 'spansk123-fremgang.json');
       };
 
-      window.showOpenFilePicker = async () => [makeHandle('min-chromebook-backup.json')];
+      window.showOpenFilePicker = async (opts) => {
+        window.__fsState.lastOpenPickerOpts = opts;
+        return [makeHandle('min-chromebook-backup.json')];
+      };
     });
 
     await page.goto(`${server.url}/`);
@@ -199,13 +205,17 @@ test('1-click Google Drive / OneDrive save, reuse, abort, fallback, and Chromebo
     await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Lagret i spansk123-fremgang.json');
     let fsState = await page.evaluate(() => ({
       calls: window.__fsState.savePickerCalls,
+      pickerId: window.__fsState.lastSavePickerOpts?.id,
       writes: window.__fsState.writes.length,
       parsed: JSON.parse(window.__fsState.writes[0].text),
+      itpWarnings: document.querySelectorAll('[data-cloud-backup-itp-warning]').length,
     }));
     expect(fsState.calls).toBe(1);
+    expect(fsState.pickerId).toBe('spansk123-backup');
     expect(fsState.writes).toBe(1);
     expect(fsState.parsed.studentName).toBe('Emil');
     expect(fsState.parsed.version).toBe('spansk123_export_v1');
+    expect(fsState.itpWarnings).toBe(0);
 
     // Second click overwrites same handle directly without reopening picker
     await saveBtn.click();
@@ -319,6 +329,137 @@ test('browsers without File System Access API fall back cleanly to JSON download
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/^spansk-fremgang-\d{4}-\d{2}-\d{2}\.json$/);
     await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Fremgangsfil lastet ned');
+  } finally {
+    await server.close();
+  }
+});
+
+test('iPadOS Safari with keyboard triggers Web Share file backup, shows 7-day ITP notice, and survives QuotaExceededError', async ({ page }) => {
+  const server = await startStaticServer();
+  const pageErrors = [];
+  page.on('pageerror', (err) => pageErrors.push(err.message));
+
+  try {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.addInitScript(() => {
+      window.__shareCalls = [];
+      window.__shareMode = 'ok';
+      Object.defineProperty(window, 'showSaveFilePicker', { value: undefined, configurable: true });
+      Object.defineProperty(window, 'showOpenFilePicker', { value: undefined, configurable: true });
+      Object.defineProperty(navigator, 'userAgent', {
+        value: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
+        configurable: true,
+      });
+      Object.defineProperty(navigator, 'platform', { value: 'MacIntel', configurable: true });
+      Object.defineProperty(navigator, 'maxTouchPoints', { value: 5, configurable: true });
+      Object.defineProperty(navigator, 'canShare', {
+        value: (data) => Boolean(data && Array.isArray(data.files) && data.files.length > 0),
+        configurable: true,
+      });
+      Object.defineProperty(navigator, 'share', {
+        value: async (payload) => {
+          window.__shareCalls.push({
+            title: payload?.title,
+            fileCount: payload?.files?.length || 0,
+            fileName: payload?.files?.[0]?.name || '',
+            fileType: payload?.files?.[0]?.type || '',
+          });
+          if (window.__shareMode === 'abort') {
+            const err = new Error('Cancelled');
+            err.name = 'AbortError';
+            throw err;
+          }
+          if (window.__shareMode === 'fail') {
+            const err = new Error('Share rejected');
+            err.name = 'NotAllowedError';
+            throw err;
+          }
+        },
+        configurable: true,
+      });
+    });
+
+    await page.goto(`${server.url}/`);
+    await page.fill('#studentNameInput', 'Maja iPad');
+    await page.getByRole('button', { name: 'Start øving' }).click();
+    await page.locator('#navBrainmap').click();
+
+    const env = await page.evaluate(() => window.CloudBackup.getEnvironment());
+    expect(env).toMatchObject({
+      isIPad: true,
+      isIosOrIpadOs: true,
+      canWebShareFile: true,
+      itpRisk: true,
+      isStandalone: false,
+    });
+
+    // Calm 7-day ITP notice is shown on iPadOS Safari, and button labels Web Share honestly
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-itp-warning]')).toContainText('7 dager uten besøk');
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-save]')).toContainText('Del til Filer, OneDrive eller Google Drive');
+
+    // Clicking save invokes Web Share with a JSON File even when pointer is fine (attached keyboard)
+    await page.locator('[data-cloud-backup-card] [data-cloud-backup-save]').click();
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Delt fremgangsfil');
+    const shareCall = await page.evaluate(() => window.__shareCalls[0]);
+    expect(shareCall).toMatchObject({
+      fileCount: 1,
+      fileType: 'application/json',
+    });
+    expect(shareCall.fileName).toMatch(/^spansk-fremgang-\d{4}-\d{2}-\d{2}\.json$/);
+
+    // AbortError shows friendly cancel status
+    await page.evaluate(() => { window.__shareMode = 'abort'; });
+    await page.locator('[data-cloud-backup-card] [data-cloud-backup-save]').click();
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Deling avbrutt');
+
+    // Non-abort share error falls back cleanly to JSON download with Filer-app guidance
+    await page.evaluate(() => { window.__shareMode = 'fail'; });
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('[data-cloud-backup-card] [data-cloud-backup-save]').click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^spansk-fremgang-\d{4}-\d{2}-\d{2}\.json$/);
+    await expect(page.locator('[data-cloud-backup-card] [data-cloud-backup-status]')).toContainText('Filer-appen');
+
+    // Standalone PWA on iPad suppresses the Safari 7-day ITP notice
+    const standaloneCheck = await page.evaluate(() => {
+      const standaloneEnv = window.CloudBackup.getEnvironment(
+        { userAgent: navigator.userAgent, platform: 'MacIntel', maxTouchPoints: 5, standalone: true },
+        window
+      );
+      return {
+        itpRisk: standaloneEnv.itpRisk,
+        notice: window.CloudBackup.getItpNotice(standaloneEnv),
+      };
+    });
+    expect(standaloneCheck.itpRisk).toBe(false);
+    expect(standaloneCheck.notice).toBe('');
+
+    // QuotaExceededError on localStorage writes & imports fails gracefully without uncaught errors
+    const quotaResult = await page.evaluate(() => {
+      const proto = Storage.prototype;
+      const origSet = proto.setItem;
+      proto.setItem = function () {
+        const err = new Error('Quota exceeded');
+        err.name = 'QuotaExceededError';
+        throw err;
+      };
+      try {
+        const savedOk = saveData();
+        const importRes = importProgressText(JSON.stringify({
+          version: 'spansk123_export_v1',
+          studentName: 'Test',
+          vocabData: [],
+        }));
+        return { savedOk, importRes };
+      } finally {
+        proto.setItem = origSet;
+      }
+    });
+    expect(quotaResult.savedOk).toBe(false);
+    expect(quotaResult.importRes.format).toBe('quota_exceeded');
+    expect(quotaResult.importRes.message).toContain('Lagringsplassen i nettleseren er full');
+    await expect(page.locator('.toast')).toContainText('Lagringsplassen i nettleseren er full');
+    expect(pageErrors).toEqual([]);
   } finally {
     await server.close();
   }
